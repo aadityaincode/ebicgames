@@ -1,4 +1,3 @@
-
 # Structure Class Diagram (UI and Navigation)
 
 **Issue:** #22  
@@ -8,6 +7,10 @@
 ## Description
 
 This structure class diagram shows the UI screens, components, board rendering classes, and navigation system for the multiplayer game platform. It defines what the user sees and interacts with, while delegating other logic to backend services built by other teams.
+
+As the CLIENT/UI sub-team, we're handling everything on the user-facing side. This includes all the screens players navigate through - login, lobby, game room, profile, and leaderboard. Each screen has its own job, but they all share common functionality like showing/hiding and handling input, which is why they extend from BaseScreen. The lobby is the main hub composed of several UI components: TopNavBar for navigation, ChatPanel for messaging, GameListPanel for browsing games, and MatchmakingPanel for finding opponents. We used composition here because these components only make sense as parts of the lobby, not standalone screens.
+
+For game rendering, we created an abstract GameBoard class that handles common grid operations, with specific implementations for TicTacToeBoard and ConnectFourBoard. This lets us add new games later without rebuilding everything. Our UI connects to backend services from other teams - Platform Core (Issue #5) for matchmaking and user authentication, and Game Engine (Issue #21) for move validation and game logic. We show these as dependencies but don't define them since that's their responsibility.
 
 ---
 
