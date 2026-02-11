@@ -56,6 +56,7 @@ These are shown as dependencies but not fully defined, as they belong to other t
 ```plantuml
 
 @startuml UI_and_Navigation_Class_Diagram
+title Structure Class Diagram - UI and Navigation 
 
 skinparam classAttributeIconSize 0
 
