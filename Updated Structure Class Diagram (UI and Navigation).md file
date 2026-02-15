@@ -54,7 +54,6 @@ These are shown as dependencies but not fully defined, as they belong to other t
 
 ## PlantUML Code
 ```plantuml
-
 @startuml 
 title Structure Class Diagram - UI and Navigation 
 
