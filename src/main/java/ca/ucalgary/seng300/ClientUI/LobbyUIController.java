@@ -15,12 +15,17 @@ public class LobbyUIController {
 
     @FXML
     public void initialize() {
+        menuBtn.getItems().clear();
+
         MenuItem viewProfile = new MenuItem("view profile");
         MenuItem signOut = new MenuItem("sign out");
         MenuItem exit = new MenuItem("exit");
 
         menuBtn.getItems().addAll(viewProfile, signOut, exit);
+    }
 
+    public void getUsername(String username) {
+        menuBtn.setText(username);
     }
 
     @FXML
