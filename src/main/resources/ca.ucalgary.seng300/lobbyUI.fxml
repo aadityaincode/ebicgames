@@ -3,14 +3,21 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.LobbyUI">
    <children>
-      <ImageView fitHeight="101.0" fitWidth="98.0" layoutX="6.0" layoutY="-7.0">
+      <ImageView fitHeight="101.0" fitWidth="98.0" layoutX="15.0" layoutY="-7.0">
          <image>
             <Image url="@../../../../../Logo_.png" />
          </image>
       </ImageView>
+      <Text fill="WHITE" layoutX="16.0" layoutY="77.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Have an Ebic time!">
+         <font>
+            <Font name="Silom" size="11.0" />
+         </font>
+      </Text>
    </children>
 </AnchorPane>
