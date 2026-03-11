@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
@@ -15,6 +16,7 @@ public class LobbyUIController {
 
     @FXML
     public void initialize() {
+        // Menu Button set up
         menuBtn.getItems().clear();
 
         MenuItem viewProfile = new MenuItem("view profile");
@@ -22,6 +24,18 @@ public class LobbyUIController {
         MenuItem exit = new MenuItem("exit");
 
         menuBtn.getItems().addAll(viewProfile, signOut, exit);
+
+        exit.setOnAction(e -> Platform.exit());
+
+        // Matchmaking Button set up
+        matchmakingBtn.getItems().clear();
+
+        MenuItem randomGame = new MenuItem("RANDOM GAME");
+        MenuItem ticTacToe = new MenuItem("TIC-TAC-TOE");
+        MenuItem rockPaperScissors = new MenuItem("ROCK, PAPER, SCISSORS");
+        MenuItem connect4 = new MenuItem("CONNECT 4");
+
+        matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
     }
 
     public void getUsername(String username) {
