@@ -23,7 +23,7 @@
       </TextField>
       <ImageView fitHeight="120.0" fitWidth="127.0" layoutX="14.0" layoutY="-2.0">
          <image>
-            <Image url="@../../../../../Logo_.png" />
+            <Image url="/ca.ucalgary.seng300/images/Logo_.png" />
          </image>
       </ImageView>
       <Text fill="#a78bfa" layoutX="10.0" layoutY="103.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Have an Ebic time!" textAlignment="CENTER" wrappingWidth="151.35404679367934">
