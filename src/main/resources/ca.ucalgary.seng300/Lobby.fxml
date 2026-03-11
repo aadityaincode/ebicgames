@@ -25,7 +25,7 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <MenuButton fx:id="menuBtn" layoutX="765.0" layoutY="12.0" mnemonicParsing="false" onAction="#getOptions" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="(Username)" textFill="#00000078">
+      <MenuButton fx:id="menuBtn" layoutX="765.0" layoutY="12.0" mnemonicParsing="false" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="(Username)" textFill="#00000078">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
