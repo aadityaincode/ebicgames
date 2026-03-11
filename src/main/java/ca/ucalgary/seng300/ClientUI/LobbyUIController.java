@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
 import javafx.scene.input.MouseEvent;
 
-public class LobbyUI {
+public class LobbyUIController {
 
     @FXML
     private MenuButton menuBtn;
