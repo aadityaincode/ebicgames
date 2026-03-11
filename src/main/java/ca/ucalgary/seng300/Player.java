@@ -8,7 +8,7 @@ import java.util.Map;
  * Manages player identity, global ranking, and per-game statistics.
  */
 public class Player {
-    private String playerId;
+    private int playerId;
     private String username;
     private String email;
     private String password;
@@ -22,7 +22,7 @@ public class Player {
      *
      * @param playerId Unique identifier for the player
      */
-    public Player(String playerId) {
+    public Player(int playerId) {
         this.playerId = playerId;
         this.username = "";
         this.email = "";
@@ -166,7 +166,7 @@ public class Player {
     }
 
     // Getters for basic attributes
-    public String getPlayerId() {
+    public int getPlayerId() {
         return playerId;
     }
 
