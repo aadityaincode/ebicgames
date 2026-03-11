@@ -25,7 +25,7 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <MenuButton fx:id="menuBtn" layoutX="765.0" layoutY="12.0" mnemonicParsing="false" onMouseClicked="#getOptions" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="(Username)" textFill="#00000078">
+      <MenuButton fx:id="menuBtn" layoutX="765.0" layoutY="12.0" mnemonicParsing="false" onAction="#getOptions" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="(Username)" textFill="#00000078">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -39,7 +39,7 @@
             <Font name="Silom" size="13.0" />
          </font>
       </TextArea>
-      <MenuButton fx:id="menuBtn1" layoutX="734.0" layoutY="513.0" mnemonicParsing="false" onMouseClicked="#getOptions" popupSide="TOP" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="Matchmaking" textFill="#00000078">
+      <MenuButton fx:id="matchmakingBtn" layoutX="734.0" layoutY="513.0" mnemonicParsing="false" onMouseClicked="#getMatches" popupSide="TOP" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="Matchmaking" textFill="#00000078">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -53,16 +53,16 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffffff2" height="30.0" layoutX="312.0" layoutY="11.0" stroke="#d3ffde" strokeType="INSIDE" strokeWidth="2.0" width="385.0" />
-      <Text fill="#a78bfa" layoutX="320.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="search users..." wrappingWidth="375.65571305344497">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffffff2" height="30.0" layoutX="299.0" layoutY="12.0" stroke="#d3ffde" strokeType="INSIDE" strokeWidth="2.0" width="385.0" />
+      <Text fill="#a78bfa" layoutX="307.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="search users..." wrappingWidth="375.65571305344497">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Circle fill="#1f93ff00" layoutX="675.0" layoutY="24.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
-      <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="629.0" layoutY="71.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
+      <Circle fill="#1f93ff00" layoutX="662.0" layoutY="25.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
+      <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="616.0" layoutY="72.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
       <ScrollPane layoutX="616.0" layoutY="177.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
-      <Text fill="#d3ffde" layoutX="609.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
+      <Text fill="#d3ffde" layoutX="605.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
