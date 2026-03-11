@@ -1,7 +1,16 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.MenuButton;
+import javafx.scene.input.MouseEvent;
+
 public class LobbyUI {
-    public void main(String[] args) {
-        System.out.println("Hello");
+
+    @FXML
+    private MenuButton menuBtn;
+
+    @FXML
+    void getOptions(MouseEvent event) {
     }
+
 }

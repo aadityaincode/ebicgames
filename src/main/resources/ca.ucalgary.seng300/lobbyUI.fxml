@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -19,5 +21,14 @@
             <Font name="Silom" size="11.0" />
          </font>
       </Text>
+      <MenuButton fx:id="menuBtn" layoutX="510.0" mnemonicParsing="false" onMouseClicked="#getOptions" text="Username">
+        <items>
+          <MenuItem mnemonicParsing="false" text="Action 1" />
+          <MenuItem mnemonicParsing="false" text="Action 2" />
+        </items>
+         <font>
+            <Font name="Silom" size="13.0" />
+         </font>
+      </MenuButton>
    </children>
 </AnchorPane>
