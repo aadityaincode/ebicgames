@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="472.0" prefWidth="711.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.LobbyUIController">
+<AnchorPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.LobbyUIController">
    <children>
       <ImageView fitHeight="120.0" fitWidth="127.0" layoutX="14.0" layoutY="-2.0">
          <image>
@@ -25,21 +25,7 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <MenuButton fx:id="menuBtn" layoutX="601.0" layoutY="-3.0" mnemonicParsing="false" onMouseClicked="#getOptions" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="(Username)" textFill="#00000078">
-        <items>
-          <MenuItem mnemonicParsing="false" text="Action 1" />
-          <MenuItem mnemonicParsing="false" text="Action 2" />
-        </items>
-         <font>
-            <Font name="Silom" size="13.0" />
-         </font>
-      </MenuButton>
-      <TextArea layoutX="13.0" layoutY="127.0" prefHeight="270.0" prefWidth="147.0" promptText="chat..." style="-fx-border-color: #a78bfa;">
-         <font>
-            <Font name="Silom" size="13.0" />
-         </font>
-      </TextArea>
-      <MenuButton fx:id="menuBtn1" layoutX="572.0" layoutY="395.0" mnemonicParsing="false" onMouseClicked="#getOptions" popupSide="TOP" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="Matchmaking" textFill="#00000078">
+      <MenuButton fx:id="menuBtn" layoutX="765.0" layoutY="12.0" mnemonicParsing="false" onMouseClicked="#getOptions" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="(Username)" textFill="#00000078">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -48,48 +34,62 @@
             <Font name="Silom" size="13.0" />
          </font>
       </MenuButton>
-      <Text fill="#a78bfa" layoutX="563.0" layoutY="447.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(players online)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
+      <TextArea layoutX="13.0" layoutY="127.0" prefHeight="389.0" prefWidth="147.0" promptText="chat..." style="-fx-border-color: #a78bfa;">
+         <font>
+            <Font name="Silom" size="13.0" />
+         </font>
+      </TextArea>
+      <MenuButton fx:id="menuBtn1" layoutX="734.0" layoutY="513.0" mnemonicParsing="false" onMouseClicked="#getOptions" popupSide="TOP" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="Matchmaking" textFill="#00000078">
+         <items>
+            <MenuItem mnemonicParsing="false" text="Action 1" />
+            <MenuItem mnemonicParsing="false" text="Action 2" />
+         </items>
+         <font>
+            <Font name="Silom" size="13.0" />
+         </font>
+      </MenuButton>
+      <Text fill="#a78bfa" layoutX="725.0" layoutY="565.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(players online)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffffff2" height="30.0" layoutX="257.0" layoutY="12.0" stroke="#d3ffde" strokeType="INSIDE" strokeWidth="2.0" width="264.0" />
-      <Text fill="#a78bfa" layoutX="261.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="search users..." wrappingWidth="264.9882631022731">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffffff2" height="30.0" layoutX="312.0" layoutY="11.0" stroke="#d3ffde" strokeType="INSIDE" strokeWidth="2.0" width="385.0" />
+      <Text fill="#a78bfa" layoutX="320.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="search users..." wrappingWidth="375.65571305344497">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Circle fill="#1f93ff00" layoutX="499.0" layoutY="25.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
-      <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="453.0" layoutY="72.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
-      <ScrollPane layoutX="184.0" layoutY="156.0" prefHeight="159.0" prefWidth="140.0" vbarPolicy="ALWAYS" />
-      <ScrollPane layoutX="360.0" layoutY="156.0" prefHeight="159.0" prefWidth="140.0" vbarPolicy="ALWAYS" />
-      <ScrollPane layoutX="532.0" layoutY="156.0" prefHeight="159.0" prefWidth="140.0" vbarPolicy="ALWAYS" />
-      <Text fill="#d3ffde" layoutX="178.0" layoutY="141.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic-Tac-Toe" textAlignment="CENTER" wrappingWidth="151.35404679367934">
+      <Circle fill="#1f93ff00" layoutX="675.0" layoutY="24.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
+      <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="629.0" layoutY="71.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
+      <ScrollPane layoutX="616.0" layoutY="177.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
+      <Text fill="#d3ffde" layoutX="609.0" layoutY="160.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Text fill="#d3ffde" layoutX="344.0" layoutY="141.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock, Paper, Scissor" textAlignment="CENTER" wrappingWidth="169.71638199875747">
+      <Text fill="#a78bfa" layoutX="618.0" layoutY="401.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(active players)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Text fill="#d3ffde" layoutX="516.0" layoutY="140.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
+      <ScrollPane layoutX="418.0" layoutY="176.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
+      <Text fill="#d3ffde" layoutX="408.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock, Paper, Scissors" textAlignment="CENTER" wrappingWidth="174.2454136548971">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Text fill="#a78bfa" layoutX="176.0" layoutY="336.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(active players)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
+      <Text fill="#a78bfa" layoutX="420.0" layoutY="400.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(active players)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Text fill="#a78bfa" layoutX="351.0" layoutY="336.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(active players)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
+      <ScrollPane layoutX="208.0" layoutY="176.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
+      <Text fill="#d3ffde" layoutX="196.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic-Tac-Toe" textAlignment="CENTER" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Text fill="#a78bfa" layoutX="525.0" layoutY="336.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(active players)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
+      <Text fill="#a78bfa" layoutX="210.0" layoutY="400.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(active players)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
