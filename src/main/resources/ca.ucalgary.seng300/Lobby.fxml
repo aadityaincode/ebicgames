@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.LobbyUIController">
+<AnchorPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.LobbyUIController">
    <children>
+      <TextField layoutX="299.0" layoutY="12.0" prefHeight="30.0" prefWidth="385.0" promptText="search players..." style="-fx-border-color: #d3ffde; -fx-border-width: 2; -fx-background-color: #d4ffde6e;">
+         <font>
+            <Font name="Silom" size="13.0" />
+         </font>
+      </TextField>
       <ImageView fitHeight="120.0" fitWidth="127.0" layoutX="14.0" layoutY="-2.0">
          <image>
             <Image url="@../../../../../Logo_.png" />
@@ -46,16 +58,10 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffffff2" height="30.0" layoutX="299.0" layoutY="12.0" stroke="#d3ffde" strokeType="INSIDE" strokeWidth="2.0" width="385.0" />
-      <Text fill="#a78bfa" layoutX="307.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="search users..." wrappingWidth="375.65571305344497">
-         <font>
-            <Font name="Silom" size="15.0" />
-         </font>
-      </Text>
       <Circle fill="#1f93ff00" layoutX="662.0" layoutY="25.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
       <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="616.0" layoutY="72.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
       <ScrollPane layoutX="616.0" layoutY="177.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
-      <Text fill="#d3ffde" layoutX="605.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
+      <Text fill="#d4ffde" layoutX="605.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
