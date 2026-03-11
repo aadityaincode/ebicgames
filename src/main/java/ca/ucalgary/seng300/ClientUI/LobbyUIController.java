@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
-import javafx.event.ActionEvent;
 
 public class LobbyUIController {
 
@@ -40,11 +39,6 @@ public class LobbyUIController {
 
     public void getUsername(String username) {
         menuBtn.setText(username);
-    }
-
-    @FXML
-    void getMatches() {
-
     }
 
 }
