@@ -1,4 +1,4 @@
-package ca.ucalgary.seng300;
+package ca.ucalgary.seng300.ClientUI;
 
 public class LobbyUI {
     public void main(String[] args) {
