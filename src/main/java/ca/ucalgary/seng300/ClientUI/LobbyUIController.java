@@ -2,9 +2,9 @@ package ca.ucalgary.seng300.ClientUI;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+
+import java.awt.event.ActionEvent;
 
 public class LobbyUIController {
 
@@ -22,6 +22,9 @@ public class LobbyUIController {
 
     @FXML
     private Label c4ActivePlayers;
+
+    @FXML
+    private Button leaderboardBtn;
 
     @FXML
     public void initialize() {
