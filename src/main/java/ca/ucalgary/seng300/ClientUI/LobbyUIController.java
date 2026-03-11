@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.Label;
 
 public class LobbyUIController {
 
@@ -12,6 +13,15 @@ public class LobbyUIController {
 
     @FXML
     private MenuButton matchmakingBtn;
+
+    @FXML
+    private Label tttActivePlayers;
+
+    @FXML
+    private Label rpsActivePlayers;
+
+    @FXML
+    private Label c4ActivePlayers;
 
     @FXML
     public void initialize() {
@@ -39,6 +49,18 @@ public class LobbyUIController {
 
     public void getUsername(String username) {
         menuBtn.setText(username);
+    }
+
+    public void setTttActivePlayers() {
+
+    }
+
+    public void setRpsActivePlayers() {
+
+    }
+
+    public void setC4ActivePlayers() {
+
     }
 
 }
