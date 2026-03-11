@@ -12,7 +12,6 @@ public class AuthenticationService {
      * @param password
      * @return the authenticated Player, or null if authentication fails
      */
-
     public Player login(String email, String password) {
         return null;
     }
@@ -42,7 +41,6 @@ public class AuthenticationService {
      * @param player the player to check
      * @return true if the player is authenticated, false otherwise
      */
-
     public boolean isAuthenticated(Player player){
         return false;
     }
