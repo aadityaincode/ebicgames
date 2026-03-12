@@ -2,19 +2,19 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
-
 
 <VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #0a0a0a;">
          <children>
-            <TextField alignment="CENTER" layoutX="214.0" layoutY="173.0" promptText="Enter your username..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
+            <TextField fx:id="usernameField" alignment="CENTER" layoutX="214.0" layoutY="173.0" promptText="Enter your username..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
             </TextField>
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="269.0" layoutY="240.0" mnemonicParsing="false" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Log in" textFill="#a78bfa">
+            <Button fx:id="loginButton" alignment="CENTER" contentDisplay="CENTER" layoutX="269.0" layoutY="240.0" mnemonicParsing="false" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Log in" textFill="#a78bfa">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
@@ -25,7 +25,7 @@
                   <Font name="Silom" size="17.0" />
                </font>
             </Text>
-            <Text fill="#8cf2a4" layoutX="275.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign up" textAlignment="CENTER" underline="true">
+            <Text fx:id="signupLink" fill="#8cf2a4" layoutX="275.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign up" textAlignment="CENTER" underline="true">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
@@ -35,11 +35,12 @@
                   <Font name="Silom" size="13.0" />
                </font>
             </Text>
-            <TextField alignment="CENTER" layoutX="214.0" layoutY="206.0" promptText="Enter your password..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
+            <TextField fx:id="passwordField" alignment="CENTER" layoutX="214.0" layoutY="206.0" promptText="Enter your password..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
             </TextField>
+            <Line endX="55.842010498046875" endY="0.108001708984375" layoutX="269.0" layoutY="310.0" startX="6.0" startY="0.108001708984375" stroke="#8cf2a4" />
          </children>
       </AnchorPane>
    </children>
