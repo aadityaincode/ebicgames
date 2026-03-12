@@ -55,11 +55,6 @@
             <Font name="Silom" size="13.0" />
          </font>
       </MenuButton>
-      <Text fx:id="playersOnline" fill="#a78bfa" layoutX="725.0" layoutY="565.0" strokeType="OUTSIDE" strokeWidth="0.0" text="(players online)" textAlignment="CENTER" wrappingWidth="151.35404679367934">
-         <font>
-            <Font name="Silom" size="15.0" />
-         </font>
-      </Text>
       <Circle fill="#1f93ff00" layoutX="662.0" layoutY="25.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
       <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="616.0" layoutY="72.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
       <ScrollPane layoutX="616.0" layoutY="177.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
@@ -100,5 +95,10 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Button>
+      <Label fx:id="playersOnline" layoutX="734.0" layoutY="540.0" prefHeight="31.0" prefWidth="134.0" text="(players online)" textAlignment="CENTER" textFill="#a78bfa">
+         <font>
+            <Font name="Silom" size="15.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>
