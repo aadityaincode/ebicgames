@@ -1,9 +1,8 @@
-﻿package ca.ucalgary.seng300;
+package ca.ucalgary.seng300;
 
 public class Matchmaking {
 
     // Add hashmap of player class and game class to store queueing players
-
 
     // Adds Player to hashmap of players queueing
 
