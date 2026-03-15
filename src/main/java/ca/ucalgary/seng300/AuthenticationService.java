@@ -48,7 +48,21 @@ public class AuthenticationService {
      * @return the authenticated Player, or null if authentication fails
      */
     public Player login(String email, String password) {
+        if (email == null || password == null || email.isEmpty() || password.isEmpty() ) {
         return null;
+        }
+
+        Player player = registeredPlayers.get(email);
+
+        if (player == null) {
+            return null;
+        }
+
+        if (!password.equals(player.getPassword())) {
+            return null;
+        }
+
+        return player;
     }
 
     /**
