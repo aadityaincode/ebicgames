@@ -7,16 +7,5 @@ import javafx.scene.input.MouseEvent;
 
 public class TicTacToeController {
 
-    @FXML
-    private MenuButton menuBtn;
-
-    @FXML
-    void getOptions(MouseEvent event) {
-        MenuItem viewProfile = new MenuItem("view profile");
-        MenuItem signOut = new MenuItem("sign out");
-        MenuItem exit = new MenuItem("exit");
-
-        menuBtn.getItems().addAll(viewProfile, signOut, exit);
-    }
 
 }
