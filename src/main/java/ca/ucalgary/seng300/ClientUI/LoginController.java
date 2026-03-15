@@ -42,11 +42,12 @@ public class LoginController {
                 if (user.isEmpty()) { // check if user is registered
                         usernameStatus.setText("Username not found");
                         usernameStatus.setVisible(true);
-                } // else if (!user.checkPassword(passwordField.getText())) { or whatever logic for checking if password matches
-                //      usernameStatus.setText("Incorrect password");
-                //      usernameStatus.setVisible(true);
-                // }
-                else {
+                }
+//                else if (!user.checkPassword(passwordField.getText())) { or whatever logic for checking if password matches
+//                      usernameStatus.setText("Incorrect password");
+//                      usernameStatus.setVisible(true);
+//                }
+                else { // login success, switch to lobby
                         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                         try {
                                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),

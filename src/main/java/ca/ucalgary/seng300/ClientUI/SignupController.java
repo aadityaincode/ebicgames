@@ -35,6 +35,31 @@ public class SignupController {
     @FXML
     private TextField usernameField;
 
+    public void signup(ActionEvent event) {
+        String user = usernameField.getText(); // get user from database (change to whatever User class core implements)
+        if (!user.isEmpty()) { // check if user is already registered
+            usernameStatus.setText("Username already exists");
+            usernameStatus.setVisible(true);
+        }
+//        else if () {
+//            whatever logic for checking if password is valid or not
+//        }
+        else { // signup success, switch to lobby
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
+                        "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+                );
+                Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+                stage.setTitle("Lobby");
+                stage.setScene(scene);
+                stage.show();
+            } catch (IOException e) {
+                System.err.println("Failed to load lobby UI: " + e.getMessage());
+            }
+        }
+    }
+
     public void switchToLogin(MouseEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         try {

@@ -14,7 +14,7 @@
                   <Font name="Silom" size="13.0" />
                </font>
             </TextField>
-            <Button fx:id="signupButton" alignment="CENTER" contentDisplay="CENTER" layoutX="266.0" layoutY="240.0" mnemonicParsing="false" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Sign up" textAlignment="CENTER" textFill="#a78bfa">
+            <Button fx:id="signupButton" alignment="CENTER" contentDisplay="CENTER" layoutX="266.0" layoutY="240.0" mnemonicParsing="false" onAction="#signup" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Sign up" textAlignment="CENTER" textFill="#a78bfa">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
