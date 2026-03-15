@@ -8,6 +8,9 @@ import javafx.scene.text.Text;
 public class SignupController {
 
     @FXML
+    private Text passwordError;
+
+    @FXML
     private TextField passwordField;
 
     @FXML
@@ -15,6 +18,9 @@ public class SignupController {
 
     @FXML
     private Button signupButton;
+
+    @FXML
+    private Text usernameError;
 
     @FXML
     private TextField usernameField;
