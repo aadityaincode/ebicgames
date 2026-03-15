@@ -35,7 +35,7 @@ public class AuthenticationService {
         Player player = new Player (playerId);
         player.updateUsername(username);
         player.updateEmail(email);
-        player.updatePassword(password);
+        player.setPassword(password);
         registeredPlayers.put(email, player);
 
         return player;
