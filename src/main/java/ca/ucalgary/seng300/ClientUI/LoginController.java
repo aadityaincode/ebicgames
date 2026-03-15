@@ -11,7 +11,7 @@ public class LoginController {
         private Button loginButton;
 
         @FXML
-        private Text passwordError;
+        private Text passwordStatus;
 
         @FXML
         private TextField passwordField;
@@ -20,7 +20,7 @@ public class LoginController {
         private Text signupLink;
 
         @FXML
-        private Text usernameError;
+        private Text usernameStatus;
 
         @FXML
         private TextField usernameField;

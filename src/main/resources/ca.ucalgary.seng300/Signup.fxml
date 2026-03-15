@@ -41,8 +41,8 @@
                </font>
             </TextField>
             <Line endX="45.5" layoutX="278.0" layoutY="310.0" stroke="#8cf2a4" />
-            <Text fx:id="usernameError" fill="#ff8181" layoutX="400.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="USERNAME ERROR" />
-            <Text fx:id="passwordError" fill="#ff8181" layoutX="400.0" layoutY="225.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PASSWORD ERROR" />
+            <Text fx:id="usernameStatus" fill="#ff8181" layoutX="400.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="USERNAME STATUS" />
+            <Text fx:id="passwordStatus" fill="#ff8181" layoutX="400.0" layoutY="225.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PASSWORD STATUS" />
          </children>
       </AnchorPane>
    </children>
