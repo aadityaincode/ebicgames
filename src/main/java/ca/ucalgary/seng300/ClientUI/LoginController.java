@@ -6,6 +6,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
 import javafx.event.ActionEvent;
+
+import javafx.scene.input.MouseEvent;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -57,6 +59,21 @@ public class LoginController {
                         } catch (IOException e) {
                                 System.err.println("Failed to load lobby UI: " + e.getMessage());
                         }
+                }
+        }
+
+        public void switchToSignup(MouseEvent event) {
+                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                try {
+                        FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Signup.fxml"),
+                                "Resource not found: /ca.ucalgary.seng300/Signup.fxml")
+                        );
+                        Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+                        stage.setTitle("Signup");
+                        stage.setScene(scene);
+                        stage.show();
+                } catch (IOException e) {
+                        System.err.println("Failed to load signup UI: " + e.getMessage());
                 }
         }
 
