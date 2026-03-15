@@ -5,7 +5,7 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.MouseEvent;
 
-public class TicTacToeUIController {
+public class TicTacToeController {
 
     @FXML
     private MenuButton menuBtn;
