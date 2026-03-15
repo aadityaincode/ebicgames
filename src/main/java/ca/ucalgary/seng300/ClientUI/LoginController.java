@@ -60,4 +60,10 @@ public class LoginController {
                 }
         }
 
+        @FXML
+        public void initialize() {
+                usernameStatus.setVisible(false);
+                passwordStatus.setVisible(false);
+        }
+
 }
