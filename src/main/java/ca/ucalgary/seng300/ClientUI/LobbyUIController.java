@@ -27,6 +27,9 @@ public class LobbyUIController {
     private Button leaderboardBtn;
 
     @FXML
+    private Label playersOnline;
+
+    @FXML
     public void initialize() {
         // Menu Button set up
         menuBtn.getItems().clear();
@@ -66,4 +69,11 @@ public class LobbyUIController {
 
     }
 
+    public void setPlayersOnline() {
+
+    }
+
+    public void setLeaderboardBtn(ActionEvent event) {
+
+    }
 }
