@@ -42,9 +42,10 @@ public class LobbyUIController {
 
         MenuItem viewProfile = new MenuItem("view profile");
         MenuItem signOut = new MenuItem("sign out");
+        MenuItem backToLogin = new MenuItem("back to login");
         MenuItem exit = new MenuItem("exit");
 
-        menuBtn.getItems().addAll(viewProfile, signOut, exit);
+        menuBtn.getItems().addAll(viewProfile, signOut, backToLogin, exit);
 
         // Matchmaking Button set up
         matchmakingBtn.getItems().clear();
@@ -58,6 +59,7 @@ public class LobbyUIController {
 
         exit.setOnAction(e -> Platform.exit());
         ticTacToe.setOnAction(this::openTicTacToe);
+        backToLogin.setOnAction(this::backToLogin);
     }
 
     public void openTicTacToe(ActionEvent event) {
@@ -72,6 +74,21 @@ public class LobbyUIController {
             stage.show();
         } catch (IOException e) {
             System.err.println("Failed to load TicTacToe UI: " + e.getMessage());
+        }
+    }
+
+    public void backToLogin(ActionEvent event) {
+        Stage stage = (Stage) matchmakingBtn.getScene().getWindow();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Login.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/Login.fxml")
+            );
+            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+            stage.setTitle("Login");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Failed to load Login UI: " + e.getMessage());
         }
     }
 
