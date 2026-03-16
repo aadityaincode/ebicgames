@@ -13,15 +13,15 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
-                        "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Login.fxml"),
+                        "Resource not found: /ca.ucalgary.seng300/Login.fxml")
             );
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            stage.setTitle("Lobby");
+            stage.setTitle("Login");
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
-            System.err.println("Failed to load lobby UI: " + e.getMessage());
+            System.err.println("Failed to load login UI: " + e.getMessage());
         }
     }
 
