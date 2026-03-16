@@ -4,7 +4,13 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.awt.event.ActionEvent;
+import javafx.stage.Stage;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+
+import java.io.IOException;
+import java.util.Objects;
 
 public class LobbyUIController {
 
@@ -40,8 +46,6 @@ public class LobbyUIController {
 
         menuBtn.getItems().addAll(viewProfile, signOut, exit);
 
-        exit.setOnAction(e -> Platform.exit());
-
         // Matchmaking Button set up
         matchmakingBtn.getItems().clear();
 
@@ -51,6 +55,24 @@ public class LobbyUIController {
         MenuItem connect4 = new MenuItem("CONNECT 4");
 
         matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
+
+        exit.setOnAction(e -> Platform.exit());
+        ticTacToe.setOnAction(this::openTicTacToe);
+    }
+
+    public void openTicTacToe(ActionEvent event) {
+        Stage stage = (Stage) matchmakingBtn.getScene().getWindow();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/TicTacToe.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/TicTacToe.fxml")
+            );
+            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+            stage.setTitle("TicTacToe");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Failed to load TicTacToe UI: " + e.getMessage());
+        }
     }
 
     public void getUsername(String username) {
