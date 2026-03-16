@@ -33,12 +33,14 @@
 -->
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
@@ -84,33 +86,60 @@
         </Menu>
       </menus>
     </MenuBar>
-    <AnchorPane maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+    <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
       <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="25.0" layoutY="265.0" stroke="BLACK" strokeType="INSIDE" width="114.0" />
+            <Circle fill="DODGERBLUE" layoutX="73.0" layoutY="104.0" radius="39.0" stroke="BLACK" strokeType="INSIDE" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="21.0" layoutY="269.0" stroke="BLACK" strokeType="INSIDE" width="121.0" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#28c840" height="36.0" layoutX="142.0" layoutY="28.0" stroke="BLACK" strokeType="INSIDE" width="356.0" />
             <Text layoutX="288.0" layoutY="51.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic Tac Toe">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
             </Text>
-            <Text layoutX="34.0" layoutY="92.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Timer" />
-            <Text layoutX="275.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1/2 's turn" />
-            <Button layoutX="187.0" layoutY="104.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="364.0" layoutY="104.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="187.0" layoutY="182.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="275.0" layoutY="182.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="364.0" layoutY="182.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="275.0" layoutY="104.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="187.0" layoutY="260.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button">
+            <Text fx:id="timer" layoutX="57.0" layoutY="109.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Timer" />
+            <Button fx:id="topLeftSquare" layoutX="187.0" layoutY="104.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
-                  <Font name="Snell Roundhand" size="13.0" />
+                  <Font size="30.0" />
+               </font></Button>
+            <Button fx:id="topRightSquare" layoutX="364.0" layoutY="104.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font size="30.0" />
+               </font></Button>
+            <Button fx:id="middleLeftSquare" layoutX="187.0" layoutY="182.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font size="30.0" />
+               </font></Button>
+            <Button fx:id="middleMiddleSquare" layoutX="275.0" layoutY="182.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font size="30.0" />
+               </font></Button>
+            <Button fx:id="middleRightSquare" layoutX="364.0" layoutY="182.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font size="30.0" />
+               </font></Button>
+            <Button fx:id="topMiddleSquare" layoutX="275.0" layoutY="104.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font name="Silom" size="30.0" />
+               </font></Button>
+            <Button fx:id="bottomLeftSquare" layoutX="187.0" layoutY="260.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font name="Silom" size="30.0" />
                </font>
             </Button>
-            <Button layoutX="275.0" layoutY="260.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Button layoutX="364.0" layoutY="260.0" mnemonicParsing="false" prefHeight="78.0" prefWidth="89.0" text="Button" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8b099b" height="61.0" layoutX="21.0" layoutY="199.0" stroke="BLACK" strokeType="INSIDE" width="121.0" />
-            <Text layoutX="62.0" layoutY="217.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1" />
-            <Text layoutX="63.0" layoutY="287.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2" />
+            <Button fx:id="bottomMiddleSquare" layoutX="275.0" layoutY="260.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font name="Silom" size="30.0" />
+               </font></Button>
+            <Button fx:id="bottomRightSquare" layoutX="364.0" layoutY="260.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
+               <font>
+                  <Font name="Silom" size="30.0" />
+               </font></Button>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="21.0" layoutY="199.0" stroke="BLACK" strokeType="INSIDE" width="121.0" />
+            <Label fx:id="player1Points" layoutX="67.0" layoutY="230.0" text="Label" />
+            <Label fx:id="player2Points" layoutX="67.0" layoutY="299.0" text="Label" />
+            <Text layoutX="61.0" layoutY="217.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1: O" />
+            <Text layoutX="61.0" layoutY="289.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2: X" />
+            <Label fx:id="whichPlayerTurn" layoutX="278.0" layoutY="72.0" text="whichPlayerTurn" />
       </children>
     </AnchorPane>
   </children>
