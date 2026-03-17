@@ -5,7 +5,6 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
@@ -58,35 +57,32 @@
       </MenuButton>
       <Circle fill="#1f93ff00" layoutX="662.0" layoutY="25.0" radius="6.0" stroke="#a78bfa" strokeType="INSIDE" strokeWidth="3.0" />
       <Line endX="51.3455810546875" endY="-37.508827209472656" layoutX="616.0" layoutY="72.0" startX="48.30584716796875" startY="-42.0" stroke="#a78bfa" strokeWidth="3.0" />
-      <ScrollPane layoutX="616.0" layoutY="177.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
-      <Text fill="#d4ffde" layoutX="605.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
+      <Text fill="#d4ffde" layoutX="626.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Connect 4" textAlignment="CENTER" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <ScrollPane layoutX="418.0" layoutY="176.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
-      <Text fill="#d3ffde" layoutX="408.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock, Paper, Scissors" textAlignment="CENTER" wrappingWidth="174.2454136548971">
+      <Text fill="#d3ffde" layoutX="415.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock, Paper, Scissors" textAlignment="CENTER" wrappingWidth="174.2454136548971">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <ScrollPane layoutX="208.0" layoutY="176.0" prefHeight="193.0" prefWidth="147.0" vbarPolicy="ALWAYS" />
       <Text fill="#d3ffde" layoutX="196.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic-Tac-Toe" textAlignment="CENTER" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Text>
-      <Label fx:id="rpsActivePlayers" layoutX="428.0" layoutY="380.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa">
+      <Label fx:id="rpsActivePlayers" layoutX="430.0" layoutY="380.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="tttActivePlayers" layoutX="215.0" layoutY="380.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa">
+      <Label fx:id="tttActivePlayers" layoutX="217.0" layoutY="380.0" prefHeight="31.0" prefWidth="137.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="c4ActivePlayers" layoutX="623.0" layoutY="380.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa">
+      <Label fx:id="c4ActivePlayers" layoutX="645.0" layoutY="380.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
@@ -102,5 +98,8 @@
          </font>
       </Label>
       <ListView fx:id="listOfPlayers" layoutX="299.0" layoutY="43.0" prefHeight="40.0" prefWidth="385.0" style="-fx-background-color: #d4ffde6e;" />
+      <ListView fx:id="tttPlayers" layoutX="219.0" layoutY="181.0" prefHeight="194.0" prefWidth="126.0" style="-fx-background-color: #d4ffde6e;" />
+      <ListView fx:id="rpsPlayers" layoutX="434.0" layoutY="181.0" prefHeight="194.0" prefWidth="126.0" style="-fx-background-color: #d4ffde6e;" />
+      <ListView fx:id="c4Players" layoutX="648.0" layoutY="181.0" prefHeight="194.0" prefWidth="126.0" style="-fx-background-color: #d4ffde6e;" />
    </children>
 </AnchorPane>

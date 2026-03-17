@@ -74,6 +74,8 @@ public class LobbyUIController {
 
         exit.setOnAction(e -> Platform.exit());
         ticTacToe.setOnAction(this::openTicTacToe);
+        connect4.setOnAction(this::openConnect4);
+        rockPaperScissors.setOnAction(this::openRockPaperScissors);
         backToLogin.setOnAction(this::backToLogin);
     }
 
