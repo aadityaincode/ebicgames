@@ -15,6 +15,7 @@ public class Player {
     private Rank globalRank;
     private int globalMMR;
     private Map<String, GameStats> statsByGame;
+    private Boolean status;
 
     /**
      * Creates a new player with the given unique ID.
@@ -189,4 +190,7 @@ public class Player {
     public void setGlobalMMR(int globalMMR) {this.globalMMR = globalMMR;}
 
     public void setGlobalRank(Rank globalRank) {this.globalRank = globalRank;}
+
+    public void setStatus(Boolean status) {this.status = status;}
+    public Boolean getStatus() {return status;}
 }

@@ -88,7 +88,14 @@ public class PlayerDataStore {
      * Return a list of all players in the database who are currently online
      * @return a list of all active player objects
      */
-    public ArrayList<Player> getActivePlayers() {
-        return new ArrayList<Player>();
+    public ArrayList<Player> getActivePlayers(String filePath) throws IOException {
+        ArrayList<Player> activePlayers = new ArrayList<>();
+        ArrayList<Player> allPlayers = getAllPlayers(filePath);
+        for (Player player : allPlayers) {
+            if(player.getStatus() == Boolean.TRUE){
+                activePlayers.add(player);
+            }
+        }
+        return activePlayers;
     }
 }
