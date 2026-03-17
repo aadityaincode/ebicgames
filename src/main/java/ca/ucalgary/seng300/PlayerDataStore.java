@@ -1,5 +1,10 @@
 package ca.ucalgary.seng300;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -49,8 +54,28 @@ public class PlayerDataStore {
      * Return a list of all players in the database
      * @return a list of all player objects
      */
-    public ArrayList<Player> getAllPlayers() {
-        return new ArrayList<Player>();
+    public ArrayList<Player> getAllPlayers(String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(new File(filePath));
+        JsonNode playersNode = root.get("players");
+
+        ArrayList<Player> players = new ArrayList<>();
+
+        for (JsonNode node : playersNode) {
+            Player player = new Player(node.get("playerId").asInt());
+            String playerUsername = node.get("username").asText();
+            String playerPassword = node.get("password").asText();
+            String playerEmail = node.get("email").asText();
+            int playerMMR =  node.get("globalMMR").asInt();
+            player.setPassword(playerPassword);
+            player.updateEmail(playerEmail);
+            player.updateUsername(playerUsername);
+            player.setGlobalMMR(playerMMR);
+            ;
+
+            players.add(player);
+        }
+        return players;
     }
 
     /**

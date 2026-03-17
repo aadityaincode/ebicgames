@@ -185,4 +185,8 @@ public class Player {
     public void setPassword(String password) {
         this.password = password;
     }
+
+    public void setGlobalMMR(int globalMMR) {this.globalMMR = globalMMR;}
+
+    public void setGlobalRank(Rank globalRank) {this.globalRank = globalRank;}
 }
