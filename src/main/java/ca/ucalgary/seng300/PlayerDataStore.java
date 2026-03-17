@@ -37,7 +37,13 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return the player object represented by the player ID, or null if a player does not exist
      */
-    public Player findPlayerByPlayerId(int playerId) {
+    public Player findPlayerByPlayerId(int playerId, String filePath) {
+        ArrayList<Player> players = new ArrayList<>();
+        for (Player player : players){
+            if(player.getPlayerId() == playerId){
+                return player;
+            }
+        }
         return null;
     }
 
@@ -77,7 +83,7 @@ public class PlayerDataStore {
             player.updateEmail(playerEmail);
             player.updateUsername(playerUsername);
             player.setGlobalMMR(playerMMR);
-            ;
+
 
             players.add(player);
         }
