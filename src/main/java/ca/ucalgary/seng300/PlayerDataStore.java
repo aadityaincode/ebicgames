@@ -15,13 +15,13 @@ import java.util.ArrayList;
  * @version 1.0
  */
 
-public abstract class PlayerDataStore {
+public class PlayerDataStore {
     /**
      * Primary method for adding a player to the database
      * @param player the player instance that will be added to the database
      * @return true if the player was successfully added, false if there was an error or the player already exists in the database
      */
-    public void addPlayer(Player player, String filePath) throws IOException {
+    public static void addPlayer(Player player, String filePath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
         JsonNode root = mapper.readTree(new File(filePath));
@@ -44,7 +44,7 @@ public abstract class PlayerDataStore {
      * @param playerId the ID of the player to be removed from the database
      * @return true if the player was successfully removed, false if there was an error or the player does not exist in the database
      */
-    public void removePlayer(int playerId, String filePath) throws IOException {
+    public static void removePlayer(int playerId, String filePath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
         JsonNode root = mapper.readTree(new File(filePath));
@@ -64,7 +64,7 @@ public abstract class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return the player object represented by the player ID, or null if a player does not exist
      */
-    public Player findPlayerByPlayerId(int playerId, String filePath) throws IOException {
+    public static Player findPlayerByPlayerId(int playerId, String filePath) throws IOException {
         ArrayList<Player> players = getAllPlayers(filePath);
         for (Player player : players){
             if(player.getPlayerId() == playerId){
@@ -79,7 +79,7 @@ public abstract class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return true if the player exists, otherwise false
      */
-    public boolean playerExists(int playerId, String filePath) throws IOException {
+    public static boolean playerExists(int playerId, String filePath) throws IOException {
         ArrayList<Player> players = getAllPlayers(filePath);
         for (Player player : players) {
             if(player.getPlayerId() == playerId){
@@ -93,7 +93,7 @@ public abstract class PlayerDataStore {
      * Return a list of all players in the database
      * @return a list of all player objects
      */
-    public ArrayList<Player> getAllPlayers(String filePath) throws IOException {
+    public static ArrayList<Player> getAllPlayers(String filePath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(new File(filePath));
         JsonNode playersNode = root.get("players");
@@ -121,7 +121,7 @@ public abstract class PlayerDataStore {
      * Return a list of all players in the database who are currently online
      * @return a list of all active player objects
      */
-    public ArrayList<Player> getActivePlayers(String filePath) throws IOException {
+    public static ArrayList<Player> getActivePlayers(String filePath) throws IOException {
         ArrayList<Player> activePlayers = new ArrayList<>();
         ArrayList<Player> allPlayers = getAllPlayers(filePath);
         for (Player player : allPlayers) {
