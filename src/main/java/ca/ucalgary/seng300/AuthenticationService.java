@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Handles player authentication operations such as login and logout.
+ * Handles player authentication operations such as registration, login and logout.
  */
 
 public class AuthenticationService {
