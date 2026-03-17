@@ -158,8 +158,17 @@ public class LobbyUIController {
     }
 
 
-    public void activePlayers(ArrayList<String> playerList) {
-
+    public void activePlayers(String filePath, ListView<String> playerList) {
+        // Need to merge with core to see if this truly works, for now this is a skeleton model
+        // ArrayList<String> would be replaced with ArrayList<Player> when we merge
+        // PlayerDataStore.getActivePlayers(filePath);" will replace "new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));"
+        // Doing this right now so I don't get errors and can work on other things
+        //try {
+            ArrayList<String> activePlayers = new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));
+            playerList.getItems().addAll(activePlayers);
+        //} catch (IOException e) {
+            System.err.println("Failed to load users");
+        //}
     }
 
     public void getUsername(String username) {
