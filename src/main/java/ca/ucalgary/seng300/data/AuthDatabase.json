@@ -1,0 +1,29 @@
+{
+  "credentials": [
+    {
+      "userId": 101,
+      "username": "ShadowKnight",
+      "hashedPassword": "pass123gold"
+    },
+    {
+      "userId": 102,
+      "username": "PhoenixRise",
+      "hashedPassword": "phoenixpass456"
+    },
+    {
+      "userId": 103,
+      "username": "CrimsonBlade",
+      "hashedPassword": "crimsonblade789"
+    },
+    {
+      "userId": 104,
+      "username": "StormBreaker",
+      "hashedPassword": "stormpass012"
+    },
+    {
+      "userId": 105,
+      "username": "EchoMaster",
+      "hashedPassword": "echomaster345"
+    }
+  ]
+}
