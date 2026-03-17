@@ -11,29 +11,26 @@ import java.util.Set;
 
 public class AuthenticationService {
 
-    private Map <String, Player> registeredPlayers = new HashMap<>(); // email (key) -> Player (value)
+    private Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
     private int nextPlayerId = 0; //increments for each new player
 
-    private Set <Player> authenticatedPlayers = new HashSet<>();
+    private Set<Player> authenticatedPlayers = new HashSet<>();
 
 
     // Main methods
+
     /**
      * Registers a new player in the platform.
-     * Validates the provided username, email, and password before creating a new Player.
-     * Usernames must be unique (case-insensitive), and emails must not already be registered.
+     * Validates the provided username, and password before creating a new Player.
+     * Usernames must be unique (case-insensitive).
+     *
      * @param username the desired username
-     * @param email the player's email
      * @param password the desired password
      * @return the newly created Player if registration succeeds, otherwise null
      */
-    public Player register(String username, String email, String password) {
-        if (username == null || email == null || password == null ||
-        username.isEmpty() || email.isEmpty() || password.isEmpty() ) {
-            return null;
-        }
-
-        if (!isValidEmail(email)) {
+    public Player register(String username, String password) {
+        if (username == null || password == null ||
+                username.isEmpty() || password.isEmpty()) {
             return null;
         }
 
@@ -49,32 +46,32 @@ public class AuthenticationService {
             return null;
         }
 
-        if (registeredPlayers.containsKey(email)) {
-            return null;
-        }
-
         int playerId = createPlayerId();
-        Player player = new Player (playerId);
+        Player player = new Player(playerId);
         player.updateUsername(username);
-        player.updateEmail(email);
         player.setPassword(password);
-        registeredPlayers.put(email, player);
+
+        //make username case-insensitive
+        String normalizedUsername = username.toLowerCase();
+        registeredPlayers.put(normalizedUsername, player);
 
         return player;
     }
 
     /**
-     * Authenticates a player using email and password.
-     * @param email the player's email
+     * Authenticates a player using username and password.
+     *
+     * @param username the player's username
      * @param password the player's password
      * @return the authenticated Player, or null if authentication fails
      */
-    public Player login(String email, String password) {
-        if (email == null || password == null || email.isEmpty() || password.isEmpty() ) {
-        return null;
+    public Player login(String username, String password) {
+        if (username == null || password == null || username.isEmpty() || password.isEmpty()) {
+            return null;
         }
 
-        Player player = registeredPlayers.get(email);
+        String normalizedUsername = username.toLowerCase();
+        Player player = registeredPlayers.get(normalizedUsername);
 
         if (player == null) {
             return null;
@@ -90,9 +87,10 @@ public class AuthenticationService {
 
     /**
      * Logs a player out of the platform.
+     *
      * @param player the player to log out
      */
-    public void logout(Player player){
+    public void logout(Player player) {
         if (player != null) {
             authenticatedPlayers.remove(player);
         }
@@ -100,10 +98,11 @@ public class AuthenticationService {
 
     /**
      * Checks whether a player is currently authenticated
+     *
      * @param player the player to check
      * @return true if the player is authenticated, false otherwise
      */
-    public boolean isAuthenticated(Player player){
+    public boolean isAuthenticated(Player player) {
         return authenticatedPlayers.contains(player);
     }
 
@@ -194,17 +193,5 @@ public class AuthenticationService {
         }
 
         return hasLetter && hasDigit;
-    }
-
-
-    /**
-     * Validates basic email format.
-     * Checks that the email contains '@', '.', and has no whitespace.
-     *
-     * @param email the email to validate
-     * @return true if the email format is valid, false otherwise
-     */
-    private boolean isValidEmail(String email) {
-        return email.contains("@") && email.contains(".") && !email.contains(" ");
     }
 }

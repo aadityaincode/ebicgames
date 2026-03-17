@@ -124,7 +124,7 @@ public class PlatformCore {
             return "InvalidInput";
         }
 
-        Player createdPlayer = authenticationService.register(username, email, password);
+        Player createdPlayer = authenticationService.register(username, password);
         if (createdPlayer == null) {
             return "RegistrationFailed";
         }
