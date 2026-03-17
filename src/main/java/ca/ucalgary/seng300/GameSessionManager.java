@@ -24,7 +24,7 @@ public class GameSessionManager {
      * @return an event to be processed, representing the game after the move is made
      */
     public GameStateUpdate submitMove(String sessionId, String playerId, String move) {
-        return new GameStateUpdate();
+        return null;
     }
 
     /**

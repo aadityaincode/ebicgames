@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Map;
 
 /**
  * Player database stub for handling platform data
@@ -23,6 +24,7 @@ public class PlayerDataStore {
      */
     public static void addPlayer(Player player, String filePath) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
+        Map<String, GameStats> playerStats = player.getAllStats();
 
         JsonNode root = mapper.readTree(new File(filePath));
         ArrayNode playersArray = (ArrayNode) root.get("players");
@@ -34,6 +36,19 @@ public class PlayerDataStore {
         newPlayer.put("password", player.getPassword());
         newPlayer.put("globalRank", "BRONZE");
         newPlayer.put("globalMMR", player.getGlobalMMR());
+
+        ObjectNode statsByGame = mapper.createObjectNode();
+        for  (Map.Entry<String, GameStats> entry : playerStats.entrySet()) {
+            GameStats s = entry.getValue();
+            ObjectNode gameNode = mapper.createObjectNode();
+            gameNode.put("gameType", s.getGameType());
+            gameNode.put("gamesPlayed", s.getGamesPlayed());
+            gameNode.put("wins", s.getWins());
+            gameNode.put("losses", s.getLosses());
+            gameNode.put("ties", s.getTies());
+            statsByGame.put(entry.getKey(), gameNode);
+        }
+        newPlayer.set("statsByGame", statsByGame);
 
         playersArray.add(newPlayer);
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);

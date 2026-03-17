@@ -65,6 +65,14 @@ public class Player {
         return statsByGame.get(gameType);
     }
 
+    public Map<String, GameStats> getAllStats() {
+        return statsByGame;
+    }
+
+    public void setGameStats(String gameType, GameStats gameStats) {
+        statsByGame.put(gameType, gameStats);
+    }
+
     /**
      * Records the result of a match and updates both game-specific stats and global MMR.
      *
