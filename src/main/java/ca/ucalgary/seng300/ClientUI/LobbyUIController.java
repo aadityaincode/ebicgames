@@ -127,19 +127,19 @@ public class LobbyUIController {
     }
 
     public void setTttActivePlayers(int activePlayers) {
-        tttActivePlayers.setText(String.valueOf(activePlayers));
+        tttActivePlayers.setText("active players: " + String.valueOf(activePlayers));
     }
 
     public void setRpsActivePlayers(int activePlayers) {
-        rpsActivePlayers.setText(String.valueOf(activePlayers));
+        rpsActivePlayers.setText("active players: " + String.valueOf(activePlayers));
     }
 
     public void setC4ActivePlayers(int activePlayers) {
-        c4ActivePlayers.setText(String.valueOf(activePlayers));
+        c4ActivePlayers.setText("active players: " + String.valueOf(activePlayers));
     }
 
     public void setPlayersOnline(int activePlayers) {
-        playersOnline.setText(String.valueOf(activePlayers));
+        playersOnline.setText("active players: " + String.valueOf(activePlayers));
     }
 
     public void setLeaderboardBtn(ActionEvent event) {
