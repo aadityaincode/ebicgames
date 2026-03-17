@@ -80,8 +80,8 @@ public class PlatformCore {
             return;
         }
 
-        String sessionId = event.getSessionId();
-        String activePlayerId = event.getActivePlayerId();
+        String sessionId = event.sessionId;
+        String activePlayerId = event.activePlayerId;
         if (!isBlank(activePlayerId) && !isBlank(sessionId)) {
             notificationService.createTurnAlert(activePlayerId, sessionId);
         }
@@ -210,7 +210,7 @@ public class PlatformCore {
      */
     public GameStateUpdate submitMove(String sessionId, String playerId, String move) {
         if (isBlank(sessionId) || isBlank(move)) {
-            return new GameStateUpdate();
+            return null;
         }
 
         String resolvedPlayerId = playerId;
@@ -220,7 +220,7 @@ public class PlatformCore {
 
         GameStateUpdate update = gameSessionManager.submitMove(sessionId, resolvedPlayerId, move);
         if (update == null) {
-            return new GameStateUpdate();
+            return null;
         }
 
         dispatch(update);
