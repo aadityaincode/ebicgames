@@ -2,6 +2,8 @@ package ca.ucalgary.seng300;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.File;
 import java.io.IOException;
@@ -19,8 +21,22 @@ public class PlayerDataStore {
      * @param player the player instance that will be added to the database
      * @return true if the player was successfully added, false if there was an error or the player already exists in the database
      */
-    public boolean addPlayer(Player player) {
-        return false;
+    public void addPlayer(Player player, String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        JsonNode root = mapper.readTree(new File(filePath));
+        ArrayNode playersArray = (ArrayNode) root.get("players");
+
+        ObjectNode newPlayer = mapper.createObjectNode();
+        newPlayer.put("playerId", player.getPlayerId());
+        newPlayer.put("username", player.getUsername());
+        newPlayer.put("email", player.getEmail());
+        newPlayer.put("password", player.getPassword());
+        newPlayer.put("globalRank", "BRONZE");
+        newPlayer.put("globalMMR", player.getGlobalMMR());
+
+        playersArray.add(newPlayer);
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
     }
 
     /**
@@ -37,8 +53,8 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return the player object represented by the player ID, or null if a player does not exist
      */
-    public Player findPlayerByPlayerId(int playerId, String filePath) {
-        ArrayList<Player> players = new ArrayList<>();
+    public Player findPlayerByPlayerId(int playerId, String filePath) throws IOException {
+        ArrayList<Player> players = getAllPlayers(filePath);
         for (Player player : players){
             if(player.getPlayerId() == playerId){
                 return player;

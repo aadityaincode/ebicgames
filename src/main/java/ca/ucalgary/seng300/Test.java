@@ -5,13 +5,10 @@ import java.util.List;
 
 public class Test {
     public static void main(String[] args) throws IOException {
+        Player player1 = new Player(100020);
+        player1.updateUsername("testUser1");
         PlayerDataStore playerDataStore = new PlayerDataStore();
-        List<Player> players = playerDataStore.getAllPlayers("PlayerDatabase.json");
-        for (Player player : players) {
-            if(player.getPlayerId() == 100002){
-                System.out.println(player.getUsername());
-                System.out.println("Found");
-            }
-        }
+        playerDataStore.addPlayer(player1, "PlayerDatabase.json");
+        System.out.println(playerDataStore.findPlayerByPlayerId(100020, "PlayerDatabase.json"));
     }
 }

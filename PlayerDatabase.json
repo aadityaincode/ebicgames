@@ -1,193 +1,289 @@
 {
-  "players": [
-    {
-      "playerId": 100001,
-      "username": "alphaWolf",
-      "email": "alpha1@email.com",
-      "password": "pass123",
-      "globalRank": "BRONZE",
-      "globalMMR": 420,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 12, "wins": 5, "losses": 6, "ties": 1 },
-        "checkers": { "gameType": "rps", "gamesPlayed": 8, "wins": 3, "losses": 4, "ties": 1 }
-      }
-    },
-    {
-      "playerId": 100002,
-      "username": "pixelKnight",
-      "email": "pixel2@email.com",
-      "password": "pass123",
-      "globalRank": "SILVER",
-      "globalMMR": 890,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 20, "wins": 11, "losses": 7, "ties": 2 },
-        "go": { "gameType": "cfour", "gamesPlayed": 10, "wins": 4, "losses": 5, "ties": 1 }
-      }
-    },
-    {
-      "playerId": 100003,
-      "username": "novaStrike",
-      "email": "nova3@email.com",
-      "password": "pass123",
-      "globalRank": "GOLD",
-      "globalMMR": 1320,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 30, "wins": 18, "losses": 10, "ties": 2 }
-      }
-    },
-    {
-      "playerId": 100004,
-      "username": "silentArrow",
-      "email": "arrow4@email.com",
-      "password": "pass123",
-      "globalRank": "PLATINUM",
-      "globalMMR": 1680,
-      "statsByGame": {
-        "checkers": { "gameType": "rps", "gamesPlayed": 22, "wins": 14, "losses": 6, "ties": 2 }
-      }
-    },
-    {
-      "playerId": 100005,
-      "username": "shadowByte",
-      "email": "shadow5@email.com",
-      "password": "pass123",
-      "globalRank": "DIAMOND",
-      "globalMMR": 2010,
-      "statsByGame": {
-        "go": { "gameType": "cfour", "gamesPlayed": 35, "wins": 22, "losses": 11, "ties": 2 }
-      }
-    },
-    {
-      "playerId": 100006,
-      "username": "quantumFox",
-      "email": "fox6@email.com",
-      "password": "pass123",
-      "globalRank": "MASTER",
-      "globalMMR": 2420,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 50, "wins": 35, "losses": 12, "ties": 3 }
-      }
-    },
-    {
-      "playerId": 100007,
-      "username": "zenDragon",
-      "email": "dragon7@email.com",
-      "password": "pass123",
-      "globalRank": "GRANDMASTER",
-      "globalMMR": 2980,
-      "statsByGame": {
-        "go": { "gameType": "cfour", "gamesPlayed": 70, "wins": 50, "losses": 15, "ties": 5 }
-      }
-    },
-    {
-      "playerId": 100008,
-      "username": "ironClaw",
-      "email": "iron8@email.com",
-      "password": "pass123",
-      "globalRank": "BRONZE",
-      "globalMMR": 310,
-      "statsByGame": {
-        "checkers": { "gameType": "rps", "gamesPlayed": 5, "wins": 1, "losses": 4, "ties": 0 }
-      }
-    },
-    {
-      "playerId": 100009,
-      "username": "stormPulse",
-      "email": "storm9@email.com",
-      "password": "pass123",
-      "globalRank": "SILVER",
-      "globalMMR": 940,
-      "statsByGame": {
-        "chess": { "gameType": "chess", "gamesPlayed": 18, "wins": 9, "losses": 8, "ties": 1 }
-      }
-    },
-    {
-      "playerId": 100010,
-      "username": "emberMage",
-      "email": "ember10@email.com",
-      "password": "pass123",
-      "globalRank": "GOLD",
-      "globalMMR": 1450,
-      "statsByGame": {
-        "go": { "gameType": "cfour", "gamesPlayed": 25, "wins": 14, "losses": 9, "ties": 2 }
-      }
-    },
-    {
-      "playerId": 100011,
-      "username": "lunarShade",
-      "email": "lunar11@email.com",
-      "password": "pass123",
-      "globalRank": "PLATINUM",
-      "globalMMR": 1710,
-      "statsByGame": {
-        "checkers": { "gameType": "rps", "gamesPlayed": 19, "wins": 12, "losses": 5, "ties": 2 }
-      }
-    },
-    {
-      "playerId": 100012,
-      "username": "crimsonVolt",
-      "email": "volt12@email.com",
-      "password": "pass123",
-      "globalRank": "DIAMOND",
-      "globalMMR": 2105,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 44, "wins": 29, "losses": 12, "ties": 3 }
-      }
-    },
-    {
-      "playerId": 100013,
-      "username": "astroBlade",
-      "email": "astro13@email.com",
-      "password": "pass123",
-      "globalRank": "MASTER",
-      "globalMMR": 2500,
-      "statsByGame": {
-        "go": { "gameType": "cfour", "gamesPlayed": 55, "wins": 37, "losses": 14, "ties": 4 }
-      }
-    },
-    {
-      "playerId": 100014,
-      "username": "vortexRider",
-      "email": "vortex14@email.com",
-      "password": "pass123",
-      "globalRank": "GOLD",
-      "globalMMR": 1505,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 28, "wins": 16, "losses": 10, "ties": 2 }
-      }
-    },
-    {
-      "playerId": 100015,
-      "username": "glitchHunter",
-      "email": "glitch15@email.com",
-      "password": "pass123",
-      "globalRank": "SILVER",
-      "globalMMR": 1010,
-      "statsByGame": {
-        "checkers": { "gameType": "rps", "gamesPlayed": 16, "wins": 8, "losses": 7, "ties": 1 }
-      }
-    },
-    {
-      "playerId": 100016,
-      "username": "echoPhantom",
-      "email": "echo16@email.com",
-      "password": "pass123",
-      "globalRank": "PLATINUM",
-      "globalMMR": 1760,
-      "statsByGame": {
-        "go": { "gameType": "cfour", "gamesPlayed": 33, "wins": 20, "losses": 10, "ties": 3 }
-      }
-    },
-    {
-      "playerId": 100017,
-      "username": "titanCore",
-      "email": "titan17@email.com",
-      "password": "pass123",
-      "globalRank": "DIAMOND",
-      "globalMMR": 2200,
-      "statsByGame": {
-        "chess": { "gameType": "ttt", "gamesPlayed": 60, "wins": 40, "losses": 17, "ties": 3 }
+  "players" : [ {
+    "playerId" : 100001,
+    "username" : "alphaWolf",
+    "email" : "alpha1@email.com",
+    "password" : "pass123",
+    "globalRank" : "BRONZE",
+    "globalMMR" : 420,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 12,
+        "wins" : 5,
+        "losses" : 6,
+        "ties" : 1
+      },
+      "checkers" : {
+        "gameType" : "rps",
+        "gamesPlayed" : 8,
+        "wins" : 3,
+        "losses" : 4,
+        "ties" : 1
       }
     }
-  ]
+  }, {
+    "playerId" : 100002,
+    "username" : "pixelKnight",
+    "email" : "pixel2@email.com",
+    "password" : "pass123",
+    "globalRank" : "SILVER",
+    "globalMMR" : 890,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 20,
+        "wins" : 11,
+        "losses" : 7,
+        "ties" : 2
+      },
+      "go" : {
+        "gameType" : "cfour",
+        "gamesPlayed" : 10,
+        "wins" : 4,
+        "losses" : 5,
+        "ties" : 1
+      }
+    }
+  }, {
+    "playerId" : 100003,
+    "username" : "novaStrike",
+    "email" : "nova3@email.com",
+    "password" : "pass123",
+    "globalRank" : "GOLD",
+    "globalMMR" : 1320,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 30,
+        "wins" : 18,
+        "losses" : 10,
+        "ties" : 2
+      }
+    }
+  }, {
+    "playerId" : 100004,
+    "username" : "silentArrow",
+    "email" : "arrow4@email.com",
+    "password" : "pass123",
+    "globalRank" : "PLATINUM",
+    "globalMMR" : 1680,
+    "statsByGame" : {
+      "checkers" : {
+        "gameType" : "rps",
+        "gamesPlayed" : 22,
+        "wins" : 14,
+        "losses" : 6,
+        "ties" : 2
+      }
+    }
+  }, {
+    "playerId" : 100005,
+    "username" : "shadowByte",
+    "email" : "shadow5@email.com",
+    "password" : "pass123",
+    "globalRank" : "DIAMOND",
+    "globalMMR" : 2010,
+    "statsByGame" : {
+      "go" : {
+        "gameType" : "cfour",
+        "gamesPlayed" : 35,
+        "wins" : 22,
+        "losses" : 11,
+        "ties" : 2
+      }
+    }
+  }, {
+    "playerId" : 100006,
+    "username" : "quantumFox",
+    "email" : "fox6@email.com",
+    "password" : "pass123",
+    "globalRank" : "MASTER",
+    "globalMMR" : 2420,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 50,
+        "wins" : 35,
+        "losses" : 12,
+        "ties" : 3
+      }
+    }
+  }, {
+    "playerId" : 100007,
+    "username" : "zenDragon",
+    "email" : "dragon7@email.com",
+    "password" : "pass123",
+    "globalRank" : "GRANDMASTER",
+    "globalMMR" : 2980,
+    "statsByGame" : {
+      "go" : {
+        "gameType" : "cfour",
+        "gamesPlayed" : 70,
+        "wins" : 50,
+        "losses" : 15,
+        "ties" : 5
+      }
+    }
+  }, {
+    "playerId" : 100008,
+    "username" : "ironClaw",
+    "email" : "iron8@email.com",
+    "password" : "pass123",
+    "globalRank" : "BRONZE",
+    "globalMMR" : 310,
+    "statsByGame" : {
+      "checkers" : {
+        "gameType" : "rps",
+        "gamesPlayed" : 5,
+        "wins" : 1,
+        "losses" : 4,
+        "ties" : 0
+      }
+    }
+  }, {
+    "playerId" : 100009,
+    "username" : "stormPulse",
+    "email" : "storm9@email.com",
+    "password" : "pass123",
+    "globalRank" : "SILVER",
+    "globalMMR" : 940,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "chess",
+        "gamesPlayed" : 18,
+        "wins" : 9,
+        "losses" : 8,
+        "ties" : 1
+      }
+    }
+  }, {
+    "playerId" : 100010,
+    "username" : "emberMage",
+    "email" : "ember10@email.com",
+    "password" : "pass123",
+    "globalRank" : "GOLD",
+    "globalMMR" : 1450,
+    "statsByGame" : {
+      "go" : {
+        "gameType" : "cfour",
+        "gamesPlayed" : 25,
+        "wins" : 14,
+        "losses" : 9,
+        "ties" : 2
+      }
+    }
+  }, {
+    "playerId" : 100011,
+    "username" : "lunarShade",
+    "email" : "lunar11@email.com",
+    "password" : "pass123",
+    "globalRank" : "PLATINUM",
+    "globalMMR" : 1710,
+    "statsByGame" : {
+      "checkers" : {
+        "gameType" : "rps",
+        "gamesPlayed" : 19,
+        "wins" : 12,
+        "losses" : 5,
+        "ties" : 2
+      }
+    }
+  }, {
+    "playerId" : 100012,
+    "username" : "crimsonVolt",
+    "email" : "volt12@email.com",
+    "password" : "pass123",
+    "globalRank" : "DIAMOND",
+    "globalMMR" : 2105,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 44,
+        "wins" : 29,
+        "losses" : 12,
+        "ties" : 3
+      }
+    }
+  }, {
+    "playerId" : 100013,
+    "username" : "astroBlade",
+    "email" : "astro13@email.com",
+    "password" : "pass123",
+    "globalRank" : "MASTER",
+    "globalMMR" : 2500,
+    "statsByGame" : {
+      "go" : {
+        "gameType" : "cfour",
+        "gamesPlayed" : 55,
+        "wins" : 37,
+        "losses" : 14,
+        "ties" : 4
+      }
+    }
+  }, {
+    "playerId" : 100014,
+    "username" : "vortexRider",
+    "email" : "vortex14@email.com",
+    "password" : "pass123",
+    "globalRank" : "GOLD",
+    "globalMMR" : 1505,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 28,
+        "wins" : 16,
+        "losses" : 10,
+        "ties" : 2
+      }
+    }
+  }, {
+    "playerId" : 100015,
+    "username" : "glitchHunter",
+    "email" : "glitch15@email.com",
+    "password" : "pass123",
+    "globalRank" : "SILVER",
+    "globalMMR" : 1010,
+    "statsByGame" : {
+      "checkers" : {
+        "gameType" : "rps",
+        "gamesPlayed" : 16,
+        "wins" : 8,
+        "losses" : 7,
+        "ties" : 1
+      }
+    }
+  }, {
+    "playerId" : 100016,
+    "username" : "echoPhantom",
+    "email" : "echo16@email.com",
+    "password" : "pass123",
+    "globalRank" : "PLATINUM",
+    "globalMMR" : 1760,
+    "statsByGame" : {
+      "go" : {
+        "gameType" : "cfour",
+        "gamesPlayed" : 33,
+        "wins" : 20,
+        "losses" : 10,
+        "ties" : 3
+      }
+    }
+  }, {
+    "playerId" : 100017,
+    "username" : "titanCore",
+    "email" : "titan17@email.com",
+    "password" : "pass123",
+    "globalRank" : "DIAMOND",
+    "globalMMR" : 2200,
+    "statsByGame" : {
+      "chess" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 60,
+        "wins" : 40,
+        "losses" : 17,
+        "ties" : 3
+      }
+    }
+  }]
 }
