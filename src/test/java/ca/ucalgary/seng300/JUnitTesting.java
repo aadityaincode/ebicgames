@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class JUnitTesting {
 
     @Test
-    public void main() {
+    void testAddition() {
         assertEquals(1 + 1, 2);
     }
 }
