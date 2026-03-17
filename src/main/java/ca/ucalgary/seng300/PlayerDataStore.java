@@ -15,7 +15,7 @@ import java.util.ArrayList;
  * @version 1.0
  */
 
-public class PlayerDataStore {
+public abstract class PlayerDataStore {
     /**
      * Primary method for adding a player to the database
      * @param player the player instance that will be added to the database
