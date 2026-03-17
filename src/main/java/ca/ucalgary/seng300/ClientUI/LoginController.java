@@ -76,9 +76,9 @@ public class LoginController {
         }
 
         /**
-         * Handles clicking the signup text. Switches to signup screen.
+         * Handles clicking the sign up text. Switches to signup screen.
          *
-         * @param event action triggered by signup text
+         * @param event action triggered by sign up text
          */
         public void switchToSignup(MouseEvent event) {
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

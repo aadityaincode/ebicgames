@@ -35,20 +35,36 @@ public class SignupController {
     @FXML
     private TextField usernameField;
 
+//    uncomment after merge
+//    PlatformCore platformCore = new PlatformCore();
+
     /**
      * Handles clicking sign up button. Registers a user by verifying provided username and password. Navigate to lobby on success.
      *
      * @param event action triggered by sign up button
      */
     public void signup(ActionEvent event) {
-        String user = usernameField.getText(); // get user from database (change to whatever User class core implements)
-        if (!user.isEmpty()) { // check if user is already registered
-            usernameStatus.setText("Username already exists");
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+
+        if (username.isBlank() || password.isBlank()) { // stub
             usernameStatus.setVisible(true);
+            usernameStatus.setText("Username and password required");
         }
-//        else if () {
-//            whatever logic for checking if password is valid or not
+//        uncomment after merge
+//        if (platformCore.register(username,password)=="InvalidInput") {
+//                usernameStatus.setVisible(true);
+//                usernameStatus.setText("Username and password required");
 //        }
+//        else if (platformCore.register(username,password)=="RegistrationFailed") {
+//            usernameStatus.setVisible(true);
+//            usernameStatus.setText("<specific username/password requirements>");
+//        }
+        //TODO: ask core about returning different status strings????
+        //    - Invalid password
+        //    - Invalid username
+        //    - User already exists
+        //    - Username and password can’t be blank
         else { // signup success, switch to lobby
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             try {
@@ -63,8 +79,14 @@ public class SignupController {
                 System.err.println("Failed to load lobby UI: " + e.getMessage());
             }
         }
+        //TODO: pass registered player to lobby controller (wait for PlayerDataStore to be done)
     }
 
+    /**
+     * Handles clicking the log in text. Switches to login screen.
+     *
+     * @param event action triggered by log in text
+     */
     public void switchToLogin(MouseEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         try {
@@ -80,6 +102,9 @@ public class SignupController {
         }
     }
 
+    /**
+     * Initializes signup screen by hiding all status labels.
+     */
     @FXML
     public void initialize() {
         usernameStatus.setVisible(false);
