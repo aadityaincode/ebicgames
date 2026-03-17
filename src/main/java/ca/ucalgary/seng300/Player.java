@@ -19,7 +19,7 @@ public class Player {
 
     private static final int MMR_K_Factor = 30;
 
-    private static final Integer startingMMR = 1200;
+    private static final int startingMMR = 0;
     /**
      * Creates a new player with the given unique ID.
      * Initializes with default value of Bronze rank, 0 MMR and empty stats.
@@ -32,7 +32,7 @@ public class Player {
         this.email = "";
         this.password = "";
         this.globalRank = Rank.BRONZE;
-        this.globalMMR = 0;
+        this.globalMMR = startingMMR;
         this.statsByGame = new HashMap<>();
         this.status = false;
     }
@@ -131,17 +131,17 @@ public class Player {
      * Updates the player's rank based on current MMR by using predefined thresholds in the Rank enum.
      */
     private void updateRank() {
-        if (globalMMR >= 3000) {
+        if (globalMMR >= 2300) {
             globalRank = Rank.GRANDMASTER;
-        } else if (globalMMR >= 2500) {
+        } else if (globalMMR >= 1800) {
             globalRank = Rank.MASTER;
-        } else if (globalMMR >= 2000) {
+        } else if (globalMMR >= 1400) {
             globalRank = Rank.DIAMOND;
-        } else if (globalMMR >= 1500) {
-            globalRank = Rank.PLATINUM;
         } else if (globalMMR >= 1000) {
+            globalRank = Rank.PLATINUM;
+        } else if (globalMMR >= 600) {
             globalRank = Rank.GOLD;
-        } else if (globalMMR >= 500) {
+        } else if (globalMMR >= 300) {
             globalRank = Rank.SILVER;
         } else {
             globalRank = Rank.BRONZE;
