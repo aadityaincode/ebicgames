@@ -17,6 +17,9 @@ import javafx.scene.Scene;
 import javafx.scene.Node;
 import javafx.stage.Stage;
 
+/**
+ * Controls view of login screen and switches to lobby once user is authenticated.
+ */
 public class LoginController {
 
         @FXML

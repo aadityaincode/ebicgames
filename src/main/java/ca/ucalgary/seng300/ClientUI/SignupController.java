@@ -15,6 +15,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Objects;
 
+/**
+ * Controls view of signup screen and switches to lobby once user is authenticated.
+ */
 public class SignupController {
 
     @FXML
