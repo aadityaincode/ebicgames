@@ -70,7 +70,7 @@ public class LobbyUIController {
         menuBtn.getItems().clear();
 
         MenuItem viewProfile = new MenuItem("view profile");
-        MenuItem signOut = new MenuItem("sign out");
+        MenuItem signOut = new MenuItem("sign out and exit");
         MenuItem backToLogin = new MenuItem("back to login");
         MenuItem exit = new MenuItem("exit");
 
@@ -98,6 +98,7 @@ public class LobbyUIController {
         connect4.setOnAction(this::openConnect4);
         rockPaperScissors.setOnAction(this::openRockPaperScissors);
         backToLogin.setOnAction(this::backToLogin);
+        leaderboardBtn.setOnAction(this::clickLeaderboardBtn);
     }
 
     public void loadFXML(String fxmlName, MenuButton button) {
@@ -127,20 +128,7 @@ public class LobbyUIController {
         loadFXML("RockPaperScissors", matchmakingBtn);
     }
 
-    public void backToLogin(ActionEvent event) {
-        Stage stage = (Stage) matchmakingBtn.getScene().getWindow();
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Login.fxml"),
-                    "Resource not found: /ca.ucalgary.seng300/Login.fxml")
-            );
-            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            stage.setTitle("Login");
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            System.err.println("Failed to load Login UI: " + e.getMessage());
-        }
-    }
+    public void backToLogin(ActionEvent event) { loadFXML("Login.fxml", matchmakingBtn); }
 
     @FXML
     void searchForPlayer(javafx.scene.input.KeyEvent event) {
@@ -191,7 +179,7 @@ public class LobbyUIController {
         playersOnline.setText("active players: " + String.valueOf(activePlayers));
     }
 
-    public void setLeaderboardBtn(ActionEvent event) {
+    public void clickLeaderboardBtn(ActionEvent event) {
         Stage stage = (Stage) leaderboardBtn.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Leaderboard.fxml"),
