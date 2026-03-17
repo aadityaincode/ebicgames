@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 /**
- * Controls view of signup screen and switches to lobby once user is authenticated.
+ * Controls view of signup screen and switches to lobby once user is registered.
  */
 public class SignupController {
 
