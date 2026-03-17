@@ -17,6 +17,9 @@ public class Player {
     private Map<String, GameStats> statsByGame;
     private Boolean status;
 
+    private static final int MMR_K_Factor = 30;
+
+    private static final Integer startingMMR = 1200;
     /**
      * Creates a new player with the given unique ID.
      * Initializes with default value of Bronze rank, 0 MMR and empty stats.
@@ -31,6 +34,7 @@ public class Player {
         this.globalRank = Rank.BRONZE;
         this.globalMMR = 0;
         this.statsByGame = new HashMap<>();
+        this.status = false;
     }
 
     /**
@@ -67,35 +71,50 @@ public class Player {
      * @param gameType The type of game played
      * @param result The match result (WIN, LOSS, or TIE)
      */
-    public void recordMatch(String gameType, MatchResult result) {
+    public void recordMatch(String gameType, MatchResult result, double opponentMMR) {
         GameStats stats = getStatsForGame(gameType);
 
+        double actualScore;
         switch (result) {
             case WIN:
                 stats.recordWin();
-                updateMMR(25); // +25 MMR for a win
+                actualScore = 1.0;
                 break;
             case LOSS:
                 stats.recordLoss();
-                updateMMR(-20); // -20 MMR for a loss
+                actualScore = 0.0;
                 break;
             case TIE:
                 stats.recordTie();
-                updateMMR(5); // +5 MMR for a tie
+                actualScore = 0.5;
                 break;
+            default:
+                throw new IllegalArgumentException("Invalid match result: " + result);
         }
-
+        updateMMR(opponentMMR, actualScore);
         updateRank();
+    }
+
+    /**
+     * Calculates the Elo expected score (winning probability) for this player
+     * against an opponent.
+     * @param opponentMMR
+     * @return expected probability (0 - 1) that player beats opponent
+     */
+    private double expectedScore(double opponentMMR){
+        return 1.0 / (1.0 + Math.pow(10.0, (opponentMMR - this.globalMMR) / 400.0));
     }
 
     /**
      * Updates the player's MMR by the specified number.
      *
-     * @param number The amount to change MMR by (positive or negative)
+     * @param opponentMMR Matchmaking rating of opponent
+     * @param actualScore outcome of the match (1 if player wins, 0.5 if draw, 0 if loss)
      */
-    private void updateMMR(int number) {
-        globalMMR += number;
-        if (globalMMR < 0) {
+    private void updateMMR(double opponentMMR, double actualScore) {
+        double expected = expectedScore(opponentMMR);
+        globalMMR += (int) (MMR_K_Factor * (actualScore - expected));
+        if (globalMMR < 0){
             globalMMR = 0;
         }
     }
@@ -135,7 +154,7 @@ public class Player {
      *
      * @return The current MMR value
      */
-    public int getGlobalMMR() {
+    public double getGlobalMMR() {
         return globalMMR;
     }
 
