@@ -37,17 +37,26 @@ public class LoginController {
         @FXML
         private TextField usernameField;
 
+//        uncomment after merge
+//        PlatformCore platformCore = new PlatformCore();
+
+        /**
+         * Handles clicking login button. Authenticates user using provided username and password. Navigate to lobby on success.
+         *
+         * @param event action triggered by login button
+         */
         public void login(ActionEvent event) {
-                String user = usernameField.getText(); // get user from database (change to whatever User class core implements)
-                if (user.isEmpty()) { // check if user is registered
-                        usernameStatus.setText("Username not found");
+                String username = usernameField.getText();
+                String password = passwordField.getText();
+
+                if (username.isBlank() || password.isBlank()) { // stub
                         usernameStatus.setVisible(true);
-                }
-//                else if (!user.checkPassword(passwordField.getText())) { or whatever logic for checking if password matches
-//                      usernameStatus.setText("Incorrect password");
-//                      usernameStatus.setVisible(true);
-//                }
-                else { // login success, switch to lobby
+                        usernameStatus.setText("Invalid credentials");
+//                uncomment after merge
+//                if (!platformCore.authenticate(username,password)) {
+//                        usernameStatus.setVisible(true);
+//                        usernameStatus.setText("Invalid credentials");
+                } else { // login success, switch to lobby
                         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                         try {
                                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
@@ -61,8 +70,14 @@ public class LoginController {
                                 System.err.println("Failed to load lobby UI: " + e.getMessage());
                         }
                 }
+                //TODO: pass authenticated player to lobby controller (wait for PlayerDataStore to be done)
         }
 
+        /**
+         * Handles clicking the signup text. Switches to signup screen.
+         *
+         * @param event action triggered by signup text
+         */
         public void switchToSignup(MouseEvent event) {
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 try {
@@ -78,6 +93,9 @@ public class LoginController {
                 }
         }
 
+        /**
+         * Initializes login screen by hiding all status labels.
+         */
         @FXML
         public void initialize() {
                 usernameStatus.setVisible(false);
