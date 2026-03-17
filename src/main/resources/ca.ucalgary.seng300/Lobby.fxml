@@ -101,6 +101,6 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <ListView fx:id="listOfPlayers" layoutX="299.0" layoutY="43.0" prefHeight="68.0" prefWidth="385.0" style="-fx-background-color: #d4ffde6e;" />
+      <ListView fx:id="listOfPlayers" layoutX="299.0" layoutY="43.0" prefHeight="40.0" prefWidth="385.0" style="-fx-background-color: #d4ffde6e;" />
    </children>
 </AnchorPane>
