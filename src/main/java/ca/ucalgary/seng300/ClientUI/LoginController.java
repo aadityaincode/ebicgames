@@ -72,7 +72,7 @@ public class LoginController {
                                 System.err.println("Failed to load lobby UI: " + e.getMessage());
                         }
                 }
-                //TODO: pass authenticated player to lobby controller (wait for PlayerDataStore to be done)
+                //TODO: pass authenticated player to lobby controller
         }
 
         /**
