@@ -79,7 +79,7 @@ public class Player {
      * @param gameType The type of game played
      * @param result The match result (WIN, LOSS, or TIE)
      */
-    public void recordMatch(String gameType, MatchResult result, double opponentMMR) {
+    public void recordMatch(String gameType, MatchResult result, int opponentMMR) {
         GameStats stats = getStatsForGame(gameType);
 
         double actualScore;
@@ -162,7 +162,7 @@ public class Player {
      *
      * @return The current MMR value
      */
-    public double getGlobalMMR() {
+    public int getGlobalMMR() {
         return globalMMR;
     }
 
