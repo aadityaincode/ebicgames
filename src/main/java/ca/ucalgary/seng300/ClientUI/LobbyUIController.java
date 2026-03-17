@@ -46,7 +46,23 @@ public class LobbyUIController {
     @FXML
     private ListView<String> listOfPlayers;
 
+    @FXML
+    private ListView<String> tttPlayers;
+
+    @FXML
+    private ListView<String> rpsPlayers;
+
+    @FXML
+    private ListView<String> c4Players;
+
+    //TESTING
     ArrayList<String> names = new ArrayList<>(Arrays.asList("Alex", "Sonia", "Kait"));
+
+    ArrayList<String> tttPlayersNames = new ArrayList<>(Arrays.asList("Alex" , "Sonia", "Kait"));
+
+    ArrayList<String> c4PlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait"));
+
+    ArrayList<String> rpsPlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));
 
     @FXML
     public void initialize() {
@@ -70,7 +86,12 @@ public class LobbyUIController {
 
         matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
 
+        //TESTING
         listOfPlayers.getItems().addAll(names);
+        tttPlayers.getItems().addAll(tttPlayersNames);
+        rpsPlayers.getItems().addAll(rpsPlayersNames);
+        c4Players.getItems().addAll(c4PlayersNames);
+        getUsername("Kaitlyn");
 
         exit.setOnAction(e -> Platform.exit());
         ticTacToe.setOnAction(this::openTicTacToe);
@@ -134,6 +155,20 @@ public class LobbyUIController {
             return searchNames.stream().allMatch(word ->
                     input.toLowerCase().contains(word.toLowerCase()));
         }).collect(Collectors.toList());
+    }
+
+
+    public void activePlayers(String filePath, ListView<String> playerList) {
+        // Need to merge with core to see if this truly works, for now this is a skeleton model
+        // ArrayList<String> would be replaced with ArrayList<Player> when we merge
+        // PlayerDataStore.getActivePlayers(filePath);" will replace "new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));"
+        // Doing this right now so I don't get errors and can work on other things
+        //try {
+            ArrayList<String> activePlayers = new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));
+            playerList.getItems().addAll(activePlayers);
+        //} catch (IOException e) {
+            System.err.println("Failed to load users");
+        //}
     }
 
     public void getUsername(String username) {
