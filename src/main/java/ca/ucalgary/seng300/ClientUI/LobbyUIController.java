@@ -9,8 +9,13 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 
+import java.awt.event.KeyEvent;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class LobbyUIController {
 
@@ -41,6 +46,8 @@ public class LobbyUIController {
     @FXML
     private ListView<String> listOfPlayers;
 
+    ArrayList<String> names = new ArrayList<>(Arrays.asList("Alex", "Sonia", "Kait"));
+
     @FXML
     public void initialize() {
         // Menu Button set up
@@ -62,6 +69,8 @@ public class LobbyUIController {
         MenuItem connect4 = new MenuItem("CONNECT 4");
 
         matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
+
+        listOfPlayers.getItems().addAll(names);
 
         exit.setOnAction(e -> Platform.exit());
         ticTacToe.setOnAction(this::openTicTacToe);
@@ -96,6 +105,21 @@ public class LobbyUIController {
         } catch (IOException e) {
             System.err.println("Failed to load Login UI: " + e.getMessage());
         }
+    }
+
+    @FXML
+    void searchForPlayer(javafx.scene.input.KeyEvent event) {
+        listOfPlayers.getItems().clear();
+        listOfPlayers.getItems().addAll(searchList(searchBar.getText(), names));
+    }
+
+    private List<String> searchList(String searchUsers, List<String> listOfUsers) {
+        List<String> searchNames = Arrays.asList(searchUsers.trim().split(" "));
+
+        return listOfUsers.stream().filter(input -> {
+            return searchNames.stream().allMatch(word ->
+                    input.toLowerCase().contains(word.toLowerCase()));
+        }).collect(Collectors.toList());
     }
 
     public void getUsername(String username) {
