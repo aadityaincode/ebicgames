@@ -36,6 +36,12 @@ public class LobbyUIController {
     private Label playersOnline;
 
     @FXML
+    private TextField searchBar;
+
+    @FXML
+    private ListView<String> listOfPlayers;
+
+    @FXML
     public void initialize() {
         // Menu Button set up
         menuBtn.getItems().clear();

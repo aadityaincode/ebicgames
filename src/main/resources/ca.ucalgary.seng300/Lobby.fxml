@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
@@ -17,7 +18,7 @@
 
 <AnchorPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.LobbyUIController">
    <children>
-      <TextField layoutX="299.0" layoutY="12.0" prefHeight="30.0" prefWidth="385.0" promptText="search players..." style="-fx-border-color: #d3ffde; -fx-border-width: 2; -fx-background-color: #d4ffde6e;">
+      <TextField fx:id="searchBar" layoutX="299.0" layoutY="12.0" prefHeight="30.0" prefWidth="385.0" promptText="search players..." style="-fx-border-color: #d3ffde; -fx-border-width: 2; -fx-background-color: #d4ffde6e;">
          <font>
             <Font name="Silom" size="13.0" />
          </font>
@@ -100,5 +101,6 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
+      <ListView fx:id="listOfPlayers" layoutX="299.0" layoutY="43.0" prefHeight="68.0" prefWidth="385.0" style="-fx-background-color: #d4ffde6e;" />
    </children>
 </AnchorPane>
