@@ -77,19 +77,23 @@ public class LobbyUIController {
         backToLogin.setOnAction(this::backToLogin);
     }
 
-    public void openTicTacToe(ActionEvent event) {
-        Stage stage = (Stage) matchmakingBtn.getScene().getWindow();
+    public void loadFXML(String fxmlName, MenuButton button) {
+        Stage stage = (Stage) button.getScene().getWindow();
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/TicTacToe.fxml"),
-                    "Resource not found: /ca.ucalgary.seng300/TicTacToe.fxml")
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/" + fxmlName + ".fxml"),
+                    "Resource not found: " + fxmlName)
             );
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            stage.setTitle("TicTacToe");
+            stage.setTitle(fxmlName);
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
-            System.err.println("Failed to load TicTacToe UI: " + e.getMessage());
+            System.err.println("Failed to load " + fxmlName + " UI: " + e.getMessage());
         }
+    }
+
+    public void openTicTacToe(ActionEvent event) {
+        loadFXML("TicTacToe", matchmakingBtn);
     }
 
     public void backToLogin(ActionEvent event) {
