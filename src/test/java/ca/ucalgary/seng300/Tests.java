@@ -29,7 +29,13 @@ public class Tests {
                   "globalRank": "BRONZE",
                   "globalMMR": 420,
                   "statsByGame": {
-                    "chess": { "gameType": "ttt", "gamesPlayed": 12, "wins": 5, "losses": 6, "ties": 1 }
+                    "chess": {
+                    "gameType": "ttt"
+                    , "gamesPlayed": 12
+                    ,"wins": 5
+                    , "losses": 6
+                    , "ties": 1
+                     }
                   }
                 },
                 {

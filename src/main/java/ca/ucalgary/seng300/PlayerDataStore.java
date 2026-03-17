@@ -32,9 +32,6 @@ public class PlayerDataStore {
         ObjectNode newPlayer = mapper.createObjectNode();
         newPlayer.put("playerId", player.getPlayerId());
         newPlayer.put("username", player.getUsername());
-        newPlayer.put("email", player.getEmail());
-        newPlayer.put("password", player.getPassword());
-        newPlayer.put("globalRank", "BRONZE");
         newPlayer.put("globalMMR", player.getGlobalMMR());
 
         ObjectNode statsByGame = mapper.createObjectNode();
@@ -72,6 +69,41 @@ public class PlayerDataStore {
             }
         }
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+    }
+
+    public static Boolean updatePlayer(Player player, String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(new File(filePath));
+        ArrayNode playersArray = (ArrayNode) root.get("players");
+
+        for (int i = 0; i < playersArray.size(); i++) {
+            if (playersArray.get(i).get("playerId").asInt() == player.getPlayerId()) {
+                ObjectNode updatedPlayer = mapper.createObjectNode();
+                updatedPlayer.put("playerId", player.getPlayerId());
+                updatedPlayer.put("username", player.getUsername());
+                updatedPlayer.put("globalMMR", player.getGlobalMMR());
+
+
+                ObjectNode statsByGame = mapper.createObjectNode();
+                for (Map.Entry<String, GameStats> entry : player.getAllStats().entrySet()) {
+                    GameStats s = entry.getValue();
+                    ObjectNode gameNode = mapper.createObjectNode();
+                    gameNode.put("gameType", s.getGameType());
+                    gameNode.put("gamesPlayed", s.getGamesPlayed());
+                    gameNode.put("wins", s.getWins());
+                    gameNode.put("losses", s.getLosses());
+                    gameNode.put("ties", s.getTies());
+                    statsByGame.put(entry.getKey(), gameNode);
+                }
+                updatedPlayer.set("statsByGame", statsByGame);
+
+                playersArray.set(i, updatedPlayer);
+                mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+                return true;
+            }
+        }
+        return false;
+
     }
 
     /**
