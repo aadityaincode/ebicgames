@@ -35,6 +35,11 @@ public class SignupController {
     @FXML
     private TextField usernameField;
 
+    /**
+     * Handles clicking sign up button. Registers a user by verifying provided username and password. Navigate to lobby on success.
+     *
+     * @param event action triggered by sign up button
+     */
     public void signup(ActionEvent event) {
         String user = usernameField.getText(); // get user from database (change to whatever User class core implements)
         if (!user.isEmpty()) { // check if user is already registered

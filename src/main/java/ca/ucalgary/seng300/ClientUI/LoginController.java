@@ -52,11 +52,13 @@ public class LoginController {
                 if (username.isBlank() || password.isBlank()) { // stub
                         usernameStatus.setVisible(true);
                         usernameStatus.setText("Invalid credentials");
+                }
 //                uncomment after merge
 //                if (!platformCore.authenticate(username,password)) {
 //                        usernameStatus.setVisible(true);
 //                        usernameStatus.setText("Invalid credentials");
-                } else { // login success, switch to lobby
+//                }
+                else { // login success, switch to lobby
                         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                         try {
                                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
