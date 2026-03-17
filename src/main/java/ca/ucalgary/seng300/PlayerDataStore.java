@@ -1,5 +1,7 @@
 package ca.ucalgary.seng300;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.util.ArrayList;
 
 /**
@@ -24,6 +26,8 @@ public class PlayerDataStore {
      * @return true if the player was successfully removed, false if there was an error or the player does not exist in the database
      */
     public boolean removePlayer(int playerId) {
+
+
         return false;
     }
 
@@ -49,9 +53,9 @@ public class PlayerDataStore {
      * Return a list of all players in the database
      * @return a list of all player objects
      */
-    public ArrayList<Player> getAllPlayers() {
-        return new ArrayList<Player>();
-    }
+    public ArrayList<Player> getAllPlayers(String filePath) {
+
+        return new ArrayList<Player>();}
 
     /**
      * Return a list of all players in the database who are currently online

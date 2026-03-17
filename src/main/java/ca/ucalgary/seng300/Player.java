@@ -13,12 +13,13 @@ public class Player {
     private String email;
     private String password;
     private Rank globalRank;
-    private double globalMMR;
+    private Integer globalMMR;
     private Map<String, GameStats> statsByGame;
+    private Boolean status;
 
     private static final int MMR_K_Factor = 30;
 
-    private static final double startingMMR = 1200.0;
+    private static final Integer startingMMR = 1200;
     /**
      * Creates a new player with the given unique ID.
      * Initializes with default value of Bronze rank, 0 MMR and empty stats.
@@ -33,6 +34,7 @@ public class Player {
         this.globalRank = Rank.BRONZE;
         this.globalMMR = 0;
         this.statsByGame = new HashMap<>();
+        this.status = false;
     }
 
     /**
@@ -111,7 +113,7 @@ public class Player {
      */
     private void updateMMR(double opponentMMR, double actualScore) {
         double expected = expectedScore(opponentMMR);
-        globalMMR += MMR_K_Factor * (actualScore - expected);
+        globalMMR += (int) (MMR_K_Factor * (actualScore - expected));
         if (globalMMR < 0){
             globalMMR = 0;
         }
@@ -203,4 +205,6 @@ public class Player {
     public void setPassword(String password) {
         this.password = password;
     }
+
+    public void setStatus(Boolean status) {this.status = status;}
 }

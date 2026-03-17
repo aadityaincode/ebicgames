@@ -108,4 +108,17 @@ public class GameStats {
     public String getGameType() {
         return gameType;
     }
+
+    /**
+     * Adds game stats.
+     */
+    public void setGameStats(String gameType, int gamesPlayed, int wins, int losses, int ties) {
+        this.gameType = gameType;
+        this.gamesPlayed = gamesPlayed;
+        this.wins = wins;
+        this.losses = losses;
+        this.ties = ties;
+    }
+
+
 }
