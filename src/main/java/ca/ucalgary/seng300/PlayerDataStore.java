@@ -46,7 +46,13 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return true if the player exists, otherwise false
      */
-    public boolean playerExists(int playerId) {
+    public boolean playerExists(int playerId, String filePath) throws IOException {
+        ArrayList<Player> players = getAllPlayers(filePath);
+        for (Player player : players) {
+            if(player.getPlayerId() == playerId){
+                return true;
+            }
+        }
         return false;
     }
 
