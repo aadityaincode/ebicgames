@@ -96,6 +96,14 @@ public class LobbyUIController {
         loadFXML("TicTacToe", matchmakingBtn);
     }
 
+    public void openConnect4(ActionEvent event) {
+        loadFXML("Connect4", matchmakingBtn);
+    }
+
+    public void openRockPaperScissors(ActionEvent event) {
+        loadFXML("RockPaperScissors", matchmakingBtn);
+    }
+
     public void backToLogin(ActionEvent event) {
         Stage stage = (Stage) matchmakingBtn.getScene().getWindow();
         try {
