@@ -44,8 +44,19 @@ public class PlayerDataStore {
      * @param playerId the ID of the player to be removed from the database
      * @return true if the player was successfully removed, false if there was an error or the player does not exist in the database
      */
-    public boolean removePlayer(int playerId) {
-        return false;
+    public void removePlayer(int playerId, String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        JsonNode root = mapper.readTree(new File(filePath));
+        ArrayNode playersArray = (ArrayNode) root.get("players");
+
+        for (int i = 0; i<playersArray.size(); i++) {
+            if (playersArray.get(i).get("playerId").asInt() == playerId) {
+                playersArray.remove(i);
+                break;
+            }
+        }
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
     }
 
     /**

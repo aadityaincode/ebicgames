@@ -10,5 +10,7 @@ public class Test {
         PlayerDataStore playerDataStore = new PlayerDataStore();
         playerDataStore.addPlayer(player1, "PlayerDatabase.json");
         System.out.println(playerDataStore.findPlayerByPlayerId(100020, "PlayerDatabase.json"));
+        playerDataStore.removePlayer(100020,  "PlayerDatabase.json");
+        System.out.println(playerDataStore.findPlayerByPlayerId(100020, "PlayerDatabase.json"));
     }
 }
