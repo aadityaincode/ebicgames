@@ -46,7 +46,23 @@ public class LobbyUIController {
     @FXML
     private ListView<String> listOfPlayers;
 
+    @FXML
+    private ListView<String> tttPlayers;
+
+    @FXML
+    private ListView<String> rpsPlayers;
+
+    @FXML
+    private ListView<String> c4Players;
+
+    //TESTING
     ArrayList<String> names = new ArrayList<>(Arrays.asList("Alex", "Sonia", "Kait"));
+
+    ArrayList<String> tttPlayersNames = new ArrayList<>(Arrays.asList("Alex" , "Sonia", "Kait"));
+
+    ArrayList<String> c4PlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait"));
+
+    ArrayList<String> rpsPlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));
 
     @FXML
     public void initialize() {
@@ -70,7 +86,12 @@ public class LobbyUIController {
 
         matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
 
+        //TESTING
         listOfPlayers.getItems().addAll(names);
+        tttPlayers.getItems().addAll(tttPlayersNames);
+        rpsPlayers.getItems().addAll(rpsPlayersNames);
+        c4Players.getItems().addAll(c4PlayersNames);
+        getUsername("Kaitlyn");
 
         exit.setOnAction(e -> Platform.exit());
         ticTacToe.setOnAction(this::openTicTacToe);
@@ -134,6 +155,11 @@ public class LobbyUIController {
             return searchNames.stream().allMatch(word ->
                     input.toLowerCase().contains(word.toLowerCase()));
         }).collect(Collectors.toList());
+    }
+
+
+    public void activePlayers(ArrayList<String> playerList) {
+
     }
 
     public void getUsername(String username) {
