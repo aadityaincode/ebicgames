@@ -2,6 +2,8 @@ package ca.ucalgary.seng300;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Handles player authentication operations such as login and logout.
@@ -11,6 +13,8 @@ public class AuthenticationService {
 
     private Map <String, Player> registeredPlayers = new HashMap<>(); // email (key) -> Player (value)
     private int nextPlayerId = 0; //increments for each new player
+
+    private Set <Player> authenticatedPlayers = new HashSet<>();
 
 
     // Main methods
@@ -80,6 +84,7 @@ public class AuthenticationService {
             return null;
         }
 
+        authenticatedPlayers.add(player);
         return player;
     }
 
@@ -88,7 +93,9 @@ public class AuthenticationService {
      * @param player the player to log out
      */
     public void logout(Player player){
-
+        if (player != null) {
+            authenticatedPlayers.remove(player);
+        }
     }
 
     /**
@@ -97,7 +104,7 @@ public class AuthenticationService {
      * @return true if the player is authenticated, false otherwise
      */
     public boolean isAuthenticated(Player player){
-        return false;
+        return authenticatedPlayers.contains(player);
     }
 
 
