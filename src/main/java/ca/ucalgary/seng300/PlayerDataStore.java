@@ -1,7 +1,12 @@
 package ca.ucalgary.seng300;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -16,8 +21,22 @@ public class PlayerDataStore {
      * @param player the player instance that will be added to the database
      * @return true if the player was successfully added, false if there was an error or the player already exists in the database
      */
-    public boolean addPlayer(Player player) {
-        return false;
+    public void addPlayer(Player player, String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        JsonNode root = mapper.readTree(new File(filePath));
+        ArrayNode playersArray = (ArrayNode) root.get("players");
+
+        ObjectNode newPlayer = mapper.createObjectNode();
+        newPlayer.put("playerId", player.getPlayerId());
+        newPlayer.put("username", player.getUsername());
+        newPlayer.put("email", player.getEmail());
+        newPlayer.put("password", player.getPassword());
+        newPlayer.put("globalRank", "BRONZE");
+        newPlayer.put("globalMMR", player.getGlobalMMR());
+
+        playersArray.add(newPlayer);
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
     }
 
     /**
@@ -25,10 +44,19 @@ public class PlayerDataStore {
      * @param playerId the ID of the player to be removed from the database
      * @return true if the player was successfully removed, false if there was an error or the player does not exist in the database
      */
-    public boolean removePlayer(int playerId) {
+    public void removePlayer(int playerId, String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
 
+        JsonNode root = mapper.readTree(new File(filePath));
+        ArrayNode playersArray = (ArrayNode) root.get("players");
 
-        return false;
+        for (int i = 0; i<playersArray.size(); i++) {
+            if (playersArray.get(i).get("playerId").asInt() == playerId) {
+                playersArray.remove(i);
+                break;
+            }
+        }
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
     }
 
     /**
@@ -36,7 +64,13 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return the player object represented by the player ID, or null if a player does not exist
      */
-    public Player findPlayerByPlayerId(int playerId) {
+    public Player findPlayerByPlayerId(int playerId, String filePath) throws IOException {
+        ArrayList<Player> players = getAllPlayers(filePath);
+        for (Player player : players){
+            if(player.getPlayerId() == playerId){
+                return player;
+            }
+        }
         return null;
     }
 
@@ -45,7 +79,13 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return true if the player exists, otherwise false
      */
-    public boolean playerExists(int playerId) {
+    public boolean playerExists(int playerId, String filePath) throws IOException {
+        ArrayList<Player> players = getAllPlayers(filePath);
+        for (Player player : players) {
+            if(player.getPlayerId() == playerId){
+                return true;
+            }
+        }
         return false;
     }
 
@@ -53,15 +93,42 @@ public class PlayerDataStore {
      * Return a list of all players in the database
      * @return a list of all player objects
      */
-    public ArrayList<Player> getAllPlayers(String filePath) {
+    public ArrayList<Player> getAllPlayers(String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(new File(filePath));
+        JsonNode playersNode = root.get("players");
 
-        return new ArrayList<Player>();}
+        ArrayList<Player> players = new ArrayList<>();
+
+        for (JsonNode node : playersNode) {
+            Player player = new Player(node.get("playerId").asInt());
+            String playerUsername = node.get("username").asText();
+            String playerPassword = node.get("password").asText();
+            String playerEmail = node.get("email").asText();
+            int playerMMR =  node.get("globalMMR").asInt();
+            player.setPassword(playerPassword);
+            player.updateEmail(playerEmail);
+            player.updateUsername(playerUsername);
+            player.setGlobalMMR(playerMMR);
+
+
+            players.add(player);
+        }
+        return players;
+    }
 
     /**
      * Return a list of all players in the database who are currently online
      * @return a list of all active player objects
      */
-    public ArrayList<Player> getActivePlayers() {
-        return new ArrayList<Player>();
+    public ArrayList<Player> getActivePlayers(String filePath) throws IOException {
+        ArrayList<Player> activePlayers = new ArrayList<>();
+        ArrayList<Player> allPlayers = getAllPlayers(filePath);
+        for (Player player : allPlayers) {
+            if(player.getStatus() == Boolean.TRUE){
+                activePlayers.add(player);
+            }
+        }
+        return activePlayers;
     }
 }
