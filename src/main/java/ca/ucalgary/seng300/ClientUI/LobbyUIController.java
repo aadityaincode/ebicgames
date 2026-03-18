@@ -139,7 +139,7 @@ public class LobbyUIController {
     }
 
     public void openRockPaperScissors(ActionEvent event) {
-        loadFXML("RockPaperScissors", matchmakingBtn);
+        loadFXML("Rock Paper Scissors", matchmakingBtn);
     }
 
     public void backToLogin(ActionEvent event) { loadFXML("Login", menuBtn); }
