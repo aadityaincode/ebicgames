@@ -14,4 +14,12 @@ public class EventBus {
     public void publish(GameStateUpdate event) {
 
     }
+
+    /**
+     * Subscriber method for subscribing to a specified handler
+     * @param handler the handler to subscribe to (subject to change)
+     */
+    public void subscribe(String handler) {
+
+    }
 }
