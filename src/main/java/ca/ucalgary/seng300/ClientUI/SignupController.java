@@ -35,7 +35,7 @@ public class SignupController {
     private CheckBox showPasswordCheckbox;
 
     @FXML
-    private Text signinLink;
+    private Text loginLink;
 
     @FXML
     private Button signupButton;
