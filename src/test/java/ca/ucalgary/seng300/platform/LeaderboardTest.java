@@ -1,0 +1,159 @@
+package ca.ucalgary.seng300.platform;
+
+import ca.ucalgary.seng300.Leaderboard;
+import ca.ucalgary.seng300.Player;
+import ca.ucalgary.seng300.PlayerDataStore;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class LeaderboardTest {
+    //setup code belongs to Quinn Schulz
+    @TempDir
+    Path tempDir;
+    private String filePath;
+    // Minimal valid JSON to seed each test
+    private static final String BASE_JSON = """
+            {
+              "players": [
+                {
+                  "playerId": 100001,
+                  "username": "alphaWolf",
+                  "email": "alpha1@email.com",
+                  "password": "pass123",
+                  "globalRank": "BRONZE",
+                  "globalMMR": 420,
+                  "statsByGame": {
+                    "chess": {
+                    "gameType": "ttt"
+                    , "gamesPlayed": 12
+                    ,"wins": 5
+                    , "losses": 6
+                    , "ties": 1
+                     }
+                  }
+                },
+                {
+                  "playerId": 100002,
+                  "username": "pixelKnight",
+                  "email": "pixel2@email.com",
+                  "password": "pass123",
+                  "globalRank": "SILVER",
+                  "globalMMR": 890,
+                  "statsByGame": {
+                    "chess": { "gameType": "ttt", "gamesPlayed": 20, "wins": 11, "losses": 7, "ties": 2 }
+                  }
+                },
+               {
+                   "playerId" : 100003,
+                   "username" : "PhoenixRise",
+                   "globalMMR" : 1520,
+                   "statsByGame" : {
+                     "tictactoe" : {
+                       "gameType" : "ttt",
+                       "gamesPlayed" : 17,
+                       "wins" : 8,
+                       "losses" : 6,
+                       "ties" : 3
+                     },
+                     "rps" : {
+                       "gameType" : "rps",
+                       "gamesPlayed" : 28,
+                       "wins" : 14,
+                       "losses" : 12,
+                       "ties" : 2
+                     },
+                     "connect4" : {
+                       "gameType" : "cfour",
+                       "gamesPlayed" : 17,
+                       "wins" : 10,
+                       "losses" : 5,
+                       "ties" : 2
+                     }
+                   }
+                 }
+              ]
+            }
+            """;
+
+    @BeforeEach
+    void setUp() throws IOException {
+        // Write fresh JSON to a temp file before each test
+        File tempFile = tempDir.resolve("players.json").toFile();
+        Files.writeString(tempFile.toPath(), BASE_JSON);
+        filePath = tempFile.getAbsolutePath();
+    }
+
+    @Test
+    void rankingIncludesAllPlayers() throws IOException {
+        // Players loaded from JSON default to offline
+        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers(filePath);
+
+        for (int i = 0; i < 2; i++) {
+            System.out.printf("%d. %s, %d\n", i, unsorted.get(i).getPlayerId(), unsorted.get(i).getGlobalMMR());
+        }
+        System.out.println("sorting");
+        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank(filePath);
+        //assertTrue();
+        for (int i = 0; i < 2; i++) {
+            System.out.printf("%d. %s, %d\n", i, sorted.get(i).getPlayerId(), sorted.get(i).getGlobalMMR());
+        }
+
+
+
+
+    }
+
+    @Test
+    void leaderboardIsSortedByRankDescending() throws IOException{
+        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers(filePath);
+        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank(filePath);
+
+        assertNotNull(sorted);
+        for (int i = 1; i < sorted.size(); i++) {
+            assertTrue(sorted.get(i).getGlobalMMR()<sorted.get(i-1).getGlobalMMR());
+        }
+
+    }
+
+
+    @Test
+    void leaderboardIncludesAllRecordedPlayers() throws IOException{
+        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers(filePath);
+        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank(filePath);
+        assertNotNull(sorted);
+        assertEquals(unsorted.size(), sorted.size());
+        assertTrue(unsorted.containsAll(sorted));
+    }
+
+
+
+    @Test
+    void leaderboardHandlesEmptyPlayerDatabase() throws IOException {
+        ArrayList<Player> players = PlayerDataStore.getAllPlayers(filePath);
+        PlayerDataStore.removePlayer(players.get(0).getPlayerId(), filePath);
+        PlayerDataStore.removePlayer(players.get(1).getPlayerId(), filePath);
+        PlayerDataStore.removePlayer(players.get(2).getPlayerId(), filePath);
+        Leaderboard.getTopPlayersByRank(filePath);
+
+    }
+
+
+
+
+
+    @Test
+    void leaderboardUpdatesWithPlayer() throws IOException{
+
+    }
+
+}
