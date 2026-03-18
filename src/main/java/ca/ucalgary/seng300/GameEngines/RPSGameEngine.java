@@ -2,7 +2,13 @@ package ca.ucalgary.seng300.GameEngines;
 
 import ca.ucalgary.seng300.Player;
 
-public class TickTacToeGameEngine implements GameEngine {
+/**
+ * Game engine for rock paper scissors
+ * @author Quinn Schulz  (quinn.schulz@ucalgary.ca)
+ * @version 1.0
+ */
+
+public class RPSGameEngine implements GameEngine {
 
     @Override
     public Object createInitialState(Player[] players) {

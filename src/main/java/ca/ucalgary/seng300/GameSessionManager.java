@@ -1,9 +1,9 @@
 package ca.ucalgary.seng300;
 
-import ca.ucalgary.seng300.GameEngines.ConnectFourGameEngine;
+import ca.ucalgary.seng300.GameEngines.CFourGameEngine;
 import ca.ucalgary.seng300.GameEngines.GameEngine;
-import ca.ucalgary.seng300.GameEngines.RPC_GameEngine;
-import ca.ucalgary.seng300.GameEngines.TickTacToeGameEngine;
+import ca.ucalgary.seng300.GameEngines.RPSGameEngine;
+import ca.ucalgary.seng300.GameEngines.TTTGameEngine;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -29,9 +29,9 @@ public class GameSessionManager {
     
     public void startSession(String roomId, String gameType) {
         GameEngine engine = switch (gameType) {
-            case "RPS" -> new RPC_GameEngine();
-            case "TicTacToe" -> new TickTacToeGameEngine();
-            case "Connect4" -> new ConnectFourGameEngine();
+            case "RPS" -> new RPSGameEngine();
+            case "TicTacToe" -> new TTTGameEngine();
+            case "Connect4" -> new CFourGameEngine();
             default -> throw new IllegalStateException("Unexpected value: " + gameType);
         };
         sessionEngines.put(roomId, engine);

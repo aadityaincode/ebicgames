@@ -2,7 +2,13 @@ package ca.ucalgary.seng300.GameEngines;
 
 import ca.ucalgary.seng300.Player;
 
-public class RPC_GameEngine implements GameEngine {
+/**
+ * Game engine for tic tac toe
+ * @author Quinn Schulz  (quinn.schulz@ucalgary.ca)
+ * @version 1.0
+ */
+
+public class TTTGameEngine implements GameEngine {
 
     @Override
     public Object createInitialState(Player[] players) {
