@@ -195,21 +195,6 @@ public class LobbyUIController {
         playersOnline.setText("active players: " + String.valueOf(activePlayers));
     }
 
-    public void clickLeaderboardBtn(ActionEvent event) {
-        Stage stage = (Stage) leaderboardBtn.getScene().getWindow();
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Leaderboard.fxml"),
-                    "Resource not found: Leaderboard.fxml")
-            );
-            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            stage.setTitle("Leaderboard");
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            System.err.println("Failed to load Leaderboard UI: " + e.getMessage());
-        }
-    }
-
     private void showLeaderboard() {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
