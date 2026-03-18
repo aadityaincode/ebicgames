@@ -70,11 +70,10 @@ public class LobbyUIController {
         menuBtn.getItems().clear();
 
         MenuItem viewProfile = new MenuItem("view profile");
-        MenuItem signOut = new MenuItem("sign out and exit");
         MenuItem backToLogin = new MenuItem("back to login");
         MenuItem exit = new MenuItem("exit");
 
-        menuBtn.getItems().addAll(viewProfile, signOut, backToLogin, exit);
+        menuBtn.getItems().addAll(viewProfile, backToLogin, exit);
 
         // Matchmaking Button set up
         matchmakingBtn.getItems().clear();
@@ -98,6 +97,7 @@ public class LobbyUIController {
         connect4.setOnAction(this::openConnect4);
         rockPaperScissors.setOnAction(this::openRockPaperScissors);
         backToLogin.setOnAction(this::backToLogin);
+        viewProfile.setOnAction(this::viewProfile);
         leaderboardBtn.setOnAction(this::clickLeaderboardBtn);
     }
 
@@ -128,7 +128,9 @@ public class LobbyUIController {
         loadFXML("RockPaperScissors", matchmakingBtn);
     }
 
-    public void backToLogin(ActionEvent event) { loadFXML("Login.fxml", matchmakingBtn); }
+    public void backToLogin(ActionEvent event) { loadFXML("Login.fxml", menuBtn); }
+
+    public void viewProfile(ActionEvent event) { loadFXML( "Profile", menuBtn);}
 
     @FXML
     void searchForPlayer(javafx.scene.input.KeyEvent event) {
