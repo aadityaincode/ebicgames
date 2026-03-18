@@ -101,7 +101,7 @@ public class TicTacToeController {
              FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
                      "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
              );
-             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+             Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
              stage.setTitle("Lobby");
              stage.setScene(scene);
              stage.show();
