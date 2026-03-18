@@ -2,12 +2,18 @@ package ca.ucalgary.seng300.ClientUI;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.stage.StageStyle;
 
 import java.awt.event.KeyEvent;
 import java.io.IOException;
@@ -16,19 +22,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-
-import javafx.scene.layout.AnchorPane;
-import javafx.geometry.Pos;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.stage.Modality;
-import javafx.stage.StageStyle;
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.util.Duration;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.FontWeight;
 
 public class LobbyUIController {
 
@@ -105,14 +98,13 @@ public class LobbyUIController {
         c4Players.getItems().addAll(c4PlayersNames);
         getUsername("Kaitlyn");
 
-        randomGame.setOnAction(e -> showMatchmaking("RANDOM GAME"));
-        ticTacToe.setOnAction(e -> showMatchmaking("TIC-TAC-TOE"));
-        rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
-        connect4.setOnAction(e -> showMatchmaking("CONNECT 4"));
         exit.setOnAction(e -> Platform.exit());
+        ticTacToe.setOnAction(this::openTicTacToe);
+        connect4.setOnAction(this::openConnect4);
+        rockPaperScissors.setOnAction(this::openRockPaperScissors);
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
-        leaderboardBtn.setOnAction(this::clickLeaderboardBtn);
+        leaderboardBtn.setOnAction(e -> showLeaderboard());
     }
 
     public void loadFXML(String fxmlName, MenuButton button) {
@@ -210,127 +202,40 @@ public class LobbyUIController {
         }
     }
 
-    private void showMatchmaking(String gameName) {
+    private void showLeaderboard() {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.initStyle(StageStyle.UNDECORATED);
 
         AnchorPane root = new AnchorPane();
-        root.setPrefSize(510, 450);
-        root.setStyle(
-                "-fx-background-color: #0a0a0a;" +
-                        "-fx-border-color: #a78bfa;" +
-                        "-fx-border-width: 2;" +
-                        "-fx-border-radius: 8;" +
-                        "-fx-background-radius: 8;"
-        );
+        root.setPrefSize(900, 600);
+        root.setStyle("-fx-background-color: #0a0a0a;");
 
-        // "MATCHMAKING"
-        Label title = new Label("MATCHMAKING");
-        title.setLayoutX(0); title.setLayoutY(3);
-        title.setPrefWidth(510);
-        title.setAlignment(Pos.CENTER);
-        title.setTextFill(Color.web("#28c840"));
-        title.setFont(Font.font("Silom", FontWeight.BOLD, 45));
-        title.setUnderline(true);
+        Label titleShadow = new Label("Leaderboard");
+        titleShadow.setLayoutX(258); titleShadow.setLayoutY(16);
+        titleShadow.setTextFill(Color.web("#7d51b8"));
+        titleShadow.setFont(Font.font("Silom", 55));
 
+        Label title = new Label("Leaderboard");
+        title.setLayoutX(264); title.setLayoutY(14);
+        title.setPrefWidth(373);
+        title.setTextFill(Color.web("#a78bfa"));
+        title.setFont(Font.font("Silom", 53));
 
-        // Game name
-        Label gameNameLabel = new Label(gameName);
-        gameNameLabel.setLayoutX(0); gameNameLabel.setLayoutY(65);
-        gameNameLabel.setPrefWidth(510);
-        gameNameLabel.setAlignment(Pos.CENTER);
-        gameNameLabel.setTextFill(Color.web("#a78bfa"));
-        gameNameLabel.setFont(Font.font("Silom", 18));
+        ListView<String> leaderboardList = new ListView<>();
+        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(72);
+        leaderboardList.setPrefSize(446, 468);
+        leaderboardList.setStyle("-fx-background-color: #d4ffde6e; -fx-border-color: #d4ffde; -fx-border-width: 5;");
 
-        // Queue count number
-        Label queueCount = new Label("0");
-        queueCount.setLayoutX(0); queueCount.setLayoutY(110);
-        queueCount.setPrefWidth(510);
-        queueCount.setAlignment(Pos.CENTER);
-        queueCount.setTextFill(Color.web("#28c840"));
-        queueCount.setFont(Font.font("Silom", 55));
+        Button backBtn = new Button("Back");
+        backBtn.setLayoutX(347); backBtn.setLayoutY(547);
+        backBtn.setPrefSize(201, 29);
+        backBtn.setTextFill(Color.web("#a78bfa"));
+        backBtn.setStyle("-fx-background-color: #d4ffde;");
+        backBtn.setFont(Font.font("Silom", 22));
+        backBtn.setOnAction(e -> popup.close());
 
-        // "players in queue" sub-label
-        Label queueSubLabel = new Label("players in queue");
-        queueSubLabel.setLayoutX(0); queueSubLabel.setLayoutY(190);
-        queueSubLabel.setPrefWidth(510);
-        queueSubLabel.setAlignment(Pos.CENTER);
-        queueSubLabel.setTextFill(Color.web("#a78bfa"));
-        queueSubLabel.setFont(Font.font("Silom", 16));
-
-        // Timer
-        Label timerLabel = new Label("00:00");
-        timerLabel.setLayoutX(0); timerLabel.setLayoutY(255);
-        timerLabel.setPrefWidth(510);
-        timerLabel.setAlignment(Pos.CENTER);
-        timerLabel.setTextFill(Color.web("#28c840"));
-        timerLabel.setFont(Font.font("Silom", 40));
-
-        // "time in queue" sub-label
-        Label timerSubLabel = new Label("time in queue");
-        timerSubLabel.setLayoutX(0); timerSubLabel.setLayoutY(325);
-        timerSubLabel.setPrefWidth(510);
-        timerSubLabel.setAlignment(Pos.CENTER);
-        timerSubLabel.setTextFill(Color.web("#a78bfa"));
-        timerSubLabel.setFont(Font.font("Silom", 14));
-
-        // Divider below game name
-        Rectangle divider1 = new Rectangle(400, 2);
-        divider1.setLayoutX(55); divider1.setLayoutY(100);
-        divider1.setFill(Color.web("#a78bfa"));
-        divider1.setOpacity(0.5);
-
-        // Divider below queue count
-        Rectangle divider2 = new Rectangle(400, 2);
-        divider2.setLayoutX(55); divider2.setLayoutY(242);
-        divider2.setFill(Color.web("#a78bfa"));
-        divider2.setOpacity(0.5);
-
-        // Divider above leave button
-        Rectangle divider3 = new Rectangle(400, 2);
-        divider3.setLayoutX(55); divider3.setLayoutY(360);
-        divider3.setFill(Color.web("#a78bfa"));
-        divider3.setOpacity(0.5);
-
-        // Leave Queue button
-        Button leaveBtn = new Button("Leave Queue");
-        leaveBtn.setLayoutX(165); leaveBtn.setLayoutY(385);
-        leaveBtn.setPrefSize(180, 38);
-        leaveBtn.setTextFill(Color.web("#ff6b6b"));
-        leaveBtn.setStyle(
-                "-fx-background-color: #3a0a0a;" +
-                        "-fx-border-color: #ff6b6b;" +
-                        "-fx-border-radius: 4;" +
-                        "-fx-background-radius: 4;"
-        );
-        leaveBtn.setFont(Font.font("Silom", 15));
-
-        // Timer
-        int[] elapsed = {0};
-        Timeline timer = new Timeline(
-                new KeyFrame(Duration.seconds(1), e -> {
-                    elapsed[0]++;
-                    timerLabel.setText(String.format("%02d:%02d",
-                            elapsed[0] / 60, elapsed[0] % 60));
-                })
-        );
-        timer.setCycleCount(Animation.INDEFINITE);
-        timer.play();
-
-        // Leave button stops timer and closes popup
-        leaveBtn.setOnAction(e -> {
-            timer.stop();
-            popup.close();
-        });
-
-        root.getChildren().addAll(title, gameNameLabel,
-                divider1,
-                queueCount, queueSubLabel,
-                divider2,
-                timerLabel, timerSubLabel,
-                divider3,
-                leaveBtn);
+        root.getChildren().addAll(titleShadow, title, leaderboardList, backBtn);
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
