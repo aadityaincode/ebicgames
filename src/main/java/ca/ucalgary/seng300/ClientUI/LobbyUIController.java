@@ -128,7 +128,7 @@ public class LobbyUIController {
         loadFXML("RockPaperScissors", matchmakingBtn);
     }
 
-    public void backToLogin(ActionEvent event) { loadFXML("Login.fxml", menuBtn); }
+    public void backToLogin(ActionEvent event) { loadFXML("Login", menuBtn); }
 
     public void viewProfile(ActionEvent event) { loadFXML( "Profile", menuBtn);}
 
