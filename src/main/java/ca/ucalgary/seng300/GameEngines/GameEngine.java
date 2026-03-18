@@ -1,4 +1,6 @@
-package ca.ucalgary.seng300;
+package ca.ucalgary.seng300.GameEngines;
+
+import ca.ucalgary.seng300.Player;
 
 /**
  * Backend service mainly for handling the validation of moves
@@ -20,7 +22,7 @@ public interface GameEngine {
      * @param move the input move
      * @return the modified state of the game
      */
-    Object applyMove(String move, String state);
+    Object applyMove(String move, Object state);
 
     /**
      * Validates a move based on the current state of the game and an input move
@@ -28,12 +30,18 @@ public interface GameEngine {
      * @param move the input move
      * @return a boolean on whether the move is valid for the game
      */
-    boolean validateMove(String move, String state);
+    boolean validateMove(String move, Object state);
 
     /**
      * Evaluates whether the game has ended based on the current state
      * @param state the current state of the game
      * @return whether the game has ended
      */
-    boolean evaluateEnd(String state);
+    boolean evaluateEnd(Object state);
+
+    String getWinnerId(Object state);
+
+    String getNextPlayerId(Object state);
+
+    String getGameType();
 }

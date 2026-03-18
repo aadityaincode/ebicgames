@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -153,21 +154,12 @@ public class PlatformCore {
     }
 
     /**
-     * Places the current user into the queue for a game type.
-     *
-     * @param gameType the selected game type
-     */
-    public void joinQueue(String gameType) {
-        joinQueue(null, gameType);
-    }
-
-    /**
      * Places a specific player into the queue for a game type.
      *
      * @param playerId the player entering the queue
      * @param gameType the selected game type
      */
-    public void joinQueue(String playerId, String gameType) {
+    public void joinQueue(String playerId, String gameType, String filePath) {
         if (isBlank(gameType)) {
             return;
         }
@@ -184,9 +176,11 @@ public class PlatformCore {
 
         try {
             int parsedPlayerId = Integer.parseInt(playerId);
-            matchmaking.AddPlayerToQueue(parsedPlayerId);
+            matchmaking.AddPlayerToQueue(parsedPlayerId, filePath);
         } catch (NumberFormatException ignored) {
             // Ignore malformed IDs until a typed identity/session model is finalized.
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -196,7 +190,7 @@ public class PlatformCore {
      * @param sessionId the game session receiving the move
      * @param move the move submitted by the player
      */
-    public void submitMove(String sessionId, String move) {
+    public void submitMove(String sessionId, String move) throws IOException {
         submitMove(sessionId, "", move);
     }
 
@@ -208,7 +202,7 @@ public class PlatformCore {
      * @param move the move submitted by the player
      * @return the resulting game update
      */
-    public GameStateUpdate submitMove(String sessionId, String playerId, String move) {
+    public GameStateUpdate submitMove(String sessionId, String playerId, String move) throws IOException {
         if (isBlank(sessionId) || isBlank(move)) {
             return null;
         }
