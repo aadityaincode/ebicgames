@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import ca.ucalgary.seng300.PlatformCore;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -46,8 +47,7 @@ public class SignupController {
     @FXML
     private TextField usernameField;
 
-//    uncomment after merge
-//    PlatformCore platformCore = new PlatformCore();
+    PlatformCore platformCore = new PlatformCore();
 
     /**
      * Toggle password visibility as the checkbox is checked off or not.
@@ -78,19 +78,14 @@ public class SignupController {
             password = passwordVisible.getText();
         }
 
-        if (username.isBlank() || password.isBlank()) { // stub
+        if (Objects.equals(platformCore.register(username, password), "InvalidInput")) {
             usernameStatus.setVisible(true);
             usernameStatus.setText("Username and password required");
         }
-//        uncomment after merge
-//        if (platformCore.register(username,password)=="InvalidInput") {
-//                usernameStatus.setVisible(true);
-//                usernameStatus.setText("Username and password required");
-//        }
-//        else if (platformCore.register(username,password)=="RegistrationFailed") {
-//            usernameStatus.setVisible(true);
-//            usernameStatus.setText("<specific username/password requirements>");
-//        }
+        else if (Objects.equals(platformCore.register(username, password), "RegistrationFailed")) {
+            usernameStatus.setVisible(true);
+            usernameStatus.setText("<specific username/password requirements>");
+        }
         //TODO: ask core about returning different status strings????
         //    - Invalid password
         //    - Invalid username
