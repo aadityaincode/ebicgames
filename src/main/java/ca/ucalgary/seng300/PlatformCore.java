@@ -26,8 +26,8 @@ public class PlatformCore {
         this.gameSessionManager = new GameSessionManager();
         this.notificationService = new NotificationService();
         this.platformSessionManager = new PlatformSessionManager();
-        this.matchmakingByGame = new HashMap<String, Matchmaking>();
-        this.availableGames = new ArrayList<String>();
+        this.matchmakingByGame = new HashMap<>();
+        this.availableGames = new ArrayList<>();
         initializeAvailableGames();
         this.notificationService.setSessionManager(this.platformSessionManager);
     }
@@ -45,8 +45,8 @@ public class PlatformCore {
         this.gameSessionManager = gameSessionManager;
         this.notificationService = notificationService;
         this.platformSessionManager = platformSessionManager;
-        this.matchmakingByGame = new HashMap<String, Matchmaking>();
-        this.availableGames = new ArrayList<String>();
+        this.matchmakingByGame = new HashMap<>();
+        this.availableGames = new ArrayList<>();
         initializeAvailableGames();
         this.notificationService.setSessionManager(this.platformSessionManager);
     }
@@ -166,7 +166,7 @@ public class PlatformCore {
 
         Matchmaking matchmaking = matchmakingByGame.get(gameType);
         if (matchmaking == null) {
-            matchmaking = new Matchmaking(gameType);
+            matchmaking = new Matchmaking(gameType, this);
             matchmakingByGame.put(gameType, matchmaking);
         }
 
@@ -227,7 +227,7 @@ public class PlatformCore {
      * @return a copy of the available game list
      */
     public List<String> requestAvailableGames() {
-        return new ArrayList<String>(availableGames);
+        return new ArrayList<>(availableGames);
     }
 
     /**

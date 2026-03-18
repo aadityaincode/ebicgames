@@ -15,9 +15,10 @@ public class Matchmaking {
     // Matchmaking Service
 
     // Variables
+    private static final String RANDOM_CHARACTERS = "1234567890abcdefghijklmnopqrstuvwxyz";
     public String Game;
-    private Thread enqueueThread;
-    private PlatformCore Core;
+    private final Thread enqueueThread;
+    private final PlatformCore Core;
 
     /** Initialized Matchmaking class
      * @param gameType the game that will be played
@@ -31,8 +32,6 @@ public class Matchmaking {
         enqueueThread = Thread.startVirtualThread(() -> {
             matchmaking();
         });
-        // Temporary AI NPC Enemy Class
-        AddPlayerToQueue(0);
     }
 
     private String GenerateString() {
@@ -42,8 +41,8 @@ public class Matchmaking {
         StringBuilder RoomID = new StringBuilder();
         for (int i = 0; i < 5; i++) {
             // Get a random character, and append into RoomID
-            int character = random.nextInt(RandomCharacters.length());
-            RoomID.append(RandomCharacters.charAt(character));
+            int character = random.nextInt(RANDOM_CHARACTERS.length());
+            RoomID.append(RANDOM_CHARACTERS.charAt(character));
         }
 
         return RoomID.toString();
@@ -68,7 +67,7 @@ public class Matchmaking {
     }
 
     // Current Players Queueing
-    HashMap<Integer, Player> QueueingPlayers = new HashMap<Integer, Player>();
+    HashMap<Integer, Player> QueueingPlayers = new HashMap<>();
 
     /** Adds players to queue
      * @param playerID player to enqueue into the matchmaking
