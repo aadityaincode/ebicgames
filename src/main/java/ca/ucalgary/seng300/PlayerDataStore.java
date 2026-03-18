@@ -1,14 +1,14 @@
 package ca.ucalgary.seng300;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
  * Player database stub for handling platform data
@@ -32,6 +32,7 @@ public class PlayerDataStore {
         ObjectNode newPlayer = mapper.createObjectNode();
         newPlayer.put("playerId", player.getPlayerId());
         newPlayer.put("username", player.getUsername());
+        newPlayer.put("email", player.getEmail());
         newPlayer.put("globalMMR", player.getGlobalMMR());
         newPlayer.put("status", player.getStatus());
 
@@ -82,6 +83,7 @@ public class PlayerDataStore {
                 ObjectNode updatedPlayer = mapper.createObjectNode();
                 updatedPlayer.put("playerId", player.getPlayerId());
                 updatedPlayer.put("username", player.getUsername());
+                updatedPlayer.put("email", player.getEmail());
                 updatedPlayer.put("globalMMR", player.getGlobalMMR());
                 updatedPlayer.put("status", player.getStatus());
 
@@ -124,6 +126,27 @@ public class PlayerDataStore {
     }
 
     /**
+     * Retrieve a player by username (case-insensitive).
+     *
+     * @param username the username to search for
+     * @param filePath the path to the player database file
+     * @return the player if found, otherwise null
+     */
+    public static Player findPlayerByUsername(String username, String filePath) throws IOException {
+        if (username == null || username.isBlank()) {
+            return null;
+        }
+
+        ArrayList<Player> players = getAllPlayers(filePath);
+        for (Player player : players) {
+            if (player.getUsername() != null && player.getUsername().equalsIgnoreCase(username)) {
+                return player;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Check if a player exists given a specified player ID
      * @param playerId the ID of the player object
      * @return true if the player exists, otherwise false
@@ -156,6 +179,10 @@ public class PlayerDataStore {
             player.updateUsername(playerUsername);
             player.setGlobalMMR(playerMMR);
 
+            JsonNode emailNode = node.get("email");
+            if (emailNode != null && !emailNode.isNull()) {
+                player.updateEmail(emailNode.asText());
+            }
 
             players.add(player);
         }

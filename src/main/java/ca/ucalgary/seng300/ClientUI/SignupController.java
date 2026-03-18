@@ -1,6 +1,11 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import java.io.IOException;
+import java.util.Objects;
+
+import ca.ucalgary.seng300.MainApp;
 import ca.ucalgary.seng300.PlatformCore;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -11,12 +16,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
-
-import javafx.event.ActionEvent;
 import javafx.stage.Stage;
-
-import java.io.IOException;
-import java.util.Objects;
 
 /**
  * Controls view of signup screen and switches to lobby once user is registered.
@@ -47,7 +47,7 @@ public class SignupController {
     @FXML
     private TextField usernameField;
 
-    PlatformCore platformCore = new PlatformCore();
+    private final PlatformCore platformCore = MainApp.getPlatformCore();
 
     /**
      * Toggle password visibility as the checkbox is checked off or not.
@@ -78,11 +78,13 @@ public class SignupController {
             password = passwordVisible.getText();
         }
 
-        if (Objects.equals(platformCore.register(username, password), "InvalidInput")) {
+        String registerResult = platformCore.register(username, password);
+
+        if (Objects.equals(registerResult, "InvalidInput")) {
             usernameStatus.setVisible(true);
             usernameStatus.setText("Username and password required");
         }
-        else if (Objects.equals(platformCore.register(username, password), "RegistrationFailed")) {
+        else if (Objects.equals(registerResult, "RegistrationFailed")) {
             usernameStatus.setVisible(true);
             usernameStatus.setText("<specific username/password requirements>");
         }

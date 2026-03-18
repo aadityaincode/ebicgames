@@ -11,6 +11,9 @@ import java.util.Map;
  */
 public class PlatformCore {
 
+    private static final String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static final String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
+
     private final AuthenticationService authenticationService;
     private final GameSessionManager gameSessionManager;
     private final NotificationService notificationService;
@@ -109,7 +112,8 @@ public class PlatformCore {
         if (isBlank(username) || isBlank(password)) {
             return false;
         }
-        return authenticationService.login(username, password) != null;
+
+        return authenticationService.authenticateFromAuthDatabase(username, password, AUTH_DATABASE_PATH);
     }
 
     /**
@@ -124,8 +128,36 @@ public class PlatformCore {
             return "InvalidInput";
         }
 
+        try {
+            Player existing = PlayerDataStore.findPlayerByUsername(username, PLAYER_DATABASE_PATH);
+            if (existing != null) {
+                return "RegistrationFailed";
+            }
+        } catch (IOException e) {
+            return "RegistrationFailed";
+        }
+
+        if (authenticationService.credentialExistsInAuthDatabase(username, AUTH_DATABASE_PATH)) {
+            return "RegistrationFailed";
+        }
+
         Player createdPlayer = authenticationService.register(username, password);
         if (createdPlayer == null) {
+            return "RegistrationFailed";
+        }
+
+        try {
+            PlayerDataStore.addPlayer(createdPlayer, PLAYER_DATABASE_PATH);
+            boolean savedCredential = authenticationService.addCredentialToAuthDatabase(
+                    createdPlayer.getPlayerId(),
+                    createdPlayer.getUsername(),
+                    password,
+                    AUTH_DATABASE_PATH
+            );
+            if (!savedCredential) {
+                return "RegistrationFailed";
+            }
+        } catch (IOException e) {
             return "RegistrationFailed";
         }
 

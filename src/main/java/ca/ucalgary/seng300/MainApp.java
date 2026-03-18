@@ -8,10 +8,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-import java.util.List;
-
 public class MainApp extends Application {
+
+    private static final PlatformCore PLATFORM_CORE = new PlatformCore();
+
+    public static PlatformCore getPlatformCore() {
+        return PLATFORM_CORE;
+    }
 
     @Override
     public void start(Stage stage) {

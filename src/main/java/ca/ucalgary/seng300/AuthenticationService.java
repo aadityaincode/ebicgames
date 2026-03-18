@@ -1,9 +1,16 @@
 package ca.ucalgary.seng300;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
  * Handles player authentication operations such as registration, login and logout.
@@ -104,6 +111,98 @@ public class AuthenticationService {
      */
     public boolean isAuthenticated(Player player) {
         return authenticatedPlayers.contains(player);
+    }
+
+    /**
+     * Validates credentials against the auth database JSON.
+     */
+    public boolean authenticateFromAuthDatabase(String username, String password, String filePath) {
+        if (username == null || password == null || username.isBlank() || password.isBlank()) {
+            return false;
+        }
+
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode credentials = root.get("credentials");
+
+            if (!(credentials instanceof ArrayNode credentialArray)) {
+                return false;
+            }
+
+            for (JsonNode credential : credentialArray) {
+                String storedUsername = credential.path("username").asText("");
+                if (storedUsername.equalsIgnoreCase(username)) {
+                    String storedPassword = credential.path("hashedPassword").asText("");
+                    return !storedPassword.isBlank() && storedPassword.equals(password);
+                }
+            }
+        } catch (IOException ignored) {
+            return false;
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks whether a username already exists in auth database.
+     */
+    public boolean credentialExistsInAuthDatabase(String username, String filePath) {
+        if (username == null || username.isBlank()) {
+            return false;
+        }
+
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode credentials = root.get("credentials");
+
+            if (!(credentials instanceof ArrayNode credentialArray)) {
+                return false;
+            }
+
+            for (JsonNode credential : credentialArray) {
+                String storedUsername = credential.path("username").asText("");
+                if (storedUsername.equalsIgnoreCase(username)) {
+                    return true;
+                }
+            }
+        } catch (IOException ignored) {
+            return false;
+        }
+
+        return false;
+    }
+
+    /**
+     * Appends a credential entry to auth database.
+     */
+    public boolean addCredentialToAuthDatabase(int playerId, String username, String hashedPassword, String filePath) throws IOException {
+        if (username == null || username.isBlank() || hashedPassword == null || hashedPassword.isBlank()) {
+            return false;
+        }
+
+        if (credentialExistsInAuthDatabase(username, filePath)) {
+            return false;
+        }
+
+        ObjectMapper mapper = new ObjectMapper();
+        File file = new File(filePath);
+        JsonNode root = mapper.readTree(file);
+        JsonNode credentialsNode = root.get("credentials");
+
+        if (!(credentialsNode instanceof ArrayNode credentialsArray)) {
+            return false;
+        }
+
+        ObjectNode credential = mapper.createObjectNode();
+        credential.put("playerId", playerId);
+        credential.put("username", username);
+        credential.put("hashedPassword", hashedPassword);
+
+        credentialsArray.add(credential);
+        mapper.writerWithDefaultPrettyPrinter().writeValue(file, root);
+        return true;
     }
 
 

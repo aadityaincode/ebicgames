@@ -1,22 +1,20 @@
 package ca.ucalgary.seng300.ClientUI;
 
-import ca.ucalgary.seng300.PlatformCore;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.TextField;
-import javafx.scene.text.Text;
-
-import javafx.event.ActionEvent;
-
-import javafx.scene.input.MouseEvent;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.MainApp;
+import ca.ucalgary.seng300.PlatformCore;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
@@ -48,7 +46,7 @@ public class LoginController {
         @FXML
         private TextField usernameField;
 
-        PlatformCore platformCore = new PlatformCore();
+        private final PlatformCore platformCore = MainApp.getPlatformCore();
 
         /**
          * Toggle password visibility as the checkbox is checked off or not.
@@ -89,7 +87,7 @@ public class LoginController {
                                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
                                         "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
                                 );
-                                Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+                                Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
                                 stage.setTitle("Lobby");
                                 stage.setScene(scene);
                                 stage.show();
