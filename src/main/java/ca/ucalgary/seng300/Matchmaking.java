@@ -1,8 +1,9 @@
 package ca.ucalgary.seng300;
 
 import java.util.HashMap;
+import java.util.Random;
 
-    /**
+/**
      * Matchmaking Service that queues players based on the specific game type.
      * @author Denis Torjai
      * @version 1.0
@@ -15,14 +16,16 @@ public class Matchmaking {
     // Variables
     public String Game;
     private Thread enqueueThread;
+    private PlatformCore Core;
 
     /** Initialized Matchmaking class
      * @param gameType the game that will be played
      */
 
     // Initiates a matchmaking class for a game
-    public Matchmaking(String gameType ) {
+    public Matchmaking(String gameType, PlatformCore Core ) {
         this.Game = gameType;
+        this.Core = Core;
         // Create a Thread and Call Matchmaking Function
         enqueueThread = Thread.startVirtualThread(() -> {
             matchmaking();
@@ -31,14 +34,28 @@ public class Matchmaking {
         AddPlayerToQueue(0);
     }
 
+    private String GenerateString() {
+        Random random = new Random();
+
+        // Generate Random String
+        StringBuilder RoomID = new StringBuilder();
+        for (int i = 0; i < 5; i++) {
+            // Get a random character, and append into RoomID
+            int character = random.nextInt(RandomCharacters.length());
+            RoomID.append(RandomCharacters.charAt(character));
+        }
+
+        return RoomID.toString();
+    }
+
     private void matchmaking() {
         // Loop while the Thread exists
         while (!Thread.currentThread().isInterrupted()) {
             // Check Player Size and Matchmake if > players are queueing.
             if (QueueingPlayers.size() >= 2) {
                 // Call Matchmaking Method and Put them against an Enemy NPC
-
-                System.out.println("MATCH");
+                // Add Actual Matching Logic Later, Match with NPC
+                // Core.startSession();
             }
             // After matchmaking, stop for 500 ms and recontinue loop.
             try {
