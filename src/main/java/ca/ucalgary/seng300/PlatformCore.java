@@ -190,7 +190,7 @@ public class PlatformCore {
      * @param sessionId the game session receiving the move
      * @param move the move submitted by the player
      */
-    public void submitMove(String sessionId, String move) {
+    public void submitMove(String sessionId, String move) throws IOException {
         submitMove(sessionId, "", move);
     }
 
@@ -202,7 +202,7 @@ public class PlatformCore {
      * @param move the move submitted by the player
      * @return the resulting game update
      */
-    public GameStateUpdate submitMove(String sessionId, String playerId, String move) {
+    public GameStateUpdate submitMove(String sessionId, String playerId, String move) throws IOException {
         if (isBlank(sessionId) || isBlank(move)) {
             return null;
         }
