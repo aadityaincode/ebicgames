@@ -71,7 +71,12 @@ public class SignupController {
      */
     public void signup(ActionEvent event) {
         String username = usernameField.getText();
-        String password = passwordField.getText();
+        String password;
+        if (passwordField.isVisible()) {
+            password = passwordField.getText();
+        } else {
+            password = passwordVisible.getText();
+        }
 
         if (username.isBlank() || password.isBlank()) { // stub
             usernameStatus.setVisible(true);
