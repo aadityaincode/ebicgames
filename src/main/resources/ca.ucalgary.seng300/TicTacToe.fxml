@@ -41,7 +41,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.TicTacToeController">
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ClientUI.TicTacToeController">
   <children>
     <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
       <children>
@@ -94,7 +94,7 @@
             <Label fx:id="player2Points" layoutX="138.0" layoutY="299.0" text="Label" />
             <Text layoutX="132.0" layoutY="217.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1: O" />
             <Text layoutX="132.0" layoutY="289.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2: X" />
-            <Label fx:id="whichPlayerTurn" layoutX="363.0" layoutY="73.0" text="whichPlayerTurn" />
+            <Label fx:id="whichPlayerTurn" layoutX="363.0" layoutY="73.0" text="whichPlayerTurn" textFill="WHITE" />
             <Line endX="-25.5" endY="-75.5" layoutX="379.0" layoutY="182.0" startX="-25.5" startY="153.5" strokeWidth="4.0" />
             <Line endX="-25.5" endY="-75.5" layoutX="468.0" layoutY="182.0" startX="-25.5" startY="153.5" strokeWidth="4.0" />
             <Line endX="143.0" endY="-10.0" layoutX="389.0" layoutY="192.0" startX="-123.0" startY="-10.0" strokeWidth="4.0" />
