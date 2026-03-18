@@ -212,7 +212,7 @@ public class LobbyUIController {
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         Label titleShadow = new Label("Leaderboard");
-        titleShadow.setLayoutX(257); titleShadow.setLayoutY(20);
+        titleShadow.setLayoutX(258); titleShadow.setLayoutY(16);
         titleShadow.setTextFill(Color.web("#7d51b8"));
         titleShadow.setFont(Font.font("Silom", 55));
 
