@@ -2,6 +2,12 @@ package ca.ucalgary.seng300;
 
 import java.util.HashMap;
 
+    /**
+     * Matchmaking Service that queues players based on the specific game type.
+     * @author Denis Torjai
+     * @version 1.0
+     */
+
 public class Matchmaking {
 
     // Matchmaking Service
@@ -10,6 +16,10 @@ public class Matchmaking {
     public String Game;
     private Thread enqueueThread;
 
+    /** Initialized Matchmaking class
+     * @param gameType the game that will be played
+     */
+
     // Initiates a matchmaking class for a game
     public Matchmaking(String gameType ) {
         this.Game = gameType;
@@ -17,6 +27,8 @@ public class Matchmaking {
         enqueueThread = Thread.startVirtualThread(() -> {
             matchmaking();
         });
+        // Temporary AI NPC Enemy Class
+        AddPlayerToQueue(0);
     }
 
     private void matchmaking() {
@@ -24,9 +36,10 @@ public class Matchmaking {
         while (!Thread.currentThread().isInterrupted()) {
             // Check Player Size and Matchmake if > players are queueing.
             if (QueueingPlayers.size() >= 2) {
+                // Call Matchmaking Method and Put them against an Enemy NPC
+
                 System.out.println("MATCH");
             }
-            System.out.println("NOTMATCH");
             // After matchmaking, stop for 500 ms and recontinue loop.
             try {
                 Thread.sleep(500);
@@ -39,15 +52,23 @@ public class Matchmaking {
     // Current Players Queueing
     HashMap<Integer, Player> QueueingPlayers = new HashMap<Integer, Player>();
 
+    /** Adds players to queue
+     * @param PlayerID player to enqueue into the matchmaking
+     */
+
     // Adds a Player to the Queue
     public void AddPlayerToQueue(Integer PlayerID) {
         // Retrieve Player Object by PlayerID
         // Temp Player Variable for Now
-        Player TempPlayer = new Player(12345);
+        Player TempPlayer = new Player(PlayerID); // Temporary
         QueueingPlayers.put(TempPlayer.getPlayerId(), TempPlayer); // Replace this later on with actual player
     }
 
     // Removes Player from hashmap of players queueing
+
+    /** Removes Player from Queue
+     * @param PlayerID player to de-queue into the matchmaking
+     */
 
     public void RemovePlayerFromQueue(Integer PlayerID) {
         QueueingPlayers.remove(PlayerID);
