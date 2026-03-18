@@ -10,17 +10,32 @@ public class ConnectFourGameEngine implements GameEngine {
     }
 
     @Override
-    public Object applyMove(String move, String state) {
+    public Object applyMove(String move, Object state) {
         return null;
     }
 
     @Override
-    public boolean validateMove(String move, String state) {
+    public boolean validateMove(String move, Object state) {
         return false;
     }
 
     @Override
-    public boolean evaluateEnd(String state) {
+    public boolean evaluateEnd(Object state) {
         return false;
+    }
+
+    @Override
+    public String getWinnerId(Object state) {
+        return "";
+    }
+
+    @Override
+    public String getNextPlayerId(Object state) {
+        return "";
+    }
+
+    @Override
+    public String getGameType() {
+        return "";
     }
 }

@@ -5,7 +5,9 @@ import ca.ucalgary.seng300.GameEngines.GameEngine;
 import ca.ucalgary.seng300.GameEngines.RPC_GameEngine;
 import ca.ucalgary.seng300.GameEngines.TickTacToeGameEngine;
 
+import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -23,6 +25,7 @@ public class GameSessionManager {
     private final Map<String, Object> sessionStates = new HashMap<String, Object>();
     private final Map<String, GameEngine> sessionEngines = new HashMap<>();
     private final Map<String, Player[]> sessionPlayers = new HashMap<>();
+    private final String filePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
     
     public void startSession(String roomId, String gameType) {
         GameEngine engine = switch (gameType) {
@@ -41,8 +44,68 @@ public class GameSessionManager {
      * @param move a string representing the move made by the player
      * @return an event to be processed, representing the game after the move is made
      */
-    public GameStateUpdate submitMove(String sessionId, String playerId, String move) {
-        return null;
+    public GameStateUpdate submitMove(String sessionId, String playerId, String move) throws IOException {
+        GameEngine engine = sessionEngines.get(sessionId);
+        Object state = sessionStates.get(sessionId);
+        Player[] players = sessionPlayers.get(sessionId);
+
+        if (engine == null || state == null || players == null) {
+            return new GameStateUpdate(
+                    null, sessionId, "INVALID_MOVE",
+                    playerId, List.of(playerId)
+            );
+        }
+
+        if (!engine.validateMove(move, state)){
+            return new GameStateUpdate(
+                    state, sessionId, "INVALID_MOVE",
+                    playerId, List.of(playerId)
+            );
+        }
+
+        Object newState = engine.applyMove(move, state);
+        sessionStates.put(sessionId, newState);
+
+        List<String> recipients = List.of(
+                String.valueOf(players[0].getPlayerId()),
+                String.valueOf(players[1].getPlayerId())
+        );
+
+        if (engine.evaluateEnd(newState)) {
+
+            String winnerId = engine.getWinnerId(newState);
+            for (Player player : players) {
+                String pid = String.valueOf(player.getPlayerId());
+                MatchResult result;
+                if ("TIE".equals(winnerId)) {
+                    result = MatchResult.TIE;
+                } else if (pid.equals(winnerId)) {
+                    result = MatchResult.WIN;
+                } else {
+                    result = MatchResult.LOSS;
+                }
+                int opponentMMR;
+                if (players[0].getPlayerId() == player.getPlayerId()) {
+                    //Current player is players[0] so opponent is players[1]
+                    opponentMMR = players[1].getGlobalMMR();
+                } else {
+                    opponentMMR = players[0].getGlobalMMR();
+                }
+                player.recordMatch(engine.getGameType(), result, opponentMMR);
+                PlayerDataStore.updatePlayer(player, filePath);
+            }
+            endSession(sessionId);
+
+            return new GameStateUpdate(
+                    newState, sessionId, "GAME_OVER",
+                    winnerId, recipients
+            );
+        }
+        String nextPlayerId = engine.getNextPlayerId(newState);
+        return new GameStateUpdate(
+                newState, sessionId, "MOVE_APPLIED",
+                nextPlayerId, recipients
+        );
     }
 
     /**
@@ -50,6 +113,8 @@ public class GameSessionManager {
      * @param sessionId the ID representing the session that will be closing
      */
     public void endSession(String sessionId) {
-
+        sessionStates.remove(sessionId);
+        sessionPlayers.remove(sessionId);
+        sessionEngines.remove(sessionId);
     }
 }
