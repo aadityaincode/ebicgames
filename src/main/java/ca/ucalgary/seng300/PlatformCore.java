@@ -77,14 +77,14 @@ public class PlatformCore {
      * @param event the update produced by a game session
      */
     public void dispatch(GameStateUpdate event) {
-        if (event == null) {
-            return;
-        }
-
-        String sessionId = event.sessionId;
-        String activePlayerId = event.activePlayerId;
-        if (!isBlank(activePlayerId) && !isBlank(sessionId)) {
-            notificationService.createTurnAlert(activePlayerId, sessionId);
+        if (event == null) return;
+        switch (event.status) {
+            case "MOVE_APPLIED" ->
+                notificationService.createTurnAlert(event.activePlayerId, event.sessionId);
+            case "GAME_OVER" ->
+                event.recipients.forEach(id -> notifyPlayer(id, "GAME_OVER"));
+            case "INVALID_MOVE" ->
+                notifyPlayer(event.activePlayerId, "INVALID_MOVE");
         }
     }
 
