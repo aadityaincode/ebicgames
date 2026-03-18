@@ -1,15 +1,19 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import ca.ucalgary.seng300.Leaderboard;
 import ca.ucalgary.seng300.Player;
 import ca.ucalgary.seng300.PlayerDataStore;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
@@ -213,7 +217,21 @@ public class LobbyUIController {
         title.setTextFill(Color.web("#a78bfa"));
         title.setFont(Font.font("Silom", 53));
 
-        ListView<String> leaderboardList = new ListView<>();
+        //start of Vipula's changes
+        TableView<Player> leaderboardList = new TableView<>();
+        Text errorMessage = new Text ("Player Rankings Currently Unavailable");
+        leaderboardList.setPlaceholder(errorMessage);
+        leaderboardList.setItems(Leaderboard.getTopPlayersByRank());
+        TableColumn<Player, String> usernameCol = new TableColumn<>("Username");
+        usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
+        TableColumn<Player, Integer> mmrCol = new TableColumn<>("MMR");
+        mmrCol.setCellValueFactory(new PropertyValueFactory<>("globalMMR"));
+        TableColumn<Player, String> rankCol = new TableColumn<>("Player Rank");
+        rankCol.setCellValueFactory(new PropertyValueFactory<>("globalRank"));
+        leaderboardList.getColumns().setAll(usernameCol, mmrCol, rankCol);
+        //end Vipula's changes
+
+
         leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(72);
         leaderboardList.setPrefSize(446, 468);
         leaderboardList.setStyle("-fx-background-color: #d4ffde6e; -fx-border-color: #d4ffde; -fx-border-width: 5;");
