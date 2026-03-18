@@ -106,7 +106,7 @@ public class LobbyUIController {
         getUsername("Kaitlyn");
 
         randomGame.setOnAction(e -> showMatchmaking("RANDOM GAME"));
-        ticTacToe.setOnAction(e -> showMatchmaking("TIC-TAC-TOE"));
+        ticTacToe.setOnAction(this::openTicTacToe);
         rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
         connect4.setOnAction(e -> showMatchmaking("CONNECT 4"));
         exit.setOnAction(e -> Platform.exit());
