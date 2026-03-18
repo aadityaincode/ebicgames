@@ -2,6 +2,7 @@ package ca.ucalgary.seng300.ClientUI;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -26,10 +27,16 @@ public class LoginController {
         private Button loginButton;
 
         @FXML
+        private TextField passwordField;
+
+        @FXML
         private Text passwordStatus;
 
         @FXML
-        private TextField passwordField;
+        private TextField passwordVisible;
+
+        @FXML
+        private CheckBox showPasswordCheckbox;
 
         @FXML
         private Text signupLink;
@@ -44,13 +51,33 @@ public class LoginController {
 //        PlatformCore platformCore = new PlatformCore();
 
         /**
+         * Toggle password visibility as the checkbox is checked off or not.
+         */
+        public void togglePassword() {
+                if (showPasswordCheckbox.isSelected()) {
+                        passwordVisible.setText(passwordField.getText());
+                        passwordVisible.setVisible(true);
+                        passwordField.setVisible(false);
+                } else {
+                        passwordField.setText(passwordVisible.getText());
+                        passwordField.setVisible(true);
+                        passwordVisible.setVisible(false);
+                }
+        }
+
+        /**
          * Handles clicking login button. Authenticates user using provided username and password. Navigate to lobby on success.
          *
          * @param event action triggered by login button
          */
         public void login(ActionEvent event) {
                 String username = usernameField.getText();
-                String password = passwordField.getText();
+                String password;
+                if (passwordField.isVisible()) {
+                        password = passwordField.getText();
+                } else {
+                        password = passwordVisible.getText();
+                }
 
                 if (username.isBlank() || password.isBlank()) { // stub
                         usernameStatus.setVisible(true);
@@ -105,6 +132,7 @@ public class LoginController {
         public void initialize() {
                 usernameStatus.setVisible(false);
                 passwordStatus.setVisible(false);
+                passwordVisible.setVisible(false);
         }
 
 }

@@ -14,7 +14,7 @@
                   <Font name="Silom" size="13.0" />
                </font>
             </TextField>
-            <Button fx:id="loginButton" alignment="CENTER" contentDisplay="CENTER" layoutX="269.0" layoutY="240.0" mnemonicParsing="false" onAction="#login" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Log in" textFill="#a78bfa">
+            <Button fx:id="loginButton" alignment="CENTER" contentDisplay="CENTER" layoutX="271.0" layoutY="269.0" mnemonicParsing="false" onAction="#login" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Log in" textFill="#a78bfa">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
@@ -25,17 +25,17 @@
                   <Font name="Silom" size="17.0" />
                </font>
             </Text>
-            <Text fx:id="signupLink" fill="#8cf2a4" layoutX="275.0" layoutY="309.0" onMouseClicked="#switchToSignup" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign up" textAlignment="CENTER" underline="true">
+            <Text fx:id="signupLink" fill="#8cf2a4" layoutX="277.0" layoutY="338.0" onMouseClicked="#switchToSignup" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign up" textAlignment="CENTER" underline="true">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
             </Text>
-            <Text fill="#8bf0a3" layoutX="218.0" layoutY="289.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Don't have an account?" textAlignment="CENTER">
+            <Text fill="#8bf0a3" layoutX="220.0" layoutY="318.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Don't have an account?" textAlignment="CENTER">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
             </Text>
-            <TextField fx:id="passwordField" alignment="CENTER" layoutX="214.0" layoutY="206.0" promptText="Enter your password..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
+            <TextField fx:id="passwordVisible" alignment="CENTER" layoutX="214.0" layoutY="206.0" promptText="Enter your password..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
                <font>
                   <Font name="Silom" size="13.0" />
                </font>
@@ -50,7 +50,17 @@
                   <Font name="Arial" size="13.0" />
                </font>
             </Text>
-            <Line endX="48.84197998046875" endY="0.10797119140625" layoutX="276.0" layoutY="310.0" startX="-1.0" startY="0.10797119140625" stroke="#8cf2a4" />
+            <Line endX="48.84197998046875" endY="0.10797119140625" layoutX="278.0" layoutY="339.0" startX="-1.0" startY="0.10797119140625" stroke="#8cf2a4" />
+            <CheckBox fx:id="showPasswordCheckbox" layoutX="237.0" layoutY="244.0" mnemonicParsing="false" onMouseClicked="#togglePassword" text="show password?" textFill="#8bf0a3">
+               <font>
+                  <Font name="Silom" size="11.0" />
+               </font>
+            </CheckBox>
+            <PasswordField fx:id="passwordField" alignment="CENTER" layoutX="214.0" layoutY="206.0" promptText="Enter your password..." style="-fx-border-color: #8cf2a4; -fx-border-radius: 6; -fx-background-color: #d3ffde87;">
+               <font>
+                  <Font name="Silom" size="13.0" />
+               </font>
+            </PasswordField>
          </children>
       </AnchorPane>
    </children>

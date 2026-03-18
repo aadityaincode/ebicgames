@@ -37,10 +37,10 @@
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
@@ -49,48 +49,18 @@
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
-        <Menu mnemonicParsing="false" text="File">
-          <items>
-            <MenuItem mnemonicParsing="false" text="New" />
-            <MenuItem mnemonicParsing="false" text="Open…" />
-            <Menu mnemonicParsing="false" text="Open Recent" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Close" />
-            <MenuItem mnemonicParsing="false" text="Save" />
-            <MenuItem mnemonicParsing="false" text="Save As…" />
-            <MenuItem mnemonicParsing="false" text="Revert" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Preferences…" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Quit" />
-          </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Edit">
-          <items>
-            <MenuItem mnemonicParsing="false" text="Undo" />
-            <MenuItem mnemonicParsing="false" text="Redo" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Cut" />
-            <MenuItem mnemonicParsing="false" text="Copy" />
-            <MenuItem mnemonicParsing="false" text="Paste" />
-            <MenuItem mnemonicParsing="false" text="Delete" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Select All" />
-            <MenuItem mnemonicParsing="false" text="Unselect All" />
-          </items>
-        </Menu>
         <Menu mnemonicParsing="false" text="Help">
           <items>
-            <MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+            <MenuItem fx:id="quitGameMenuItem" mnemonicParsing="false" onAction="#switchToMainScreen" text="Quit game" />
           </items>
         </Menu>
       </menus>
     </MenuBar>
-    <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+    <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
       <children>
             <Circle fill="DODGERBLUE" layoutX="73.0" layoutY="104.0" radius="39.0" stroke="BLACK" strokeType="INSIDE" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="21.0" layoutY="269.0" stroke="BLACK" strokeType="INSIDE" width="121.0" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#28c840" height="36.0" layoutX="142.0" layoutY="28.0" stroke="BLACK" strokeType="INSIDE" width="356.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d3ffde" height="36.0" layoutX="142.0" layoutY="28.0" stroke="BLACK" strokeType="INSIDE" width="356.0" />
             <Text layoutX="288.0" layoutY="51.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic Tac Toe">
                <font>
                   <Font name="Silom" size="13.0" />
@@ -99,23 +69,23 @@
             <Text fx:id="timer" layoutX="57.0" layoutY="109.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Timer" />
             <Button fx:id="topLeftSquare" layoutX="187.0" layoutY="104.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
-                  <Font size="30.0" />
+                  <Font name="Silom" size="30.0" />
                </font></Button>
             <Button fx:id="topRightSquare" layoutX="364.0" layoutY="104.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
-                  <Font size="30.0" />
+                  <Font name="Silom" size="30.0" />
                </font></Button>
             <Button fx:id="middleLeftSquare" layoutX="187.0" layoutY="182.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
-                  <Font size="30.0" />
+                  <Font name="Silom" size="30.0" />
                </font></Button>
             <Button fx:id="middleMiddleSquare" layoutX="275.0" layoutY="182.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
-                  <Font size="30.0" />
+                  <Font name="Silom" size="30.0" />
                </font></Button>
             <Button fx:id="middleRightSquare" layoutX="364.0" layoutY="182.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
-                  <Font size="30.0" />
+                  <Font name="Silom" size="30.0" />
                </font></Button>
             <Button fx:id="topMiddleSquare" layoutX="275.0" layoutY="104.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="78.0" prefWidth="89.0">
                <font>
@@ -140,6 +110,10 @@
             <Text layoutX="61.0" layoutY="217.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1: O" />
             <Text layoutX="61.0" layoutY="289.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2: X" />
             <Label fx:id="whichPlayerTurn" layoutX="278.0" layoutY="72.0" text="whichPlayerTurn" />
+            <Line endX="-25.5" endY="-75.5" layoutX="300.0" layoutY="182.0" startX="-25.5" startY="153.5" strokeWidth="4.0" />
+            <Line endX="-25.5" endY="-75.5" layoutX="389.0" layoutY="182.0" startX="-25.5" startY="153.5" strokeWidth="4.0" />
+            <Line endX="143.0" endY="-10.0" layoutX="310.0" layoutY="192.0" startX="-123.0" startY="-10.0" strokeWidth="4.0" />
+            <Line endX="143.0" endY="-10.0" layoutX="310.0" layoutY="270.0" startX="-123.0" startY="-10.0" strokeWidth="4.0" />
       </children>
     </AnchorPane>
   </children>
