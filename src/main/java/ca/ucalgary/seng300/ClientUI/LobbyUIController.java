@@ -2,12 +2,18 @@ package ca.ucalgary.seng300.ClientUI;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.stage.StageStyle;
 
 import java.awt.event.KeyEvent;
 import java.io.IOException;
@@ -98,7 +104,7 @@ public class LobbyUIController {
         rockPaperScissors.setOnAction(this::openRockPaperScissors);
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
-        leaderboardBtn.setOnAction(this::clickLeaderboardBtn);
+        leaderboardBtn.setOnAction(e -> showLeaderboard());
     }
 
     public void loadFXML(String fxmlName, MenuButton button) {
@@ -194,5 +200,46 @@ public class LobbyUIController {
         } catch (IOException e) {
             System.err.println("Failed to load Leaderboard UI: " + e.getMessage());
         }
+    }
+
+    private void showLeaderboard() {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(900, 600);
+        root.setStyle("-fx-background-color: #0a0a0a;");
+
+        Label titleShadow = new Label("Leaderboard");
+        titleShadow.setLayoutX(257); titleShadow.setLayoutY(20);
+        titleShadow.setTextFill(Color.web("#7d51b8"));
+        titleShadow.setFont(Font.font("Silom", 55));
+
+        Label title = new Label("Leaderboard");
+        title.setLayoutX(264); title.setLayoutY(14);
+        title.setPrefWidth(373);
+        title.setTextFill(Color.web("#a78bfa"));
+        title.setFont(Font.font("Silom", 53));
+
+        ListView<String> leaderboardList = new ListView<>();
+        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(72);
+        leaderboardList.setPrefSize(446, 468);
+        leaderboardList.setStyle("-fx-background-color: #d4ffde6e; -fx-border-color: #d4ffde; -fx-border-width: 5;");
+
+        Button backBtn = new Button("Back");
+        backBtn.setLayoutX(347); backBtn.setLayoutY(547);
+        backBtn.setPrefSize(201, 29);
+        backBtn.setTextFill(Color.web("#a78bfa"));
+        backBtn.setStyle("-fx-background-color: #d4ffde;");
+        backBtn.setFont(Font.font("Silom", 22));
+        backBtn.setOnAction(e -> popup.close());
+
+        root.getChildren().addAll(titleShadow, title, leaderboardList, backBtn);
+
+        Scene scene = new Scene(root);
+        scene.setFill(Color.TRANSPARENT);
+        popup.setScene(scene);
+        popup.show();
     }
 }
