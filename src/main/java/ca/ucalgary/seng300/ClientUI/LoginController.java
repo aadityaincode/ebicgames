@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import ca.ucalgary.seng300.PlatformCore;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -47,8 +48,7 @@ public class LoginController {
         @FXML
         private TextField usernameField;
 
-//        uncomment after merge
-//        PlatformCore platformCore = new PlatformCore();
+        PlatformCore platformCore = new PlatformCore();
 
         /**
          * Toggle password visibility as the checkbox is checked off or not.
@@ -79,15 +79,10 @@ public class LoginController {
                         password = passwordVisible.getText();
                 }
 
-                if (username.isBlank() || password.isBlank()) { // stub
+                if (!platformCore.authenticate(username,password)) {
                         usernameStatus.setVisible(true);
                         usernameStatus.setText("Invalid credentials");
                 }
-//                uncomment after merge
-//                if (!platformCore.authenticate(username,password)) {
-//                        usernameStatus.setVisible(true);
-//                        usernameStatus.setText("Invalid credentials");
-//                }
                 else { // login success, switch to lobby
                         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                         try {
