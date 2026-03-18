@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -153,21 +154,12 @@ public class PlatformCore {
     }
 
     /**
-     * Places the current user into the queue for a game type.
-     *
-     * @param gameType the selected game type
-     */
-    public void joinQueue(String gameType) {
-        joinQueue(null, gameType);
-    }
-
-    /**
      * Places a specific player into the queue for a game type.
      *
      * @param playerId the player entering the queue
      * @param gameType the selected game type
      */
-    public void joinQueue(String playerId, String gameType) {
+    public void joinQueue(String playerId, String gameType, String filePath) {
         if (isBlank(gameType)) {
             return;
         }
@@ -184,9 +176,11 @@ public class PlatformCore {
 
         try {
             int parsedPlayerId = Integer.parseInt(playerId);
-            matchmaking.AddPlayerToQueue(parsedPlayerId);
+            matchmaking.AddPlayerToQueue(parsedPlayerId, filePath);
         } catch (NumberFormatException ignored) {
             // Ignore malformed IDs until a typed identity/session model is finalized.
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 

@@ -1,5 +1,13 @@
 package ca.ucalgary.seng300;
 
+import ca.ucalgary.seng300.GameEngines.ConnectFourGameEngine;
+import ca.ucalgary.seng300.GameEngines.GameEngine;
+import ca.ucalgary.seng300.GameEngines.RPC_GameEngine;
+import ca.ucalgary.seng300.GameEngines.TickTacToeGameEngine;
+
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Primary service for handling game sessions using session IDs and players
  * @author Caleb Gacek (caleb.gacek@ucalgary.ca)
@@ -12,8 +20,18 @@ public class GameSessionManager {
      * @param roomId the ID representing the room in which the session will take place
      * @param gameType the type of game that will be played
      */
+    private final Map<String, Object> sessionStates = new HashMap<String, Object>();
+    private final Map<String, GameEngine> sessionEngines = new HashMap<>();
+    private final Map<String, Player[]> sessionPlayers = new HashMap<>();
+    
     public void startSession(String roomId, String gameType) {
-
+        GameEngine engine = switch (gameType) {
+            case "RPS" -> new RPC_GameEngine();
+            case "TicTacToe" -> new TickTacToeGameEngine();
+            case "Connect4" -> new ConnectFourGameEngine();
+            default -> throw new IllegalStateException("Unexpected value: " + gameType);
+        };
+        sessionEngines.put(roomId, engine);
     }
 
     /**

@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300;
 
+import java.io.IOException;
 import java.util.HashMap;
 
     /**
@@ -53,15 +54,23 @@ public class Matchmaking {
     HashMap<Integer, Player> QueueingPlayers = new HashMap<Integer, Player>();
 
     /** Adds players to queue
-     * @param PlayerID player to enqueue into the matchmaking
+     * @param playerID player to enqueue into the matchmaking
+     * @param filePath file path for json player database
      */
 
     // Adds a Player to the Queue
-    public void AddPlayerToQueue(Integer PlayerID) {
+    public void AddPlayerToQueue(Integer playerID, String filePath) throws IOException {
         // Retrieve Player Object by PlayerID
         // Temp Player Variable for Now
-        Player TempPlayer = new Player(PlayerID); // Temporary
-        QueueingPlayers.put(TempPlayer.getPlayerId(), TempPlayer); // Replace this later on with actual player
+        if (PlayerDataStore.playerExists(playerID, filePath)){
+            Player player = PlayerDataStore.findPlayerByPlayerId(playerID, filePath);
+            QueueingPlayers.put(player.getPlayerId(), player);
+        } else {
+            throw new IllegalStateException("Player " + playerID + " does not exist");
+        }
+
+
+
     }
 
     // Removes Player from hashmap of players queueing
