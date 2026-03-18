@@ -110,9 +110,6 @@ public class LobbyUIController {
         rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
         connect4.setOnAction(e -> showMatchmaking("CONNECT 4"));
         exit.setOnAction(e -> Platform.exit());
-        ticTacToe.setOnAction(this::openTicTacToe);
-        connect4.setOnAction(this::openConnect4);
-        rockPaperScissors.setOnAction(this::openRockPaperScissors);
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
         leaderboardBtn.setOnAction(e -> showLeaderboard());
@@ -271,11 +268,11 @@ public class LobbyUIController {
 
         // "MATCHMAKING" title — bold, underlined
         Label title = new Label("MATCHMAKING");
-        title.setLayoutX(0); title.setLayoutY(22);
+        title.setLayoutX(0); title.setLayoutY(3);
         title.setPrefWidth(510);
         title.setAlignment(Pos.CENTER);
         title.setTextFill(Color.web("#28c840"));
-        title.setFont(Font.font("Silom", FontWeight.BOLD, 28));
+        title.setFont(Font.font("Silom", FontWeight.BOLD, 45));
         title.setUnderline(true);
 
         // Game name
@@ -292,7 +289,7 @@ public class LobbyUIController {
         queueCount.setPrefWidth(510);
         queueCount.setAlignment(Pos.CENTER);
         queueCount.setTextFill(Color.web("#28c840"));
-        queueCount.setFont(Font.font("Silom", 80));
+        queueCount.setFont(Font.font("Silom", 65));
 
         // "players in queue" sub-label
         Label queueSubLabel = new Label("players in queue");
