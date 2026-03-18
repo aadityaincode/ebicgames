@@ -1,4 +1,6 @@
-package ca.ucalgary.seng300;
+package ca.ucalgary.seng300.GameEngines;
+
+import ca.ucalgary.seng300.Player;
 
 /**
  * Backend service mainly for handling the validation of moves
