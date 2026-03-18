@@ -23,6 +23,9 @@ public class TicTacToeController {
     boolean isPlayer2 = false;
 
     @FXML
+    private Button quitGameButton;
+
+    @FXML
     private AnchorPane background;
 
     @FXML
@@ -40,33 +43,22 @@ public class TicTacToeController {
      */
     @FXML
     private Button topLeftSquare;
-
     @FXML
     private Button topMiddleSquare;
-
     @FXML
     private Button topRightSquare;
-
     @FXML
     private Button middleLeftSquare;
-
     @FXML
     private Button middleMiddleSquare;
-
     @FXML
     private Button middleRightSquare;
-
     @FXML
     private Button bottomLeftSquare;
-
     @FXML
     private Button bottomMiddleSquare;
-
     @FXML
     private Button bottomRightSquare;
-
-    @FXML
-    private MenuItem quitGameMenuItem;
 
     // set background colour to black
     @FXML
@@ -74,8 +66,6 @@ public class TicTacToeController {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
-
-        quitGameMenuItem.setOnAction(this::switchToMainScreen);
     }
 
     public void placeXO(MouseEvent mouseEvent){
@@ -105,18 +95,23 @@ public class TicTacToeController {
         }
     }
 
-    public void switchToMainScreen(ActionEvent event){
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
-                    "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
-            );
-            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            System.err.println("Failed to quit game: " + e.getMessage());
-        }
+     public void switchToMainScreen(ActionEvent event){
+         Stage stage = (Stage) quitGameButton.getScene().getWindow();
+         try {
+             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
+                     "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+             );
+             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+             stage.setTitle("Lobby");
+             stage.setScene(scene);
+             stage.show();
+         } catch (IOException e) {
+             System.err.println("Failed to quit game: " + e.getMessage());
+         }
+    }
+
+    public void updatePlayerPoints(){
+        // TODO: add when player wins, update points
     }
 
 }
