@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300.GameEngines;
 
+import ca.ucalgary.seng300.GameStates.CFourGameState;
 import ca.ucalgary.seng300.Player;
 
 /**
@@ -10,9 +11,14 @@ import ca.ucalgary.seng300.Player;
 
 public class CFourGameEngine implements GameEngine {
 
+    private static final int ROWS = 6;
+    private static final int COLS = 6;
+
     @Override
     public Object createInitialState(Player[] players) {
-        return null;
+        return new CFourGameState(
+            String.valueOf(players[0].getPlayerId()), String.valueOf(players[1].getPlayerId())
+        );
     }
 
     @Override
