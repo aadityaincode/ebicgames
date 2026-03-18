@@ -1,0 +1,117 @@
+package ca.ucalgary.seng300.ClientUI;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
+
+import java.awt.*;
+import javafx.scene.control.MenuItem;
+import javafx.event.ActionEvent;
+import java.io.IOException;
+import java.util.Objects;
+
+public class TicTacToeController {
+
+    // JUST FOR TESTING UNTIL BACKEND CREATED
+    boolean isPlayer1 = true;
+    boolean isPlayer2 = false;
+
+    @FXML
+    private Button quitGameButton;
+
+    @FXML
+    private AnchorPane background;
+
+    @FXML
+    private Label whichPlayerTurn;
+
+    @FXML
+    private Label player1Points;
+
+    @FXML
+    private Label player2Points;
+
+    /*
+    first = top middle bottom3
+    second = left middle right
+     */
+    @FXML
+    private Button topLeftSquare;
+    @FXML
+    private Button topMiddleSquare;
+    @FXML
+    private Button topRightSquare;
+    @FXML
+    private Button middleLeftSquare;
+    @FXML
+    private Button middleMiddleSquare;
+    @FXML
+    private Button middleRightSquare;
+    @FXML
+    private Button bottomLeftSquare;
+    @FXML
+    private Button bottomMiddleSquare;
+    @FXML
+    private Button bottomRightSquare;
+
+    // set background colour to black
+    @FXML
+    public void initialize(){
+        background.setStyle("-fx-background-color: #0a0a0a;");
+        whichPlayerTurn.setVisible(true);
+        whichPlayerTurn.setText("Player 1's Turn");
+    }
+
+    public void placeXO(MouseEvent mouseEvent){
+        if (isPlayer1 && !isPlayer2){
+            Button button = (Button) mouseEvent.getSource();
+            button.setText("O");
+            // switch turns
+            isPlayer1 = false;
+            isPlayer2 = true;
+        } else {
+            Button button = (Button) mouseEvent.getSource();
+            button.setText("X");
+            // switch turns
+            isPlayer1 = true;
+            isPlayer2 = false;
+        }
+        setWhichPlayerTurn();
+    }
+
+    public void setWhichPlayerTurn(){
+        if (isPlayer1 && !isPlayer2){
+            whichPlayerTurn.setVisible(true);
+            whichPlayerTurn.setText("Player 1's Turn");
+        } else {
+            whichPlayerTurn.setVisible(true);
+            whichPlayerTurn.setText("Player 2's Turn");
+        }
+    }
+
+     public void switchToMainScreen(ActionEvent event){
+         Stage stage = (Stage) quitGameButton.getScene().getWindow();
+         try {
+             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
+                     "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+             );
+             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+             stage.setTitle("Lobby");
+             stage.setScene(scene);
+             stage.show();
+         } catch (IOException e) {
+             System.err.println("Failed to quit game: " + e.getMessage());
+         }
+    }
+
+    public void updatePlayerPoints(){
+        // TODO: add when player wins, update points
+    }
+
+}
