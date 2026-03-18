@@ -33,6 +33,7 @@ public class PlayerDataStore {
         newPlayer.put("playerId", player.getPlayerId());
         newPlayer.put("username", player.getUsername());
         newPlayer.put("globalMMR", player.getGlobalMMR());
+        newPlayer.put("status", player.getStatus());
 
         ObjectNode statsByGame = mapper.createObjectNode();
         for  (Map.Entry<String, GameStats> entry : playerStats.entrySet()) {
@@ -82,6 +83,7 @@ public class PlayerDataStore {
                 updatedPlayer.put("playerId", player.getPlayerId());
                 updatedPlayer.put("username", player.getUsername());
                 updatedPlayer.put("globalMMR", player.getGlobalMMR());
+                updatedPlayer.put("status", player.getStatus());
 
 
                 ObjectNode statsByGame = mapper.createObjectNode();
@@ -150,11 +152,7 @@ public class PlayerDataStore {
         for (JsonNode node : playersNode) {
             Player player = new Player(node.get("playerId").asInt());
             String playerUsername = node.get("username").asText();
-            String playerPassword = node.get("password").asText();
-            String playerEmail = node.get("email").asText();
             int playerMMR =  node.get("globalMMR").asInt();
-            player.setPassword(playerPassword);
-            player.updateEmail(playerEmail);
             player.updateUsername(playerUsername);
             player.setGlobalMMR(playerMMR);
 

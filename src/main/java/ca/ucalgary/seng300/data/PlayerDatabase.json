@@ -161,5 +161,33 @@
         "ties" : 3
       }
     }
-  }]
+  }, {
+    "playerId" : 10002130,
+    "username" : "TEST123",
+    "globalMMR" : 13,
+    "status" : false,
+    "statsByGame" : {
+      "ttt" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 3,
+        "wins" : 2,
+        "losses" : 1,
+        "ties" : 0
+      }
+    }
+  }, {
+    "playerId" : 10004142,
+    "username" : "",
+    "globalMMR" : 15,
+    "status" : false,
+    "statsByGame" : {
+      "ttt" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 3,
+        "wins" : 1,
+        "losses" : 2,
+        "ties" : 0
+      }
+    }
+  } ]
 }
