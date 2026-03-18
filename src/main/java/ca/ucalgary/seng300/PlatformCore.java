@@ -101,15 +101,15 @@ public class PlatformCore {
     /**
      * Checks whether the given login credentials are valid.
      *
-     * @param usernameOrEmail the username or email entered by the user
+     * @param username the username or email entered by the user
      * @param password the password entered by the user
      * @return true if the login succeeds, otherwise false
      */
-    public boolean authenticate(String usernameOrEmail, String password) {
-        if (isBlank(usernameOrEmail) || isBlank(password)) {
+    public boolean authenticate(String username, String password) {
+        if (isBlank(username) || isBlank(password)) {
             return false;
         }
-        return authenticationService.login(usernameOrEmail, password) != null;
+        return authenticationService.login(username, password) != null;
     }
 
     /**
@@ -117,11 +117,10 @@ public class PlatformCore {
      *
      * @param username the username to register
      * @param password the password for the account
-     * @param email the email for the account
      * @return a simple status string describing the result
      */
-    public String register(String username, String password, String email) {
-        if (isBlank(username) || isBlank(password) || isBlank(email)) {
+    public String register(String username, String password) {
+        if (isBlank(username) || isBlank(password)) {
             return "InvalidInput";
         }
 
