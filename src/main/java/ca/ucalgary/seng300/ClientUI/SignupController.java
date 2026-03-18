@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
@@ -21,10 +23,16 @@ import java.util.Objects;
 public class SignupController {
 
     @FXML
+    private PasswordField passwordField;
+
+    @FXML
     private Text passwordStatus;
 
     @FXML
-    private TextField passwordField;
+    private TextField passwordVisible;
+
+    @FXML
+    private CheckBox showPasswordCheckbox;
 
     @FXML
     private Text signinLink;
@@ -40,6 +48,21 @@ public class SignupController {
 
 //    uncomment after merge
 //    PlatformCore platformCore = new PlatformCore();
+
+    /**
+     * Toggle password visibility as the checkbox is checked off or not.
+     */
+    public void togglePassword() {
+        if (showPasswordCheckbox.isSelected()) {
+            passwordVisible.setText(passwordField.getText());
+            passwordVisible.setVisible(true);
+            passwordField.setVisible(false);
+        } else {
+            passwordField.setText(passwordVisible.getText());
+            passwordField.setVisible(true);
+            passwordVisible.setVisible(false);
+        }
+    }
 
     /**
      * Handles clicking sign up button. Registers a user by verifying provided username and password. Navigate to lobby on success.
@@ -112,5 +135,6 @@ public class SignupController {
     public void initialize() {
         usernameStatus.setVisible(false);
         passwordStatus.setVisible(false);
+        passwordVisible.setVisible(false);
     }
 }
