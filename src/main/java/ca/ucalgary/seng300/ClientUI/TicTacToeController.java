@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 
 import java.awt.*;
 import javafx.scene.control.MenuItem;
-import java.awt.event.ActionEvent;
+import javafx.event.ActionEvent;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -74,6 +74,8 @@ public class TicTacToeController {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
+
+        quitGameMenuItem.setOnAction(this::switchToMainScreen);
     }
 
     public void placeXO(MouseEvent mouseEvent){
