@@ -1,20 +1,18 @@
 package ca.ucalgary.seng300.ClientUI;
 
+import java.io.IOException;
+import java.util.Objects;
+
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-
-import java.awt.*;
-import javafx.scene.control.MenuItem;
-import javafx.event.ActionEvent;
-import java.io.IOException;
-import java.util.Objects;
 
 public class TicTacToeController {
 
@@ -101,9 +99,13 @@ public class TicTacToeController {
              FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
                      "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
              );
-             Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+             Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+             scene.setFill(Color.web("#0a0a0a"));
              stage.setTitle("Lobby");
              stage.setScene(scene);
+             stage.setMinWidth(1280);
+             stage.setMinHeight(800);
+             stage.setResizable(true);
              stage.show();
          } catch (IOException e) {
              System.err.println("Failed to quit game: " + e.getMessage());

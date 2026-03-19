@@ -1,23 +1,5 @@
 package ca.ucalgary.seng300.ClientUI;
 
-import ca.ucalgary.seng300.Player;
-import ca.ucalgary.seng300.PlayerDataStore;
-import javafx.application.Platform;
-import javafx.fxml.FXML;
-import javafx.geometry.Pos;
-import javafx.scene.control.*;
-
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.StageStyle;
-
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,14 +7,40 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import ca.ucalgary.seng300.Player;
+import ca.ucalgary.seng300.PlayerDataStore;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.util.Duration;
-import javafx.scene.text.FontWeight;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import javafx.util.Duration;
 
 public class LobbyUIController {
+
+    private static final double LOBBY_BASE_WIDTH = 1280.0;
+    private static final double LOBBY_BASE_HEIGHT = 800.0;
+
+    @FXML
+    private AnchorPane lobbyRoot;
 
     @FXML
     private MenuButton menuBtn;
@@ -115,6 +123,36 @@ public class LobbyUIController {
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
         leaderboardBtn.setOnAction(e -> showLeaderboard());
+
+        Platform.runLater(this::configureLobbyWindow);
+    }
+
+    private void configureLobbyWindow() {
+        Stage stage = (Stage) menuBtn.getScene().getWindow();
+        stage.setMinWidth(LOBBY_BASE_WIDTH);
+        stage.setMinHeight(LOBBY_BASE_HEIGHT);
+        stage.setResizable(true);
+
+        updateLobbyScale(stage.getWidth(), stage.getHeight());
+
+        stage.widthProperty().addListener((obs, oldValue, newValue) ->
+                updateLobbyScale(newValue.doubleValue(), stage.getHeight())
+        );
+        stage.heightProperty().addListener((obs, oldValue, newValue) ->
+                updateLobbyScale(stage.getWidth(), newValue.doubleValue())
+        );
+    }
+
+    private void updateLobbyScale(double stageWidth, double stageHeight) {
+        double scale = Math.min(stageWidth / LOBBY_BASE_WIDTH, stageHeight / LOBBY_BASE_HEIGHT);
+
+        lobbyRoot.setScaleX(scale);
+        lobbyRoot.setScaleY(scale);
+
+        double scaledWidth = LOBBY_BASE_WIDTH * scale;
+        double scaledHeight = LOBBY_BASE_HEIGHT * scale;
+        lobbyRoot.setTranslateX((stageWidth - scaledWidth) / 2);
+        lobbyRoot.setTranslateY((stageHeight - scaledHeight) / 2);
     }
 
     public void loadFXML(String fxmlName, MenuButton button) {
@@ -123,9 +161,16 @@ public class LobbyUIController {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/" + fxmlName + ".fxml"),
                     "Resource not found: " + fxmlName)
             );
+
+            // Clear lobby-specific window constraints before switching scenes.
+            stage.setMinWidth(0);
+            stage.setMinHeight(0);
+
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
+            stage.setWidth(900);
+            stage.setHeight(600);
             stage.show();
         } catch (IOException e) {
             System.err.println("Failed to load " + fxmlName + " UI: " + e.getMessage());

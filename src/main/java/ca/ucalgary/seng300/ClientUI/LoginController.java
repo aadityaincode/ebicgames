@@ -16,6 +16,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -94,9 +95,13 @@ public class LoginController {
                                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Lobby.fxml"),
                                         "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
                                 );
-                                Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+                                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+                                scene.setFill(Color.web("#0a0a0a"));
                                 stage.setTitle("Lobby");
                                 stage.setScene(scene);
+                                stage.setMinWidth(1280);
+                                stage.setMinHeight(800);
+                                stage.setResizable(true);
                                 stage.show();
                         } catch (IOException e) {
                                 System.err.println("Failed to load lobby UI: " + e.getMessage());
