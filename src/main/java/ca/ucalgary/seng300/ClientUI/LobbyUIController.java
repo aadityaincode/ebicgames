@@ -293,6 +293,7 @@ public class LobbyUIController {
         TableView<Player> leaderboardList = new TableView<>();
         Text errorMessage = new Text ("Player Rankings Currently Unavailable");
         leaderboardList.setPlaceholder(errorMessage);
+        leaderboardList.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         leaderboardList.setItems(Leaderboard.getTopPlayersByRank());
         TableColumn<Player, String> usernameCol = new TableColumn<>("Username");
         usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
