@@ -40,14 +40,21 @@ public class ProfileDashboardController {
         int wins = 45;
         int losses = 12;
         int rating = 1850;
+        String[] recentMatches = {
+                "Win vs Player2 (TicTacToe)",
+                "Loss vs Player5 (ConnectFour)",
+                "Win vs Player3 (TicTacToe)",
+                "Win vs Player7 (ConnectFour)",
+                "Loss vs Player1 (TicTacToe)"
+        };
 
-        displayStats(username, wins, losses, rating);
+        displayStats(username, wins, losses, rating, recentMatches);
     }
 
     /**
      * Display stats in the UI
      */
-    private void displayStats(String username, int wins, int losses, int rating) {
+    private void displayStats(String username, int wins, int losses, int rating, String[] matches) {
         usernameLabel.setText("Username: " + username);
         winsLabel.setText(String.valueOf(wins));
         lossesLabel.setText(String.valueOf(losses));
@@ -57,7 +64,13 @@ public class ProfileDashboardController {
         int totalGames = wins + losses;
         double winRate = (totalGames == 0) ? 0.0 : (double) wins / totalGames * 100;
         winRateLabel.setText(String.format("%.1f%%", winRate));
+
+        // Display match history
+        ObservableList<String> matchList = FXCollections.observableArrayList(matches);
+        matchHistoryList.setItems(matchList);
     }
+
+
 
     /**
      * Handle Home button click
