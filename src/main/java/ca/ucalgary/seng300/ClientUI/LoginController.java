@@ -5,6 +5,7 @@ import java.util.Objects;
 
 import ca.ucalgary.seng300.MainApp;
 import ca.ucalgary.seng300.PlatformCore;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,8 +13,9 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -21,6 +23,9 @@ import javafx.stage.Stage;
  * Controls view of login screen and switches to lobby once user is authenticated.
  */
 public class LoginController {
+
+        @FXML
+        private VBox loginRoot;
 
         @FXML
         private Button loginButton;
@@ -38,7 +43,7 @@ public class LoginController {
         private CheckBox showPasswordCheckbox;
 
         @FXML
-        private Text signupLink;
+        private Hyperlink signupLink;
 
         @FXML
         private Text usernameStatus;
@@ -56,10 +61,12 @@ public class LoginController {
                         passwordVisible.setText(passwordField.getText());
                         passwordVisible.setVisible(true);
                         passwordField.setVisible(false);
+                        showPasswordCheckbox.setText("Hide");
                 } else {
                         passwordField.setText(passwordVisible.getText());
                         passwordField.setVisible(true);
                         passwordVisible.setVisible(false);
+                        showPasswordCheckbox.setText("Show");
                 }
         }
 
@@ -103,7 +110,7 @@ public class LoginController {
          *
          * @param event action triggered by sign up text
          */
-        public void switchToSignup(MouseEvent event) {
+        public void switchToSignup(ActionEvent event) {
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                 try {
                         FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/Signup.fxml"),
@@ -126,6 +133,9 @@ public class LoginController {
                 usernameStatus.setVisible(false);
                 passwordStatus.setVisible(false);
                 passwordVisible.setVisible(false);
+                showPasswordCheckbox.setSelected(false);
+                showPasswordCheckbox.setText("Show");
+                Platform.runLater(() -> loginRoot.requestFocus());
         }
 
 }
