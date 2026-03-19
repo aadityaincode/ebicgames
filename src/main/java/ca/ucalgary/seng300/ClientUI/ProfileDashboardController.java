@@ -41,15 +41,19 @@ public class ProfileDashboardController {
         int losses = 12;
         int rating = 1850;
         String[] recentMatches = {
-                "Win vs Player2 (TicTacToe)",
-                "Loss vs Player5 (ConnectFour)",
-                "Win vs Player3 (TicTacToe)",
-                "Win vs Player7 (ConnectFour)",
-                "Loss vs Player1 (TicTacToe)"
+                "✓ Win vs Player2 (TicTacToe)",
+                "✗ Loss vs Player5 (ConnectFour)",
+                "✓ Win vs Player3 (TicTacToe)",
+                "✓ Win vs Player7 (ConnectFour)",
+                "✗ Loss vs Player1 (TicTacToe)",
+                "✓ Win vs Player9 (ConnectFour)"
         };
 
         displayStats(username, wins, losses, rating, recentMatches);
     }
+
+
+
 
     /**
      * Display stats in the UI
@@ -115,5 +119,14 @@ public class ProfileDashboardController {
         System.out.println("Return to lobby clicked");
         // TODO: NavigationController.navigateTo(new MainGameDashboard());
     }
+
+    /**
+     * Set the user ID (called when navigating from other screens)
+     */
+    public void setUserId(String userId) {
+        this.userId = userId;
+        loadUserStats();
+    }
+
 }
 
