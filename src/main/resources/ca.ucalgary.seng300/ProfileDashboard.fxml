@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ca.ucalgary.seng300.ClientUI.ProfileDashboardController"
+      spacing="20.0"
+      prefWidth="1280.0"
+      prefHeight="720.0">
+
+    <!-- Top Navigation Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Label text="[EBIC GAMES]"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Home" onAction="#handleHomeButton"/>
+        <Button text="Profile" onAction="#handleProfileButton"/>
+        <Button text="Settings" onAction="#handleSettingsButton"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Profile Header -->
+    <VBox spacing="10.0">
+        <Label text="PROFILE DASHBOARD"/>
+        <Label fx:id="usernameLabel" text="Username: Loading..."/>
+    </VBox>
+
+    <!-- Stats Section -->
+    <VBox spacing="15.0">
+        <Label text="STATISTICS"/>
+        <HBox spacing="40.0">
+            <VBox spacing="5.0">
+                <Label text="Record:"/>
+                <HBox spacing="10.0">
+                    <Label text="Wins:"/>
+                    <Label fx:id="winsLabel" text="0"/>
+                </HBox>
+                <HBox spacing="10.0">
+                    <Label text="Losses:"/>
+                    <Label fx:id="lossesLabel" text="0"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Rating:"/>
+                <Label fx:id="ratingLabel" text="0"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Win Rate:"/>
+                <Label fx:id="winRateLabel" text="0.0%"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Recent Matches Section -->
+    <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+        <Label text="RECENT MATCHES"/>
+        <ListView fx:id="matchHistoryList" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <!-- Action Buttons -->
+    <HBox spacing="15.0" alignment="CENTER">
+        <Button text="Refresh Stats" onAction="#handleRefreshButton"/>
+        <Button text="Return to Lobby" onAction="#handleReturnToLobby"/>
+    </HBox>
+
+</VBox>
+
+
