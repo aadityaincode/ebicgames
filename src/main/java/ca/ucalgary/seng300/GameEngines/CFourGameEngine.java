@@ -39,7 +39,7 @@ public class CFourGameEngine implements GameEngine {
                 if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
                     piece = 1;
                 } else {
-                    piece = 0;
+                    piece = 2;
                 }
                 board[row][col] = piece;
                 break;
@@ -101,6 +101,46 @@ public class CFourGameEngine implements GameEngine {
     }
 
     private String checkWinner(CFourGameState gameState) {
+        int[][] board = gameState.getBoard();
+        for (int row = 0; row < ROWS; row++){
+            for (int col = 0; col < COLS; col++){
+                int piece = board[row][col];
+                if (piece == 0)continue;
+
+                //Check horizontal win
+                if (col + 3 < COLS &&
+                    piece == board[row][col + 1] && piece == board[row][col + 2] && piece == board[row][col + 3]){
+                    return pieceToPlayerId(piece, gameState);
+                }
+                //Check vertical win
+                if (row + 3 < ROWS &&
+                    piece == board[row + 1][col] && piece == board[row + 2][col] && piece == board[row + 3][col]){
+                    return pieceToPlayerId(piece, gameState);
+                }
+                //Check diagonal down right win
+                if (row + 3 < ROWS && col + 3 < COLS &&
+                    piece == board[row + 1][col + 1]
+                        && piece == board[row + 2][col + 2]
+                        && piece == board[row + 3][col + 3]){
+                    return pieceToPlayerId(piece, gameState);
+                }
+                //Check diagonal down left win
+                if (row + 3 < ROWS && col - 3 >= 0 &&
+                    piece == board[row+1][col-1] &&
+                        piece == board[row+2][col-2] &&
+                        piece == board[row+3][col-3]){
+                    return pieceToPlayerId(piece, gameState);
+                }
+            }
+        }
         return null;
+    }
+
+    private String pieceToPlayerId(int piece, CFourGameState gameState) {
+        if(piece == 1){
+            return gameState.getPlayer1Id();
+        }else{
+            return gameState.getPlayer2Id();
+        }
     }
 }
