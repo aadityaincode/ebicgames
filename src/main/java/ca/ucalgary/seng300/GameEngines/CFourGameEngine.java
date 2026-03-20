@@ -14,6 +14,11 @@ public class CFourGameEngine implements GameEngine {
     private static final int ROWS = 6;
     private static final int COLS = 7;
 
+    /**
+     * Initilizes the CFourGameState
+     * @param players the two players that are playing the game
+     * @return CFourGameState
+     */
     @Override
     public Object createInitialState(Player[] players) {
         return new CFourGameState(
@@ -62,6 +67,12 @@ public class CFourGameEngine implements GameEngine {
         return gameState;
     }
 
+    /**
+     * Validate the input move given the current game state
+     * @param move the input move
+     * @param state the current state of the game
+     * @return true if the input move is valid, false otherwise
+     */
     @Override
     public boolean validateMove(String move, Object state) {
         if (move == null) return false;
@@ -85,22 +96,42 @@ public class CFourGameEngine implements GameEngine {
         return gameState.getBoard()[0][col] == 0;
     }
 
+    /**
+     * Returns true if the game is over
+     * @param state the current state of the game
+     * @return boolean
+     */
     @Override
     public boolean evaluateEnd(Object state) {
         CFourGameState gameState = (CFourGameState) state;
         return gameState.getWinnerId() != null;
     }
 
+    /**
+     * Returns the winners playerId
+     * @param state
+     * @return String winnerId
+     */
     @Override
     public String getWinnerId(Object state) {
         return ((CFourGameState) state).getWinnerId();
     }
 
+    /**
+     * Returns the next playerId (Note this returns the next playerId not the current due to when it is called;
+     * see GameSessionManager - submitMove()
+     * @param state
+     * @return String playerId
+     */
     @Override
     public String getNextPlayerId(Object state) {
         return ((CFourGameState) state).getCurrentTurnId();
     }
 
+    /**
+     * Returns the game type - "c4"
+     * @return String
+     */
     @Override
     public String getGameType() {
         return "c4";
