@@ -87,22 +87,23 @@ public class CFourGameEngine implements GameEngine {
 
     @Override
     public boolean evaluateEnd(Object state) {
-        return false;
+        CFourGameState gameState = (CFourGameState) state;
+        return gameState.getWinnerId() != null;
     }
 
     @Override
     public String getWinnerId(Object state) {
-        return "";
+        return ((CFourGameState) state).getWinnerId();
     }
 
     @Override
     public String getNextPlayerId(Object state) {
-        return "";
+        return ((CFourGameState) state).getCurrentTurnId();
     }
 
     @Override
     public String getGameType() {
-        return "";
+        return "c4";
     }
 
     // Helper functions
