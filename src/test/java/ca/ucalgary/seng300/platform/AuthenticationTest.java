@@ -1,12 +1,16 @@
 package ca.ucalgary.seng300.platform;
 
 import ca.ucalgary.seng300.AuthenticationService;
+import ca.ucalgary.seng300.Player;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class AuthenticationTest {
 
@@ -54,47 +58,151 @@ public class AuthenticationTest {
         return file.getAbsolutePath();
     }
 
+
     // --- register ---
 
-        // empty username
+    @Test
+    void emptyUsername_null() {
+        assertNull(authenticationService.register("", "password123"));
+    }
 
-        // null username
+    @Test
+    void nullUsername_null() {
+        assertNull(authenticationService.register(null,"password123"));
+    }
 
-        // username too short (<3 chars)
+    @Test
+    void usernameTooShort_null() {
+        assertNull(authenticationService.register("al","password123"));
+    }
 
-        // username exactly 3 chars
+    @Test
+    void username3Chars_returnsPlayer() {
+        Player player = authenticationService.register("ali","password123");
+        assertNotNull(player);
+        assertEquals("ali", player.getUsername());
+        assertEquals("password123", player.getPassword());
+    }
 
-        // username too long (>15 chars)
+    @Test
+    void usernameTooLong_null() {
+        assertNull(authenticationService.register("aliceisthesmartest","password123"));
+    }
 
-        // username exactly 15 chars
+    @Test
+    void username15Chars_returnsPlayer() {
+        Player player = authenticationService.register("aliceisverycool","password123");
+        assertNotNull(player);
+        assertEquals("aliceisverycool", player.getUsername());
+        assertEquals("password123", player.getPassword());
+    }
 
-        // invalid chars (other than .,_,-)
+    @Test
+    void usernameWithInvalidChar_null() {
+        assertNull(authenticationService.register("ali!ce","password123"));
+    }
 
-        // valid special chars (.,_,-)
+    @Test
+    void usernameWithDot_returnsPlayer() {
+        Player player = authenticationService.register("alice.","password123");
+        assertNotNull(player);
+        assertEquals("alice.", player.getUsername());
+        assertEquals("password123", player.getPassword());
 
-        // empty password
+    }
 
-        // null password
+    @Test
+    void usernameWithUnderscore_returnsPlayer() {
+        Player player = authenticationService.register("al_ice","password123");
+        assertNotNull(player);
+        assertEquals("al_ice", player.getUsername());
+        assertEquals("password123", player.getPassword());
 
-        // password too short (<6 chars)
+    }
 
-        // password exactly 6 chars
+    @Test
+    void usernameWithHyphen_returnsPlayer() {
+        Player player = authenticationService.register("a-lice","password123");
+        assertNotNull(player);
+        assertEquals("a-lice", player.getUsername());
+        assertEquals("password123", player.getPassword());
+    }
 
-        // password too long (>15 chars)
+    @Test
+    void emptyPassword_null() {
+        assertNull(authenticationService.register("alice",""));
+    }
 
-        // password exactly 15 chars
+    @Test
+    void nullPassword_null() {
+        assertNull(authenticationService.register("alice",null));
+    }
 
-        // password invalid; a number and no letter
+    @Test
+    void passwordTooShort_null() {
+        assertNull(authenticationService.register("alice","a2$34"));
+    }
 
-        // password invalid; a letter and no number
+    @Test
+    void password6Chars_returnsPlayer() {
+        Player player = authenticationService.register("alice","PASS#2");
+        assertNotNull(player);
+        assertEquals("alice", player.getUsername());
+        assertEquals("PASS#2", player.getPassword());
+    }
 
-        // password invalid, with ASCII char <32 or >126
+    @Test
+    void passwordTooLong_null() {
+        assertNull(authenticationService.register("alice","A1b2c3d4E5f6.#g7h8"));
+    }
 
-        // successful registration returns player with correct username/password
+    @Test
+    void password15Chars_returnsPlayer() {
+        Player player = authenticationService.register("alice","thisismyPass1.3");
+        assertNotNull(player);
+        assertEquals("alice", player.getUsername());
+        assertEquals("thisismyPass1.3", player.getPassword());
+    }
 
-        // username already exists (exact username)
+    @Test
+    void passwordNoLetter_null() {
+        assertNull(authenticationService.register("alice","123+4]56"));
+    }
 
-        // case-insensitive username
+    @Test
+    void passwordNoNumber_null() {
+        assertNull(authenticationService.register("alice","thisisalice"));
+    }
+
+    @Test
+    void passwordInvalidASCIILessThan32_null() {
+        assertNull(authenticationService.register("alice","a1\u0008bcde"));
+    }
+
+    @Test
+    void passwordInvalidASCIIGreaterThan126_null() {
+        assertNull(authenticationService.register("alice","12Š123a"));
+    }
+
+    @Test
+    void successfulRegistration_returnsPlayer() {
+        Player player = authenticationService.register("AliceandBob","My@PASS63word");
+        assertNotNull(player);
+        assertEquals("AliceandBob", player.getUsername());
+        assertEquals("My@PASS63word", player.getPassword());
+    }
+
+    @Test
+    void usernameAlreadyExists_null() {
+        authenticationService.register("Alice","$pass%w1ord.");
+        assertNull(authenticationService.register("Alice","th1s1smyp4$$w0rd"));
+    }
+
+    @Test
+    void caseInsensitiveUsernameAlreadyExists_null() {
+        authenticationService.register("aLice","$pass%w1ord.");
+        assertNull(authenticationService.register("ALICE","th1s1smyp4$$w0rd"));
+    }
 
 
     // --- login ---
@@ -119,8 +227,6 @@ public class AuthenticationTest {
     // --- logout ---
 
         // null player
-
-        // player not authenticated
 
         // player is logged out successfully
 
