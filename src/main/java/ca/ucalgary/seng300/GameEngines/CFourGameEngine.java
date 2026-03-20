@@ -12,7 +12,7 @@ import ca.ucalgary.seng300.Player;
 public class CFourGameEngine implements GameEngine {
 
     private static final int ROWS = 6;
-    private static final int COLS = 6;
+    private static final int COLS = 7;
 
     @Override
     public Object createInitialState(Player[] players) {
