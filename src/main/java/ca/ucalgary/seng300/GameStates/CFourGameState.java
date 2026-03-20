@@ -13,4 +13,31 @@ public class CFourGameState {
         this.board = new int[6][7];
         this.currentTurnId = player1Id;
     }
+    public int[][] getBoard() {
+        return board;
+    }
+
+    public String getCurrentTurnId() {
+        return currentTurnId;
+    }
+
+    public void setCurrentTurnId(String currentTurnId) {
+        this.currentTurnId = currentTurnId;
+    }
+
+    public String getPlayer1Id() {
+        return player1Id;
+    }
+
+    public String getPlayer2Id() {
+        return player2Id;
+    }
+
+    public String getWinnerId() {
+        return winnerId;
+    }
+
+    public void setWinnerId(String winnerId) {
+        this.winnerId = winnerId;
+    }
 }

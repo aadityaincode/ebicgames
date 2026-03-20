@@ -21,9 +21,45 @@ public class CFourGameEngine implements GameEngine {
         );
     }
 
+    /**
+     * move format: "playerId:col"
+     * @param move the input move
+     * @param state the current state of the game
+     * @return
+     */
     @Override
     public Object applyMove(String move, Object state) {
-        return null;
+        CFourGameState gameState = (CFourGameState) state;
+        int col = parseColumn(move);
+
+        int[][] board = gameState.getBoard();
+        for (int row = ROWS - 1; row >= 0; row--){
+            if (board[row][col] == 0){
+                int piece;
+                if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
+                    piece = 1;
+                } else {
+                    piece = 0;
+                }
+                board[row][col] = piece;
+                break;
+            }
+        }
+        String winnerId = checkWinner(gameState);
+        if (winnerId != null) {
+            gameState.setWinnerId(winnerId);
+        } else if (isBoardFull(board)) {
+            gameState.setWinnerId("TIE");
+        } else {
+            String nextTurn;
+            if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
+                nextTurn = gameState.getPlayer2Id();
+            } else {
+                nextTurn = gameState.getPlayer1Id();
+            }
+            gameState.setCurrentTurnId(nextTurn);
+        }
+        return gameState;
     }
 
     @Override
@@ -49,5 +85,22 @@ public class CFourGameEngine implements GameEngine {
     @Override
     public String getGameType() {
         return "";
+    }
+
+    // Helper functions
+
+    private int parseColumn(String move) {
+        return Integer.parseInt(move.split(":", 2)[1].trim());
+    }
+
+    private boolean isBoardFull(int[][] board){
+        for (int col = 0; col < COLS; col++){
+            if (board[0][col] == 0) return false;
+        }
+        return true;
+    }
+
+    private String checkWinner(CFourGameState gameState) {
+        return null;
     }
 }
