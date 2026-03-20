@@ -64,7 +64,25 @@ public class CFourGameEngine implements GameEngine {
 
     @Override
     public boolean validateMove(String move, Object state) {
-        return false;
+        if (move == null) return false;
+
+        CFourGameState gameState = (CFourGameState) state;
+
+        String[] parts = move.split(":", 2);
+        if (parts.length != 2) return false;
+
+        if (!parts[0].trim().equals(gameState.getCurrentTurnId())) return false;
+
+        int col;
+        try{
+            col = Integer.parseInt(parts[1].trim());
+        }catch (NumberFormatException e){
+            return false;
+        }
+
+        if (col < 0 || col >= COLS) return false;
+
+        return gameState.getBoard()[0][col] == 0;
     }
 
     @Override
@@ -100,6 +118,11 @@ public class CFourGameEngine implements GameEngine {
         return true;
     }
 
+    /**
+     * Helper function to check for a winner given a gameState
+     * @param gameState
+     * @return playerId of winner (in the case that there is one) or null otherwise
+     */
     private String checkWinner(CFourGameState gameState) {
         int[][] board = gameState.getBoard();
         for (int row = 0; row < ROWS; row++){
