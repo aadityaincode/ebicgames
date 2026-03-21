@@ -7,8 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import ca.ucalgary.seng300.Player;
-import ca.ucalgary.seng300.PlayerDataStore;
+import ca.ucalgary.seng300.*;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+import javafx.scene.input.MouseEvent;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -24,6 +26,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -58,6 +61,9 @@ public class LobbyUIController {
     private Label c4ActivePlayers;
 
     @FXML
+    private Label SearchingTime;
+
+    @FXML
     private Button leaderboardBtn;
 
     @FXML
@@ -78,6 +84,21 @@ public class LobbyUIController {
     @FXML
     private ListView<String> c4Players;
 
+    // Functions
+    @FXML
+    private void QueueForTicTacToe(MouseEvent event) throws IOException {
+        QueueForMatchmaking("TicTacToe");
+    }
+    @FXML
+    private void QueueForConnectFour(MouseEvent event) throws IOException {
+        QueueForMatchmaking("ConnectFour");
+    }
+    @FXML
+    private void QueueForRockPaperScissors(MouseEvent event) throws IOException {
+        QueueForMatchmaking("Rock Paper Scissors");
+    }
+
+
     //TESTING
     ArrayList<String> names = new ArrayList<>(Arrays.asList("Alex", "Sonia", "Kait"));
 
@@ -89,6 +110,7 @@ public class LobbyUIController {
 
     @FXML
     public void initialize() {
+
         // Menu Button set up
         menuBtn.getItems().clear();
 
@@ -101,12 +123,12 @@ public class LobbyUIController {
         // Matchmaking Button set up
         matchmakingBtn.getItems().clear();
 
-        MenuItem randomGame = new MenuItem("RANDOM GAME");
-        MenuItem ticTacToe = new MenuItem("TIC-TAC-TOE");
-        MenuItem rockPaperScissors = new MenuItem("ROCK, PAPER, SCISSORS");
-        MenuItem connect4 = new MenuItem("CONNECT 4");
+        //MenuItem randomGame = new MenuItem("RANDOM GAME");
+        //MenuItem ticTacToe = new MenuItem("TIC-TAC-TOE");
+        //MenuItem rockPaperScissors = new MenuItem("ROCK, PAPER, SCISSORS");
+        //MenuItem connect4 = new MenuItem("CONNECT 4");
 
-        matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
+        //matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
 
         //TESTING
         listOfPlayers.getItems().addAll(names);
@@ -115,10 +137,9 @@ public class LobbyUIController {
         c4Players.getItems().addAll(c4PlayersNames);
         getUsername("Kaitlyn");
 
-        randomGame.setOnAction(e -> showMatchmaking("RANDOM GAME"));
-        ticTacToe.setOnAction(this::openTicTacToe);
-        rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
-        connect4.setOnAction(e -> showMatchmaking("CONNECT 4"));
+        //ticTacToe.setOnAction(this::openTicTacToe);
+        //rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
+        //connect4.setOnAction(e -> showMatchmaking("CONNECT 4"));
         exit.setOnAction(e -> Platform.exit());
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
@@ -175,18 +196,6 @@ public class LobbyUIController {
         } catch (IOException e) {
             System.err.println("Failed to load " + fxmlName + " UI: " + e.getMessage());
         }
-    }
-
-    public void openTicTacToe(ActionEvent event) {
-        loadFXML("TicTacToe", matchmakingBtn);
-    }
-
-    public void openConnect4(ActionEvent event) {
-        loadFXML("Connect4", matchmakingBtn);
-    }
-
-    public void openRockPaperScissors(ActionEvent event) {
-        loadFXML("Rock Paper Scissors", matchmakingBtn);
     }
 
     public void backToLogin(ActionEvent event) { loadFXML("Login", menuBtn); }
@@ -279,10 +288,39 @@ public class LobbyUIController {
         popup.show();
     }
 
+    // Queue for Matchmaking Function
+    private void QueueForMatchmaking(String GameName) throws IOException {
+        PlatformCore Core = MainApp.getPlatformCore();
+        Core.joinQueue("101",GameName, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"); // change this later, I guess?
+        // Make the queueing thing queue
+        startSearchingAnimation();
+        // rework this logic later, just make it seem real lmao
+        PauseTransition delay = new PauseTransition(Duration.seconds(3)); // change to 1 or 2 seconds
+        delay.setOnFinished(e -> loadFXML(GameName, menuBtn));
+        delay.play();
+    }
+
+    // implement later
+    public void StartGame(String GameName) {
+
+    }
+
     private void showMatchmaking(String gameName) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.initStyle(StageStyle.UNDECORATED);
+
+        // REMOVE/CHANGE LATER FOR ACTUAL MULTIPLAYER/NETWORKING
+        PlatformCore Core = MainApp.getPlatformCore(); // get current active platform core
+        // Matchmaking GameMatching = new Matchmaking(gameName, Core); // start actual matchmaking session
+        // GameMatching.AddPlayerToQueue();
+
+        // Yk what, we'll add the 'actual queueing' after we ge the player data to complicate things less,
+        // for now, just change to the game scene
+
+        // Move this somewhere else later
+
+        // Other code
 
         AnchorPane root = new AnchorPane();
         root.setPrefSize(510, 450);
@@ -405,4 +443,41 @@ public class LobbyUIController {
         popup.setScene(scene);
         popup.show();
     }
+
+    // Searching ANimation Thingy
+    private void startSearchingAnimation() {
+        
+        // Searching for a Game basetext
+        SearchingTime.setVisible(true);
+        String baseText = "Searching for a game";
+        int[] dots = {0};
+
+        Timeline searchingAnimation = new Timeline(
+                new KeyFrame(Duration.seconds(0.5), e -> {
+                    // Kinda Complicated for a searching text thingy, but it adds dots basically
+                    dots[0] = (dots[0] + 1) % 4;
+                    StringBuilder text = new StringBuilder(baseText);
+                    for (int i = 0; i < dots[0]; i++) {
+                        text.append(".");
+                    }
+                    // Set Searching Text
+                    SearchingTime.setText(text.toString());
+                })
+        );
+
+        // Play Queueing Animation
+        searchingAnimation.setCycleCount(Animation.INDEFINITE);
+        searchingAnimation.play();
+
+        // After 2 seconds, set to GAME FOUND
+        PauseTransition foundDelay = new PauseTransition(Duration.seconds(2));
+        foundDelay.setOnFinished(e -> {
+            searchingAnimation.stop();
+            SearchingTime.setText("GAME FOUND");
+        });
+
+        // Play Animation
+        foundDelay.play();
+    }
+
 }

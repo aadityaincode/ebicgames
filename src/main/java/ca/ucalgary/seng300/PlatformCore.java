@@ -300,6 +300,9 @@ public class PlatformCore {
             return;
         }
 
+        // Tell LobbyUIController to Open Game Session
+
+
         gameSessionManager.startSession(roomId, gameType);
     }
 
