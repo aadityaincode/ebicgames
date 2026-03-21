@@ -55,7 +55,7 @@ public class Matchmaking {
             if (QueueingPlayers.size() >= 2) {
                 // Call Matchmaking Method and Put them against an Enemy NPC
                 // Add Actual Matching Logic Later, Match with NPC
-                // Core.startSession();
+                Core.startSession("0", Game);
             }
             // After matchmaking, stop for 500 ms and recontinue loop.
             try {
@@ -84,9 +84,6 @@ public class Matchmaking {
         } else {
             throw new IllegalStateException("Player " + playerID + " does not exist");
         }
-
-
-
     }
 
     // Removes Player from hashmap of players queueing
