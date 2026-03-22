@@ -1,47 +1,67 @@
 package ca.ucalgary.seng300.GameEngines;
-
+import ca.ucalgary.seng300.GameStates.CFourGameState;
+import ca.ucalgary.seng300.GameStates.RPSGameState;
 import ca.ucalgary.seng300.Player;
 
 /**
  * Game engine for rock paper scissors
- * @author Quinn Schulz  (quinn.schulz@ucalgary.ca)
- * @version 1.0
+ * @author Quinn Schulz (quinn.schulz@ucalgary.ca) & Danny Nguyen (danny.nguyen2@ucalgary.ca)
+ * @version 1.1
  */
 
 public class RPSGameEngine implements GameEngine {
 
     @Override
     public Object createInitialState(Player[] players) {
-        return null;
+        return new RPSGameState(String.valueOf(players[0].getPlayerId()), String.valueOf(players[1].getPlayerId()));
     }
 
+     /**
+      * Danny's Note:
+     * For RPS, there's no need to make a separate validateMove logic, so just apply the move. This works because
+     * I'm assuming that the frontend will only have the button for rock, paper, or scissors specifically.
+     * 
+     * For people who are using this, do "player1Move, player2Move", so pass the move parameter
+     * as "Rock, Paper" or "Scissors, Scissors"
+     */
     @Override
     public Object applyMove(String move, Object state) {
-        return null;
-    }
+        String[] moves = move.split(",");
+        RPSGameState newState = (RPSGameState) state;
+        newState.setPlayer1Move(moves[0]);
+        newState.setPlayer2Move(moves[1]);
+        newState.checkWinner();
 
-    @Override
-    public boolean validateMove(String move, Object state) {
-        return false;
+        int[] wins = newState.getWins();
+        if (wins[0] == 2) {
+            newState.setWinnerId(newState.getPlayer1Id());
+        } else if (wins[1] == 2) {
+            newState.setWinnerId(newState.getPlayer2Id());
+        }
+        return newState;
     }
 
     @Override
     public boolean evaluateEnd(Object state) {
-        return false;
+        RPSGameState gameState = (RPSGameState) state;
+        return gameState.getWinnerId() != null;
     }
 
     @Override
     public String getWinnerId(Object state) {
-        return "";
+        return ((RPSGameState) state).getWinnerId();
     }
 
-    @Override
+    /*@Override
     public String getNextPlayerId(Object state) {
         return "";
     }
+        this one doesn't make sense for rps, as there's no need to take turns in rps, we just wait for 
+        both to be submitted
+    */
 
     @Override
     public String getGameType() {
-        return "";
+        return "rps";
     }
 }
