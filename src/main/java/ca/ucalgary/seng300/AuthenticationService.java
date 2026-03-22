@@ -53,6 +53,12 @@ public class AuthenticationService {
             return null;
         }
 
+        if (credentialExistsInAuthDatabase(
+                username,
+                "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json")) {
+            return null;
+        }
+
         int playerId = createPlayerId();
         Player player = new Player(playerId);
         player.updateUsername(username);
@@ -61,6 +67,18 @@ public class AuthenticationService {
         //make username case-insensitive
         String normalizedUsername = username.toLowerCase();
         registeredPlayers.put(normalizedUsername, player);
+
+        try {
+            boolean saved = addCredentialToAuthDatabase(playerId, username, password,
+                    "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
+            if (!saved) {
+                registeredPlayers.remove(normalizedUsername);
+                return null;
+            }
+        } catch (IOException e) {
+            registeredPlayers.remove(normalizedUsername);
+            return null;
+        }
 
         return player;
     }
@@ -77,15 +95,24 @@ public class AuthenticationService {
             return null;
         }
 
+        boolean valid = authenticateFromAuthDatabase(
+                username,
+                password,
+                "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json"
+        );
+
+        if (!valid) {
+            return null;
+        }
+
         String normalizedUsername = username.toLowerCase();
         Player player = registeredPlayers.get(normalizedUsername);
 
         if (player == null) {
-            return null;
-        }
-
-        if (!password.equals(player.getPassword())) {
-            return null;
+            player = new Player(createPlayerId());
+            player.updateUsername(username);
+            player.setPassword(password);
+            registeredPlayers.put(normalizedUsername, player);
         }
 
         authenticatedPlayers.add(player);
