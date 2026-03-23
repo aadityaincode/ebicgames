@@ -31,7 +31,7 @@ public interface GameEngine {
      * @param move the input move
      * @return a boolean on whether the move is valid for the game
      */
-    //boolean validateMove(String move, Object state);
+    boolean validateMove(String move, Object state);
 
     /**
      * Evaluates whether the game has ended based on the current state
@@ -45,7 +45,7 @@ public interface GameEngine {
     String getWinnerId(Object state);
 
     // rps doesn't need a "next" player
-    //String getNextPlayerId(Object state);
+    String getNextPlayerId(Object state);
 
     String getGameType();
 }

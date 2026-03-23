@@ -18,7 +18,7 @@ public class PlatformSessionManager {
      */
     public String createSession(Player player) {
         if (player == null) {
-            return null
+            return null;
         }
 
         String sessionId = UUID.randomUUID().toString();

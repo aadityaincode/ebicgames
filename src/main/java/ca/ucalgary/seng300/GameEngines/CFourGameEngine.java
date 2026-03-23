@@ -73,6 +73,7 @@ public class CFourGameEngine implements GameEngine {
      * @param state the current state of the game
      * @return true if the input move is valid, false otherwise
      */
+    @Override
     public boolean validateMove(String move, Object state) {
         if (move == null) return false;
 
@@ -122,6 +123,7 @@ public class CFourGameEngine implements GameEngine {
      * @param state
      * @return String playerId
      */
+    @Override
     public String getNextPlayerId(Object state) {
         return ((CFourGameState) state).getCurrentTurnId();
     }
