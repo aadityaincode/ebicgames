@@ -1,5 +1,4 @@
 package ca.ucalgary.seng300.GameEngines;
-import ca.ucalgary.seng300.GameStates.CFourGameState;
 import ca.ucalgary.seng300.GameStates.RPSGameState;
 import ca.ucalgary.seng300.Player;
 
@@ -16,10 +15,12 @@ public class RPSGameEngine implements GameEngine {
         return new RPSGameState(String.valueOf(players[0].getPlayerId()), String.valueOf(players[1].getPlayerId()));
     }
 
+
+    /*
+     Danny's Note:
+     For RPS, there's no need to make a separate validateMove logic, so just apply the move. This works because
+     I'm assuming that the frontend will only have the button for rock, paper, or scissors specifically. */
      /**
-      * Danny's Note:
-     * For RPS, there's no need to make a separate validateMove logic, so just apply the move. This works because
-     * I'm assuming that the frontend will only have the button for rock, paper, or scissors specifically.
      * 
      * For people who are using this, do "player1Move, player2Move", so pass the move parameter
      * as "Rock, Paper" or "Scissors, Scissors"
@@ -39,6 +40,20 @@ public class RPSGameEngine implements GameEngine {
             newState.setWinnerId(newState.getPlayer2Id());
         }
         return newState;
+    }
+
+    public boolean validateMove(String move, Object state) {
+        if (move == null) {
+            return false;
+        }
+        String[] split = move.split(", ");
+        boolean p1Valid = split[0].equals("Rock") || split[0].equals("Paper") || split[0].equals("Scissors");
+        boolean p2Valid = split[1].equals("Rock") || split[1].equals("Paper") || split[1].equals("Scissors");
+        if (p1Valid && p2Valid) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
