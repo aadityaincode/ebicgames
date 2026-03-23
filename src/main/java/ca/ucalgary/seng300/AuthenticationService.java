@@ -18,11 +18,13 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class AuthenticationService {
 
-    private Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
+    private final Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
     private int nextPlayerId = 0; //increments for each new player
 
-    private Set<Player> authenticatedPlayers = new HashSet<>();
+    private final Set<Player> authenticatedPlayers = new HashSet<>(); // all players who are now logged in
 
+    // single instance responsible for managing platform sessions (sessionId → Player)
+    private final PlatformSessionManager platformSessionManager = new PlatformSessionManager();
 
     // Main methods
 
@@ -84,13 +86,14 @@ public class AuthenticationService {
     }
 
     /**
-     * Authenticates a player using username and password.
+     * Authenticates a player using username and password
+     * and creates a platform session.
      *
      * @param username the player's username
      * @param password the player's password
-     * @return the authenticated Player, or null if authentication fails
+     * @return generated sessionId if authentication succeeds, otherwise null
      */
-    public Player login(String username, String password) {
+    public String login(String username, String password) {
         if (username == null || password == null || username.isEmpty() || password.isEmpty()) {
             return null;
         }
@@ -116,18 +119,7 @@ public class AuthenticationService {
         }
 
         authenticatedPlayers.add(player);
-        return player;
-    }
-
-    /**
-     * Logs a player out of the platform.
-     *
-     * @param player the player to log out
-     */
-    public void logout(Player player) {
-        if (player != null) {
-            authenticatedPlayers.remove(player);
-        }
+        return createPlatformSession(player);
     }
 
     /**
@@ -138,6 +130,63 @@ public class AuthenticationService {
      */
     public boolean isAuthenticated(Player player) {
         return authenticatedPlayers.contains(player);
+    }
+
+    /**
+     * Creates a platform session for an authenticated player.
+     * AuthenticationService performs the authentication check,
+     * while PlatformSessionManager handles the actual session creation and storage.
+     *
+     * @param player the player to create a session for
+     * @return generated sessionId, or null if player is null or not authenticated
+     */
+    public String createPlatformSession(Player player) {
+        if (player == null || !isAuthenticated(player)) {
+            return null;
+        }
+
+        return platformSessionManager.createSession(player);
+    }
+
+    /**
+     * Logs a player out using sessionId.
+     *
+     * @param sessionId the session to terminate
+     */
+    public void logout(String sessionId) {
+        if (sessionId == null) {
+            return;
+        }
+
+        Player player = getPlayerBySession(sessionId);
+
+        if (player != null) {
+            authenticatedPlayers.remove(player);
+        }
+
+        platformSessionManager.endSession(sessionId);
+    }
+
+    /**
+     * Gets the player associated with a platform session.
+     * After login returns a sessionId, this method is used to get the Player.
+     *
+     * @param sessionId the session identifier
+     * @return Player if session exists, otherwise null
+     */
+    public Player getPlayerBySession(String sessionId) {
+        return platformSessionManager.getPlayer(sessionId);
+    }
+
+    /**
+     * Checks if a platform session is active.
+     * Potentially used by controllers or UI before performing user actions.
+     *
+     * @param sessionId the session identifier
+     * @return true if session is active, otherwise false
+     */
+    public boolean isSessionActive(String sessionId) {
+        return platformSessionManager.isSessionActive(sessionId);
     }
 
     /**

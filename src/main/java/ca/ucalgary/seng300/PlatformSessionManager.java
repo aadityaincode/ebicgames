@@ -1,46 +1,89 @@
 package ca.ucalgary.seng300;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Manages active player sessions on the platform.
  */
 public class PlatformSessionManager {
 
-    private Map <String, Player> activeSessions = new HashMap<>();
+    private final Map<String, Player> activeSessions = new HashMap<>(); // sessionId -> Player
 
     /**
      * Creates a new session for a player
-     * @param sessionId (unique session identifier)
-     * @param player (player starting the session)
+     *
+     * @param player the player starting the session
+     * @return generated sessionId
      */
-    public void createSession(String sessionId, Player player){
+    public String createSession(Player player) {
+        if (player == null) {
+            return null;
+        }
 
+        String sessionId = UUID.randomUUID().toString();
+        activeSessions.put(sessionId, player);
+        return sessionId;
     }
 
     /**
      * Ends an active session.
-     * @param sessionId (session to terminate)
+     *
+     * @param sessionId session to terminate
      */
-    public void endSession(String sessionId){
+    public void endSession(String sessionId) {
+        if (sessionId == null) {
+            return;
+        }
 
+        activeSessions.remove(sessionId);
     }
 
     /**
      * Checks if a session is active
-     * @param sessionId (session identifier)
-     * @return true if session is active
+     *
+     * @param sessionId session identifier
+     * @return true if session is active, otherwise false
      */
-    public boolean isSessionActive(String sessionId){
-        return false;
+    public boolean isSessionActive(String sessionId) {
+        if (sessionId == null || !activeSessions.containsKey(sessionId)) {
+            return false;
+        }
+        return true;
     }
 
     /**
      * Gets the player associated with a session.
+     *
      * @param sessionId (session identifier)
      * @return Player if session exists, otherwise null
      */
-    public Player getPlayer(String sessionId){
+    public Player getPlayer(String sessionId) {
+        if (sessionId == null) {
+            return null;
+        }
+        return activeSessions.get(sessionId);
+    }
+
+
+    /**
+     * This method allows retrieving a sessionId from a Player.
+     * It can be used for checking existing sessions or enforcing session policies.
+     *
+     * @param player the player to search for
+     * @return sessionId if found, otherwise null
+     */
+    public String getSessionId(Player player) {
+        if (player == null) {
+            return null;
+        }
+
+        for (Map.Entry<String, Player> entry : activeSessions.entrySet()) {
+            if (entry.getValue().equals(player)) {
+                return entry.getKey();
+            }
+        }
+
         return null;
     }
 }

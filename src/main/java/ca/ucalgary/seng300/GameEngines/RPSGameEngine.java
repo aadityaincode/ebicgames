@@ -42,6 +42,7 @@ public class RPSGameEngine implements GameEngine {
         return newState;
     }
 
+    @Override
     public boolean validateMove(String move, Object state) {
         if (move == null) {
             return false;
@@ -67,13 +68,12 @@ public class RPSGameEngine implements GameEngine {
         return ((RPSGameState) state).getWinnerId();
     }
 
-    /*@Override
+    @Override
     public String getNextPlayerId(Object state) {
         return "";
     }
-        this one doesn't make sense for rps, as there's no need to take turns in rps, we just wait for 
-        both to be submitted
-    */
+    //TODO this one doesn't make sense for rps, as there's no need to take turns in rps, we just wait for both to be submitted
+
 
     @Override
     public String getGameType() {
