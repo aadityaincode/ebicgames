@@ -1,17 +1,17 @@
 package ca.ucalgary.seng300.core;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Coordinates requests between the UI and backend services.
@@ -207,6 +207,7 @@ public class PlatformCore {
             matchmaking = new Matchmaking(gameType, this);
             matchmakingByGame.put(gameType, matchmaking);
         }
+        matchmaking.resetLastMatchOutcome();
 
         if (isBlank(playerId)) {
             return;
@@ -220,6 +221,30 @@ public class PlatformCore {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public String getMatchmakingLastMatchType(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        if (matchmaking == null) {
+            return "NONE";
+        }
+        return matchmaking.getLastMatchType();
+    }
+
+    public String getMatchmakingLastOpponentLabel(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        if (matchmaking == null) {
+            return "";
+        }
+        return matchmaking.getLastMatchedOpponentLabel();
+    }
+
+    public String getMatchmakingLastRoomId(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        if (matchmaking == null) {
+            return "";
+        }
+        return matchmaking.getLastMatchedRoomId();
     }
 
     /**

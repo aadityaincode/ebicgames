@@ -1,7 +1,5 @@
 package ca.ucalgary.seng300.core;
 
-import ca.ucalgary.seng300.domain.GameStateUpdate;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -11,6 +9,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
+
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 
 /**
  * Primary service for handling events related to GameSessionManager

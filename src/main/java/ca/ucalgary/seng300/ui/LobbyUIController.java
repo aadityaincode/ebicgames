@@ -11,6 +11,7 @@ import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.Leaderboard;
+import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -314,12 +315,8 @@ public class LobbyUIController {
         PlatformCore Core = MainApp.getPlatformCore();
         Core.joinQueue("101",GameName, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"); // change this later, I guess?
         // Make the queueing thing queue
-        startSearchingAnimation();
         String fxmlName = GameName.replace(" ", "");
-        // rework this logic later, just make it seem real lmao
-        PauseTransition delay = new PauseTransition(Duration.seconds(3)); // change to 1 or 2 seconds
-        delay.setOnFinished(e -> loadFXML(fxmlName, menuBtn));
-        delay.play();
+        startSearchingAnimation(GameName, fxmlName);
     }
 
     // implement later
@@ -467,21 +464,36 @@ public class LobbyUIController {
     }
 
     // Searching ANimation Thingy
-    private void startSearchingAnimation() {
+    private void startSearchingAnimation(String gameName, String fxmlName) {
+        PlatformCore core = MainApp.getPlatformCore();
 
         // Searching for a Game basetext
         SearchingTime.setVisible(true);
         String baseText = "Searching for a game";
         int[] dots = {0};
 
-        Timeline searchingAnimation = new Timeline(
+        final Timeline searchingAnimation = new Timeline();
+        searchingAnimation.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(0.5), e -> {
+                    String matchType = core.getMatchmakingLastMatchType(gameName);
+                    if (Matchmaking.MATCH_TYPE_REAL_PLAYER.equals(matchType)
+                            || Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType)) {
+                        searchingAnimation.stop();
+                        SearchingTime.setText("GAME FOUND");
+
+                        PauseTransition transitionDelay = new PauseTransition(Duration.seconds(1.2));
+                        transitionDelay.setOnFinished(done -> loadFXML(fxmlName, menuBtn));
+                        transitionDelay.play();
+                        return;
+                    }
+
                     // Kinda Complicated for a searching text thingy, but it adds dots basically
                     dots[0] = (dots[0] + 1) % 4;
                     StringBuilder text = new StringBuilder(baseText);
                     for (int i = 0; i < dots[0]; i++) {
                         text.append(".");
                     }
+
                     // Set Searching Text
                     SearchingTime.setText(text.toString());
                 })
@@ -490,16 +502,6 @@ public class LobbyUIController {
         // Play Queueing Animation
         searchingAnimation.setCycleCount(Animation.INDEFINITE);
         searchingAnimation.play();
-
-        // After 2 seconds, set to GAME FOUND
-        PauseTransition foundDelay = new PauseTransition(Duration.seconds(2));
-        foundDelay.setOnFinished(e -> {
-            searchingAnimation.stop();
-            SearchingTime.setText("GAME FOUND");
-        });
-
-        // Play Animation
-        foundDelay.play();
     }
 
 }
