@@ -82,6 +82,22 @@ public class PlatformCore {
     }
 
     /**
+     * Converts user-facing game labels to canonical game IDs.
+     */
+    private String getCanonicalGameType(String gameType) {
+        if (gameType == null) {
+            return null;
+        }
+
+        return switch (gameType) {
+            case "Rock Paper Scissors", "RockPaperScissors", "RPS" -> "RPS";
+            case "ConnectFour", "Connect4" -> "Connect4";
+            case "TicTacToe" -> "TicTacToe";
+            default -> gameType;
+        };
+    }
+
+    /**
      * Handles a game update returned by another service.
      *
      * @param event the update produced by a game session
@@ -198,14 +214,15 @@ public class PlatformCore {
      * @param gameType the selected game type
      */
     public void joinQueue(String playerId, String gameType, String filePath) {
-        if (isBlank(gameType)) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
             return;
         }
 
-        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
         if (matchmaking == null) {
-            matchmaking = new Matchmaking(gameType, this);
-            matchmakingByGame.put(gameType, matchmaking);
+            matchmaking = new Matchmaking(canonicalGameType, this);
+            matchmakingByGame.put(canonicalGameType, matchmaking);
         }
         matchmaking.resetLastMatchOutcome();
 
@@ -224,7 +241,7 @@ public class PlatformCore {
     }
 
     public String getMatchmakingLastMatchType(String gameType) {
-        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
         if (matchmaking == null) {
             return "NONE";
         }
@@ -232,7 +249,7 @@ public class PlatformCore {
     }
 
     public String getMatchmakingLastOpponentLabel(String gameType) {
-        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
         if (matchmaking == null) {
             return "";
         }
@@ -240,7 +257,7 @@ public class PlatformCore {
     }
 
     public String getMatchmakingLastRoomId(String gameType) {
-        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
         if (matchmaking == null) {
             return "";
         }
@@ -328,14 +345,15 @@ public class PlatformCore {
      * @param gameType the type of game to start
      */
     public void startSession(String roomId, String gameType) {
-        if (isBlank(roomId) || isBlank(gameType)) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(roomId) || isBlank(canonicalGameType)) {
             return;
         }
 
         // Tell LobbyUIController to Open Game Session
 
 
-        gameSessionManager.startSession(roomId, gameType);
+        gameSessionManager.startSession(roomId, canonicalGameType);
     }
 
     /**
