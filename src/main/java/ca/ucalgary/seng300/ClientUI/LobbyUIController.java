@@ -446,7 +446,7 @@ public class LobbyUIController {
 
     // Searching ANimation Thingy
     private void startSearchingAnimation() {
-        
+
         // Searching for a Game basetext
         SearchingTime.setVisible(true);
         String baseText = "Searching for a game";

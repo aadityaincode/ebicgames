@@ -2,6 +2,8 @@ package ca.ucalgary.seng300;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.Random;
 
 /**
@@ -44,7 +46,6 @@ public class Matchmaking {
             int character = random.nextInt(RANDOM_CHARACTERS.length());
             RoomID.append(RANDOM_CHARACTERS.charAt(character));
         }
-
         return RoomID.toString();
     }
 
@@ -53,9 +54,22 @@ public class Matchmaking {
         while (!Thread.currentThread().isInterrupted()) {
             // Check Player Size and Matchmake if > players are queueing.
             if (QueueingPlayers.size() >= 2) {
-                // Call Matchmaking Method and Put them against an Enemy NPC
-                // Add Actual Matching Logic Later, Match with NPC
-                Core.startSession("0", Game);
+
+                // Maybe Changes? Keep Iterating through players until Elo diff is between 500
+
+                // Get First and Second Players
+                Iterator<Map.Entry<Integer, Player>> iter = QueueingPlayers.entrySet().iterator();
+                // Define Player 1 and Player 2
+                Player Player1 = iter.next().getValue();
+                Player Player2 = iter.next().getValue();
+
+                // Remove Player 1 and Player 2
+                QueueingPlayers.remove(Player1.getPlayerId());
+                QueueingPlayers.remove(Player2.getPlayerId());
+
+                // Start Session, Note: No passthrough for player logic... Needs networking but
+                // this is where we will pass which players get matchmaked
+                Core.startSession(GenerateString(), Game);
             }
             // After matchmaking, stop for 500 ms and recontinue loop.
             try {
@@ -84,6 +98,14 @@ public class Matchmaking {
         } else {
             throw new IllegalStateException("Player " + playerID + " does not exist");
         }
+
+        // Remove Later Below
+
+        // Since we have no networking capability, and the matchmaking system still needs to work,
+        // we'll add a fake player to match
+        Player player = PlayerDataStore.findPlayerByPlayerId(playerID, filePath); // just clone the player
+        QueueingPlayers.put(0, player); // pass through
+
     }
 
     // Removes Player from hashmap of players queueing
