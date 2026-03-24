@@ -2,8 +2,8 @@
   "credentials": [
     {
       "playerId": 101,
-      "username": "username",
-      "hashedPassword": "password123"
+      "username": "u",
+      "hashedPassword": "p"
     },
     {
       "playerId": 102,

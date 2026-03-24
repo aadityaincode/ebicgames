@@ -1,11 +1,10 @@
 package ca.ucalgary.seng300.platform;
 
-import ca.ucalgary.seng300.Leaderboard;
-import ca.ucalgary.seng300.Player;
-import ca.ucalgary.seng300.PlayerDataStore;
+import ca.ucalgary.seng300.service.Leaderboard;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;

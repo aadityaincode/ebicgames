@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="signupRoot" alignment="CENTER" focusTraversable="true" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #16141C;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.SignupController">
+   <children>
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="860.0" style="-fx-background-color: #16141C;">
+         <children>
+            <AnchorPane layoutX="220.0" layoutY="50.0" prefHeight="450.0" prefWidth="420.0">
+               <children>
+                  <ImageView fitHeight="214.0" fitWidth="267.0" layoutX="103.0" layoutY="-54.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Logo.png" />
+                     </image>
+                  </ImageView>
+                  <CheckBox fx:id="showPasswordCheckbox" layoutX="269.0" layoutY="296.0" mnemonicParsing="false" onAction="#togglePassword" text="Show" textFill="#8bf0a3" visible="false">
+                     <font>
+                        <Font name="Silom" size="11.0" />
+                     </font>
+                  </CheckBox>
+                  <Text fill="#e6e4eb" layoutX="86.0" layoutY="124.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Username" wrappingWidth="186.3682632446289">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Text>
+                  <Button fx:id="signupButton" alignment="CENTER" contentDisplay="CENTER" layoutX="131.0" layoutY="374.0" mnemonicParsing="false" onAction="#signup" prefHeight="29.0" prefWidth="158.0" style="-fx-border-radius: 6; -fx-border-color: a78bfa; -fx-background-color: #b9a2ff42;" text="Sign up" textFill="#a78bfa">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </Button>
+                  <Hyperlink fx:id="switchToLogin" layoutX="169.0" layoutY="412.0" onAction="#switchToLogin" text="Back to login" textAlignment="CENTER" textFill="#a78bfa">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </Hyperlink>
+                  <TextField fx:id="usernameField" alignment="CENTER" layoutX="86.0" layoutY="136.0" prefHeight="35.0" prefWidth="250.0" promptText="username" style="-fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-prompt-text-fill: #3E3753; -fx-alignment: center-left; -fx-text-fill: #C7BFDD;">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </TextField>
+                  <Text fx:id="usernameStatus" fill="#ff8181" layoutX="158.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid credentials" textAlignment="CENTER" visible="false">
+                     <font>
+                        <Font name="Arial" size="13.0" />
+                     </font>
+                  </Text>
+                  <Text fill="#e6e4eb" layoutX="86.0" layoutY="276.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Verify Password" wrappingWidth="186.3682632446289">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Text>
+                  <Text fx:id="passwordStatus" fill="#ff8181" layoutX="158.0" layoutY="355.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid credentials" textAlignment="CENTER">
+                     <font>
+                        <Font name="Arial" size="13.0" />
+                     </font>
+                  </Text>
+                  <PasswordField fx:id="retypePasswordField" alignment="CENTER" layoutX="86.0" layoutY="288.0" prefHeight="35.0" prefWidth="250.0" promptText="password" style="-fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-prompt-text-fill: #3E3753; -fx-alignment: center-left; -fx-text-fill: #C7BFDD;">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </PasswordField>
+                  <PasswordField fx:id="retypePasswordVisible" alignment="CENTER" layoutX="86.0" layoutY="248.0" prefHeight="35.0" prefWidth="250.0" promptText="password" style="-fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-prompt-text-fill: #3E3753; -fx-alignment: center-left;" visible="false">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </PasswordField>
+                  <Text fill="#e6e4eb" layoutX="86.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password" wrappingWidth="186.3682632446289">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Text>
+                  <PasswordField fx:id="passwordField" alignment="CENTER" layoutX="86.0" layoutY="215.0" prefHeight="35.0" prefWidth="250.0" promptText="password" style="-fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-prompt-text-fill: #3E3753; -fx-alignment: center-left; -fx-text-fill: #C7BFDD;">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </PasswordField>
+                  <PasswordField fx:id="passwordVisible" alignment="CENTER" layoutX="96.0" layoutY="225.0" prefHeight="35.0" prefWidth="250.0" promptText="password" style="-fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-prompt-text-fill: #3E3753; -fx-alignment: center-left; -fx-text-fill: #C7BFDD;" visible="false">
+                     <font>
+                        <Font name="Silom" size="13.0" />
+                     </font>
+                  </PasswordField>
+               </children></AnchorPane>
+         </children>
+      </AnchorPane>
+   </children>
+</VBox>

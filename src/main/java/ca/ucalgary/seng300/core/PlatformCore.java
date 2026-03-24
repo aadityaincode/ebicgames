@@ -1,0 +1,328 @@
+package ca.ucalgary.seng300.core;
+
+import ca.ucalgary.seng300.domain.GameStateUpdate;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.AuthenticationService;
+import ca.ucalgary.seng300.service.Matchmaking;
+import ca.ucalgary.seng300.service.NotificationService;
+import ca.ucalgary.seng300.service.PlayerDataStore;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Coordinates requests between the UI and backend services.
+ */
+public class PlatformCore {
+
+    private static final String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static final String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
+
+    private final AuthenticationService authenticationService;
+    private final GameSessionManager gameSessionManager;
+    private final NotificationService notificationService;
+    private final PlatformSessionManager platformSessionManager;
+    private final Map<String, Matchmaking> matchmakingByGame;
+    private final List<String> availableGames;
+
+    /**
+     * Creates a platform core with default service instances.
+     */
+    public PlatformCore() {
+        this.authenticationService = new AuthenticationService();
+        this.gameSessionManager = new GameSessionManager();
+        this.notificationService = new NotificationService();
+        this.platformSessionManager = new PlatformSessionManager();
+        this.matchmakingByGame = new HashMap<>();
+        this.availableGames = new ArrayList<>();
+        initializeAvailableGames();
+        this.notificationService.setSessionManager(this.platformSessionManager);
+    }
+
+    /**
+     * Creates a platform core with injected service instances.
+     */
+    public PlatformCore(
+            AuthenticationService authenticationService,
+            GameSessionManager gameSessionManager,
+            NotificationService notificationService,
+            PlatformSessionManager platformSessionManager
+    ) {
+        this.authenticationService = authenticationService;
+        this.gameSessionManager = gameSessionManager;
+        this.notificationService = notificationService;
+        this.platformSessionManager = platformSessionManager;
+        this.matchmakingByGame = new HashMap<>();
+        this.availableGames = new ArrayList<>();
+        initializeAvailableGames();
+        this.notificationService.setSessionManager(this.platformSessionManager);
+    }
+
+    /**
+     * Adds the game types that can be shown in the lobby.
+     */
+    private void initializeAvailableGames() {
+        this.availableGames.add("Random");
+        this.availableGames.add("TicTacToe");
+        this.availableGames.add("RPS");
+        this.availableGames.add("Connect4");
+    }
+
+    /**
+     * Returns true when a string is null or empty.
+     */
+    private boolean isBlank(String value) {
+        if (value == null) {
+            return true;
+        }
+        return value.isBlank();
+    }
+
+    /**
+     * Handles a game update returned by another service.
+     *
+     * @param event the update produced by a game session
+     */
+    public void dispatch(GameStateUpdate event) {
+        if (event == null) return;
+        switch (event.status) {
+            case "MOVE_APPLIED" ->
+                notificationService.createTurnAlert(event.activePlayerId, event.sessionId);
+            case "GAME_OVER" ->
+                event.recipients.forEach(id -> notifyPlayer(id, "GAME_OVER"));
+            case "INVALID_MOVE" ->
+                notifyPlayer(event.activePlayerId, "INVALID_MOVE");
+        }
+    }
+
+    /**
+     * Sends a message to one player.
+     *
+     * @param playerId the player to notify
+     * @param msg the message to send
+     */
+    public void notifyPlayer(String playerId, String msg) {
+        // Left minimal until UI notification wiring is implemented.
+    }
+
+    /**
+     * Checks whether the given login credentials are valid.
+     *
+     * @param username the username or email entered by the user
+     * @param password the password entered by the user
+     * @return true if the login succeeds, otherwise false
+     */
+    public boolean authenticate(String username, String password) {
+        if (isBlank(username) || isBlank(password)) {
+            return false;
+        }
+
+        return authenticationService.authenticateFromAuthDatabase(username, password, AUTH_DATABASE_PATH);
+    }
+
+    /**
+     * Creates a new user account.
+     *
+     * @param username the username to register
+     * @param password the password for the account
+     * @return a simple status string describing the result
+     */
+    public String register(String username, String password) {
+        if (isBlank(username) || isBlank(password)) {
+            return "InvalidInput";
+        }
+
+        try {
+            Player existing = PlayerDataStore.findPlayerByUsername(username, PLAYER_DATABASE_PATH);
+            if (existing != null) {
+                return "RegistrationFailed";
+            }
+        } catch (IOException e) {
+            return "RegistrationFailed";
+        }
+
+        if (authenticationService.credentialExistsInAuthDatabase(username, AUTH_DATABASE_PATH)) {
+            return "RegistrationFailed";
+        }
+
+        Player createdPlayer = authenticationService.register(username, password);
+        if (createdPlayer == null) {
+            return "RegistrationFailed";
+        }
+
+        try {
+            PlayerDataStore.addPlayer(createdPlayer, PLAYER_DATABASE_PATH);
+            boolean savedCredential = authenticationService.addCredentialToAuthDatabase(
+                    createdPlayer.getPlayerId(),
+                    createdPlayer.getUsername(),
+                    password,
+                    AUTH_DATABASE_PATH
+            );
+            if (!savedCredential) {
+                return "RegistrationFailed";
+            }
+        } catch (IOException e) {
+            return "RegistrationFailed";
+        }
+
+        return "Success";
+    }
+
+    /**
+     * Updates one account field for a user.
+     *
+     * @param userId the user being updated
+     * @param field the field to update
+     * @param value the new value for the field
+     * @return a simple status string describing the result
+     */
+    public String updateAccount(String userId, String field, String value) {
+        if (isBlank(userId) || isBlank(field) || isBlank(value)) {
+            return "InvalidInput";
+        }
+
+        if (!field.equals("username") && !field.equals("email") && !field.equals("password")) {
+            return "InvalidInput";
+        }
+
+        return "NotImplemented";
+    }
+
+    /**
+     * Places a specific player into the queue for a game type.
+     *
+     * @param playerId the player entering the queue
+     * @param gameType the selected game type
+     */
+    public void joinQueue(String playerId, String gameType, String filePath) {
+        if (isBlank(gameType)) {
+            return;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        if (matchmaking == null) {
+            matchmaking = new Matchmaking(gameType, this);
+            matchmakingByGame.put(gameType, matchmaking);
+        }
+
+        if (isBlank(playerId)) {
+            return;
+        }
+
+        try {
+            int parsedPlayerId = Integer.parseInt(playerId);
+            matchmaking.AddPlayerToQueue(parsedPlayerId, filePath);
+        } catch (NumberFormatException ignored) {
+            // Ignore malformed IDs until a typed identity/session model is finalized.
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * Submits a move when the caller does not provide a player id.
+     *
+     * @param sessionId the game session receiving the move
+     * @param move the move submitted by the player
+     */
+    public void submitMove(String sessionId, String move) throws IOException {
+        submitMove(sessionId, "", move);
+    }
+
+    /**
+     * Submits a move to the game session manager.
+     *
+     * @param sessionId the game session receiving the move
+     * @param playerId the player making the move
+     * @param move the move submitted by the player
+     * @return the resulting game update
+     */
+    public GameStateUpdate submitMove(String sessionId, String playerId, String move) throws IOException {
+        if (isBlank(sessionId) || isBlank(move)) {
+            return null;
+        }
+
+        String resolvedPlayerId = playerId;
+        if (resolvedPlayerId == null) {
+            resolvedPlayerId = "";
+        }
+
+        GameStateUpdate update = gameSessionManager.submitMove(sessionId, resolvedPlayerId, move);
+        if (update == null) {
+            return null;
+        }
+
+        dispatch(update);
+        return update;
+    }
+
+    /**
+     * Returns the list of game types available in the lobby.
+     *
+     * @return a copy of the available game list
+     */
+    public List<String> requestAvailableGames() {
+        return new ArrayList<>(availableGames);
+    }
+
+    /**
+     * Returns the number of players currently active on the platform.
+     *
+     * @return the active player count
+     */
+    public int getActivePlayerCount() {
+        // PlatformSessionManager does not expose a count yet.
+        return 0;
+    }
+
+    /**
+     * Checks whether a session can be opened.
+     *
+     * @param sessionId the session the user wants to open
+     * @return a simple status string describing the result
+     */
+    public String openGame(String sessionId) {
+        if (isBlank(sessionId)) {
+            return "InvalidSession";
+        }
+
+        if (!platformSessionManager.isSessionActive(sessionId)) {
+            return "InvalidSession";
+        }
+
+        return "Success";
+    }
+
+    /**
+     * Starts a new game session.
+     *
+     * @param roomId the room used for the session
+     * @param gameType the type of game to start
+     */
+    public void startSession(String roomId, String gameType) {
+        if (isBlank(roomId) || isBlank(gameType)) {
+            return;
+        }
+
+        // Tell LobbyUIController to Open Game Session
+
+
+        gameSessionManager.startSession(roomId, gameType);
+    }
+
+    /**
+     * Ends an existing game session.
+     *
+     * @param sessionId the session to close
+     */
+    public void endSession(String sessionId) {
+        if (isBlank(sessionId)) {
+            return;
+        }
+
+        gameSessionManager.endSession(sessionId);
+    }
+}

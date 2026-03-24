@@ -1,7 +1,7 @@
 {
   "players" : [ {
     "playerId" : 101,
-    "username" : "username",
+    "username" : "u",
     "globalMMR" : 1850,
     "statsByGame" : {
       "tictactoe" : {

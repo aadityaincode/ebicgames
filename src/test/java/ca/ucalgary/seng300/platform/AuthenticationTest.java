@@ -1,7 +1,7 @@
 package ca.ucalgary.seng300.platform;
 
-import ca.ucalgary.seng300.AuthenticationService;
-import ca.ucalgary.seng300.Player;
+import ca.ucalgary.seng300.service.AuthenticationService;
+import ca.ucalgary.seng300.domain.Player;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
