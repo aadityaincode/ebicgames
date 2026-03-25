@@ -1,4 +1,4 @@
-package ca.ucalgary.seng300.ClientUI;
+package ca.ucalgary.seng300.ui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
