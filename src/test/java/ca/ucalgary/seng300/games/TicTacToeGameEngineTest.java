@@ -20,15 +20,42 @@ public class TicTacToeGameEngineTest {
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
     }
 
+    // createInitialState() tests
     @Test
-    void initialBoardEmptyTest(){
+    void initialBoardEmptyTest(){}
 
+    @Test
+    void twoPlayersInGameTest(){}
+
+    @Test
+    void initialWinnerIsNullTest(){}
+
+    @Test
+    void validMoveEmptyCellTest(){}
+
+    @Test
+    void invalidMoveOccupiedCellTest(){
     }
 
+    // applyMove() testing
     @Test
-    void twoPlayersInGameTest(){
+    void applyMoveTurnSwitchesToPlayer2Test(){}
 
-    }
+    @Test
+    void applyMoveTurnSwitchesToPlayer1Test(){}
+
+    @Test
+    void applyMovePlayer1PlacesOTest(){}
+
+    @Test
+    void applyMovePlayer2PlacesXTest(){}
+
+    // validateMove() tests
+
+// evaluateEnd() / checkWinner()
+
+// getGameType() tests
+
 
 
 
