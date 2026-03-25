@@ -23,16 +23,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
@@ -68,6 +60,11 @@ public class LobbyUIController {
     @FXML
     private Label c4ActivePlayers;
 
+    @FXML
+    private TextField chatBar;
+
+    @FXML
+    private ListView<String> chatBox;
 
     @FXML
     private Button leaderboardBtn;
@@ -89,6 +86,8 @@ public class LobbyUIController {
 
     @FXML
     private ListView<String> c4Players;
+
+    private Player currentPlayer;
 
     // Functions
     @FXML
@@ -118,7 +117,11 @@ public class LobbyUIController {
     public void initialize() {
 
         //TESTING
-        Player player = new Player(102);
+        try {
+            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         // Menu Button set up
         menuBtn.getItems().clear();
@@ -159,7 +162,7 @@ public class LobbyUIController {
         tttPlayers.getItems().addAll(tttPlayersNames);
         rpsPlayers.getItems().addAll(rpsPlayersNames);
         c4Players.getItems().addAll(c4PlayersNames);
-        getUsername(player);
+        getUsername(currentPlayer);
 
         exit.setOnAction(e -> Platform.exit());
         backToLogin.setOnAction(this::backToLogin);
@@ -167,6 +170,26 @@ public class LobbyUIController {
         leaderboardBtn.setOnAction(e -> showLeaderboard());
 
         Platform.runLater(this::configureLobbyWindow);
+    }
+
+    public void sendMessage(ActionEvent event) {
+        String message = chatBar.getText().trim();
+        Player player = null;
+
+        try {
+            player = PlayerDataStore.findPlayerByPlayerId(102, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
+        String username = player.getUsername();
+
+        if (!message.isEmpty()) {
+            chatBox.getItems().add(username + ":" + " " + message);
+            chatBar.clear();
+            chatBox.scrollTo(chatBox.getItems().size() - 1);
+        }
     }
 
     private void configureLobbyWindow() {
