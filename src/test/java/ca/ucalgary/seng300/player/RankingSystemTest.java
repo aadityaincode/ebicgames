@@ -114,4 +114,24 @@ public class RankingSystemTest {
         player.recordMatch("TicTacToe",MatchResult.TIE,2300);
         assertEquals(Rank.GRANDMASTER, player.getGlobalRank());
     }
+
+    @Test
+    void rankDecreasesWhenLossResultsInMMRBelowThreshold() {
+        player.setGlobalMMR(314);
+        player.recordMatch("TicTacToe",MatchResult.LOSS,314); // should drop ranking to 299 (bronze)
+        assertEquals(Rank.BRONZE,player.getGlobalRank());
+        assertEquals(299,player.getGlobalMMR());
+    }
+
+    @Test
+    void rankIncreasesWhenWinResultsInMMRAboveThreshold() {
+        player.setGlobalMMR(285);
+        player.recordMatch("TicTacToe",MatchResult.WIN,285); // should increase ranking to 300 (silver)
+        assertEquals(Rank.SILVER,player.getGlobalRank());
+        assertEquals(300,player.getGlobalMMR());
+    }
+
+    // --- leaderboard ---
+
+    // --- gamestats ---
 }
