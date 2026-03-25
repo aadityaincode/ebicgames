@@ -320,7 +320,7 @@ public class LobbyUIController {
         Core.joinQueue("101",GameName, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"); // change this later, I guess?
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
-        startSearchingAnimation(GameName, fxmlName);
+        showMatchmaking(GameName, fxmlName);
     }
 
     // implement later
@@ -328,22 +328,12 @@ public class LobbyUIController {
 
     }
 
-    private void showMatchmaking(String gameName) {
+    private void showMatchmaking(String gameName, String fxmlName) {
+
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.initStyle(StageStyle.UNDECORATED);
-
-        // REMOVE/CHANGE LATER FOR ACTUAL MULTIPLAYER/NETWORKING
-        PlatformCore Core = MainApp.getPlatformCore(); // get current active platform core
-        // Matchmaking GameMatching = new Matchmaking(gameName, Core); // start actual matchmaking session
-        // GameMatching.AddPlayerToQueue();
-
-        // Yk what, we'll add the 'actual queueing' after we ge the player data to complicate things less,
-        // for now, just change to the game scene
-
-        // Move this somewhere else later
-
-        // Other code
+        popup.initOwner(menuBtn.getScene().getWindow());
 
         AnchorPane root = new AnchorPane();
         root.setPrefSize(510, 450);
@@ -355,7 +345,7 @@ public class LobbyUIController {
                         "-fx-background-radius: 8;"
         );
 
-        // "MATCHMAKING" title — bold, underlined
+        // Title
         Label title = new Label("MATCHMAKING");
         title.setLayoutX(0); title.setLayoutY(3);
         title.setPrefWidth(510);
@@ -417,6 +407,9 @@ public class LobbyUIController {
         );
         leaveBtn.setFont(Font.font("Silom", 15));
 
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+
         // Timer logic
         int[] elapsed = {0};
         Timeline timer = new Timeline(
@@ -429,9 +422,27 @@ public class LobbyUIController {
         timer.setCycleCount(Animation.INDEFINITE);
         timer.play();
 
-        // Leave button stops timer and closes popup
+        PauseTransition fakeMatchFound = new PauseTransition(Duration.seconds(5));
+        fakeMatchFound.setOnFinished(e -> {
+
+            timer.stop();
+
+
+            PauseTransition delay = new PauseTransition(Duration.seconds(1));
+
+            delay.setOnFinished(ev -> {
+                popup.close();
+                loadFXML(fxmlName, menuBtn);  // load your game
+            });
+
+            delay.play();
+        });
+
+        fakeMatchFound.play();
+
         leaveBtn.setOnAction(e -> {
             timer.stop();
+            fakeMatchFound.stop();
             popup.close();
         });
 
@@ -461,7 +472,6 @@ public class LobbyUIController {
                 divider3,
                 leaveBtn);
 
-        Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
         popup.show();

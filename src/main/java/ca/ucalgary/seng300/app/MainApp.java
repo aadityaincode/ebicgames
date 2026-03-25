@@ -20,8 +20,8 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/RockPaperScissors.fxml"),
-                        "Resource not found: /ca.ucalgary.seng300/RockPaperScissors.fxml")
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Login.fxml"),
+                        "Resource not found: /ca.ucalgary.seng300/Login.fxml")
             );
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
             stage.setTitle("Login");
