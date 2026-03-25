@@ -32,6 +32,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
@@ -133,6 +134,28 @@ public class LobbyUIController {
 
         //TESTING
         listOfPlayers.getItems().addAll(names);
+        listOfPlayers.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
+                if (selectedPlayer != null) {
+                    listOfPlayers.setVisible(false);
+
+                    loadFXML("ProfileDashboard", menuBtn);
+                }
+            }
+        });
+
+        searchBar.focusedProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal) {
+                Platform.runLater(()->{
+                    if (!listOfPlayers.isFocused()) {
+                        listOfPlayers.setVisible(false);
+                    }
+                });
+            }
+        });
+
+
         tttPlayers.getItems().addAll(tttPlayersNames);
         rpsPlayers.getItems().addAll(rpsPlayersNames);
         c4Players.getItems().addAll(c4PlayersNames);
