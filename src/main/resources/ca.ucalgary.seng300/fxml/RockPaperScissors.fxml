@@ -38,7 +38,7 @@
                 <Label layoutX="185.0" layoutY="293.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px;" text="0" />
 
                 <Button fx:id="quitGameButton" layoutX="58.0" layoutY="122.0" mnemonicParsing="false" onAction="#switchToMainScreen" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 13px;" text="Quit game" />
-                <Button layoutX="58.0" layoutY="351.0" mnemonicParsing="false" prefWidth="170.0" style="-fx-background-color: #d3ffde; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 13px;" text="Submit selection" />
+                <Button fx:id="submitChoiceButton" onAction="#handleSubmitChoice" layoutY="351.0" mnemonicParsing="false" prefWidth="170.0" style="-fx-background-color: #d3ffde; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 13px;" text="Submit selection" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="140.0" layoutX="287.0" layoutY="119.0" stroke="#d3ffde" strokeType="INSIDE" width="140.0" />
                 <Text fill="#d3ffde" layoutX="324.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your choice">
@@ -64,7 +64,7 @@
                 </Text>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
-                <ImageView fitHeight="72.0" fitWidth="72.0" layoutX="314.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fx:id="rockImage" fitHeight="72.0" fitWidth="72.0" layoutX="314.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/rock.png" />
                     </image>
@@ -76,7 +76,7 @@
                 </Text>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="406.0" layoutY="340.0" stroke="#a78bfa" strokeType="INSIDE" width="90.0" />
-                <ImageView fitHeight="72.0" fitWidth="72.0" layoutX="415.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fx:id="paperImage" fitHeight="72.0" fitWidth="72.0" layoutX="415.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/paper.png" />
                     </image>
@@ -88,7 +88,7 @@
                 </Text>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="507.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
-                <ImageView fitHeight="72.0" fitWidth="72.0" layoutX="516.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fx:id="scissorImage" fitHeight="72.0" fitWidth="72.0" layoutX="516.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/scissors.png" />
                     </image>

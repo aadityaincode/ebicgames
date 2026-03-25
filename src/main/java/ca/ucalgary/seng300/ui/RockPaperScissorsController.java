@@ -31,7 +31,7 @@ public class RockPaperScissorsController {
     private AnchorPane background;
 
     @FXML
-    private Button sumbitChoiceButton;
+    private Button submitChoiceButton;
 
     @FXML
     private CheckBox OpponentIsReady;
