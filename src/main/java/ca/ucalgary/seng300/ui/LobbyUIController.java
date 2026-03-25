@@ -216,6 +216,14 @@ public class LobbyUIController {
     void searchForPlayer(javafx.scene.input.KeyEvent event) {
         listOfPlayers.getItems().clear();
         listOfPlayers.getItems().addAll(searchList(searchBar.getText(), names));
+
+        listOfPlayers.setVisible(true);
+        listOfPlayers.setLayoutX(850);
+        listOfPlayers.setStyle(
+                "-fx-background-color: #d4ffde;" +
+                        "-fx-border-radius: 4;" +
+                        "-fx-background-radius: 4;"
+        );
     }
 
     private List<String> searchList(String searchUsers, List<String> listOfUsers) {
