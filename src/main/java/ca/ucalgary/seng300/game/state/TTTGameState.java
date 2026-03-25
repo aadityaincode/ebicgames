@@ -68,5 +68,24 @@ public class TTTGameState {
         ) {
             winnerId = player2Id;
         }
+
+        boolean gameTie = true;
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; i++) {
+                if (!gameTie) {
+                    break;
+                }
+                if (board[i][j] == '\u0000') {
+                    gameTie = false;
+                }
+            }
+            if (!gameTie) {
+                break;
+            }
+        }
+
+        if (gameTie) {
+            winnerId = "tie";
+        }
     }
 }
