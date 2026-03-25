@@ -67,8 +67,6 @@ public class LobbyUIController {
     @FXML
     private Label c4ActivePlayers;
 
-    @FXML
-    private Label SearchingTime;
 
     @FXML
     private Button leaderboardBtn;
@@ -133,13 +131,6 @@ public class LobbyUIController {
         // Matchmaking Button set up
         matchmakingBtn.getItems().clear();
 
-        //MenuItem randomGame = new MenuItem("RANDOM GAME");
-        //MenuItem ticTacToe = new MenuItem("TIC-TAC-TOE");
-        //MenuItem rockPaperScissors = new MenuItem("ROCK, PAPER, SCISSORS");
-        //MenuItem connect4 = new MenuItem("CONNECT 4");
-
-        //matchmakingBtn.getItems().addAll(randomGame, ticTacToe, rockPaperScissors, connect4);
-
         //TESTING
         listOfPlayers.getItems().addAll(names);
         tttPlayers.getItems().addAll(tttPlayersNames);
@@ -147,9 +138,6 @@ public class LobbyUIController {
         c4Players.getItems().addAll(c4PlayersNames);
         getUsername(player);
 
-        //ticTacToe.setOnAction(this::openTicTacToe);
-        //rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
-        //connect4.setOnAction(e -> showMatchmaking("CONNECT 4"));
         exit.setOnAction(e -> Platform.exit());
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
@@ -528,47 +516,6 @@ public class LobbyUIController {
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
         popup.show();
-    }
-
-    // Searching ANimation Thingy
-    private void startSearchingAnimation(String gameName, String fxmlName) {
-        PlatformCore core = MainApp.getPlatformCore();
-
-        // Searching for a Game basetext
-        SearchingTime.setVisible(true);
-        String baseText = "Searching for a game";
-        int[] dots = {0};
-
-        final Timeline searchingAnimation = new Timeline();
-        searchingAnimation.getKeyFrames().add(
-                new KeyFrame(Duration.seconds(0.5), e -> {
-                    String matchType = core.getMatchmakingLastMatchType(gameName);
-                    if (Matchmaking.MATCH_TYPE_REAL_PLAYER.equals(matchType)
-                            || Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType)) {
-                        searchingAnimation.stop();
-                        SearchingTime.setText("GAME FOUND");
-
-                        PauseTransition transitionDelay = new PauseTransition(Duration.seconds(1.2));
-                        transitionDelay.setOnFinished(done -> loadFXML(fxmlName, menuBtn));
-                        transitionDelay.play();
-                        return;
-                    }
-
-                    // Kinda Complicated for a searching text thingy, but it adds dots basically
-                    dots[0] = (dots[0] + 1) % 4;
-                    StringBuilder text = new StringBuilder(baseText);
-                    for (int i = 0; i < dots[0]; i++) {
-                        text.append(".");
-                    }
-
-                    // Set Searching Text
-                    SearchingTime.setText(text.toString());
-                })
-        );
-
-        // Play Queueing Animation
-        searchingAnimation.setCycleCount(Animation.INDEFINITE);
-        searchingAnimation.play();
     }
 
 }
