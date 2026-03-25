@@ -62,12 +62,12 @@ public class AuthenticationTest {
     // --- register ---
 
     @Test
-    void emptyUsername_null() {
+    void emptyUsernameRegister_null() {
         assertNull(authenticationService.register("", "password123"));
     }
 
     @Test
-    void nullUsername_null() {
+    void nullUsernameRegister_null() {
         assertNull(authenticationService.register(null,"password123"));
     }
 
@@ -129,12 +129,12 @@ public class AuthenticationTest {
     }
 
     @Test
-    void emptyPassword_null() {
+    void emptyPasswordRegister_null() {
         assertNull(authenticationService.register("alice",""));
     }
 
     @Test
-    void nullPassword_null() {
+    void nullPasswordRegister_null() {
         assertNull(authenticationService.register("alice",null));
     }
 
@@ -208,16 +208,41 @@ public class AuthenticationTest {
     // --- login ---
 
         // null username
+    @Test
+    void nullUsernameLogin_null() {
+        assertNull(authenticationService.login(null,"password123"));
+    }
 
         // empty username
-
-        // null password
+    @Test
+    void emptyUsernameLogin_null() {
+        assertNull(authenticationService.login("", "password123"));
+    }
 
         // empty password
+    @Test
+    void emptyPasswordLogin_null() {
+            assertNull(authenticationService.login("alice",""));
+    }
+
+        // null password
+    @Test
+    void nullPasswordLogin_null() {
+            assertNull(authenticationService.login("alice",null));
+    }
 
         // username DNE
-
+    @Test
+    void usernameDNE_null() {
+        assertNull(authenticationService.login("alice","password123"));
+    }
         // wrong password
+    @Test
+    void wrongPassword_null() throws Exception {
+        assertNull(authenticationService.login("CoolPenguin","123ab9"));
+    }
+
+    // **can't test with JSON made here since filepath is hardcoded in AuthenticationService
 
         // correct credentials returns player
 

@@ -77,7 +77,7 @@ public class TicTacToeController {
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
 
-        Player player1 = new Player(1);
+        Player player1 = new Player(1); // use get player id
         Player player2 = new Player(2);
 
         engine = new TTTGameEngine();
@@ -101,9 +101,8 @@ public class TicTacToeController {
     public void updatePlayerTurnLabel(){}
 
 
-
-    /*
     public void placeXO(MouseEvent mouseEvent){
+        /*
         if (isPlayer1 && !isPlayer2){
             Button button = (Button) mouseEvent.getSource();
             button.setText("O");
@@ -118,13 +117,13 @@ public class TicTacToeController {
             isPlayer2 = false;
         }
         setWhichPlayerTurn();
+
+         */
     }
 
-
-     */
-
-    /*
     public void setWhichPlayerTurn(){
+        /*
+
         if (isPlayer1 && !isPlayer2){
             whichPlayerTurn.setVisible(true);
             whichPlayerTurn.setText("Player 1's Turn");
@@ -132,10 +131,10 @@ public class TicTacToeController {
             whichPlayerTurn.setVisible(true);
             whichPlayerTurn.setText("Player 2's Turn");
         }
+
+         */
     }
 
-
-     */
      public void switchToMainScreen(ActionEvent event){
          Stage stage = (Stage) quitGameButton.getScene().getWindow();
          try {
