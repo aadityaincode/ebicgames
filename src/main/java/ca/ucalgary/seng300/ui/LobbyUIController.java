@@ -87,6 +87,8 @@ public class LobbyUIController {
     @FXML
     private ListView<String> c4Players;
 
+    private Player currentPlayer;
+
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -115,7 +117,11 @@ public class LobbyUIController {
     public void initialize() {
 
         //TESTING
-        Player player = new Player(102);
+        try {
+            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         // Menu Button set up
         menuBtn.getItems().clear();
@@ -156,7 +162,7 @@ public class LobbyUIController {
         tttPlayers.getItems().addAll(tttPlayersNames);
         rpsPlayers.getItems().addAll(rpsPlayersNames);
         c4Players.getItems().addAll(c4PlayersNames);
-        getUsername(player);
+        getUsername(currentPlayer);
 
         exit.setOnAction(e -> Platform.exit());
         backToLogin.setOnAction(this::backToLogin);
@@ -168,7 +174,15 @@ public class LobbyUIController {
 
     public void sendMessage(ActionEvent event) {
         String message = chatBar.getText().trim();
-        Player player = new Player(102);
+        Player player = null;
+
+        try {
+            player = PlayerDataStore.findPlayerByPlayerId(102, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
         String username = player.getUsername();
 
         if (!message.isEmpty()) {
