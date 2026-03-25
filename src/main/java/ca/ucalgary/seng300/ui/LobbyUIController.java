@@ -461,6 +461,7 @@ public class LobbyUIController {
                         queueSubLabel.setVisible(false);
                         timerLabel.setVisible(false);
                         timerSubLabel.setVisible(false);
+                        leaveBtn.setVisible(false);
 
                         Label gameFound = new Label("MATCH FOUND");
                         gameFound.setLayoutX(0); gameFound.setLayoutY(205);
