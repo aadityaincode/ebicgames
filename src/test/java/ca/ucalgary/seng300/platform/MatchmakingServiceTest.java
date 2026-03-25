@@ -66,7 +66,6 @@ public class MatchmakingServiceTest {
 					{
 					  "playerId": 101,
 					  "username": "alice",
-					  "email": "alice@example.com",
 					  "globalMMR": 100,
 					  "status": true,
 					  "statsByGame": {}
@@ -74,7 +73,6 @@ public class MatchmakingServiceTest {
 					{
 					  "playerId": 102,
 					  "username": "bob",
-					  "email": "bob@example.com",
 					  "globalMMR": 120,
 					  "status": true,
 					  "statsByGame": {}

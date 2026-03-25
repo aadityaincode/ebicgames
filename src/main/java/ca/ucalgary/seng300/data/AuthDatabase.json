@@ -1,29 +1,39 @@
 {
-  "credentials": [
-    {
-      "playerId": 101,
-      "username": "u",
-      "hashedPassword": "p"
-    },
-    {
-      "playerId": 102,
-      "username": "PhoenixRise",
-      "hashedPassword": "phoenixpass456"
-    },
-    {
-      "playerId": 103,
-      "username": "CrimsonBlade",
-      "hashedPassword": "crimsonblade789"
-    },
-    {
-      "playerId": 104,
-      "username": "StormBreaker",
-      "hashedPassword": "stormpass012"
-    },
-    {
-      "playerId": 105,
-      "username": "EchoMaster",
-      "hashedPassword": "echomaster345"
-    }
-  ]
+  "credentials" : [ {
+    "playerId" : 101,
+    "username" : "u",
+    "hashedPassword" : "p"
+  }, {
+    "playerId" : 102,
+    "username" : "PhoenixRise",
+    "hashedPassword" : "phoenixpass456"
+  }, {
+    "playerId" : 103,
+    "username" : "CrimsonBlade",
+    "hashedPassword" : "crimsonblade789"
+  }, {
+    "playerId" : 104,
+    "username" : "StormBreaker",
+    "hashedPassword" : "stormpass012"
+  }, {
+    "playerId" : 105,
+    "username" : "EchoMaster",
+    "hashedPassword" : "echomaster345"
+  }, {
+    "playerId" : 267332,
+    "username" : "username",
+    "hashedPassword" : "password1"
+  }, {
+    "playerId" : 860554,
+    "username" : "username123",
+    "hashedPassword" : "password123"
+  }, {
+    "playerId" : 380780,
+    "username" : "bonkjuice",
+    "hashedPassword" : "password1"
+  }, {
+    "playerId" : 8194,
+    "username" : "usernnn",
+    "hashedPassword" : "pass123"
+  } ]
 }

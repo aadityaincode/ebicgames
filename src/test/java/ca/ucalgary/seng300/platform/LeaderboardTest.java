@@ -1,19 +1,21 @@
 package ca.ucalgary.seng300.platform;
 
-import ca.ucalgary.seng300.service.Leaderboard;
-import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.service.PlayerDataStore;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.Leaderboard;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 
 public class LeaderboardTest {
     //setup code belongs to Quinn Schulz
@@ -27,7 +29,6 @@ public class LeaderboardTest {
                 {
                   "playerId": 100001,
                   "username": "alphaWolf",
-                  "email": "alpha1@email.com",
                   "password": "pass123",
                   "globalRank": "BRONZE",
                   "globalMMR": 420,
@@ -44,7 +45,6 @@ public class LeaderboardTest {
                 {
                   "playerId": 100002,
                   "username": "pixelKnight",
-                  "email": "pixel2@email.com",
                   "password": "pass123",
                   "globalRank": "SILVER",
                   "globalMMR": 890,

@@ -2,17 +2,19 @@ package ca.ucalgary.seng300.service;
 
 import java.io.File;
 import java.io.IOException;
+import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import ca.ucalgary.seng300.core.PlatformSessionManager;
-import ca.ucalgary.seng300.domain.Player;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
+import ca.ucalgary.seng300.core.PlatformSessionManager;
+import ca.ucalgary.seng300.domain.Player;
 
 /**
  * Handles player authentication operations such as registration, login and logout.
@@ -20,8 +22,12 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class AuthenticationService {
 
+    private static final int MIN_PLAYER_ID = 100;
+    private static final int MAX_PLAYER_ID = 10_000;
+    private static final String PLAYER_DATABASE_FILE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static final SecureRandom RANDOM = new SecureRandom();
+
     private final Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
-    private int nextPlayerId = 0; //increments for each new player
 
     private final Set<Player> authenticatedPlayers = new HashSet<>(); // all players who are now logged in
 
@@ -42,51 +48,46 @@ public class AuthenticationService {
      * @return the newly created Player if registration succeeds, otherwise null
      */
     public Player register(String username, String password) {
-        if (username == null || password == null ||
-                username.isEmpty() || password.isEmpty()) {
+        RegistrationStatus validationStatus = validateRegistrationInput(username, password);
+        if (validationStatus != RegistrationStatus.SUCCESS) {
             return null;
         }
 
-        if (!isValidUsername(username)) {
-            return null;
-        }
+        String trimmedUsername = username.trim();
 
-        if (isUsernameTaken(username)) {
-            return null;
-        }
-
-        if (!isValidPassword(password)) {
+        if (isUsernameTaken(trimmedUsername)) {
             return null;
         }
 
         if (credentialExistsInAuthDatabase(
-                username,
+                trimmedUsername,
                 authenticationFilePath)) {
             return null;
         }
 
         int playerId = createPlayerId();
         Player player = new Player(playerId);
-        player.updateUsername(username);
+        player.updateUsername(trimmedUsername);
         player.setPassword(password);
 
         //make username case-insensitive
-        String normalizedUsername = username.toLowerCase();
+        String normalizedUsername = trimmedUsername.toLowerCase();
         registeredPlayers.put(normalizedUsername, player);
 
-        try {
-            boolean saved = addCredentialToAuthDatabase(playerId, username, password,
-                    authenticationFilePath);
-            if (!saved) {
-                registeredPlayers.remove(normalizedUsername);
-                return null;
-            }
-        } catch (IOException e) {
-            registeredPlayers.remove(normalizedUsername);
-            return null;
+        return player;
+    }
+
+    /**
+     * Validates registration fields and returns a specific status for the first failed rule.
+     */
+    public RegistrationStatus validateRegistrationInput(String username, String password) {
+        RegistrationStatus usernameStatus = validateUsername(username);
+
+        if (usernameStatus != RegistrationStatus.SUCCESS) {
+            return usernameStatus;
         }
 
-        return player;
+        return validatePassword(password);
     }
 
     /**
@@ -295,32 +296,136 @@ public class AuthenticationService {
      */
 
     private int createPlayerId() {
-        nextPlayerId++;
-        return nextPlayerId;
+        int candidateRange = MAX_PLAYER_ID - MIN_PLAYER_ID + 1;
+
+        for (int attempt = 0; attempt < candidateRange * 2; attempt++) {
+            int candidate = MIN_PLAYER_ID + RANDOM.nextInt(candidateRange);
+            if (!playerIdExists(candidate)) {
+                return candidate;
+            }
+        }
+
+        for (int candidate = MIN_PLAYER_ID; candidate <= MAX_PLAYER_ID; candidate++) {
+            if (!playerIdExists(candidate)) {
+                return candidate;
+            }
+        }
+
+        throw new IllegalStateException("No available player IDs in range 100-10000");
+    }
+
+    private boolean playerIdExists(int playerId) {
+        if (playerIdExistsInRegisteredPlayers(playerId)) {
+            return true;
+        }
+
+        if (playerIdExistsInAuthDatabase(playerId, authenticationFilePath)) {
+            return true;
+        }
+
+        return playerIdExistsInPlayerDatabase(playerId, PLAYER_DATABASE_FILE_PATH);
+    }
+
+    private boolean playerIdExistsInRegisteredPlayers(int playerId) {
+        for (Player player : registeredPlayers.values()) {
+            if (player != null && player.getPlayerId() == playerId) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean playerIdExistsInAuthDatabase(int playerId, String filePath) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode credentials = root.get("credentials");
+
+            if (!(credentials instanceof ArrayNode credentialArray)) {
+                return false;
+            }
+
+            for (JsonNode credential : credentialArray) {
+                if (credential.path("playerId").asInt(Integer.MIN_VALUE) == playerId) {
+                    return true;
+                }
+            }
+        } catch (IOException ignored) {
+            return false;
+        }
+
+        return false;
+    }
+
+    private boolean playerIdExistsInPlayerDatabase(int playerId, String filePath) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode players = root.get("players");
+
+            if (!(players instanceof ArrayNode playerArray)) {
+                return false;
+            }
+
+            for (JsonNode player : playerArray) {
+                if (player.path("playerId").asInt(Integer.MIN_VALUE) == playerId) {
+                    return true;
+                }
+            }
+        } catch (IOException ignored) {
+            return false;
+        }
+
+        return false;
     }
 
     /**
-     * Validates username requirements:
-     * - length 3-15
-     * - allowed chars: a-z, A-Z, 0-9, dot, underscore, hyphen
+    * Validates username requirements:
+    * - must not be empty
+    * - minimum length 4
+    * - must not start with a number
+    * - allowed chars: letters, digits and underscore
+    * - letters are mandatory
      *
      * @param username
      * @return true if valid, false otherwise
      */
-    private boolean isValidUsername(String username) {
-        if (username == null || username.length() < 3 || username.length() > 15) {
-            return false;
+    private RegistrationStatus validateUsername(String username) {
+        String trimmedUsername = username == null ? "" : username.trim();
+        if (trimmedUsername.length() < 4) {
+            return RegistrationStatus.USERNAME_TOO_SHORT;
         }
 
-        for (int i = 0; i < username.length(); i++) {
-            char ch = username.charAt(i);
+        if (Character.isDigit(trimmedUsername.charAt(0))) {
+            return RegistrationStatus.USERNAME_STARTS_WITH_NUMBER;
+        }
 
-            if (!(Character.isLetterOrDigit(ch) || ch == '.' || ch == '_' || ch == '-')) {
-                return false;
+        boolean hasLetter = false;
+
+        for (int i = 0; i < trimmedUsername.length(); i++) {
+            char ch = trimmedUsername.charAt(i);
+
+            if (Character.isLetter(ch)) {
+                hasLetter = true;
+                continue;
             }
+
+            if (Character.isDigit(ch)) {
+                continue;
+            }
+
+            if (ch == '_') {
+                continue;
+            }
+
+            return RegistrationStatus.USERNAME_INVALID_SYMBOL;
         }
 
-        return true;
+        if (!hasLetter) {
+            return RegistrationStatus.USERNAME_MISSING_LETTER;
+        }
+
+        return RegistrationStatus.SUCCESS;
     }
 
 
@@ -347,9 +452,17 @@ public class AuthenticationService {
      * - at least one letter
      * - at least one number
      */
-    private boolean isValidPassword(String password) {
-        if (password == null || password.length() < 6 || password.length() > 15) {
-            return false;
+    private RegistrationStatus validatePassword(String password) {
+        if (password == null || password.isEmpty()) {
+            return RegistrationStatus.PASSWORD_EMPTY;
+        }
+
+        if (password.length() < 6) {
+            return RegistrationStatus.PASSWORD_TOO_SHORT;
+        }
+
+        if (password.length() > 20) {
+            return RegistrationStatus.PASSWORD_TOO_LONG;
         }
 
         boolean hasLetter = false;
@@ -358,8 +471,8 @@ public class AuthenticationService {
         for (int i = 0; i < password.length(); i++) {
             char ch = password.charAt(i);
 
-            if (ch < 32 || ch > 126) {
-                return false;
+            if (Character.isWhitespace(ch)) {
+                return RegistrationStatus.PASSWORD_HAS_SPACE;
             }
 
             if (Character.isLetter(ch)) {
@@ -371,7 +484,15 @@ public class AuthenticationService {
             }
         }
 
-        return hasLetter && hasDigit;
+        if (!hasLetter) {
+            return RegistrationStatus.PASSWORD_MISSING_LETTER;
+        }
+
+        if (!hasDigit) {
+            return RegistrationStatus.PASSWORD_MISSING_NUMBER;
+        }
+
+        return RegistrationStatus.SUCCESS;
     }
 
     // Configuration methods

@@ -89,7 +89,6 @@ public class PlatformCoreTest {
 					{
 					  "playerId": 101,
 					  "username": "solo",
-					  "email": "solo@example.com",
 					  "globalMMR": 100,
 					  "status": true,
 					  "statsByGame": {}

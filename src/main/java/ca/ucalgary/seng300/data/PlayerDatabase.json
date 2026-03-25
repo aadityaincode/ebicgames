@@ -189,5 +189,29 @@
         "ties" : 0
       }
     }
+  }, {
+    "playerId" : 267332,
+    "username" : "username",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : { }
+  }, {
+    "playerId" : 860554,
+    "username" : "username123",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : { }
+  }, {
+    "playerId" : 380780,
+    "username" : "bonkjuice",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : { }
+  }, {
+    "playerId" : 8194,
+    "username" : "usernnn",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : { }
   } ]
 }

@@ -1,11 +1,5 @@
 package ca.ucalgary.seng300.player;
 
-import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.service.PlayerDataStore;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,6 +11,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 
 public class PlayerDataStoreTest {
     @TempDir
@@ -31,7 +31,6 @@ public class PlayerDataStoreTest {
                 {
                   "playerId": 100001,
                   "username": "alphaWolf",
-                  "email": "alpha1@email.com",
                   "password": "pass123",
                   "globalRank": "BRONZE",
                   "globalMMR": 420,
@@ -48,7 +47,6 @@ public class PlayerDataStoreTest {
                 {
                   "playerId": 100002,
                   "username": "pixelKnight",
-                  "email": "pixel2@email.com",
                   "password": "pass123",
                   "globalRank": "SILVER",
                   "globalMMR": 890,
@@ -111,7 +109,6 @@ public class PlayerDataStoreTest {
     void addPlayer_increasesPlayerCount() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.updateEmail("test@email.com");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
 
@@ -125,7 +122,6 @@ public class PlayerDataStoreTest {
     void addPlayer_newPlayerIsRetrievable() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.updateEmail("test@email.com");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
 
@@ -140,7 +136,6 @@ public class PlayerDataStoreTest {
     void addPlayer_persistsToSameFile() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.updateEmail("test@email.com");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
 
@@ -224,7 +219,6 @@ public class PlayerDataStoreTest {
     void playerExists_afterAdd_returnsTrue() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.updateEmail("test@email.com");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
 

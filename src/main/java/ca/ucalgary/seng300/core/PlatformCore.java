@@ -12,6 +12,7 @@ import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
+import ca.ucalgary.seng300.service.RegistrationStatus;
 
 /**
  * Coordinates requests between the UI and backend services.
@@ -127,7 +128,7 @@ public class PlatformCore {
     /**
      * Checks whether the given login credentials are valid.
      *
-     * @param username the username or email entered by the user
+    * @param username the username entered by the user
      * @param password the password entered by the user
      * @return true if the login succeeds, otherwise false
      */
@@ -144,29 +145,32 @@ public class PlatformCore {
      *
      * @param username the username to register
      * @param password the password for the account
-     * @return a simple status string describing the result
+     * @return registration status describing the result
      */
-    public String register(String username, String password) {
-        if (isBlank(username) || isBlank(password)) {
-            return "InvalidInput";
+    public RegistrationStatus register(String username, String password) {
+        RegistrationStatus validationStatus = authenticationService.validateRegistrationInput(username, password);
+        if (validationStatus != RegistrationStatus.SUCCESS) {
+            return validationStatus;
         }
+
+        String trimmedUsername = username.trim();
 
         try {
-            Player existing = PlayerDataStore.findPlayerByUsername(username, PLAYER_DATABASE_PATH);
+            Player existing = PlayerDataStore.findPlayerByUsername(trimmedUsername, PLAYER_DATABASE_PATH);
             if (existing != null) {
-                return "RegistrationFailed";
+                return RegistrationStatus.USERNAME_EXISTS;
             }
         } catch (IOException e) {
-            return "RegistrationFailed";
+            return RegistrationStatus.PERSISTENCE_ERROR;
         }
 
-        if (authenticationService.credentialExistsInAuthDatabase(username, AUTH_DATABASE_PATH)) {
-            return "RegistrationFailed";
+        if (authenticationService.credentialExistsInAuthDatabase(trimmedUsername, AUTH_DATABASE_PATH)) {
+            return RegistrationStatus.USERNAME_EXISTS;
         }
 
-        Player createdPlayer = authenticationService.register(username, password);
+        Player createdPlayer = authenticationService.register(trimmedUsername, password);
         if (createdPlayer == null) {
-            return "RegistrationFailed";
+            return RegistrationStatus.PERSISTENCE_ERROR;
         }
 
         try {
@@ -178,13 +182,13 @@ public class PlatformCore {
                     AUTH_DATABASE_PATH
             );
             if (!savedCredential) {
-                return "RegistrationFailed";
+                return RegistrationStatus.PERSISTENCE_ERROR;
             }
         } catch (IOException e) {
-            return "RegistrationFailed";
+            return RegistrationStatus.PERSISTENCE_ERROR;
         }
 
-        return "Success";
+        return RegistrationStatus.SUCCESS;
     }
 
     /**
@@ -200,7 +204,7 @@ public class PlatformCore {
             return "InvalidInput";
         }
 
-        if (!field.equals("username") && !field.equals("email") && !field.equals("password")) {
+        if (!field.equals("username") && !field.equals("password")) {
             return "InvalidInput";
         }
 

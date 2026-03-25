@@ -5,12 +5,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 
-import ca.ucalgary.seng300.domain.GameStats;
-import ca.ucalgary.seng300.domain.Player;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+
+import ca.ucalgary.seng300.domain.GameStats;
+import ca.ucalgary.seng300.domain.Player;
 
 /**
  * Player database stub for handling platform data
@@ -34,7 +35,6 @@ public class PlayerDataStore {
         ObjectNode newPlayer = mapper.createObjectNode();
         newPlayer.put("playerId", player.getPlayerId());
         newPlayer.put("username", player.getUsername());
-        newPlayer.put("email", player.getEmail());
         newPlayer.put("globalMMR", player.getGlobalMMR());
         newPlayer.put("status", player.getStatus());
 
@@ -85,7 +85,6 @@ public class PlayerDataStore {
                 ObjectNode updatedPlayer = mapper.createObjectNode();
                 updatedPlayer.put("playerId", player.getPlayerId());
                 updatedPlayer.put("username", player.getUsername());
-                updatedPlayer.put("email", player.getEmail());
                 updatedPlayer.put("globalMMR", player.getGlobalMMR());
                 updatedPlayer.put("status", player.getStatus());
 
@@ -180,11 +179,6 @@ public class PlayerDataStore {
             int playerMMR =  node.get("globalMMR").asInt();
             player.updateUsername(playerUsername);
             player.setGlobalMMR(playerMMR);
-
-            JsonNode emailNode = node.get("email");
-            if (emailNode != null && !emailNode.isNull()) {
-                player.updateEmail(emailNode.asText());
-            }
 
             players.add(player);
         }

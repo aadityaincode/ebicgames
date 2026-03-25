@@ -10,7 +10,6 @@ import java.util.Map;
 public class Player {
     private int playerId;
     private String username;
-    private String email;
     private String password;
     private Rank globalRank;
     private Integer globalMMR;
@@ -29,7 +28,6 @@ public class Player {
     public Player(int playerId) {
         this.playerId = playerId;
         this.username = "";
-        this.email = "";
         this.password = "";
         this.globalRank = Rank.BRONZE;
         this.globalMMR = startingMMR;
@@ -176,15 +174,6 @@ public class Player {
     }
 
     /**
-     * Updates the player's email address.
-     *
-     * @param newEmail The new email to set
-     */
-    public void updateEmail(String newEmail) {
-        this.email = newEmail;
-    }
-
-    /**
      * Updates the player's password.
      *
      * @param newPassword The new password to set
@@ -200,10 +189,6 @@ public class Player {
 
     public String getUsername() {
         return username;
-    }
-
-    public String getEmail() {
-        return email;
     }
 
     public String getPassword() {
