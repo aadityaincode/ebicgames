@@ -28,8 +28,10 @@ public class AuthenticationService {
     // single instance responsible for managing platform sessions (sessionId → Player)
     private final PlatformSessionManager platformSessionManager = new PlatformSessionManager();
 
-    // Main methods
+    // Auth database file path
+    private String authenticationFilePath = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
 
+    // Main methods
     /**
      * Registers a new player in the platform.
      * Validates the provided username, and password before creating a new Player.
@@ -59,7 +61,7 @@ public class AuthenticationService {
 
         if (credentialExistsInAuthDatabase(
                 username,
-                "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json")) {
+                authenticationFilePath)) {
             return null;
         }
 
@@ -74,7 +76,7 @@ public class AuthenticationService {
 
         try {
             boolean saved = addCredentialToAuthDatabase(playerId, username, password,
-                    "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
+                    authenticationFilePath);
             if (!saved) {
                 registeredPlayers.remove(normalizedUsername);
                 return null;
@@ -103,7 +105,7 @@ public class AuthenticationService {
         boolean valid = authenticateFromAuthDatabase(
                 username,
                 password,
-                "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json"
+                authenticationFilePath
         );
 
         if (!valid) {
@@ -370,5 +372,12 @@ public class AuthenticationService {
         }
 
         return hasLetter && hasDigit;
+    }
+
+    // Configuration methods
+    public void setAuthDatabaseFilePath(String authDatabaseFilePath) {
+        if (authDatabaseFilePath != null && !authDatabaseFilePath.isBlank()) {
+            this.authenticationFilePath = authDatabaseFilePath;
+        }
     }
 }
