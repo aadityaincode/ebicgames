@@ -1,8 +1,12 @@
 package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
+import java.util.Map;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.TTTGameEngine;
+import ca.ucalgary.seng300.game.state.TTTGameState;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,9 +20,15 @@ import javafx.stage.Stage;
 
 public class TicTacToeController {
 
-    // JUST FOR TESTING UNTIL BACKEND CREATED
-    boolean isPlayer1 = true;
-    boolean isPlayer2 = false;
+    private TTTGameEngine engine;
+    private TTTGameState gameState;
+
+    // tracking points
+    private int player1Points = 0;
+    private int player2Points = 0;
+
+    // Map each button to its "row, col" move string
+    private Map<Button, String> buttonMoveMap;
 
     @FXML
     private Button quitGameButton;
@@ -30,10 +40,10 @@ public class TicTacToeController {
     private Label whichPlayerTurn;
 
     @FXML
-    private Label player1Points;
+    private Label player1PointsLabel;
 
     @FXML
-    private Label player2Points;
+    private Label player2PointsLabel;
 
     /*
     first = top middle bottom3
@@ -64,8 +74,12 @@ public class TicTacToeController {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
+
+        Player player1 = new Player(1);
+        Player player2 = new Player(2);
     }
 
+    /*
     public void placeXO(MouseEvent mouseEvent){
         if (isPlayer1 && !isPlayer2){
             Button button = (Button) mouseEvent.getSource();
@@ -83,6 +97,10 @@ public class TicTacToeController {
         setWhichPlayerTurn();
     }
 
+
+     */
+
+    /*
     public void setWhichPlayerTurn(){
         if (isPlayer1 && !isPlayer2){
             whichPlayerTurn.setVisible(true);
@@ -93,6 +111,8 @@ public class TicTacToeController {
         }
     }
 
+
+     */
      public void switchToMainScreen(ActionEvent event){
          Stage stage = (Stage) quitGameButton.getScene().getWindow();
          try {
