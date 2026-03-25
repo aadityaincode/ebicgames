@@ -8,9 +8,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+
+import javax.swing.text.html.ImageView;
 
 public class RockPaperScissorsController {
 
@@ -19,6 +22,28 @@ public class RockPaperScissorsController {
 
     @FXML
     private AnchorPane background;
+
+    @FXML
+    private Button sumbitChoiceButton;
+
+    @FXML
+    private CheckBox OpponentIsReady;
+
+    @FXML
+    private ImageView rockImage;
+
+    @FXML
+    private ImageView paperImage;
+
+    @FXML
+    private ImageView scissorImage;
+
+    @FXML
+    private ImageView playersPoints;
+
+    @FXML
+    private ImageView opponentsPoints;
+
 
     // set background colour to black
     @FXML
@@ -43,6 +68,10 @@ public class RockPaperScissorsController {
         } catch (IOException e) {
             System.err.println("Failed to quit game: " + e.getMessage());
         }
+    }
+
+    public void updatePlayerPoints(){
+        // TODO: add when player wins, update points
     }
 
 }
