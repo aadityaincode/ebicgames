@@ -20,7 +20,7 @@ public class TicTacToeGameEngineTest {
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
     }
 
-    // createInitialState() tests
+    // createInitialState() tests ------------------------
     @Test
     void initialBoardEmptyTest(){}
 
@@ -30,14 +30,7 @@ public class TicTacToeGameEngineTest {
     @Test
     void initialWinnerIsNullTest(){}
 
-    @Test
-    void validMoveEmptyCellTest(){}
-
-    @Test
-    void invalidMoveOccupiedCellTest(){
-    }
-
-    // applyMove() testing
+    // applyMove() tests --------------------------
     @Test
     void applyMoveTurnSwitchesToPlayer2Test(){}
 
@@ -45,16 +38,51 @@ public class TicTacToeGameEngineTest {
     void applyMoveTurnSwitchesToPlayer1Test(){}
 
     @Test
-    void applyMovePlayer1PlacesOTest(){}
+    void applyMovePlayer1PlacesXTest(){}
 
     @Test
-    void applyMovePlayer2PlacesXTest(){}
+    void applyMovePlayer2PlacesOTest(){}
 
-    // validateMove() tests
+    // validateMove() tests ---------------------
+    @Test
+    void validMoveEmptyCellTest(){}
 
-// evaluateEnd() / checkWinner()
+    @Test
+    void invalidMoveOccupiedCellTest(){
+    }
 
-// getGameType() tests
+    // evaluateEnd() / checkWinner() tests -------------
+    @Test
+    void noWinnerEmptyGridTest(){}
+
+    @Test
+    void player1WinsWithTopRow(){}
+
+    @Test
+    void player1WinsWithLeftColTest(){}
+
+    @Test
+    void player1WinsWithLeftToRightDiag(){}
+
+    @Test
+    void player1WinsWithRightToLeftDiag(){}
+
+    @Test
+    void player2WinsWithTopRow(){}
+
+    @Test
+    void player2WinsWithLeftColTest(){}
+
+    @Test
+    void player2WinsWithLeftToRightDiag(){}
+
+    @Test
+    void player2WinsWithRightToLeftDiag(){}
+
+
+    // getGameType() tests ---------------------------
+    @Test
+    void correctGameTypeTTTTest(){}
 
 
 
