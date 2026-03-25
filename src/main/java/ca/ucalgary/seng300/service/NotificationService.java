@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300.service;
 
 import ca.ucalgary.seng300.core.PlatformSessionManager;
+import ca.ucalgary.seng300.ui.LobbyUIController;
 
 /**
  * Handles delivery of turn alerts to the appropriate player
@@ -14,6 +15,7 @@ public class NotificationService {
 
     // Used to check if player currently has an active session
     private PlatformSessionManager sessionManager;
+    private LobbyUIController lobbyController;
 
     /**
      * Creates a turn alert for the given player and routes it to the Lobby
@@ -23,9 +25,10 @@ public class NotificationService {
      * @param sessionId the session they should return to
      */
     public void createTurnAlert(String playerId, String sessionId){
-        // check if player is viewing lobby (implement):
-        // if yes: -> showTurnPopup("It's your turn!", sessionId)
-        // if no: -> queueTurnAlert(sessionId) and incrementTurnCounter()
+        //Temporary (add showTurnPopup in lobbyController)
+        //if(lobbyController != null){
+            //lobbyController.showTurnPopup(sessionId);
+        //}
     }
 
     /**
@@ -35,5 +38,13 @@ public class NotificationService {
      */
     public void setSessionManager(PlatformSessionManager sessionManager) {
         this.sessionManager = sessionManager;
+    }
+
+    /**
+     * Register lobby controller so alerts can be displayed in the lobby UI when notification triggered
+     * @param lobbyController Lobby controller that will handle popups
+     */
+    public void setLobbyController(LobbyUIController lobbyController) {
+        this.lobbyController = lobbyController;
     }
 }
