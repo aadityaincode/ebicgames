@@ -43,53 +43,30 @@ public class TTTGameState {
     }
 
     public void checkWinner() {
-        int[][] winGrid = new int[4][4];
-        boolean[] whoWon = {false, false};
-        for (int i = 0; i < 4; i++) {
-            winGrid[0][i] = 0;
-            winGrid[i][0] = 0;
-        }
-        dynamicChecker(winGrid, whoWon, 3, 3, 'x');
-        if (whoWon[0]) {
+        if (
+            (board[0][0] == 'x' && board[0][1] == 'x' && board[0][2] == 'x') ||
+            (board[1][0] == 'x' && board[1][1] == 'x' && board[1][2] == 'x') ||
+            (board[2][0] == 'x' && board[2][1] == 'x' && board[2][2] == 'x') ||
+            (board[0][0] == 'x' && board[1][0] == 'x' && board[2][0] == 'x') ||
+            (board[0][1] == 'x' && board[1][1] == 'x' && board[2][1] == 'x') ||
+            (board[0][2] == 'x' && board[1][2] == 'x' && board[2][2] == 'x') ||
+            (board[0][0] == 'x' && board[1][1] == 'x' && board[2][2] == 'x') ||
+            (board[2][0] == 'x' && board[1][1] == 'x' && board[0][2] == 'x')
+        ) {
             winnerId = player1Id;
         }
-        dynamicChecker(winGrid, whoWon, 3, 3, 'o');
-        if (whoWon[1]) {
+
+        if (
+            (board[0][0] == 'o' && board[0][1] == 'o' && board[0][2] == 'o') ||
+            (board[1][0] == 'o' && board[1][1] == 'o' && board[1][2] == 'o') ||
+            (board[2][0] == 'o' && board[2][1] == 'o' && board[2][2] == 'o') ||
+            (board[0][0] == 'o' && board[1][0] == 'o' && board[2][0] == 'o') ||
+            (board[0][1] == 'o' && board[1][1] == 'o' && board[2][1] == 'o') ||
+            (board[0][2] == 'o' && board[1][2] == 'o' && board[2][2] == 'o') ||
+            (board[0][0] == 'o' && board[1][1] == 'o' && board[2][2] == 'o') ||
+            (board[2][0] == 'o' && board[1][1] == 'o' && board[0][2] == 'o')
+        ) {
             winnerId = player2Id;
         }
-    }
-
-    private int dynamicChecker(int[][] winGrid, boolean[] whoWon, int row, int col, char symbol) {
-        if (row == 1 && col == 1) {
-            if (board[row - 1][col - 1] == symbol) {
-                winGrid[row][col] = 1;
-            } else {
-                winGrid[row][col] = 0;
-            }
-        } else {
-            if (board[row - 1][col - 1] == symbol) {
-                int largestNeighbor = 0;
-                int[] neighbors = new int[3];
-                neighbors[0] = dynamicChecker(winGrid, whoWon, row - 1, col, symbol);
-                neighbors[1] = dynamicChecker(winGrid, whoWon, row, col - 1, symbol);
-                neighbors[2] = dynamicChecker(winGrid, whoWon, row - 1, col - 1, symbol);
-                for (int i = 0; i < 3; i++) {
-                    if (neighbors[i] > largestNeighbor) {
-                        largestNeighbor = neighbors[i];
-                    }
-                }
-                winGrid[row][col] = largestNeighbor + 1;
-            } else {
-                winGrid[row][col] = 0;
-            }
-        }
-        if (winGrid[row][col] == 3) {
-            if (symbol == 'x') {
-                whoWon[0] = true;
-            } else {
-                whoWon[1] = true;
-            }
-        }
-        return winGrid[row][col];
     }
 }
