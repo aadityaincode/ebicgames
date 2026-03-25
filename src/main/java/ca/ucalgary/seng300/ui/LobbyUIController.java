@@ -427,15 +427,29 @@ public class LobbyUIController {
 
             timer.stop();
 
+            queueCount.setVisible(false);
+            queueSubLabel.setVisible(false);
+            timerLabel.setVisible(false);
+            timerSubLabel.setVisible(false);
 
-            PauseTransition delay = new PauseTransition(Duration.seconds(1));
+            Label gameFound = new Label("MATCH FOUND");
+            gameFound.setLayoutX(0); gameFound.setLayoutY(205);
+            gameFound.setPrefWidth(510);
+            gameFound.setAlignment(Pos.CENTER);
+            gameFound.setTextFill(Color.web("#a78bfa"));
+            gameFound.setFont(Font.font("Silom", 50));
+            root.getChildren().add(gameFound);
 
-            delay.setOnFinished(ev -> {
+            PauseTransition showFoundDelay =
+                    new PauseTransition(Duration.seconds(2));
+
+            showFoundDelay.setOnFinished(ev -> {
                 popup.close();
-                loadFXML(fxmlName, menuBtn);  // load your game
+                gameFound.setVisible(false);
+                loadFXML(fxmlName, menuBtn);
             });
 
-            delay.play();
+            showFoundDelay.play();
         });
 
         fakeMatchFound.play();
