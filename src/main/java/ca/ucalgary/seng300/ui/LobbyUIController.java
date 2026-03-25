@@ -198,7 +198,7 @@ public class LobbyUIController {
 
     public void backToLogin(ActionEvent event) { loadFXML("Login", menuBtn); }
 
-    public void viewProfile(ActionEvent event) { loadFXML( "Profile", menuBtn);}
+    public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", menuBtn);}
 
     @FXML
     void searchForPlayer(javafx.scene.input.KeyEvent event) {
