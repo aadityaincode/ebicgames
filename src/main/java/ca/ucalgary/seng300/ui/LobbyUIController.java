@@ -430,16 +430,20 @@ public class LobbyUIController {
         timer.setCycleCount(Animation.INDEFINITE);
         timer.play();
 
+        // When a match is found
         PauseTransition fakeMatchFound = new PauseTransition(Duration.seconds(5));
         fakeMatchFound.setOnFinished(e -> {
 
+            // Stop timer
             timer.stop();
 
+            // Remove text from matchmaking pop up
             queueCount.setVisible(false);
             queueSubLabel.setVisible(false);
             timerLabel.setVisible(false);
             timerSubLabel.setVisible(false);
 
+            // Create label and show "MATCH FOUND"
             Label gameFound = new Label("MATCH FOUND");
             gameFound.setLayoutX(0); gameFound.setLayoutY(205);
             gameFound.setPrefWidth(510);
@@ -448,9 +452,11 @@ public class LobbyUIController {
             gameFound.setFont(Font.font("Silom", 50));
             root.getChildren().add(gameFound);
 
+            // Pause for 2 seconds
             PauseTransition showFoundDelay =
                     new PauseTransition(Duration.seconds(2));
 
+            // Load the desired game
             showFoundDelay.setOnFinished(ev -> {
                 popup.close();
                 gameFound.setVisible(false);
