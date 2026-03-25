@@ -1,17 +1,17 @@
 package ca.ucalgary.seng300.core;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Coordinates requests between the UI and backend services.
@@ -79,6 +79,22 @@ public class PlatformCore {
             return true;
         }
         return value.isBlank();
+    }
+
+    /**
+     * Converts user-facing game labels to canonical game IDs.
+     */
+    private String getCanonicalGameType(String gameType) {
+        if (gameType == null) {
+            return null;
+        }
+
+        return switch (gameType) {
+            case "Rock Paper Scissors", "RockPaperScissors", "RPS" -> "RPS";
+            case "ConnectFour", "Connect4" -> "Connect4";
+            case "TicTacToe" -> "TicTacToe";
+            default -> gameType;
+        };
     }
 
     /**
@@ -198,15 +214,17 @@ public class PlatformCore {
      * @param gameType the selected game type
      */
     public void joinQueue(String playerId, String gameType, String filePath) {
-        if (isBlank(gameType)) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
             return;
         }
 
-        Matchmaking matchmaking = matchmakingByGame.get(gameType);
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
         if (matchmaking == null) {
-            matchmaking = new Matchmaking(gameType, this);
-            matchmakingByGame.put(gameType, matchmaking);
+            matchmaking = new Matchmaking(canonicalGameType, this);
+            matchmakingByGame.put(canonicalGameType, matchmaking);
         }
+        matchmaking.resetLastMatchOutcome();
 
         if (isBlank(playerId)) {
             return;
@@ -220,6 +238,30 @@ public class PlatformCore {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public String getMatchmakingLastMatchType(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
+        if (matchmaking == null) {
+            return "NONE";
+        }
+        return matchmaking.getLastMatchType();
+    }
+
+    public String getMatchmakingLastOpponentLabel(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
+        if (matchmaking == null) {
+            return "";
+        }
+        return matchmaking.getLastMatchedOpponentLabel();
+    }
+
+    public String getMatchmakingLastRoomId(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
+        if (matchmaking == null) {
+            return "";
+        }
+        return matchmaking.getLastMatchedRoomId();
     }
 
     /**
@@ -303,14 +345,15 @@ public class PlatformCore {
      * @param gameType the type of game to start
      */
     public void startSession(String roomId, String gameType) {
-        if (isBlank(roomId) || isBlank(gameType)) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(roomId) || isBlank(canonicalGameType)) {
             return;
         }
 
         // Tell LobbyUIController to Open Game Session
 
 
-        gameSessionManager.startSession(roomId, gameType);
+        gameSessionManager.startSession(roomId, canonicalGameType);
     }
 
     /**
