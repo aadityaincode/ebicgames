@@ -19,4 +19,17 @@ public class TicTacToeGameEngineTest {
         player2 = new Player(2);
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
     }
+
+    @Test
+    void initialBoardEmptyTest(){
+
+    }
+
+    @Test
+    void twoPlayersInGameTest(){
+
+    }
+
+
+
 }

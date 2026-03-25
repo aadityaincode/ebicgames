@@ -90,8 +90,8 @@
                   <Font name="Silom" size="30.0" />
                </font></Button>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="208.0" layoutY="287.0" stroke="BLACK" strokeType="INSIDE" width="121.0" />
-            <Label fx:id="player1Points" layoutX="254.0" layoutY="318.0" text="Label" />
-            <Label fx:id="player2Points" layoutX="254.0" layoutY="387.0" text="Label" />
+            <Label fx:id="player1PointsLabel" layoutX="254.0" layoutY="318.0" text="Label" />
+            <Label fx:id="player2PointsLabel" layoutX="254.0" layoutY="387.0" text="Label" />
             <Text layoutX="248.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1: O" />
             <Text layoutX="248.0" layoutY="377.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2: X" />
             <Label fx:id="whichPlayerTurn" layoutX="479.0" layoutY="161.0" text="whichPlayerTurn" textFill="WHITE" />
