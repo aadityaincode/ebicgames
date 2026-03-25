@@ -80,7 +80,7 @@ public class TicTacToeController {
         Player player1 = new Player(1);
         Player player2 = new Player(2);
 
-        TTTGameEngine engine = new TTTGameEngine();
+        engine = new TTTGameEngine();
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
 
         buttonMoveMap = new HashMap<>();
