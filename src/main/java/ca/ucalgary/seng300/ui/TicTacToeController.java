@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -69,6 +70,7 @@ public class TicTacToeController {
     private Button bottomRightSquare;
 
     // set background colour to black
+
     @FXML
     public void initialize(){
         background.setStyle("-fx-background-color: #0a0a0a;");
@@ -77,7 +79,28 @@ public class TicTacToeController {
 
         Player player1 = new Player(1);
         Player player2 = new Player(2);
+
+        TTTGameEngine engine = new TTTGameEngine();
+        gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
+
+        buttonMoveMap = new HashMap<>();
+        buttonMoveMap.put(topLeftSquare, "0, 0");
+        buttonMoveMap.put(topMiddleSquare, "0, 1");
+        buttonMoveMap.put(topRightSquare, "0, 2");
+        buttonMoveMap.put(middleLeftSquare, "1, 0");
+        buttonMoveMap.put(middleMiddleSquare, "1, 1");
+        buttonMoveMap.put(middleRightSquare, "1, 2");
+        buttonMoveMap.put(bottomLeftSquare, "2, 0");
+        buttonMoveMap.put(bottomMiddleSquare, "2, 1");
+        buttonMoveMap.put(bottomRightSquare, "2, 2");
+
+        updatePlayerTurnLabel();
+        updatePlayerPointsLabel();
     }
+
+    public void updatePlayerTurnLabel(){}
+
+
 
     /*
     public void placeXO(MouseEvent mouseEvent){
@@ -132,7 +155,7 @@ public class TicTacToeController {
          }
     }
 
-    public void updatePlayerPoints(){
+    public void updatePlayerPointsLabel(){
         // TODO: add when player wins, update points
     }
 
