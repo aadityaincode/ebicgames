@@ -418,6 +418,8 @@ public class LobbyUIController {
         Scene scene = new Scene(root);
         popup.setScene(scene);
 
+        PlatformCore core = MainApp.getPlatformCore();
+
         // Timer logic
         int[] elapsed = {0};
         Timeline timer = new Timeline(
@@ -430,48 +432,70 @@ public class LobbyUIController {
         timer.setCycleCount(Animation.INDEFINITE);
         timer.play();
 
-        // When a match is found
-        PauseTransition fakeMatchFound = new PauseTransition(Duration.seconds(5));
-        fakeMatchFound.setOnFinished(e -> {
+        // Keep queue count in sync with backend state.
+        queueCount.setText(String.valueOf(core.getMatchmakingQueueSize(gameName)));
 
-            // Stop timer
-            timer.stop();
+        final boolean[] hasTransitioned = {false};
+        final Timeline[] matchPollingRef = new Timeline[1];
 
-            // Remove text from matchmaking pop up
-            queueCount.setVisible(false);
-            queueSubLabel.setVisible(false);
-            timerLabel.setVisible(false);
-            timerSubLabel.setVisible(false);
+        Timeline matchPolling = new Timeline(
+                new KeyFrame(Duration.millis(250), e -> {
+                    if (hasTransitioned[0]) {
+                        return;
+                    }
 
-            // Create label and show "MATCH FOUND"
-            Label gameFound = new Label("MATCH FOUND");
-            gameFound.setLayoutX(0); gameFound.setLayoutY(205);
-            gameFound.setPrefWidth(510);
-            gameFound.setAlignment(Pos.CENTER);
-            gameFound.setTextFill(Color.web("#a78bfa"));
-            gameFound.setFont(Font.font("Silom", 50));
-            root.getChildren().add(gameFound);
+                    queueCount.setText(String.valueOf(core.getMatchmakingQueueSize(gameName)));
 
-            // Pause for 2 seconds
-            PauseTransition showFoundDelay =
-                    new PauseTransition(Duration.seconds(2));
+                    String matchType = core.getMatchmakingLastMatchType(gameName);
+                    if (Matchmaking.MATCH_TYPE_REAL_PLAYER.equals(matchType)
+                            || Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType)) {
+                        hasTransitioned[0] = true;
 
-            // Load the desired game
-            showFoundDelay.setOnFinished(ev -> {
-                popup.close();
-                gameFound.setVisible(false);
-                loadFXML(fxmlName, menuBtn);
-            });
+                        // Stop live updates once backend confirms a match outcome.
+                        timer.stop();
+                        if (matchPollingRef[0] != null) {
+                            matchPollingRef[0].stop();
+                        }
 
-            showFoundDelay.play();
-        });
+                        queueCount.setVisible(false);
+                        queueSubLabel.setVisible(false);
+                        timerLabel.setVisible(false);
+                        timerSubLabel.setVisible(false);
 
-        fakeMatchFound.play();
+                        Label gameFound = new Label("MATCH FOUND");
+                        gameFound.setLayoutX(0); gameFound.setLayoutY(205);
+                        gameFound.setPrefWidth(510);
+                        gameFound.setAlignment(Pos.CENTER);
+                        gameFound.setTextFill(Color.web("#a78bfa"));
+                        gameFound.setFont(Font.font("Silom", 50));
+                        root.getChildren().add(gameFound);
+
+                        PauseTransition showFoundDelay =
+                                new PauseTransition(Duration.seconds(2));
+
+                        showFoundDelay.setOnFinished(ev -> {
+                            popup.close();
+                            gameFound.setVisible(false);
+                            loadFXML(fxmlName, menuBtn);
+                        });
+
+                        showFoundDelay.play();
+                    }
+                })
+        );
+            matchPollingRef[0] = matchPolling;
+        matchPolling.setCycleCount(Animation.INDEFINITE);
+        matchPolling.play();
 
         leaveBtn.setOnAction(e -> {
             timer.stop();
-            fakeMatchFound.stop();
+            matchPolling.stop();
             popup.close();
+        });
+
+        popup.setOnHidden(e -> {
+            timer.stop();
+            matchPolling.stop();
         });
 
         // Divider below game name

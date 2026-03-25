@@ -268,6 +268,14 @@ public class PlatformCore {
         return matchmaking.getLastMatchedRoomId();
     }
 
+    public int getMatchmakingQueueSize(String gameType) {
+        Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
+        if (matchmaking == null) {
+            return 0;
+        }
+        return matchmaking.getQueueSize();
+    }
+
     /**
      * Submits a move when the caller does not provide a player id.
      *
