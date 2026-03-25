@@ -118,6 +118,9 @@ public class LobbyUIController {
     @FXML
     public void initialize() {
 
+        //TESTING
+        Player player = new Player(102);
+
         // Menu Button set up
         menuBtn.getItems().clear();
 
@@ -142,7 +145,7 @@ public class LobbyUIController {
         tttPlayers.getItems().addAll(tttPlayersNames);
         rpsPlayers.getItems().addAll(rpsPlayersNames);
         c4Players.getItems().addAll(c4PlayersNames);
-        getUsername("Kaitlyn");
+        getUsername(player);
 
         //ticTacToe.setOnAction(this::openTicTacToe);
         //rockPaperScissors.setOnAction(e -> showMatchmaking("ROCK, PAPER, SCISSOR"));
@@ -234,7 +237,8 @@ public class LobbyUIController {
         }
     }
 
-    public void getUsername(String username) {
+    public void getUsername(Player player) {
+        String username = player.getUsername();
         menuBtn.setText(username);
     }
 
