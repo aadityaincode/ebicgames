@@ -49,14 +49,69 @@ public class RankingSystemTest {
 
     @Test
     void lossDecreaseMMR() {
+        player.setGlobalMMR(300);
         int beforeLoss = player.getGlobalMMR();
         player.recordMatch("TicTacToe", MatchResult.LOSS, 0);
         assertTrue(player.getGlobalMMR() < beforeLoss);
     }
 
-    // test for tie changing MMR
+    //TODO: test for tie changing MMR (once implemented)
+
+    @Test
+    void winningAgainstHigherMMROpponentGivesMoreMMRThanBeatingLower() {
+        Player player1 = new Player(102);
+        Player player2 = new Player(103);
+        // silver players
+        player1.setGlobalMMR(300);
+        player2.setGlobalMMR(300);
+
+        player1.recordMatch("TicTacToe",MatchResult.WIN,600); // gold opponent
+        player2.recordMatch("TicTacToe", MatchResult.WIN,0); // bronze opponent
+
+        assertTrue(player1.getGlobalMMR()> player2.getGlobalMMR());
+    }
 
     // --- rank changes ---
 
+    @Test
+    void mmr300_silver() {
+        player.setGlobalMMR(300);
+        player.recordMatch("TicTacToe",MatchResult.TIE,300); // to trigger updateRank() in Player
+        assertEquals(Rank.SILVER, player.getGlobalRank());
+    }
 
+    @Test
+    void mmr600_gold() {
+        player.setGlobalMMR(600);
+        player.recordMatch("TicTacToe",MatchResult.TIE,600);
+        assertEquals(Rank.GOLD, player.getGlobalRank());
+    }
+
+    @Test
+    void mmr1000_platinum() {
+        player.setGlobalMMR(1000);
+        player.recordMatch("TicTacToe",MatchResult.TIE,1000);
+        assertEquals(Rank.PLATINUM, player.getGlobalRank());
+    }
+
+    @Test
+    void mmr1400_diamond() {
+        player.setGlobalMMR(1400);
+        player.recordMatch("TicTacToe",MatchResult.TIE,1400);
+        assertEquals(Rank.DIAMOND, player.getGlobalRank());
+    }
+
+    @Test
+    void mmr1800_master() {
+        player.setGlobalMMR(1800);
+        player.recordMatch("TicTacToe",MatchResult.TIE,1800);
+        assertEquals(Rank.MASTER, player.getGlobalRank());
+    }
+
+    @Test
+    void mmr2300_grandmaster() {
+        player.setGlobalMMR(2300);
+        player.recordMatch("TicTacToe",MatchResult.TIE,2300);
+        assertEquals(Rank.GRANDMASTER, player.getGlobalRank());
+    }
 }
