@@ -4,10 +4,15 @@ import ca.ucalgary.seng300.domain.GameStats;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.stage.Stage;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import java.io.IOException;
 
 import java.io.IOException;
 import java.util.Map;
@@ -102,31 +107,8 @@ public class ProfileDashboardController {
 
 
 
-    /**
-     * Handle Home button click
-     */
-    @FXML
-    private void handleHomeButton() {
-        System.out.println("Home button clicked");
-        // TODO: NavigationController.navigateTo(new HomePage());
-    }
 
-    /**
-     * Handle Profile button click
-     */
-    @FXML
-    private void handleProfileButton() {
-        System.out.println("Profile button clicked");
-    }
-
-    /**
-     * Handle Settings button click
-     */
-    @FXML
-    private void handleSettingsButton() {
-        System.out.println("Settings button clicked");
-        // TODO: NavigationController.navigateTo(new Settings());
-    }
+    
 
     /**
      * Handle Refresh button click
@@ -139,13 +121,31 @@ public class ProfileDashboardController {
         loadUserStats();
     }
 
-    /**
-     * Handle Return to Lobby button click
-     */
+        /**
+    * Handle Return to Lobby button click
+    * Navigates back to the main game lobby/dashboard
+    */
     @FXML
     private void handleReturnToLobby() {
-        System.out.println("Return to lobby clicked");
-        // TODO: NavigationController.navigateTo(new MainGameDashboard());
+        try {
+            // Load the lobby FXML
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml")
+            );
+            Parent root = loader.load();
+            
+            // Get current stage and switch scene
+            Stage stage = (Stage) usernameLabel.getScene().getWindow();
+            Scene scene = new Scene(root, 1280, 720);
+            stage.setScene(scene);
+            stage.show();
+            
+            System.out.println("Successfully returned to lobby");
+            
+        } catch (IOException e) {
+            System.err.println("Failed to load lobby FXML: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     /**

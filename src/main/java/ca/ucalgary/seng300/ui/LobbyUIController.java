@@ -88,7 +88,13 @@ public class LobbyUIController {
     @FXML
     private ListView<String> c4Players;
 
+    private List<String> activeUsernames = new ArrayList<>();
+
     private Player currentPlayer;
+
+    private String filePath =
+            "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+
 
     // Functions
     @FXML
@@ -104,16 +110,6 @@ public class LobbyUIController {
         QueueForMatchmaking("Rock Paper Scissors");
     }
 
-
-    //TESTING
-    ArrayList<String> names = new ArrayList<>(Arrays.asList("Alex", "Sonia", "Kait"));
-
-    ArrayList<String> tttPlayersNames = new ArrayList<>(Arrays.asList("Alex" , "Sonia", "Kait"));
-
-    ArrayList<String> c4PlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait"));
-
-    ArrayList<String> rpsPlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));
-
     @FXML
     public void initialize() {
 
@@ -123,6 +119,9 @@ public class LobbyUIController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        // Load active players into main list
+        List<Player> active = activePlayers(filePath, listOfPlayers);
 
         // Menu Button set up
         menuBtn.getItems().clear();
@@ -137,7 +136,6 @@ public class LobbyUIController {
         matchmakingBtn.getItems().clear();
 
         //TESTING
-        listOfPlayers.getItems().addAll(names);
         listOfPlayers.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
@@ -159,10 +157,7 @@ public class LobbyUIController {
             }
         });
 
-
-        tttPlayers.getItems().addAll(tttPlayersNames);
-        rpsPlayers.getItems().addAll(rpsPlayersNames);
-        c4Players.getItems().addAll(c4PlayersNames);
+        //TESTING
         getUsername(currentPlayer);
 
         exit.setOnAction(e -> Platform.exit());
@@ -175,16 +170,7 @@ public class LobbyUIController {
 
     public void sendMessage(ActionEvent event) {
         String message = chatBar.getText().trim();
-        Player player = null;
-
-        try {
-            player = PlayerDataStore.findPlayerByPlayerId(102);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-
-        String username = player.getUsername();
+        String username = currentPlayer.getUsername();
 
         if (!message.isEmpty()) {
             chatBox.getItems().add(username + ":" + " " + message);
@@ -250,7 +236,8 @@ public class LobbyUIController {
     @FXML
     void searchForPlayer(javafx.scene.input.KeyEvent event) {
         listOfPlayers.getItems().clear();
-        listOfPlayers.getItems().addAll(searchList(searchBar.getText(), names));
+
+        listOfPlayers.getItems().addAll(searchList(searchBar.getText(), activeUsernames));
 
         listOfPlayers.setVisible(true);
         listOfPlayers.setLayoutX(850);
@@ -271,13 +258,26 @@ public class LobbyUIController {
     }
 
 
-    public void activePlayers(String filePath, ListView<String> playerList) {
+    public List<Player> activePlayers(String filePath, ListView<String> playerList) {
+        List<Player> result = new ArrayList<>();
+
         try {
-            ArrayList<Player> activePlayers = PlayerDataStore.getActivePlayers();
-            playerList.getItems().addAll(String.valueOf(activePlayers));
+            ArrayList<Player> activePlayers = PlayerDataStore.getAllPlayers(filePath);
+            playerList.getItems().clear();
+            activeUsernames.clear();
+
+            for (Player p : activePlayers) {
+                String username = p.getUsername();
+
+                playerList.getItems().add(username);
+                activeUsernames.add(username);
+                result.add(p);
+            }
         } catch (IOException e) {
             System.err.println("Failed to load users");
         }
+
+        return result;
     }
 
     public void getUsername(Player player) {
@@ -307,19 +307,18 @@ public class LobbyUIController {
         popup.initStyle(StageStyle.UNDECORATED);
 
         AnchorPane root = new AnchorPane();
-        root.setPrefSize(900, 600);
+        root.setPrefSize(900, 700);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         Label titleShadow = new Label("Leaderboard");
-        titleShadow.setLayoutX(258); titleShadow.setLayoutY(16);
+        titleShadow.setLayoutX(93); titleShadow.setLayoutY(-30);
         titleShadow.setTextFill(Color.web("#7d51b8"));
-        titleShadow.setFont(Font.font("Silom", 55));
+        titleShadow.setFont(Font.font("Silom", 100));
 
         Label title = new Label("Leaderboard");
-        title.setLayoutX(264); title.setLayoutY(14);
-        title.setPrefWidth(373);
+        title.setLayoutX(100); title.setLayoutY(-30);
         title.setTextFill(Color.web("#a78bfa"));
-        title.setFont(Font.font("Silom", 53));
+        title.setFont(Font.font("Silom", 98));
 
         //start of Vipula's changes
         TableView<Player> leaderboardList = new TableView<>();
@@ -450,6 +449,24 @@ public class LobbyUIController {
         );
         leaveBtn.setFont(Font.font("Silom", 15));
 
+        // Divider below game name
+        Rectangle divider1 = new Rectangle(400, 2);
+        divider1.setLayoutX(55); divider1.setLayoutY(100);
+        divider1.setFill(Color.web("#a78bfa"));
+        divider1.setOpacity(0.5);
+
+        // Divider below queue count
+        Rectangle divider2 = new Rectangle(400, 2);
+        divider2.setLayoutX(55); divider2.setLayoutY(242);
+        divider2.setFill(Color.web("#a78bfa"));
+        divider2.setOpacity(0.5);
+
+        // Divider above leave button
+        Rectangle divider3 = new Rectangle(400, 2);
+        divider3.setLayoutX(55); divider3.setLayoutY(360);
+        divider3.setFill(Color.web("#a78bfa"));
+        divider3.setOpacity(0.5);
+
         Scene scene = new Scene(root);
         popup.setScene(scene);
 
@@ -497,6 +514,7 @@ public class LobbyUIController {
                         timerLabel.setVisible(false);
                         timerSubLabel.setVisible(false);
                         leaveBtn.setVisible(false);
+                        divider2.setVisible(false);
 
                         Label gameFound = new Label("MATCH FOUND");
                         gameFound.setLayoutX(0); gameFound.setLayoutY(205);
@@ -533,24 +551,6 @@ public class LobbyUIController {
             timer.stop();
             matchPolling.stop();
         });
-
-        // Divider below game name
-        Rectangle divider1 = new Rectangle(400, 2);
-        divider1.setLayoutX(55); divider1.setLayoutY(100);
-        divider1.setFill(Color.web("#a78bfa"));
-        divider1.setOpacity(0.5);
-
-        // Divider below queue count
-        Rectangle divider2 = new Rectangle(400, 2);
-        divider2.setLayoutX(55); divider2.setLayoutY(242);
-        divider2.setFill(Color.web("#a78bfa"));
-        divider2.setOpacity(0.5);
-
-        // Divider above leave button
-        Rectangle divider3 = new Rectangle(400, 2);
-        divider3.setLayoutX(55); divider3.setLayoutY(360);
-        divider3.setFill(Color.web("#a78bfa"));
-        divider3.setOpacity(0.5);
 
         root.getChildren().addAll(title, gameNameLabel,
                 divider1,
