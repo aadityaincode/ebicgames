@@ -91,6 +91,8 @@ public class LobbyUIController {
 
     private Player currentPlayer;
 
+    private static String loggedInPlayer;
+
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -107,6 +109,13 @@ public class LobbyUIController {
 
     @FXML
     public void initialize() {
+
+        // Set the username for the player
+        currentPlayer = getCurrentPlayer();
+
+        if (currentPlayer != null) {
+            menuBtn.setText(currentPlayer.getUsername());
+        }
 
         // Load active players into main list
         List<Player> active = activePlayers(listOfPlayers);
@@ -212,7 +221,13 @@ public class LobbyUIController {
         }
     }
 
-    public void backToLogin(ActionEvent event) { loadFXML("Login", menuBtn); }
+    public void backToLogin(ActionEvent event) {
+        if (currentPlayer != null) {
+            currentPlayer.setStatus(false);
+        }
+        loggedInPlayer = null;
+        loadFXML("Login", menuBtn);
+    }
 
     public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", menuBtn);}
 
@@ -552,7 +567,19 @@ public class LobbyUIController {
         this.currentPlayer = player;
 
         if (player != null) {
+            loggedInPlayer = player.getUsername();
             menuBtn.setText(player.getUsername());
         }
+    }
+
+    private Player getCurrentPlayer() {
+        if (loggedInPlayer != null) {
+            try {
+                return PlayerDataStore.findPlayerByUsername(loggedInPlayer);
+            } catch (Exception e) {
+                System.err.println("Failed to restore player");
+            }
+        }
+        return null;
     }
 }
