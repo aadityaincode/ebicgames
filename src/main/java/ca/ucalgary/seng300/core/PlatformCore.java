@@ -156,7 +156,7 @@ public class PlatformCore {
         String trimmedUsername = username.trim();
 
         try {
-            Player existing = PlayerDataStore.findPlayerByUsername(trimmedUsername, PLAYER_DATABASE_PATH);
+            Player existing = PlayerDataStore.findPlayerByUsername(trimmedUsername);
             if (existing != null) {
                 return RegistrationStatus.USERNAME_EXISTS;
             }
@@ -174,7 +174,7 @@ public class PlatformCore {
         }
 
         try {
-            PlayerDataStore.addPlayer(createdPlayer, PLAYER_DATABASE_PATH);
+            PlayerDataStore.addPlayer(createdPlayer);
             boolean savedCredential = authenticationService.addCredentialToAuthDatabase(
                     createdPlayer.getPlayerId(),
                     createdPlayer.getUsername(),

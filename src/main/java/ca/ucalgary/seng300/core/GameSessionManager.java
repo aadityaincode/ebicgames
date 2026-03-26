@@ -96,7 +96,7 @@ public class GameSessionManager {
                     opponentMMR = players[0].getGlobalMMR();
                 }
                 player.recordMatch(engine.getGameType(), result, opponentMMR);
-                PlayerDataStore.updatePlayer(player, filePath);
+                PlayerDataStore.updatePlayer(player);
             }
             endSession(sessionId);
 

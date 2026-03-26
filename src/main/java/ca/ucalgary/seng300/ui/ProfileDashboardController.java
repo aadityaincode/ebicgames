@@ -1,10 +1,16 @@
 package ca.ucalgary.seng300.ui;
 
+import ca.ucalgary.seng300.domain.GameStats;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+
+import java.io.IOException;
+import java.util.Map;
 
 /**
  * Displays user statistics and match history
@@ -18,7 +24,8 @@ public class ProfileDashboardController {
     @FXML private Label winRateLabel;
     @FXML private ListView<String> matchHistoryList;
 
-    private String userId;
+    private String username;
+
 
     /**
      * Initialize the controller
@@ -26,7 +33,7 @@ public class ProfileDashboardController {
      */
     @FXML
     public void initialize() {
-        this.userId = "user123";
+        this.username = "user123";
         loadUserStats();
     }
 
@@ -34,22 +41,41 @@ public class ProfileDashboardController {
      * Load user statistics
      * TODO: Replace with Platform Core API call
      */
-    private void loadUserStats() {
-        // Mock data for now
-        String username = "Player123";
-        int wins = 45;
-        int losses = 12;
-        int rating = 1850;
-        String[] recentMatches = {
-                "✓ Win vs Player2 (TicTacToe)",
-                "✗ Loss vs Player5 (ConnectFour)",
-                "✓ Win vs Player3 (TicTacToe)",
-                "✓ Win vs Player7 (ConnectFour)",
-                "✗ Loss vs Player1 (TicTacToe)",
-                "✓ Win vs Player9 (ConnectFour)"
-        };
+    private void loadUserStats(){
+        try {
+            Player player = PlayerDataStore.findPlayerByUsername(username);
 
-        displayStats(username, wins, losses, rating, recentMatches);
+            if (player == null) {
+                System.out.println("Player " + username + " not found");
+                return;
+            }
+
+            Map<String, GameStats> playerGameStats = player.getAllStats();
+
+            // Safely get stats — default to 0 if player hasn't played that game
+            GameStats tttStats = playerGameStats.getOrDefault("ttt", new GameStats("ttt"));
+            GameStats rpsStats = playerGameStats.getOrDefault("rps", new GameStats("rps"));
+            GameStats c4Stats  = playerGameStats.getOrDefault("c4",  new GameStats("c4"));
+
+            int totalWins   = tttStats.getWins()   + c4Stats.getWins()   + rpsStats.getWins();
+            int totalLosses = tttStats.getLosses() + c4Stats.getLosses() + rpsStats.getLosses();
+            int totalTies =  tttStats.getTies() + c4Stats.getTies() +  rpsStats.getTies();
+            int rating      = player.getGlobalMMR();
+
+            String[] recentMatches = {
+                    "✓ Win vs Player2 (TicTacToe)",
+                    "✗ Loss vs Player5 (ConnectFour)",
+                    "✓ Win vs Player3 (TicTacToe)",
+                    "✓ Win vs Player7 (ConnectFour)",
+                    "✗ Loss vs Player1 (TicTacToe)",
+                    "✓ Win vs Player9 (ConnectFour)"
+            };
+
+            displayStats(player.getUsername(), totalWins, totalLosses,totalTies, rating, recentMatches);
+
+        } catch (IOException e) {
+            System.err.println("Failed to load player stats: " + e.getMessage());
+        }
     }
 
 
@@ -58,7 +84,7 @@ public class ProfileDashboardController {
     /**
      * Display stats in the UI
      */
-    private void displayStats(String username, int wins, int losses, int rating, String[] matches) {
+    private void displayStats(String username, int wins, int losses, int ties, int rating, String[] matches) {
         usernameLabel.setText("Username: " + username);
         winsLabel.setText(String.valueOf(wins));
         lossesLabel.setText(String.valueOf(losses));
@@ -106,8 +132,10 @@ public class ProfileDashboardController {
      * Handle Refresh button click
      */
     @FXML
-    private void handleRefreshButton() {
+    private void handleRefreshButton() throws IOException {
         System.out.println("Refresh button clicked");
+        Player player = PlayerDataStore.findPlayerByUsername(username);
+        int playerId = player.getPlayerId();
         loadUserStats();
     }
 
@@ -123,10 +151,9 @@ public class ProfileDashboardController {
     /**
      * Set the user ID (called when navigating from other screens)
      */
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public void setUserId(String username,  String filePath) throws IOException {
+        this.username = username;
         loadUserStats();
     }
-
 }
 

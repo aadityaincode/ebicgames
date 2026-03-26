@@ -134,8 +134,8 @@ public class Matchmaking {
     public void AddPlayerToQueue(Integer playerID, String filePath) throws IOException {
         // Retrieve Player Object by PlayerID
         // Temp Player Variable for Now
-        if (PlayerDataStore.playerExists(playerID, filePath)){
-            Player player = PlayerDataStore.findPlayerByPlayerId(playerID, filePath);
+        if (PlayerDataStore.playerExists(playerID)){
+            Player player = PlayerDataStore.findPlayerByPlayerId(playerID);
             synchronized (queueLock) {
                 if (!QueueingPlayers.containsKey(player.getPlayerId())) {
                     QueueingPlayers.put(player.getPlayerId(), player);
