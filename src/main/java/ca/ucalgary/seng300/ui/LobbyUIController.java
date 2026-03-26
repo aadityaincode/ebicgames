@@ -449,6 +449,24 @@ public class LobbyUIController {
         );
         leaveBtn.setFont(Font.font("Silom", 15));
 
+        // Divider below game name
+        Rectangle divider1 = new Rectangle(400, 2);
+        divider1.setLayoutX(55); divider1.setLayoutY(100);
+        divider1.setFill(Color.web("#a78bfa"));
+        divider1.setOpacity(0.5);
+
+        // Divider below queue count
+        Rectangle divider2 = new Rectangle(400, 2);
+        divider2.setLayoutX(55); divider2.setLayoutY(242);
+        divider2.setFill(Color.web("#a78bfa"));
+        divider2.setOpacity(0.5);
+
+        // Divider above leave button
+        Rectangle divider3 = new Rectangle(400, 2);
+        divider3.setLayoutX(55); divider3.setLayoutY(360);
+        divider3.setFill(Color.web("#a78bfa"));
+        divider3.setOpacity(0.5);
+
         Scene scene = new Scene(root);
         popup.setScene(scene);
 
@@ -496,6 +514,7 @@ public class LobbyUIController {
                         timerLabel.setVisible(false);
                         timerSubLabel.setVisible(false);
                         leaveBtn.setVisible(false);
+                        divider2.setVisible(false);
 
                         Label gameFound = new Label("MATCH FOUND");
                         gameFound.setLayoutX(0); gameFound.setLayoutY(205);
