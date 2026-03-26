@@ -127,7 +127,7 @@ public class LobbyUIController {
         menuBtn.getItems().clear();
 
         MenuItem viewProfile = new MenuItem("view profile");
-        MenuItem backToLogin = new MenuItem("back to login");
+        MenuItem backToLogin = new MenuItem("logout");
         MenuItem exit = new MenuItem("exit");
 
         menuBtn.getItems().addAll(viewProfile, backToLogin, exit);
