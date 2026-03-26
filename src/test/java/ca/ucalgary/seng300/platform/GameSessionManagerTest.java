@@ -1,8 +1,11 @@
 package ca.ucalgary.seng300.platform;
 
 import ca.ucalgary.seng300.core.GameSessionManager;
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,4 +40,26 @@ public class GameSessionManagerTest {
     }
 
     // --- submitMove ---
+
+    @Test
+    void submitMoveNoSessionStarted_invalidMove() throws IOException {
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101:0");
+        assertEquals("INVALID_MOVE",update.status);
+    }
+
+    // --- endSession ---
+
+    @Test
+    void endSessionNonExistentGame_doesNotThrow() {
+        assertDoesNotThrow(() -> gameSessionManager.endSession("nonexistent"));
+    }
+
+    @Test
+    void submitMoveAfterEndSession_nullPayload() throws IOException {
+        gameSessionManager.startSession("room1", "Connect4");
+        gameSessionManager.endSession("room1");
+        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "101:0");
+        assertNull(update.payload);
+    }
+
 }
