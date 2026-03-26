@@ -136,7 +136,7 @@
     }
   }, {
     "playerId" : 1738,
-    "username" : "test123",
+    "username" : "user123",
     "globalMMR" : 2200.0,
     "statsByGame" : {
       "c4" : {
@@ -210,6 +210,12 @@
   }, {
     "playerId" : 8194,
     "username" : "usernnn",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : { }
+  }, {
+    "playerId" : 8354,
+    "username" : "Zzzz",
     "globalMMR" : 0,
     "status" : false,
     "statsByGame" : { }
