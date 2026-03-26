@@ -39,26 +39,38 @@ public class RankingSystemTest {
     }
 
     @Test
-    void winIncreaseMMR() {
+    void winIncreasesMMR() {
         int beforeWin = player.getGlobalMMR();
         player.recordMatch("TicTacToe", MatchResult.WIN, 0);
         assertTrue(player.getGlobalMMR() > beforeWin);
     }
 
     @Test
-    void lossDecreaseMMR() {
+    void lossDecreasesMMR() {
         player.setGlobalMMR(300);
         int beforeLoss = player.getGlobalMMR();
         player.recordMatch("TicTacToe", MatchResult.LOSS, 0);
         assertTrue(player.getGlobalMMR() < beforeLoss);
     }
 
-    //TODO: test for tie changing MMR (once implemented)
+    @Test
+    void tieChangesMMRLessThanWin() {
+        Player player1 = new Player(101);
+        Player player2 = new Player(102);
+
+        player1.setGlobalMMR(0);
+        player2.setGlobalMMR(0);
+
+        player1.recordMatch("TicTacToe",MatchResult.TIE,0);
+        player2.recordMatch("TicTacToe",MatchResult.WIN,0);
+
+        assertTrue(player1.getGlobalMMR()<player2.getGlobalMMR());
+    }
 
     @Test
     void winningAgainstHigherMMROpponentGivesMoreMMRThanBeatingLower() {
-        Player player1 = new Player(102);
-        Player player2 = new Player(103);
+        Player player1 = new Player(101);
+        Player player2 = new Player(102);
         // silver players
         player1.setGlobalMMR(300);
         player2.setGlobalMMR(300);
