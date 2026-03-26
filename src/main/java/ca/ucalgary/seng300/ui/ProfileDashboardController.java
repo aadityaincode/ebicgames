@@ -104,13 +104,31 @@ public class ProfileDashboardController {
         loadUserStats();
     }
 
-    /**
-     * Handle Return to Lobby button click
-     */
+        /**
+    * Handle Return to Lobby button click
+    * Navigates back to the main game lobby/dashboard
+    */
     @FXML
     private void handleReturnToLobby() {
-        System.out.println("Return to lobby clicked");
-        // TODO: NavigationController.navigateTo(new MainGameDashboard());
+        try {
+            // Load the lobby FXML
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml")
+            );
+            Parent root = loader.load();
+            
+            // Get current stage and switch scene
+            Stage stage = (Stage) usernameLabel.getScene().getWindow();
+            Scene scene = new Scene(root, 1280, 720);
+            stage.setScene(scene);
+            stage.show();
+            
+            System.out.println("Successfully returned to lobby");
+            
+        } catch (IOException e) {
+            System.err.println("Failed to load lobby FXML: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     /**
