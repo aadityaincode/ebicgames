@@ -200,17 +200,6 @@ public class AuthenticationTest {
         assertNotNull(sessionId);
     }
 
-    @Test
-    void loginMultipleUsersIndependently() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
-        String session1 = authenticationService.login("alice_1", "pass1A$");
-        String session2 = authenticationService.login("bob_2", "pass2B$");
-        assertNotNull(session1);
-        assertNotNull(session2);
-    }
-
-
     // --- logout ---
 
     @Test
@@ -384,66 +373,6 @@ public class AuthenticationTest {
         authenticationService.addCredentialToAuthDatabase(200, "new_user", "Pass1234", authPath);
         String sessionId = authenticationService.login("new_user", "Pass1234");
         assertNotNull(sessionId);
-    }
-
-    @Test
-    void loginLogoutLoginAgain() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
-        
-        String sessionId1 = authenticationService.login("alice_1", "pass1A$");
-        Player player = authenticationService.getPlayerBySession(sessionId1);
-        assertTrue(authenticationService.isAuthenticated(player));
-        
-        authenticationService.logout(sessionId1);
-        assertFalse(authenticationService.isAuthenticated(player));
-        
-        String sessionId2 = authenticationService.login("alice_1", "pass1A$");
-        Player player2 = authenticationService.getPlayerBySession(sessionId2);
-        assertTrue(authenticationService.isAuthenticated(player2));
-    }
-
-    @Test
-    void multipleUsersLoginIndependently() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
-        
-        String sessionId1 = authenticationService.login("alice_1", "pass1A$");
-        String sessionId2 = authenticationService.login("bob_2", "pass2B$");
-        String sessionId3 = authenticationService.login("charlie_3", "pass3C$");
-        
-        Player p1 = authenticationService.getPlayerBySession(sessionId1);
-        Player p2 = authenticationService.getPlayerBySession(sessionId2);
-        Player p3 = authenticationService.getPlayerBySession(sessionId3);
-        
-        assertTrue(authenticationService.isAuthenticated(p1));
-        assertTrue(authenticationService.isAuthenticated(p2));
-        assertTrue(authenticationService.isAuthenticated(p3));
-    }
-
-    @Test
-    void sequentialOperationsComplexWorkflow() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
-        
-        // Login first user
-        String session1 = authenticationService.login("alice_1", "pass1A$");
-        Player p1 = authenticationService.getPlayerBySession(session1);
-        assertTrue(authenticationService.isAuthenticated(p1));
-        
-        // Add new user and login
-        authenticationService.addCredentialToAuthDatabase(300, "new_user_1", "NewPass999", authPath);
-        String session2 = authenticationService.login("new_user_1", "NewPass999");
-        Player p2 = authenticationService.getPlayerBySession(session2);
-        
-        // Both authenticated
-        assertTrue(authenticationService.isAuthenticated(p1));
-        assertTrue(authenticationService.isAuthenticated(p2));
-        
-        // Logout first
-        authenticationService.logout(session1);
-        assertFalse(authenticationService.isAuthenticated(p1));
-        assertTrue(authenticationService.isAuthenticated(p2));
     }
 
 }

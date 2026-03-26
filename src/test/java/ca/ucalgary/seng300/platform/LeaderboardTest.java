@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import javafx.collections.ObservableList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -101,7 +103,7 @@ public class LeaderboardTest {
             System.out.printf("%d. %s, %d\n", i, unsorted.get(i).getPlayerId(), unsorted.get(i).getGlobalMMR());
         }
         System.out.println("sorting");
-        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank();
+        ObservableList<Player> sorted = Leaderboard.getTopPlayersByRank();
         //assertTrue();
         for (int i = 0; i < 2; i++) {
             System.out.printf("%d. %s, %d\n", i, sorted.get(i).getPlayerId(), sorted.get(i).getGlobalMMR());
@@ -115,7 +117,7 @@ public class LeaderboardTest {
     @Test
     void leaderboardIsSortedByRankDescending() throws IOException{
         ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
-        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank();
+        ObservableList<Player> sorted = Leaderboard.getTopPlayersByRank();
 
         assertNotNull(sorted);
         for (int i = 1; i < sorted.size(); i++) {
@@ -128,7 +130,7 @@ public class LeaderboardTest {
     @Test
     void leaderboardIncludesAllRecordedPlayers() throws IOException{
         ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
-        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank();
+        ObservableList<Player> sorted = Leaderboard.getTopPlayersByRank();
         assertNotNull(sorted);
         assertEquals(unsorted.size(), sorted.size());
         assertTrue(unsorted.containsAll(sorted));

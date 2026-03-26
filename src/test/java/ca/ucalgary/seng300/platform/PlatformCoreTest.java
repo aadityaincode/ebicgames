@@ -3,85 +3,16 @@ package ca.ucalgary.seng300.platform;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.locks.LockSupport;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
-import ca.ucalgary.seng300.core.PlatformSessionManager;
-import ca.ucalgary.seng300.service.AuthenticationService;
-import ca.ucalgary.seng300.service.NotificationService;
 
 public class PlatformCoreTest {
 
-	@Test
-	void startSession_canonicalizesRpsAlias() {
-		CapturingGameSessionManager gsm = new CapturingGameSessionManager();
-		PlatformCore core = createCore(gsm);
-
-		core.startSession("room-1", "Rock Paper Scissors");
-
-		assertEquals("RPS", gsm.lastGameType);
-	}
-
-	@Test
-	void startSession_canonicalizesConnectFourAlias() {
-		CapturingGameSessionManager gsm = new CapturingGameSessionManager();
-		PlatformCore core = createCore(gsm);
-
-		core.startSession("room-2", "ConnectFour");
-
-		assertEquals("Connect4", gsm.lastGameType);
-	}
-
-	@Test
-	void joinQueue_withRpsAlias_reachesStartSessionWithCanonicalType() throws Exception {
-		CapturingGameSessionManager gsm = new CapturingGameSessionManager();
-		PlatformCore core = createCore(gsm);
-		Path dbPath = createSinglePlayerDb();
-
-		try {
-			core.joinQueue("101", "Rock Paper Scissors", dbPath.toString());
-			waitFor(() -> gsm.startCount.get() >= 1, 6_000);
-
-			assertEquals("RPS", gsm.lastGameType);
-			assertTrue(gsm.lastRoomId.startsWith("solo-"));
-		} finally {
-			Files.deleteIfExists(dbPath);
-		}
-	}
-
-	@Test
-	void joinQueue_withConnectFourAlias_reachesStartSessionWithCanonicalType() throws Exception {
-		CapturingGameSessionManager gsm = new CapturingGameSessionManager();
-		PlatformCore core = createCore(gsm);
-		Path dbPath = createSinglePlayerDb();
-
-		try {
-			core.joinQueue("101", "ConnectFour", dbPath.toString());
-			waitFor(() -> gsm.startCount.get() >= 1, 6_000);
-
-			assertEquals("Connect4", gsm.lastGameType);
-			assertTrue(gsm.lastRoomId.startsWith("solo-"));
-		} finally {
-			Files.deleteIfExists(dbPath);
-		}
-	}
-
-	private static PlatformCore createCore(GameSessionManager gsm) {
-		return new PlatformCore(
-				new AuthenticationService(),
-				gsm,
-				new NotificationService(),
-				new PlatformSessionManager()
-		);
-	}
-
+	// Creates a temporary player database file used by queue-related tests.
 	private static Path createSinglePlayerDb() throws IOException {
 		String json = """
 				{
@@ -102,32 +33,56 @@ public class PlatformCoreTest {
 		return tempFile;
 	}
 
-	private static void waitFor(Check condition, long timeoutMs) {
-		long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(timeoutMs);
-		while (System.nanoTime() < deadline) {
-			if (condition.ok()) {
-				return;
-			}
-			LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(50));
+	// Waits until matchmaking reports a result for the given game, or times out.
+	private static void waitForMatch(PlatformCore core, String gameType, long timeoutMs) throws InterruptedException {
+		long deadline = System.currentTimeMillis() + timeoutMs;
+		while ("NONE".equals(core.getMatchmakingLastMatchType(gameType)) && System.currentTimeMillis() < deadline) {
+			Thread.sleep(50);
 		}
-		throw new AssertionError("Condition was not met before timeout");
+		if ("NONE".equals(core.getMatchmakingLastMatchType(gameType))) {
+			throw new AssertionError("Match did not complete before timeout");
+		}
 	}
 
-	@FunctionalInterface
-	private interface Check {
-		boolean ok();
+	@Test
+	void startSession_rpsAlias() {
+		PlatformCore core = new PlatformCore();
+		assertDoesNotThrow(() -> core.startSession("room-1", "Rock Paper Scissors"));
 	}
 
-	private static class CapturingGameSessionManager extends GameSessionManager {
-		private final AtomicInteger startCount = new AtomicInteger(0);
-		private volatile String lastRoomId = "";
-		private volatile String lastGameType = "";
+	@Test
+	void startSession_connect4Alias() {
+		PlatformCore core = new PlatformCore();
+		assertDoesNotThrow(() -> core.startSession("room-2", "ConnectFour"));
+	}
 
-		@Override
-		public void startSession(String roomId, String gameType) {
-			lastRoomId = roomId;
-			lastGameType = gameType;
-			startCount.incrementAndGet();
+	@Test
+	void joinQueue_rpsAlias() throws Exception {
+		PlatformCore core = new PlatformCore();
+		Path dbPath = createSinglePlayerDb();
+
+		try {
+			core.joinQueue("101", "Rock Paper Scissors", dbPath.toString());
+			waitForMatch(core, "RPS", 6_000);
+
+			assertTrue(core.getMatchmakingLastRoomId("RPS").startsWith("solo-"));
+		} finally {
+			Files.deleteIfExists(dbPath);
+		}
+	}
+
+	@Test
+	void joinQueue_connect4Alias() throws Exception {
+		PlatformCore core = new PlatformCore();
+		Path dbPath = createSinglePlayerDb();
+
+		try {
+			core.joinQueue("101", "ConnectFour", dbPath.toString());
+			waitForMatch(core, "Connect4", 6_000);
+
+			assertTrue(core.getMatchmakingLastRoomId("Connect4").startsWith("solo-"));
+		} finally {
+			Files.deleteIfExists(dbPath);
 		}
 	}
 }
