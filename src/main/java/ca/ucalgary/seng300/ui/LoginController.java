@@ -5,6 +5,8 @@ import java.util.Objects;
 
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -103,6 +105,18 @@ public class LoginController {
                                 stage.setMinHeight(800);
                                 stage.setResizable(true);
                                 stage.show();
+
+                                // KAITLYN'S ADDITIONS
+                                // Get LobbyUIController instance to get the players username they entered and pass it to lobby
+                                LobbyUIController lobbyController = fxmlLoader.getController();
+
+                                Player player = PlayerDataStore.findPlayerByUsername(
+                                        username,
+                                        "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"
+                                );
+
+                                lobbyController.setCurrentPlayer(player);
+
                         } catch (IOException e) {
                                 System.err.println("Failed to load lobby UI: " + e.getMessage());
                         }

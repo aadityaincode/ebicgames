@@ -112,13 +112,6 @@ public class LobbyUIController {
     @FXML
     public void initialize() {
 
-        //TESTING
-        try {
-            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102, filePath);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
         // Load active players into main list
         List<Player> active = activePlayers(filePath, listOfPlayers);
 
@@ -155,9 +148,6 @@ public class LobbyUIController {
                 });
             }
         });
-
-        //TESTING
-        getUsername(currentPlayer);
 
         exit.setOnAction(e -> Platform.exit());
         backToLogin.setOnAction(this::backToLogin);
@@ -564,4 +554,11 @@ public class LobbyUIController {
         popup.show();
     }
 
+    public void setCurrentPlayer(Player player) {
+        this.currentPlayer = player;
+
+        if (player != null) {
+            menuBtn.setText(player.getUsername());
+        }
+    }
 }
