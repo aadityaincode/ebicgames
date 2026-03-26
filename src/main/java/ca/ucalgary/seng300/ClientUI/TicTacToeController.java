@@ -3,6 +3,7 @@ package ca.ucalgary.seng300.ClientUI;
 import java.io.IOException;
 import java.util.Objects;
 
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,6 +14,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class TicTacToeController {
 
@@ -59,6 +61,8 @@ public class TicTacToeController {
     private Button bottomRightSquare;
 
     Button[] Buttons;
+    int DisabledTiles = 0;
+
 
     // set background colour to black
     @FXML
@@ -69,17 +73,39 @@ public class TicTacToeController {
         Buttons = new Button[]{topLeftSquare, topMiddleSquare, topRightSquare, middleLeftSquare, middleMiddleSquare, middleRightSquare, bottomLeftSquare, bottomLeftSquare, bottomMiddleSquare, bottomRightSquare};
     }
 
+    boolean AllowPlayerPlace = true;
+
+    // Adjusted Code to make 'AI'-like behaviour.
+
     public void placeXO(MouseEvent mouseEvent){
-        Button button = (Button) mouseEvent.getSource();
-        button.setText("O");
-        // switch turns
-        isPlayer1 = false;
-        isPlayer2 = true;
-        button.setDisable(true);
-        SelectTile();
-        isPlayer1 = true;
-        isPlayer2 = false;
-        setWhichPlayerTurn();
+        if (AllowPlayerPlace == true) {
+            AllowPlayerPlace = false;
+            // Get Pressed Button
+            Button button = (Button) mouseEvent.getSource();
+            button.setText("O");
+            button.setDisable(true);
+            DisabledTiles++;
+            // Select Random Tile
+            if (DisabledTiles <= 8) {
+                ShowAIPlayerTurn();
+            }
+            // setWhichPlayerTurn(); // don't need this currently
+        }
+    }
+
+    // Use this for networking below:
+
+    public void ShowAIPlayerTurn() {
+        whichPlayerTurn.setText("Player 2's Turn");
+        // Create a Transition
+        PauseTransition pause = new PauseTransition(Duration.seconds(1));
+        pause.setOnFinished(event -> {
+            // Select Tile
+            SelectTile();
+            whichPlayerTurn.setText("Player 1's Turn");
+            AllowPlayerPlace = true;
+        });
+        pause.play();
     }
 
     public void setWhichPlayerTurn(){
@@ -103,6 +129,7 @@ public class TicTacToeController {
                 ButtonSelected = true;
                 RandomButton.setText("x");
                 RandomButton.setDisable(true);
+                DisabledTiles++;
             }
         }
     }
