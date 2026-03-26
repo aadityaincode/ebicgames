@@ -24,8 +24,12 @@ public class NotificationService {
      * @param sessionId the session they should return to
      */
     public void createTurnAlert(String playerId, String sessionId){
-        // If lobby is active on this machine, route alert to it's path
-        if (lobbyController != null && sessionId != null && !sessionId.isBlank()){
+        // Do not show popup if required pieces are missing
+        if (lobbyController == null || sessionId == null || sessionId.isBlank()){
+            return;
+        }
+        // Only show the popup if this lobby belongs to the player whose turn it is
+        if (lobbyController.isCurrentPlayer(playerId)){
             lobbyController.showTurnPopup(sessionId);
         }
     }

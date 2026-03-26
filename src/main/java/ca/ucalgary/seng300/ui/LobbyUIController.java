@@ -582,4 +582,17 @@ public class LobbyUIController {
             menuBtn.setText(player.getUsername());
         }
     }
+
+    // Returns the currently logged in player shown in the lobby
+    public Player getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+    // Checks whether the given playerId matches the player currently using Lobby
+    public boolean isCurrentPlayer(String playerId){
+        if (currentPlayer == null || playerId == null || playerId.isBlank()) {
+            return false;
+        }
+        return String.valueOf(currentPlayer.getPlayerId()).equals(playerId);
+    }
 }
