@@ -96,6 +96,9 @@ public class TicTacToeController {
 
         updatePlayerTurnLabel();
         updatePlayerPointsLabel();
+        player1PointsLabel.setVisible(false);
+        player2PointsLabel.setVisible(false);
+
     }
 
     public void updatePlayerTurnLabel(){}
