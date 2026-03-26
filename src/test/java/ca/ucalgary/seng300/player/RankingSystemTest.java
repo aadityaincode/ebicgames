@@ -128,7 +128,7 @@ public class RankingSystemTest {
     @Test
     void rankDecreasesWhenLossResultsInMMRBelowThreshold() {
         player.setGlobalMMR(314);
-        player.recordMatch("TicTacToe",MatchResult.LOSS,300); // should drop ranking to 299 (bronze)
+        player.recordMatch("TicTacToe",MatchResult.LOSS,300);
         assertEquals(Rank.BRONZE,player.getGlobalRank());
         assertTrue(player.getGlobalMMR() < 300);
     }
@@ -136,7 +136,7 @@ public class RankingSystemTest {
     @Test
     void rankIncreasesWhenWinResultsInMMRAboveThreshold() {
         player.setGlobalMMR(285);
-        player.recordMatch("TicTacToe",MatchResult.WIN,290); // should increase ranking to 300 (silver)
+        player.recordMatch("TicTacToe",MatchResult.WIN,290);
         assertEquals(Rank.SILVER,player.getGlobalRank());
         assertTrue(player.getGlobalMMR() >= 300);
     }
