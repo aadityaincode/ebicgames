@@ -111,6 +111,9 @@ public class LobbyUIController {
     @FXML
     public void initialize() {
 
+        // Get Appropriate Player Class
+        // Player CurrentPlayer =
+
         // Menu Button set up
         menuBtn.getItems().clear();
 
@@ -312,15 +315,6 @@ public class LobbyUIController {
 
         // REMOVE/CHANGE LATER FOR ACTUAL MULTIPLAYER/NETWORKING
         PlatformCore Core = MainApp.getPlatformCore(); // get current active platform core
-        // Matchmaking GameMatching = new Matchmaking(gameName, Core); // start actual matchmaking session
-        // GameMatching.AddPlayerToQueue();
-
-        // Yk what, we'll add the 'actual queueing' after we ge the player data to complicate things less,
-        // for now, just change to the game scene
-
-        // Move this somewhere else later
-
-        // Other code
 
         AnchorPane root = new AnchorPane();
         root.setPrefSize(510, 450);

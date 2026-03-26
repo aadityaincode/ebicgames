@@ -58,28 +58,27 @@ public class TicTacToeController {
     @FXML
     private Button bottomRightSquare;
 
+    Button[] Buttons;
+
     // set background colour to black
     @FXML
     public void initialize(){
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
+        Buttons = new Button[]{topLeftSquare, topMiddleSquare, topRightSquare, middleLeftSquare, middleMiddleSquare, middleRightSquare, bottomLeftSquare, bottomLeftSquare, bottomMiddleSquare, bottomRightSquare};
     }
 
     public void placeXO(MouseEvent mouseEvent){
-        if (isPlayer1 && !isPlayer2){
-            Button button = (Button) mouseEvent.getSource();
-            button.setText("O");
-            // switch turns
-            isPlayer1 = false;
-            isPlayer2 = true;
-        } else {
-            Button button = (Button) mouseEvent.getSource();
-            button.setText("X");
-            // switch turns
-            isPlayer1 = true;
-            isPlayer2 = false;
-        }
+        Button button = (Button) mouseEvent.getSource();
+        button.setText("O");
+        // switch turns
+        isPlayer1 = false;
+        isPlayer2 = true;
+        button.setDisable(true);
+        SelectTile();
+        isPlayer1 = true;
+        isPlayer2 = false;
         setWhichPlayerTurn();
     }
 
@@ -90,6 +89,21 @@ public class TicTacToeController {
         } else {
             whichPlayerTurn.setVisible(true);
             whichPlayerTurn.setText("Player 2's Turn");
+        }
+    }
+
+    // Advanced Tik Tak Toe AI
+
+    public void SelectTile() {
+        boolean ButtonSelected = false;
+        while (!ButtonSelected) {
+            int rnum = (int)(Math.random() * Buttons.length);
+            Button RandomButton = Buttons[rnum];
+            if (!RandomButton.isDisabled()) {
+                ButtonSelected = true;
+                RandomButton.setText("x");
+                RandomButton.setDisable(true);
+            }
         }
     }
 
