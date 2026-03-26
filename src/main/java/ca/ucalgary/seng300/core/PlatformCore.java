@@ -13,6 +13,7 @@ import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
+import ca.ucalgary.seng300.ui.LobbyUIController;
 
 /**
  * Coordinates requests between the UI and backend services.
@@ -379,5 +380,13 @@ public class PlatformCore {
         }
 
         gameSessionManager.endSession(sessionId);
+    }
+
+    /**
+     * Register active lobby (route notifications to lobby UI)
+     * @param lobbyController the currently active lobby controller
+     */
+    public void setLobbyController(LobbyUIController lobbyController){
+        notificationService.setLobbyController(lobbyController);
     }
 }

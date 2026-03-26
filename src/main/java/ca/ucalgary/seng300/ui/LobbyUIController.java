@@ -107,6 +107,10 @@ public class LobbyUIController {
 
     @FXML
     public void initialize() {
+        PlatformCore core = MainApp.getPlatformCore();
+
+        // Register this lobby with platformcore
+        core.setLobbyController(this);
 
         // Load active players into main list
         List<Player> active = activePlayers(listOfPlayers);
