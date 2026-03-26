@@ -2,17 +2,22 @@ package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
 import java.util.Objects;
-import java.util.Random;
 
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.RPSGameEngine;
+import ca.ucalgary.seng300.game.state.RPSGameState;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import javafx.scene.image.ImageView;
 
@@ -34,7 +39,16 @@ public class RockPaperScissorsController {
     private Button submitChoiceButton;
 
     @FXML
-    private CheckBox OpponentIsReady;
+    private Label currentTurnLabel;
+
+    @FXML
+    private Label resultLabel;
+
+    @FXML
+    private Label player1ScoreLabel;
+
+    @FXML
+    private Label player2ScoreLabel;
 
     @FXML
     private ImageView rockImage;
@@ -46,14 +60,18 @@ public class RockPaperScissorsController {
     private ImageView scissorImage;
 
     @FXML
-    private ImageView playersPoints;
+    private ImageView playerChoiceDisplay;
 
     @FXML
-    private ImageView opponentsPoints;
+    private ImageView opponentChoiceDisplay;
 
     private String playerSelection = "";
-    private final String[] choices = {"Rock", "Paper", "Scissors"};
-    private final Random random = new Random();
+    private String player1Choice = "";
+    private boolean isPlayer1Turn = true;
+
+    private RPSGameEngine engine;
+    private RPSGameState gameState;
+    private Player[] players;
 
     /**
      *
@@ -61,13 +79,23 @@ public class RockPaperScissorsController {
 
     // set background colour to black
     @FXML
-    public void initialize(){
+    public void initialize() {
         background.setStyle("-fx-background-color: #0a0a0a;");
+        players = new Player[]{new Player(1), new Player(2)};
+        engine = new RPSGameEngine();
+        gameState = (RPSGameState) engine.createInitialState(players);
 
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));
         paperImage.setOnMouseClicked(e -> selectMove("Paper"));
         scissorImage.setOnMouseClicked(e -> selectMove("Scissors"));
+
+        submitChoiceButton.setDisable(true);
+        resultLabel.setVisible(false);
+        playerChoiceDisplay.setImage(null);
+        opponentChoiceDisplay.setImage(null);
+        updateScoreDisplay();
+        updateTurnDisplay();
     }
 
     /**
@@ -76,8 +104,7 @@ public class RockPaperScissorsController {
 
     private void selectMove(String move) {
         this.playerSelection = move;
-        // Optional: Add visual feedback (e.g., a border) to the selected ImageView here
-        System.out.println("Selected: " + move);
+        submitChoiceButton.setDisable(false);
     }
 
     /**
@@ -91,56 +118,140 @@ public class RockPaperScissorsController {
             return;
         }
 
-        String opponentSelection = choices[random.nextInt(3)];
-        OpponentIsReady.setSelected(true); // Visual indicator that CPU "acted"
-
-        determineWinner(playerSelection, opponentSelection);
-    }
-
-    /**
-     *
-     */
-
-    private void determineWinner(String player, String opponent) {
-        System.out.println("You: " + player + " | Opponent: " + opponent);
-
-        if (player.equals(opponent)) {
-            System.out.println("It's a Tie!");
-        } else if ((player.equals("Rock") && opponent.equals("Scissors")) ||
-                (player.equals("Paper") && opponent.equals("Rock")) ||
-                (player.equals("Scissors") && opponent.equals("Paper"))) {
-            System.out.println("You Win!");
-            updatePlayerPoints();
-        } else {
-            System.out.println("Opponent Wins!");
-            updateOpponentPoints();
+        if (isPlayer1Turn) {
+            player1Choice = playerSelection;
+            playerSelection = "";
+            isPlayer1Turn = false;
+            submitChoiceButton.setDisable(true);
+            resultLabel.setVisible(false);
+            updateTurnDisplay();
+            return;
         }
 
-        // Reset for next round
+        String player2Choice = playerSelection;
         playerSelection = "";
+        evaluateRound(player1Choice, player2Choice);
+    }
+
+    private void evaluateRound(String p1Move, String p2Move) {
+        int[] winsBefore = gameState.getWins().clone();
+        gameState = (RPSGameState) engine.applyMove(p1Move + "," + p2Move, gameState);
+
+        String roundWinner = determineRoundWinner(p1Move, p2Move);
+        int[] correctedWins = winsBefore.clone();
+        if (players[0] != null && String.valueOf(players[0].getPlayerId()).equals(roundWinner)) {
+            correctedWins[0]++;
+        } else if (players[1] != null && String.valueOf(players[1].getPlayerId()).equals(roundWinner)) {
+            correctedWins[1]++;
+        }
+        gameState.setWins(correctedWins);
+
+        if (correctedWins[0] >= 2) {
+            gameState.setWinnerId(gameState.getPlayer1Id());
+        } else if (correctedWins[1] >= 2) {
+            gameState.setWinnerId(gameState.getPlayer2Id());
+        } else {
+            gameState.setWinnerId(null);
+        }
+
+        showMoveDisplays(p1Move, p2Move);
+        updateScoreDisplay();
+        showRoundResult(roundWinner);
+        scheduleNextRoundOrEnd();
+    }
+
+    private String determineRoundWinner(String p1Move, String p2Move) {
+        if (p1Move.equals(p2Move)) {
+            return null;
+        }
+
+        boolean p1Wins = (p1Move.equals("Rock") && p2Move.equals("Scissors"))
+                || (p1Move.equals("Paper") && p2Move.equals("Rock"))
+                || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
+
+        return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
+    }
+
+    private void showMoveDisplays(String p1Move, String p2Move) {
+        playerChoiceDisplay.setImage(getImageForMove(p1Move));
+        opponentChoiceDisplay.setImage(getImageForMove(p2Move));
+    }
+
+    private Image getImageForMove(String move) {
+        return switch (move) {
+            case "Rock" -> rockImage.getImage();
+            case "Paper" -> paperImage.getImage();
+            case "Scissors" -> scissorImage.getImage();
+            default -> null;
+        };
+    }
+
+    private void updateTurnDisplay() {
+        if (isPlayer1Turn) {
+            currentTurnLabel.setText("Player 1 - Choose your move");
+        } else {
+            currentTurnLabel.setText("Player 2 - Choose your move");
+        }
+    }
+
+    private void updateScoreDisplay() {
+        int[] wins = gameState.getWins();
+        player1ScoreLabel.setText(String.valueOf(wins[0]));
+        player2ScoreLabel.setText(String.valueOf(wins[1]));
+    }
+
+    private void showRoundResult(String roundWinnerId) {
+        resultLabel.setVisible(true);
+        int[] wins = gameState.getWins();
+        String resultText;
+        if (roundWinnerId == null) {
+            resultText = "Round result: Draw";
+        } else if (roundWinnerId.equals(gameState.getPlayer1Id())) {
+            resultText = "Round result: Player 1 wins";
+        } else {
+            resultText = "Round result: Player 2 wins";
+        }
+        resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
+    }
+
+    private void scheduleNextRoundOrEnd() {
+        if (gameState.getWinnerId() != null) {
+            currentTurnLabel.setText(
+                    gameState.getWinnerId().equals(gameState.getPlayer1Id())
+                            ? "Player 1 wins the match"
+                            : "Player 2 wins the match"
+            );
+            submitChoiceButton.setDisable(true);
+            rockImage.setDisable(true);
+            paperImage.setDisable(true);
+            scissorImage.setDisable(true);
+            return;
+        }
+
+        PauseTransition delay = new PauseTransition(Duration.seconds(2));
+        delay.setOnFinished(event -> resetForNextRound());
+        delay.play();
+    }
+
+    private void resetForNextRound() {
+        player1Choice = "";
+        playerSelection = "";
+        isPlayer1Turn = true;
+        submitChoiceButton.setDisable(true);
+        resultLabel.setVisible(false);
+        playerChoiceDisplay.setImage(null);
+        opponentChoiceDisplay.setImage(null);
+        rockImage.setDisable(false);
+        paperImage.setDisable(false);
+        scissorImage.setDisable(false);
+        updateTurnDisplay();
     }
 
     /**
      *
      */
 
-    public void updatePlayerPoints() {
-        // TODO: Logic to swap the playersPoints ImageView to the next "point" image
-    }
-
-    /**
-     *
-     */
-
-    public void updateOpponentPoints() {
-        // TODO: Logic to swap the opponentsPoints ImageView
-    }
-
-    /**
-     *
-     */
-
-    public void switchToMainScreen(ActionEvent event){
+    public void switchToMainScreen(ActionEvent event) {
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
@@ -158,5 +269,4 @@ public class RockPaperScissorsController {
             System.err.println("Failed to quit game: " + e.getMessage());
         }
     }
-
 }

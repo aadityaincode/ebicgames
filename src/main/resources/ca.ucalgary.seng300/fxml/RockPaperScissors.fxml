@@ -22,46 +22,41 @@
                 </Text>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="58.0" layoutY="194.0" stroke="BLACK" strokeType="INSIDE" width="170.0" />
-                <Text layoutX="106.0" layoutY="228.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You">
+                <Text layoutX="83.0" layoutY="230.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
                     <font>
-                        <Font name="Silom" size="13.0" />
+                        <Font name="Silom" size="20.0" />
                     </font>
                 </Text>
-                <Label layoutX="184.0" layoutY="215.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px;" text="0" />
+                <Label fx:id="player1ScoreLabel" layoutX="183.0" layoutY="209.0" style="-fx-font-family: 'Silom'; -fx-font-size: 20;" text="0">
+               <font>
+                  <Font name="Silom" size="12.0" />
+               </font></Label>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="58.0" layoutY="271.0" stroke="BLACK" strokeType="INSIDE" width="170.0" />
-                <Text layoutX="94.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Opponent">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Text>
-                <Label layoutX="185.0" layoutY="293.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px;" text="0" />
+                <Label fx:id="player2ScoreLabel" layoutX="183.0" layoutY="287.0" style="-fx-font-family: 'Silom'; -fx-font-size: 20;" text="0" />
 
-                <Button fx:id="quitGameButton" layoutX="58.0" layoutY="122.0" mnemonicParsing="false" onAction="#switchToMainScreen" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 13px;" text="Quit game" />
-                <Button fx:id="submitChoiceButton" onAction="#handleSubmitChoice" layoutY="351.0" mnemonicParsing="false" prefWidth="170.0" style="-fx-background-color: #d3ffde; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 13px;" text="Submit selection" />
+                <Button fx:id="quitGameButton" layoutX="114.0" layoutY="124.0" mnemonicParsing="false" onAction="#switchToMainScreen" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15px;" text="QUIT" />
+                <Button fx:id="submitChoiceButton" layoutX="57.0" layoutY="343.0" mnemonicParsing="false" onAction="#handleSubmitChoice" prefWidth="170.0" style="-fx-background-color: #d3ffde; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15;" text="Submit selection" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="140.0" layoutX="287.0" layoutY="119.0" stroke="#d3ffde" strokeType="INSIDE" width="140.0" />
-                <Text fill="#d3ffde" layoutX="324.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your choice">
+                <Text fill="#d3ffde" layoutX="324.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
                     <font>
                         <Font name="Silom" size="13.0" />
                     </font>
                 </Text>
-                <ImageView fitHeight="100.0" fitWidth="100.0" layoutX="307.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" />
+                <ImageView fx:id="playerChoiceDisplay" fitHeight="100.0" fitWidth="100.0" layoutX="307.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="140.0" layoutX="474.0" layoutY="119.0" stroke="#d3ffde" strokeType="INSIDE" width="140.0" />
-                <Text fill="#d3ffde" layoutX="503.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Opponent">
+                <Text fill="#d3ffde" layoutX="503.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
                     <font>
                         <Font name="Silom" size="13.0" />
                     </font>
                 </Text>
-                <ImageView fitHeight="100.0" fitWidth="100.0" layoutX="494.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" />
+                <ImageView fx:id="opponentChoiceDisplay" fitHeight="100.0" fitWidth="100.0" layoutX="494.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="196.0" layoutX="287.0" layoutY="289.0" stroke="#a78bfa" strokeType="INSIDE" width="327.0" />
-                <Text fill="#ffffff" layoutX="409.0" layoutY="317.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Choose one">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Text>
+                <Label fx:id="currentTurnLabel" layoutX="354.0" layoutY="300.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px; -fx-text-fill: #EE4B2B;" text="Player 1 - Choose your move" />
+                <Label fx:id="resultLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="306.0" layoutY="320.0" prefHeight="17.0" prefWidth="288.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
                 <ImageView fx:id="rockImage" fitHeight="72.0" fitWidth="72.0" layoutX="314.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
@@ -98,6 +93,11 @@
                         <Font name="Silom" size="12.0" />
                     </font>
                 </Text>
+            <Text layoutX="83.0" layoutY="308.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
+               <font>
+                  <Font name="Silom" size="20.0" />
+               </font>
+            </Text>
             </children>
         </AnchorPane>
     </children>
