@@ -76,24 +76,8 @@ public class ProfileDashboardController {
 
 
 
-   
 
-    /**
-     * Handle Profile button click
-     */
-    @FXML
-    private void handleProfileButton() {
-        System.out.println("Profile button clicked");
-    }
-
-    /**
-     * Handle Settings button click
-     */
-    @FXML
-    private void handleSettingsButton() {
-        System.out.println("Settings button clicked");
-        // TODO: NavigationController.navigateTo(new Settings());
-    }
+    
 
     /**
      * Handle Refresh button click
