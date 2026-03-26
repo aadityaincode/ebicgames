@@ -264,6 +264,7 @@ public class TicTacToeController {
 
 
     public void displayWinLoseTiePopup(String result){
+        System.out.println("DEBUG result = " + result);
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.initStyle(StageStyle.UNDECORATED);
