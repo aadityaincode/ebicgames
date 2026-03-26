@@ -91,10 +91,6 @@ public class LobbyUIController {
 
     private Player currentPlayer;
 
-    private String filePath =
-            "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
-
-
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -113,7 +109,7 @@ public class LobbyUIController {
     public void initialize() {
 
         // Load active players into main list
-        List<Player> active = activePlayers(filePath, listOfPlayers);
+        List<Player> active = activePlayers(listOfPlayers);
 
         // Menu Button set up
         menuBtn.getItems().clear();
@@ -247,11 +243,11 @@ public class LobbyUIController {
     }
 
 
-    public List<Player> activePlayers(String filePath, ListView<String> playerList) {
+    public List<Player> activePlayers(ListView<String> playerList) {
         List<Player> result = new ArrayList<>();
 
         try {
-            ArrayList<Player> activePlayers = PlayerDataStore.getAllPlayers(filePath);
+            ArrayList<Player> activePlayers = PlayerDataStore.getAllPlayers();
             playerList.getItems().clear();
             activeUsernames.clear();
 
@@ -348,7 +344,7 @@ public class LobbyUIController {
     // Queue for Matchmaking Function
     private void QueueForMatchmaking(String GameName) throws IOException {
         PlatformCore Core = MainApp.getPlatformCore();
-        Core.joinQueue("101",GameName, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"); // change this later, I guess?
+        Core.joinQueue("101",GameName, PlayerDataStore.filePath);
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
         showMatchmaking(GameName, fxmlName);

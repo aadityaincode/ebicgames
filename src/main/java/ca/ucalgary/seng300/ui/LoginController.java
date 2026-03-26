@@ -110,10 +110,7 @@ public class LoginController {
                                 // Get LobbyUIController instance to get the players username they entered and pass it to lobby
                                 LobbyUIController lobbyController = fxmlLoader.getController();
 
-                                Player player = PlayerDataStore.findPlayerByUsername(
-                                        username,
-                                        "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"
-                                );
+                                Player player = PlayerDataStore.findPlayerByUsername(username);
 
                                 lobbyController.setCurrentPlayer(player);
 
