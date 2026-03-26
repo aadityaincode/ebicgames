@@ -26,6 +26,9 @@ public class TicTacToeController {
     private TTTGameEngine engine;
     private TTTGameState gameState;
 
+    private Player player1;
+    private Player player2;
+
     // tracking points
     private int player1Points = 0;
     private int player2Points = 0;
@@ -80,8 +83,8 @@ public class TicTacToeController {
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
 
-        Player player1 = new Player(1); // use get player id
-        Player player2 = new Player(2);
+        player1 = new Player(1); // use get player id
+        player2 = new Player(2);
 
         engine = new TTTGameEngine();
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
@@ -234,6 +237,18 @@ public class TicTacToeController {
 
     public void updatePlayerPointsLabel(){
         // TODO: add when player wins, update points
+        String winnerIdStr = gameState.getWinnerId();
+        if (winnerIdStr == null || winnerIdStr.equals("tie")){
+            return;
+        }
+        int winnerId = Integer.parseInt(winnerIdStr);
+        if (winnerId == player1.getPlayerId()){
+            player1Points += 1;
+            player1PointsLabel.setText("Player 1's Points: " + player1Points);
+        } else if (winnerId == player2.getPlayerId()) {
+            player2Points += 1;
+            player2PointsLabel.setText("Player 2's Points: " + player2Points);
+        }
     }
 
 }
