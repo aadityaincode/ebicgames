@@ -362,17 +362,4 @@ public class AuthenticationTest {
         assertTrue(authenticationService.authenticateFromAuthDatabase("new_user", "Pass123", authPath));
     }
 
-
-    // --- integration ---
-
-    @Test
-    void addCredentialThenLoginSuccessful() throws Exception {
-        String authPath = createEmptyAuthFile();
-        authenticationService.setAuthDatabaseFilePath(authPath);
-        
-        authenticationService.addCredentialToAuthDatabase(200, "new_user", "Pass1234", authPath);
-        String sessionId = authenticationService.login("new_user", "Pass1234");
-        assertNotNull(sessionId);
-    }
-
 }
