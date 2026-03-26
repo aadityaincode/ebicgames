@@ -306,19 +306,18 @@ public class LobbyUIController {
         popup.initStyle(StageStyle.UNDECORATED);
 
         AnchorPane root = new AnchorPane();
-        root.setPrefSize(900, 600);
+        root.setPrefSize(900, 700);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         Label titleShadow = new Label("Leaderboard");
-        titleShadow.setLayoutX(258); titleShadow.setLayoutY(16);
+        titleShadow.setLayoutX(93); titleShadow.setLayoutY(-30);
         titleShadow.setTextFill(Color.web("#7d51b8"));
-        titleShadow.setFont(Font.font("Silom", 55));
+        titleShadow.setFont(Font.font("Silom", 100));
 
         Label title = new Label("Leaderboard");
-        title.setLayoutX(264); title.setLayoutY(14);
-        title.setPrefWidth(373);
+        title.setLayoutX(100); title.setLayoutY(-30);
         title.setTextFill(Color.web("#a78bfa"));
-        title.setFont(Font.font("Silom", 53));
+        title.setFont(Font.font("Silom", 98));
 
         //start of Vipula's changes
         TableView<Player> leaderboardList = new TableView<>();
