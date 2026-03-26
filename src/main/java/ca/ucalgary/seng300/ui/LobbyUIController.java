@@ -87,7 +87,13 @@ public class LobbyUIController {
     @FXML
     private ListView<String> c4Players;
 
+    private List<String> activeUsernames = new ArrayList<>();
+
     private Player currentPlayer;
+
+    private String filePath =
+            "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+
 
     // Functions
     @FXML
@@ -103,25 +109,18 @@ public class LobbyUIController {
         QueueForMatchmaking("Rock Paper Scissors");
     }
 
-
-    //TESTING
-    ArrayList<String> names = new ArrayList<>(Arrays.asList("Alex", "Sonia", "Kait"));
-
-    ArrayList<String> tttPlayersNames = new ArrayList<>(Arrays.asList("Alex" , "Sonia", "Kait"));
-
-    ArrayList<String> c4PlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait"));
-
-    ArrayList<String> rpsPlayersNames = new ArrayList<>(Arrays.asList("Alex", "Kait", "Sonia", "Caleb"));
-
     @FXML
     public void initialize() {
 
         //TESTING
         try {
-            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102, filePath);
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        // Load active players into main list
+        List<Player> active = activePlayers(filePath, listOfPlayers);
 
         // Menu Button set up
         menuBtn.getItems().clear();
@@ -136,7 +135,6 @@ public class LobbyUIController {
         matchmakingBtn.getItems().clear();
 
         //TESTING
-        listOfPlayers.getItems().addAll(names);
         listOfPlayers.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
@@ -158,10 +156,7 @@ public class LobbyUIController {
             }
         });
 
-
-        tttPlayers.getItems().addAll(tttPlayersNames);
-        rpsPlayers.getItems().addAll(rpsPlayersNames);
-        c4Players.getItems().addAll(c4PlayersNames);
+        //TESTING
         getUsername(currentPlayer);
 
         exit.setOnAction(e -> Platform.exit());
@@ -174,16 +169,7 @@ public class LobbyUIController {
 
     public void sendMessage(ActionEvent event) {
         String message = chatBar.getText().trim();
-        Player player = null;
-
-        try {
-            player = PlayerDataStore.findPlayerByPlayerId(102, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-
-        String username = player.getUsername();
+        String username = currentPlayer.getUsername();
 
         if (!message.isEmpty()) {
             chatBox.getItems().add(username + ":" + " " + message);
@@ -249,7 +235,8 @@ public class LobbyUIController {
     @FXML
     void searchForPlayer(javafx.scene.input.KeyEvent event) {
         listOfPlayers.getItems().clear();
-        listOfPlayers.getItems().addAll(searchList(searchBar.getText(), names));
+
+        listOfPlayers.getItems().addAll(searchList(searchBar.getText(), activeUsernames));
 
         listOfPlayers.setVisible(true);
         listOfPlayers.setLayoutX(850);
@@ -270,13 +257,26 @@ public class LobbyUIController {
     }
 
 
-    public void activePlayers(String filePath, ListView<String> playerList) {
+    public List<Player> activePlayers(String filePath, ListView<String> playerList) {
+        List<Player> result = new ArrayList<>();
+
         try {
-            ArrayList<Player> activePlayers = PlayerDataStore.getActivePlayers(filePath);
-            playerList.getItems().addAll(String.valueOf(activePlayers));
+            ArrayList<Player> activePlayers = PlayerDataStore.getAllPlayers(filePath);
+            playerList.getItems().clear();
+            activeUsernames.clear();
+
+            for (Player p : activePlayers) {
+                String username = p.getUsername();
+
+                playerList.getItems().add(username);
+                activeUsernames.add(username);
+                result.add(p);
+            }
         } catch (IOException e) {
             System.err.println("Failed to load users");
         }
+
+        return result;
     }
 
     public void getUsername(Player player) {
