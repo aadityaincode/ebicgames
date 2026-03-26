@@ -206,8 +206,6 @@ public class LobbyUIController {
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
-            stage.setWidth(900);
-            stage.setHeight(600);
             stage.show();
         } catch (Exception e) {
             System.err.println("Failed to load " + fxmlName + " UI: " + e.getMessage());
