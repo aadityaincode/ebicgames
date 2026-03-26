@@ -19,16 +19,15 @@ public class NotificationService {
 
     /**
      * Creates a turn alert for the given player and routes it to the Lobby
-     * Called by PlatformCore after the EventBus delivers a GameStateUpdate
      * With activePlayerID set to playerId
      * @param playerId the player whose turn it now is
      * @param sessionId the session they should return to
      */
     public void createTurnAlert(String playerId, String sessionId){
-        //Temporary (add showTurnPopup in lobbyController)
-        //if(lobbyController != null){
-            //lobbyController.showTurnPopup(sessionId);
-        //}
+        // If lobby is active on this machine, route alert to it's path
+        if (lobbyController != null && sessionId != null && !sessionId.isBlank()){
+            lobbyController.showTurnPopup(sessionId);
+        }
     }
 
     /**

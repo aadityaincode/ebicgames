@@ -173,6 +173,7 @@ public class LobbyUIController {
             popupStage.setResizable(false);
             popupStage.show();
         } catch (Exception e){
+            System.err.println("Error loading popup: " +  e.getMessage());
             e.printStackTrace();
         }
     }
