@@ -56,7 +56,7 @@
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="196.0" layoutX="287.0" layoutY="289.0" stroke="#a78bfa" strokeType="INSIDE" width="327.0" />
                 <Label fx:id="currentTurnLabel" layoutX="354.0" layoutY="300.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px; -fx-text-fill: #EE4B2B;" text="Player 1 - Choose your move" />
-                <Label fx:id="resultLabel" layoutX="330.0" layoutY="320.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
+                <Label fx:id="resultLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="306.0" layoutY="320.0" prefHeight="17.0" prefWidth="288.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
                 <ImageView fx:id="rockImage" fitHeight="72.0" fitWidth="72.0" layoutX="314.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
