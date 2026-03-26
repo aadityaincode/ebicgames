@@ -95,13 +95,13 @@ public class LeaderboardTest {
     @Test
     void rankingIncludesAllPlayers() throws IOException {
         // Players loaded from JSON default to offline
-        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers(filePath);
+        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
 
         for (int i = 0; i < 2; i++) {
             System.out.printf("%d. %s, %d\n", i, unsorted.get(i).getPlayerId(), unsorted.get(i).getGlobalMMR());
         }
         System.out.println("sorting");
-        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank(filePath);
+        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank();
         //assertTrue();
         for (int i = 0; i < 2; i++) {
             System.out.printf("%d. %s, %d\n", i, sorted.get(i).getPlayerId(), sorted.get(i).getGlobalMMR());
@@ -114,8 +114,8 @@ public class LeaderboardTest {
 
     @Test
     void leaderboardIsSortedByRankDescending() throws IOException{
-        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers(filePath);
-        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank(filePath);
+        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
+        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank();
 
         assertNotNull(sorted);
         for (int i = 1; i < sorted.size(); i++) {
@@ -127,8 +127,8 @@ public class LeaderboardTest {
 
     @Test
     void leaderboardIncludesAllRecordedPlayers() throws IOException{
-        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers(filePath);
-        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank(filePath);
+        ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
+        ArrayList<Player> sorted = Leaderboard.getTopPlayersByRank();
         assertNotNull(sorted);
         assertEquals(unsorted.size(), sorted.size());
         assertTrue(unsorted.containsAll(sorted));
@@ -138,11 +138,11 @@ public class LeaderboardTest {
 
     @Test
     void leaderboardHandlesEmptyPlayerDatabase() throws IOException {
-        ArrayList<Player> players = PlayerDataStore.getAllPlayers(filePath);
-        PlayerDataStore.removePlayer(players.get(0).getPlayerId(), filePath);
-        PlayerDataStore.removePlayer(players.get(1).getPlayerId(), filePath);
-        PlayerDataStore.removePlayer(players.get(2).getPlayerId(), filePath);
-        Leaderboard.getTopPlayersByRank(filePath);
+        ArrayList<Player> players = PlayerDataStore.getAllPlayers();
+        PlayerDataStore.removePlayer(players.get(0).getPlayerId());
+        PlayerDataStore.removePlayer(players.get(1).getPlayerId());
+        PlayerDataStore.removePlayer(players.get(2).getPlayerId());
+        Leaderboard.getTopPlayersByRank();
 
     }
 

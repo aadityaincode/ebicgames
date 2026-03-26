@@ -32,7 +32,7 @@ public class Leaderboard{
 
     public static ObservableList<Player> getTopPlayersByRank(){
         try {
-            ArrayList<Player> playerList = PlayerDataStore.getAllPlayers("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+            ArrayList<Player> playerList = PlayerDataStore.getAllPlayers();
             playerList.sort((player1, player2) -> {
                 //Player a = (Player) player1;
                 int MMR1 = player1.getGlobalMMR();
@@ -47,21 +47,21 @@ public class Leaderboard{
 
     }
 
-    public static ArrayList<Player> getTopPlayersByRank(String filePath){
-        try {
-            ArrayList<Player> playerList = PlayerDataStore.getAllPlayers(filePath);
-            playerList.sort((player1, player2) -> {
-                //Player a = (Player) player1;
-                int MMR1 = player1.getGlobalMMR();
-                int MMR2 = player2.getGlobalMMR();
-                return Integer.compare(MMR2, MMR1);
-            });
-            return(playerList);
-
-        } catch (IOException e){
-            return null;
-        }
-
-    }
+//    public static ArrayList<Player> getTopPlayersByRank(){
+//        try {
+//            ArrayList<Player> playerList = PlayerDataStore.getAllPlayers();
+//            playerList.sort((player1, player2) -> {
+//                //Player a = (Player) player1;
+//                int MMR1 = player1.getGlobalMMR();
+//                int MMR2 = player2.getGlobalMMR();
+//                return Integer.compare(MMR2, MMR1);
+//            });
+//            return(playerList);
+//
+//        } catch (IOException e){
+//            return null;
+//        }
+//
+//    }
 
 }

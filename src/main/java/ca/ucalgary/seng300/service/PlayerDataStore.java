@@ -20,12 +20,13 @@ import ca.ucalgary.seng300.domain.Player;
  */
 
 public class PlayerDataStore {
+    public static String filePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
     /**
      * Primary method for adding a player to the database
      * @param player the player instance that will be added to the database
      * @return true if the player was successfully added, false if there was an error or the player already exists in the database
      */
-    public static void addPlayer(Player player, String filePath) throws IOException {
+    public static void addPlayer(Player player) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         Map<String, GameStats> playerStats = player.getAllStats();
 
@@ -60,7 +61,7 @@ public class PlayerDataStore {
      * @param playerId the ID of the player to be removed from the database
      * @return true if the player was successfully removed, false if there was an error or the player does not exist in the database
      */
-    public static void removePlayer(int playerId, String filePath) throws IOException {
+    public static void removePlayer(int playerId) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
         JsonNode root = mapper.readTree(new File(filePath));
@@ -75,7 +76,7 @@ public class PlayerDataStore {
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
     }
 
-    public static Boolean updatePlayer(Player player, String filePath) throws IOException {
+    public static Boolean updatePlayer(Player player) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(new File(filePath));
         ArrayNode playersArray = (ArrayNode) root.get("players");
@@ -116,8 +117,8 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return the player object represented by the player ID, or null if a player does not exist
      */
-    public static Player findPlayerByPlayerId(int playerId, String filePath) throws IOException {
-        ArrayList<Player> players = getAllPlayers(filePath);
+    public static Player findPlayerByPlayerId(int playerId) throws IOException {
+        ArrayList<Player> players = getAllPlayers();
         for (Player player : players){
             if(player.getPlayerId() == playerId){
                 return player;
@@ -130,15 +131,14 @@ public class PlayerDataStore {
      * Retrieve a player by username (case-insensitive).
      *
      * @param username the username to search for
-     * @param filePath the path to the player database file
      * @return the player if found, otherwise null
      */
-    public static Player findPlayerByUsername(String username, String filePath) throws IOException {
+    public static Player findPlayerByUsername(String username) throws IOException {
         if (username == null || username.isBlank()) {
             return null;
         }
 
-        ArrayList<Player> players = getAllPlayers(filePath);
+        ArrayList<Player> players = getAllPlayers();
         for (Player player : players) {
             if (player.getUsername() != null && player.getUsername().equalsIgnoreCase(username)) {
                 return player;
@@ -152,8 +152,8 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return true if the player exists, otherwise false
      */
-    public static boolean playerExists(int playerId, String filePath) throws IOException {
-        ArrayList<Player> players = getAllPlayers(filePath);
+    public static boolean playerExists(int playerId) throws IOException {
+        ArrayList<Player> players = getAllPlayers();
         for (Player player : players) {
             if(player.getPlayerId() == playerId){
                 return true;
@@ -166,7 +166,7 @@ public class PlayerDataStore {
      * Return a list of all players in the database
      * @return a list of all player objects
      */
-    public static ArrayList<Player> getAllPlayers(String filePath) throws IOException {
+    public static ArrayList<Player> getAllPlayers() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(new File(filePath));
         JsonNode playersNode = root.get("players");
@@ -175,11 +175,24 @@ public class PlayerDataStore {
 
         for (JsonNode node : playersNode) {
             Player player = new Player(node.get("playerId").asInt());
-            String playerUsername = node.get("username").asText();
-            int playerMMR =  node.get("globalMMR").asInt();
-            player.updateUsername(playerUsername);
-            player.setGlobalMMR(playerMMR);
+            player.updateUsername(node.get("username").asText());
+            player.setGlobalMMR(node.get("globalMMR").asInt());
 
+            JsonNode statsNode = node.get("statsByGame");
+            if (statsNode != null){
+                statsNode.fields().forEachRemaining(entry -> {
+                    JsonNode s = entry.getValue();
+                    GameStats stats = new GameStats(s.get("gameType").asText());
+                    stats.setGameStats(
+                            s.get("gameType").asText(),
+                            s.get("gamesPlayed").asInt(),
+                            s.get("wins").asInt(),
+                            s.get("losses").asInt(),
+                            s.get("ties").asInt()
+                    );
+                    player.setGameStats(entry.getKey(), stats);
+                });
+            }
             players.add(player);
         }
         return players;
@@ -189,9 +202,9 @@ public class PlayerDataStore {
      * Return a list of all players in the database who are currently online
      * @return a list of all active player objects
      */
-    public static ArrayList<Player> getActivePlayers(String filePath) throws IOException {
+    public static ArrayList<Player> getActivePlayers() throws IOException {
         ArrayList<Player> activePlayers = new ArrayList<>();
-        ArrayList<Player> allPlayers = getAllPlayers(filePath);
+        ArrayList<Player> allPlayers = getAllPlayers();
         for (Player player : allPlayers) {
             if(player.getStatus() == Boolean.TRUE){
                 activePlayers.add(player);
