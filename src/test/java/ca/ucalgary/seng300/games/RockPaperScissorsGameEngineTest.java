@@ -23,39 +23,80 @@ public class RockPaperScissorsGameEngineTest {
 
     // createInitialState() tests ------------------
     @Test
-    void initialWinnerNullTest(){}
+    void initialWinnerNullTest(){
+        assertNull(gameState.getWinnerId());
+    }
 
     @Test
-    void initialMoveNullTest(){}
+    void initialMoveNullTest(){
+        assertNull(gameState.getPlayer1Move());
+        assertNull(gameState.getPlayer2Move());
+    }
 
     // applyMove() tests ------------------------
+    // [player1wins, player2wins]
     @Test
-    void rockVsPaperTest(){}
+    void rockVsPaperTest(){
+        engine.applyMove("Rock,Paper", gameState);
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(1, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void rockVsScissorsTest(){}
+    void rockVsScissorsTest(){
+        engine.applyMove("Rock,Scissors", gameState);
+        assertEquals(1, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void paperVsRockTest(){}
+    void paperVsRockTest(){
+        engine.applyMove("Paper,Rock", gameState);
+        assertEquals(1, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void paperVsScissorsTest(){}
+    void paperVsScissorsTest(){
+        engine.applyMove("Paper,Scissors", gameState);
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(1, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void scissorsVsRockTest(){}
+    void scissorsVsRockTest(){
+        engine.applyMove("Scissors,Rock", gameState);
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(1, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void scissorsVsPaperTest(){}
+    void scissorsVsPaperTest(){
+        engine.applyMove("Scissors,Paper", gameState);
+        assertEquals(1, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void tieRockVsRockTest(){}
+    void tieRockVsRockTest(){
+        engine.applyMove("Rock,Rock", gameState);
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void tiePaperVsPaperTest(){}
+    void tiePaperVsPaperTest(){
+        engine.applyMove("Paper,Paper", gameState);
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void tieScissorsVsScissorsTest(){}
-
+    void tieScissorsVsScissorsTest(){
+        engine.applyMove("Scissors,Scissors", gameState);
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     // validateMove() tests --------------------
     @Test
@@ -84,16 +125,40 @@ public class RockPaperScissorsGameEngineTest {
     // evaluateEnd() tests ------------------
     // note: RPS is best 2/3
     @Test
-    void player1Wins(){}
+    void player1Wins(){
+        engine.applyMove("Rock,Scissors", gameState);
+        engine.applyMove("Rock,Scissors", gameState);
+
+        assertTrue(engine.evaluateEnd(gameState));
+        assertEquals(2, gameState.getWins()[0]); // player1
+        assertEquals(0, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void player2Wins(){}
+    void player2Wins(){
+        engine.applyMove("Scissors,Rock", gameState);
+        engine.applyMove("Scissors,Rock", gameState);
+
+        assertTrue(engine.evaluateEnd(gameState));
+        assertEquals(0, gameState.getWins()[0]); // player1
+        assertEquals(2, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void gameContinuesForRound3Test(){}
+    void gameContinuesForRound3Test(){
+        engine.applyMove("Scissors,Rock", gameState);
+        engine.applyMove("Rock,Scissors", gameState);
+
+        assertFalse(engine.evaluateEnd(gameState));
+        assertEquals(1, gameState.getWins()[0]); // player1
+        assertEquals(1, gameState.getWins()[1]); // player2
+    }
 
     @Test
-    void gameContinuesAfterOneRound(){}
+    void gameContinuesAfterOneRound(){
+        engine.applyMove("Scissors,Rock", gameState);
+        assertFalse(engine.evaluateEnd(gameState));
+    }
 
 
     // getGameType() tests --------------------
