@@ -31,6 +31,7 @@ public class TurnNotificationController {
      * @param sessionId the session the player should return to
      */
     public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
         sessionLabel.setText("session: " + sessionId);
     }
 

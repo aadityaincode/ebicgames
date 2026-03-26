@@ -157,6 +157,26 @@ public class LobbyUIController {
         Platform.runLater(this::configureLobbyWindow);
     }
 
+    // Shows the turn notification popup for the given session
+    public void showTurnPopup(String sessionId){
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ca/ucalgary/seng300/TurnNotificationPopup.fxml"));
+
+            Scene scene = new Scene(loader.load());
+            TurnNotificationController controller = loader.getController();
+            controller.setSessionId(sessionId);
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setTitle("Your Turn");
+            popupStage.setScene(scene);
+            popupStage.setResizable(false);
+            popupStage.show();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
     public void sendMessage(ActionEvent event) {
         String message = chatBar.getText().trim();
         String username = currentPlayer.getUsername();
