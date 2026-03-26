@@ -76,14 +76,7 @@ public class ProfileDashboardController {
 
 
 
-    /**
-     * Handle Home button click
-     */
-    @FXML
-    private void handleHomeButton() {
-        System.out.println("Home button clicked");
-        // TODO: NavigationController.navigateTo(new HomePage());
-    }
+   
 
     /**
      * Handle Profile button click
