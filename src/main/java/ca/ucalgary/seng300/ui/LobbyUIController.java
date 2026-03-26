@@ -18,6 +18,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -114,7 +115,7 @@ public class LobbyUIController {
 
         //TESTING
         try {
-            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102, filePath);
+            currentPlayer = PlayerDataStore.findPlayerByPlayerId(102);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -358,7 +359,7 @@ public class LobbyUIController {
     // Queue for Matchmaking Function
     private void QueueForMatchmaking(String GameName) throws IOException {
         PlatformCore Core = MainApp.getPlatformCore();
-        Core.joinQueue("101",GameName, "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json"); // change this later, I guess?
+        Core.joinQueue("101",GameName, PlayerDataStore.filePath);
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
         showMatchmaking(GameName, fxmlName);
