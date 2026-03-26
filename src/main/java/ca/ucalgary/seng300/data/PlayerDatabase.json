@@ -213,5 +213,11 @@
     "globalMMR" : 0,
     "status" : false,
     "statsByGame" : { }
+  }, {
+    "playerId" : 8354,
+    "username" : "Zzzz",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : { }
   } ]
 }

@@ -34,16 +34,20 @@ public class TTTGameEngine implements GameEngine {
         int col = Integer.parseInt(split[1]);
 
         if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
-            board[row][col] = 'x';
+            board[row][col] = 'o';
             gameState.setCurrentTurnId(gameState.getPlayer2Id());
         } else {
-            board[row][col] = 'o';
+            board[row][col] = 'x';
             gameState.setCurrentTurnId(gameState.getPlayer1Id());
         }
 
         gameState.checkWinner();
 
         return gameState;
+    }
+
+    public void PlaceRandomTile() {
+
     }
 
     /**
