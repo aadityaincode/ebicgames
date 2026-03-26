@@ -145,7 +145,7 @@ public class TicTacToeController {
         if (AllowPlayerPlace == true) {
             AllowPlayerPlace = false;
             // Get Pressed Button
-            button.setText("O");
+            button.setText("x");
             button.setDisable(true);
             DisabledTiles++;
             // Select Random Tile
@@ -186,7 +186,7 @@ public class TicTacToeController {
             Button RandomButton = Buttons[rnum];
             if (!RandomButton.isDisabled()) {
                 ButtonSelected = true;
-                RandomButton.setText("x");
+                RandomButton.setText("o");
                 RandomButton.setDisable(true);
 
                 // AI Player's Game State
