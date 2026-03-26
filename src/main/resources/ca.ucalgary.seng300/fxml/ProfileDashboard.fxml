@@ -21,23 +21,7 @@
 
         <Region HBox.hgrow="ALWAYS"/>
 
-    
 
-        <Button text="Profile" onAction="#handleProfileButton"
-                style="-fx-background-color: #b9a2ff42; -fx-border-color: #28c840; -fx-border-width: 2;"
-                textFill="#28c840">
-            <font>
-                <Font name="Silom" size="13.0"/>
-            </font>
-        </Button>
-
-        <Button text="Settings" onAction="#handleSettingsButton"
-                style="-fx-background-color: #b9a2ff42; -fx-border-color: #28c840; -fx-border-width: 2;"
-                textFill="#28c840">
-            <font>
-                <Font name="Silom" size="13.0"/>
-            </font>
-        </Button>
     </HBox>
 
     <Separator style="-fx-background-color: #28c840;"/>
