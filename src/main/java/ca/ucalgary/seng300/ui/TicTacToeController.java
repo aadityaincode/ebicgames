@@ -303,7 +303,7 @@ public class TicTacToeController {
         title.setPrefWidth(900);
         title.setAlignment(Pos.CENTER);
         title.setTextFill(Color.web(displayColour));
-        title.setFont(Font.font("Silom", 98));
+        title.setFont(Font.font("Silom", 70));
 
         Button returnToLobbyBtn = new Button("Return to lobby");
         returnToLobbyBtn.setLayoutX(350);
