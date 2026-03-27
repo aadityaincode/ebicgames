@@ -4,16 +4,17 @@ import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
+import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.platform.engine.support.discovery.SelectorResolver;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchmakingFlowTest {
     private PlatformCore platformCore;
@@ -184,5 +185,58 @@ public class MatchmakingFlowTest {
     void getRoomIDUnknownGame() throws Exception {
         platformCore = buildCore(createAuthFileWithUser("alex", "alex99"));
         assertEquals("", platformCore.getMatchmakingLastRoomId("Unknown"));
+    }
+
+    @Test
+    void twoPlayersInSameGameMatchesAsRealPlayer() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("sonia", "sonia22"));
+        platformCore = buildCore(createAuthFileWithUser("caleb", "caleb190"));
+
+        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
+        platformCore.joinQueue("102", "ConnectFour", createEmptyAuthFile());
+
+        Thread.sleep(600);
+
+        assertEquals(
+                Matchmaking.MATCH_TYPE_REAL_PLAYER,
+                platformCore.getMatchmakingLastMatchType("ConnectFour")
+        );
+    }
+
+    @Test
+    void twoPlayersMatchRoomIDStartsWithPvp() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
+        platformCore = buildCore(createAuthFileWithUser("PhoenixRise", "phoenixpass123"));
+
+        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
+        platformCore.joinQueue("102", "TicTacToe", createEmptyAuthFile());
+
+        Thread.sleep(600);
+
+        assertTrue(platformCore.getMatchmakingLastRoomId("TicTacToe").startsWith("pvp-"));
+    }
+
+    @Test
+    void singlePlayerAfterTimeoutLocal() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("lonely", "loney8281"));
+
+        platformCore.joinQueue("101", "Connect4", createEmptyAuthFile());
+
+        Thread.sleep(4000);
+
+        assertEquals(
+                Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL,
+                platformCore.getMatchmakingLastMatchType("Connect4"));
+    }
+
+    @Test
+    void singlePlayerRoomIDStartsWithSoloTimedOut() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("solo", "solo00"));
+
+        platformCore.joinQueue("101", "RSP", createEmptyAuthFile());
+
+        Thread.sleep(4000);
+
+        assertTrue(platformCore.getMatchmakingLastRoomId("RSP").startsWith("solo-"));
     }
 }
