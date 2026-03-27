@@ -104,24 +104,24 @@ public class MatchmakingFlowTest {
     @Test
     void joinQueueC4CreateQueue() throws Exception {
         platformCore = buildCore(createAuthFileWithUser("tictactoe", "apple3"));
-        platformCore.joinQueue("101", "Tic Tac Toe", createEmptyAuthFile());
-        platformCore.joinQueue("101", "TTT", createEmptyAuthFile());
+        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
+        platformCore.joinQueue("101", "Connect4", createEmptyAuthFile());
 
         assertEquals(
-                platformCore.getMatchmakingQueueSize("TTT"),
-                platformCore.getMatchmakingQueueSize("Tic Tac Toe")
+                platformCore.getMatchmakingQueueSize("ConnectFour"),
+                platformCore.getMatchmakingQueueSize("Connect4")
         );
     }
 
     @Test
     void joinQueueTTTCreateQueue() throws Exception {
         platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
-        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
-        platformCore.joinQueue("101", "Connect4", createEmptyAuthFile());
+        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
+        platformCore.joinQueue("101", "TTT", createEmptyAuthFile());
 
         assertEquals(
-                platformCore.getMatchmakingQueueSize("Connect4"),
-                platformCore.getMatchmakingQueueSize("Connect4")
+                platformCore.getMatchmakingQueueSize("TicTacToe"),
+                platformCore.getMatchmakingQueueSize("TTT")
         );
     }
 
