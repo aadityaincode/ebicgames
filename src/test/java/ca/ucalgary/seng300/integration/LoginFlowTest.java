@@ -20,6 +20,7 @@ public class LoginFlowTest {
 
     private static final String authDatabaseJson = "src/test/resources/TestAuthDatabase.json";
     private static final String playerDatabaseJson = "src/test/resources/TestPlayerDatabase.json";
+    private boolean navigatedToLobby;
 
     @BeforeEach
     void setUp() {
@@ -82,5 +83,29 @@ public class LoginFlowTest {
     void usernameInvalidReturnInvalidSymbol() {
         RegistrationStatus status = platformCore.register("#1Player", "seng300");
         assertEquals(RegistrationStatus.USERNAME_INVALID_SYMBOL, status);
+    }
+
+    @Test
+    void loginFailNavigationToLobbyFails() {
+        navigatedToLobby = false;
+
+        boolean result = platformCore.authenticate("notReal", "incorrectPass2");
+        if (result) {
+            navigatedToLobby = true;
+        }
+
+        assertFalse(navigatedToLobby);
+    }
+
+    @Test
+    void loginSuccessNavigateToLobbyTrue() {
+        navigatedToLobby = false;
+
+        boolean result = platformCore.authenticate("PhoenixRise", "phoenixpass456");
+        if (result) {
+            navigatedToLobby = true;
+        }
+
+        assertTrue(navigatedToLobby);
     }
 }
