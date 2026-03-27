@@ -3,6 +3,8 @@ package ca.ucalgary.seng300.core;
 import ca.ucalgary.seng300.domain.*;
 import ca.ucalgary.seng300.game.CFourGameEngine;
 import ca.ucalgary.seng300.game.GameEngine;
+import ca.ucalgary.seng300.game.RPSGameEngine;
+import ca.ucalgary.seng300.ui.RockPaperScissorsController;
 
 import java.util.ArrayList;
 
@@ -12,7 +14,7 @@ public abstract class GameSessionManager {
     // Start engine
     public static void startSession(String sessionId, ArrayList<Player> players, String gameType) {
         GameEngine engine = switch (gameType) {
-            case "Connect4" -> new CFourGameEngine(sessionId, players);
+            case "RPS" -> new RPSGameEngine(sessionId, players);
             default -> throw new IllegalStateException("Unexpected value: " + gameType);
         };
         activeGameEngines.add(engine);
