@@ -23,7 +23,6 @@ public class ConnectFourUIController {
     @FXML private Label player1ScoreLabel;
     @FXML private Label player2ScoreLabel;
     @FXML private Label turnLabel;
-    @FXML private Label timerLabel;
     @FXML private Button exitButton;
 
     private CFourGameState gameState;
@@ -35,6 +34,7 @@ public class ConnectFourUIController {
 
     @FXML
     public void initialize(){
+        //intializes engine and players
         engine = new CFourGameEngine();
 
         Player[] players = new Player[]{
@@ -44,6 +44,7 @@ public class ConnectFourUIController {
         gameState = (CFourGameState) engine.createInitialState(players);
         updateTurnLabel();
 
+        //clears any existing fxml nodes and builds a strict 6x7 grid
         boardGrid.getChildren().clear();
         for (int row = 0; row < 6; row++) {
             for (int col = 0; col < 7; col++) {
@@ -57,6 +58,7 @@ public class ConnectFourUIController {
         }
 
     }
+    //handles mouse clicks on the game board
     @FXML
     public void handleBoardClick(MouseEvent event){
         if (engine.evaluateEnd(gameState)) return;
@@ -86,7 +88,7 @@ public class ConnectFourUIController {
         }
     }
 
-
+    //updates circle colours  to match the internal array
     public void renderBoard(){
         int[][] board = gameState.getBoard();
         for (Node node : boardGrid.getChildren()) {
@@ -126,9 +128,11 @@ public class ConnectFourUIController {
         }
         return null;
     }
+    //updates UI text to display current player turn
     private void updateTurnLabel() {
         turnLabel.setText("Player " + gameState.getCurrentTurnId() + "'s turn");
     }
+    //updates score of winning player
     private void updateScores(String winnerId){
         if(winnerId.equals(p1)){
             p1Score++;
@@ -140,6 +144,7 @@ public class ConnectFourUIController {
         }
     }
 
+    //evaluates win conditions and then updates the turn label
     private void checkEndState(){
         if (engine.evaluateEnd(gameState)) {
             String winner = engine.getWinnerId(gameState);
@@ -153,6 +158,7 @@ public class ConnectFourUIController {
             updateTurnLabel();
         }
     }
+    //takes user back to the main lobby
     @FXML
     public void switchToMainScreen(ActionEvent event) {
         Stage stage = (Stage) exitButton.getScene().getWindow();
