@@ -2,6 +2,8 @@ package ca.ucalgary.seng300.game.engine;
 
 import ca.ucalgary.seng300.domain.Player;
 
+import java.util.ArrayList;
+
 /**
  * Backend service mainly for handling the validation of moves
  * @author Danny Nguyen (danny.nguyen2@ucalgary.ca)
@@ -10,5 +12,5 @@ import ca.ucalgary.seng300.domain.Player;
 
 public interface GameEngine {
     String getSessionId();
-    Player[] getPlayers();
+    ArrayList<Player> getPlayers();
 }

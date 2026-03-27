@@ -3,6 +3,8 @@ package ca.ucalgary.seng300.game.engine;
 import ca.ucalgary.seng300.game.state.CFourGameState;
 import ca.ucalgary.seng300.domain.Player;
 
+import java.util.ArrayList;
+
 /**
  * Game engine for connect four
  * @author Quinn Schulz  (quinn.schulz@ucalgary.ca)
@@ -11,10 +13,10 @@ import ca.ucalgary.seng300.domain.Player;
 
 public class CFourGameEngine implements GameEngine {
     private String sessionId;
-    private Player[] players;
+    private ArrayList<Player> players;
 
     // Constructor
-    public CFourGameEngine(String sessionId, Player[] players) {
+    public CFourGameEngine(String sessionId, ArrayList<Player> players) {
         this.sessionId = sessionId;
         this.players = players;
     }
@@ -27,7 +29,7 @@ public class CFourGameEngine implements GameEngine {
 
     // Get players playing the game
     @Override
-    public Player[] getPlayers() {
+    public ArrayList<Player> getPlayers() {
         return players;
     }
 }

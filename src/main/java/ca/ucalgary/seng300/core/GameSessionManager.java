@@ -9,7 +9,7 @@ public abstract class GameSessionManager {
     public static ArrayList<GameEngine> activeGameEngines;
 
     // Start engine
-    public static void startSession(String sessionId, Player[] players, String gameType) {
+    public static void startSession(String sessionId, ArrayList<Player> players, String gameType) {
         GameEngine engine = switch (gameType) {
             case "Connect4" -> new CFourGameEngine(sessionId, players);
             default -> throw new IllegalStateException("Unexpected value: " + gameType);
