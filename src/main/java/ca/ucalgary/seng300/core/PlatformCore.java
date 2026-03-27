@@ -385,11 +385,11 @@ public class PlatformCore {
 
 
     // Retrieve game session states
-    public Map<String, Object> getSessionStates() { return gameSessionManager.getSessionStates(); }
+    public Object getSessionState(String sessionId) { return gameSessionManager.getSessionStates().get(sessionId); }
 
     // Retrieve game session engines
-    public Map<String, GameEngine> getSessionEngines() { return gameSessionManager.getSessionEngines(); }
+    public GameEngine getSessionEngine(String sessionId) { return gameSessionManager.getSessionEngines().get(sessionId); }
 
     // Retrieve game session players
-    public Map<String, Player[]> getSessionPlayers() { return gameSessionManager.getSessionPlayers(); }
+    public Player[] getSessionPlayers(String sessionId) { return gameSessionManager.getSessionPlayers().get(sessionId); }
 }
