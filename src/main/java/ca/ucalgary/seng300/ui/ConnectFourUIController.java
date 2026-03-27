@@ -89,21 +89,25 @@ public class ConnectFourUIController {
 
     public void renderBoard(){
         int[][] board = gameState.getBoard();
-        for (int row = 0; row < 6; row++) {
-            for (int col = 0; col < 7; col++) {
+        for (Node node : boardGrid.getChildren()) {
+            if (node instanceof Circle) {
+                Integer r = GridPane.getRowIndex(node);
+                Integer c = GridPane.getColumnIndex(node);
+                int row = (r == null) ? 0 : r;
+                int col = (c == null) ? 0 : c;
+
                 int piece = board[row][col];
                 Circle circle = (Circle) getNode(row, col, boardGrid);
-                if (circle != null){
-                    if (piece == 1){
-                        circle.setFill(Color.web("#28c840)"));
 
-                    }
-                    else if (piece == 2){
-                        circle.setFill(Color.web("#a78bfa"));
-                    }
-                    else{
-                        circle.setFill(Color.WHITE);
-                    }
+                if (piece == 1){
+                    circle.setFill(Color.web("#28c840)"));
+
+                }
+                else if (piece == 2){
+                    circle.setFill(Color.web("#a78bfa"));
+                }
+                else {
+                    circle.setFill(Color.WHITE);
                 }
             }
         }
