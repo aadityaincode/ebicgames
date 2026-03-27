@@ -7,7 +7,9 @@ import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import ca.ucalgary.seng300.game.engine.CFourGameEngine;
 import ca.ucalgary.seng300.game.state.CFourGameState;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.Node;
 
 
 public class ConnectFourUIController {
@@ -61,12 +63,35 @@ public class ConnectFourUIController {
         for (int row = 0; row < 6; row++) {
             for (int col = 0; col < 7; col++) {
                 int piece = board[row][col];
+                Circle circle = (Circle) getNode(row, col, boardGrid);
+                if (circle != null){
+                    if (piece == 1){
+                        circle.setFill(Color.web("#28c840)"));
 
-
-
+                    }
+                    else if (piece == 2){
+                        circle.setFill(Color.web("#a78bfa"));
+                    }
+                    else{
+                        circle.setFill(Color.WHITE);
+                    }
+                }
             }
         }
     }
+    public Node getNode(final int row, final int column, GridPane gridPane) {
+        for (Node node : gridPane.getChildren()) {
+            Integer rowIndex = GridPane.getRowIndex(node);
+            Integer colIndex = GridPane.getColumnIndex(node);
 
+            int r = (rowIndex == null) ? 0 : rowIndex;
+            int c = (colIndex == null) ? 0 : colIndex;
+
+            if (r == row && c == column) {
+                return node;
+            }
+        }
+        return null;
+    }
 
 }
