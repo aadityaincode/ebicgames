@@ -5,11 +5,14 @@ import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.NotificationService;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 public class MatchmakingFlowTest {
     private PlatformCore platformCore;
@@ -51,6 +54,38 @@ public class MatchmakingFlowTest {
                 new GameSessionManager(),
                 new NotificationService(),
                 new PlatformSessionManager()
+        );
+    }
+
+    @Test
+    void joinQueueNullGameTypeDoesNotThrow() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
+        assertDoesNotThrow(() ->
+            platformCore.joinQueue("101", null, createEmptyAuthFile())
+        );
+    }
+
+    @Test
+    void joinQueueEmptyGameDoesNotThrow() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("CoolPlayer", "cool123"));
+        assertDoesNotThrow(() ->
+                platformCore.joinQueue("102", " ", createEmptyAuthFile())
+        );
+    }
+
+    @Test
+    void joinQueueEmptyIDDoesNotThrow() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("noId", "noId99"));
+        assertDoesNotThrow(() ->
+                platformCore.joinQueue(" ", "RockPaperScissors", createEmptyAuthFile())
+        );
+    }
+
+    @Test
+    void joinQueueIncorrectIDDoesNotThrow() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("invalidId", "invalid209"));
+        assertDoesNotThrow(() ->
+                platformCore.joinQueue("notValidID", "RockPaperScissors", createEmptyAuthFile())
         );
     }
 }
