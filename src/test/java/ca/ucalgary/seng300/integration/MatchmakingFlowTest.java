@@ -8,7 +8,6 @@ import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.junit.platform.engine.support.discovery.SelectorResolver;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -18,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchmakingFlowTest {
     private PlatformCore platformCore;
-    private boolean navigatedToLobby;
     private AuthenticationService authenticationService;
 
     @TempDir
