@@ -150,6 +150,9 @@ public class TicTacToeController {
         // Game End
 
         // Apply Moves in Game Session Manager
+        if (BoardLocked){
+            return;
+        }
 
         EvaluateGameState();
         if (BoardLocked) {
@@ -169,6 +172,7 @@ public class TicTacToeController {
             button.setText("x");
             button.setDisable(true);
             DisabledTiles++;
+
             // Select Random Tile
             ShowAIPlayerTurn();
             // setWhichPlayerTurn(); // don't need this currently
@@ -192,6 +196,7 @@ public class TicTacToeController {
             pause.setOnFinished(event -> {
                 // Select Tile
                 SelectTile();
+                EvaluateGameState();
                 whichPlayerTurn.setText("Player 1's Turn");
                 AllowPlayerPlace = true;
             });
@@ -310,28 +315,28 @@ public class TicTacToeController {
         returnToLobbyBtn.setLayoutY(450);
         returnToLobbyBtn.setPrefSize(200, 60);
         returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
-        returnToLobbyBtn.setOnAction(e-> popup.close());
-        // return to lobby
-        Stage stage = (Stage) quitGameButton.getScene().getWindow();
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
-                    "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
-            );
-            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
-            scene.setFill(Color.web("#0a0a0a"));
-            stage.setTitle("Lobby");
-            stage.setScene(scene);
-            stage.setMinWidth(1280);
-            stage.setMinHeight(800);
-            stage.setResizable(true);
-            stage.show();
-        } catch (IOException e) {
-            System.err.println("Failed to quit game: " + e.getMessage());
-        }
-
+        returnToLobbyBtn.setOnAction(e-> {popup.close();
+            Stage stage = (Stage) quitGameButton.getScene().getWindow();
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                        "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+                );
+                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+                scene.setFill(Color.web("#0a0a0a"));
+                stage.setTitle("Lobby");
+                stage.setScene(scene);
+                stage.setMinWidth(1280);
+                stage.setMinHeight(800);
+                stage.setResizable(true);
+                stage.show();
+            } catch (IOException ex) {
+                System.err.println("Failed to quit game: " + ex.getMessage());
+            }
+        });
         root.getChildren().addAll(title, returnToLobbyBtn);
         Scene scene = new Scene(root);
         popup.setScene(scene);
         popup.show();
+        // return to lobby
     }
 }

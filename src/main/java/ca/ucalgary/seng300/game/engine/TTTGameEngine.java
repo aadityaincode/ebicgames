@@ -46,11 +46,11 @@ public class TTTGameEngine implements GameEngine {
             gameState.checkWinner();
 
             if (gameState.getWinnerId() == null) {
-                gameState.setCurrentTurnId(gameState.getPlayer2Id());
+                gameState.setCurrentTurnId(gameState.getPlayer1Id());
             }
         }
 
-        gameState.checkWinner();
+        //gameState.checkWinner();
 
         return gameState;
     }
