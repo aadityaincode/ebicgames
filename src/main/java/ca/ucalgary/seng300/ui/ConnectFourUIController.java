@@ -55,6 +55,7 @@ public class ConnectFourUIController {
 
         }
         renderBoard();
+        checkEndState();
 
 
     }
@@ -106,6 +107,20 @@ public class ConnectFourUIController {
         else if(winnerId.equals(p2)){
             p2Score++;
             player2ScoreLabel.setText(String.valueOf(p2Score));
+        }
+    }
+
+    private void checkEndState(){
+        if (engine.evaluateEnd(gameState)) {
+            String winner = engine.getWinnerId(gameState);
+            if (winner != null && winner.equals("TIE")) {
+                turnLabel.setText("Draw!");
+            } else {
+                turnLabel.setText("Player " + winner + " Wins!");
+                updateScores(winner);
+            }
+        } else {
+            updateTurnLabel();
         }
     }
 
