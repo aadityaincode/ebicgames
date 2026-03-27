@@ -15,7 +15,6 @@ public class RPSGameEngine implements GameEngine {
         return new RPSGameState(String.valueOf(players[0].getPlayerId()), String.valueOf(players[1].getPlayerId()));
     }
 
-
     /*
      Danny's Note:
      For RPS, there's no need to make a separate validateMove logic, so just apply the move. This works because

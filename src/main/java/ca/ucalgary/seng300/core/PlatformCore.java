@@ -356,7 +356,7 @@ public class PlatformCore {
      * @param roomId the room used for the session
      * @param gameType the type of game to start
      */
-    public void startSession(String roomId, String gameType) {
+    public void startSession(String roomId, String gameType, Player player1, Player player2) {
         String canonicalGameType = getCanonicalGameType(gameType);
         if (isBlank(roomId) || isBlank(canonicalGameType)) {
             return;
@@ -365,7 +365,7 @@ public class PlatformCore {
         // Tell LobbyUIController to Open Game Session
 
 
-        gameSessionManager.startSession(roomId, canonicalGameType);
+        gameSessionManager.startSession(roomId, canonicalGameType, player1, player2);
     }
 
     /**
