@@ -15,8 +15,8 @@ import javafx.scene.Node;
 public class ConnectFourUIController {
 
     @FXML private GridPane boardGrid;
-    @FXML private Label player1;
-    @FXML private Label player2;
+    @FXML private Label player1ScoreLabel;
+    @FXML private Label player2ScoreLabel;
     @FXML private Label turnLabel;
     @FXML private Label timerLabel;
     @FXML private Button exitButton;
@@ -25,8 +25,8 @@ public class ConnectFourUIController {
     private CFourGameEngine engine;
     private String p1 ="1";
     private String p2 ="2";
-    private int p1score = 0;
-    private int p2score = 0;
+    private int p1Score = 0;
+    private int p2Score = 0;
 
     @FXML
     public void initialize(){
@@ -98,5 +98,16 @@ public class ConnectFourUIController {
     private void updateTurnLabel() {
         turnLabel.setText("Player " + gameState.getCurrentTurnId() + "'s turn");
     }
+    private void updateScores(String winnerId){
+        if(winnerId.equals(p1)){
+            p1Score++;
+            player1ScoreLabel.setText(String.valueOf(p1Score));
+        }
+        else if(winnerId.equals(p2)){
+            p2Score++;
+            player2ScoreLabel.setText(String.valueOf(p2Score));
+        }
+    }
+
 
 }
