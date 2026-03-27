@@ -47,6 +47,8 @@ public class GameSessionManagerTest {
         assertEquals("INVALID_MOVE",update.status);
     }
 
+    //TODO: more submitMove tests once GameSessionManager is redone (it always returns INVALID_MOVE because sessionStates and sessionPlayers is never populated)
+
     // --- endSession ---
 
     @Test
