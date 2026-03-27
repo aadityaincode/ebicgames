@@ -8,6 +8,7 @@ import java.util.Map;
 
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.GameEngine;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
@@ -380,4 +381,15 @@ public class PlatformCore {
 
         gameSessionManager.endSession(sessionId);
     }
+
+
+
+    // Retrieve game session states
+    public Map<String, Object> getSessionStates() { return gameSessionManager.getSessionStates(); }
+
+    // Retrieve game session engines
+    public Map<String, GameEngine> getSessionEngines() { return gameSessionManager.getSessionEngines(); }
+
+    // Retrieve game session players
+    public Map<String, Player[]> getSessionPlayers() { return gameSessionManager.getSessionPlayers(); }
 }
