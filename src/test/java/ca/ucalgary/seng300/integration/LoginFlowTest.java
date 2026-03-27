@@ -6,26 +6,52 @@ import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.RegistrationStatus;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LoginFlowTest {
 
-    private AuthenticationService authenticationService;
     private PlatformCore platformCore;
-
-    private static final String authDatabaseJson = "src/test/resources/TestAuthDatabase.json";
     private boolean navigatedToLobby;
 
-    @BeforeEach
-    void setUp() {
-        authenticationService = new AuthenticationService();
-        authenticationService.setAuthDatabaseFilePath(authDatabaseJson);
+    @TempDir
+    Path tempDir;
 
-        platformCore = new PlatformCore(
-                authenticationService,
+    private String createEmptyAuthFile() throws Exception {
+        File file = tempDir.resolve("auth.json").toFile();
+        Files.writeString(file.toPath(), """
+                { "credentials": [] }
+                """);
+        return file.getAbsolutePath();
+    }
+
+    private String createAuthFileWithUser(String username, String password) throws Exception {
+        File file = tempDir.resolve("auth.json").toFile();
+        Files.writeString(file.toPath(), """
+                {
+                  "credentials": [
+                    {
+                      "playerId": 101,
+                      "username": "%s",
+                      "hashedPassword": "%s"
+                    }
+                  ]
+                }
+                """.formatted(username, password));
+        return file.getAbsolutePath();
+    }
+
+    private PlatformCore buildCore(String authFilePath) {
+        AuthenticationService authService = new AuthenticationService();
+        authService.setAuthDatabaseFilePath(authFilePath);
+        return new PlatformCore(
+                authService,
                 new GameSessionManager(),
                 new NotificationService(),
                 new PlatformSessionManager()
@@ -33,75 +59,90 @@ public class LoginFlowTest {
     }
 
     @Test
-    void signUpThenLoginInSuccess() {
+    void signUpThenLoginInSuccess() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
         RegistrationStatus status = platformCore.register("kait", "pass12");
         assertEquals(RegistrationStatus.SUCCESS, status);
         assertTrue(platformCore.authenticate("kait", "pass12"));
     }
 
     @Test
-    void duplicateUserReturnAlreadyExists() {
+    void duplicateUserReturnAlreadyExists() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
         platformCore.register("alex", "pass90k");
         RegistrationStatus duplicate = platformCore.register("alex", "pass90k");
         assertEquals(RegistrationStatus.USERNAME_EXISTS, duplicate);
     }
 
     @Test
-    void usernameInvalidReturnTooShort() {
-        RegistrationStatus status = platformCore.register("a","pass123");
-        assertEquals(RegistrationStatus.USERNAME_TOO_SHORT, status);
+    void usernameInvalidReturnTooShort() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        assertEquals(RegistrationStatus.USERNAME_TOO_SHORT,
+                platformCore.register("a", "pass123"));
     }
 
     @Test
-    void passwordInvalidReturnTooShort() {
-        RegistrationStatus status = platformCore.register("testing", "a");
-        assertEquals(RegistrationStatus.PASSWORD_TOO_SHORT, status);
+    void passwordInvalidReturnTooShort() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        assertEquals(RegistrationStatus.USERNAME_STARTS_WITH_NUMBER,
+                platformCore.register("1Caleb", "pass456"));
     }
 
     @Test
-    void passwordInvalidReturnMissingNumber() {
-        RegistrationStatus status = platformCore.register("EchoMaster", "superlongpassword");
-        assertEquals(RegistrationStatus.PASSWORD_MISSING_NUMBER, status);
+    void passwordInvalidReturnMissingNumber() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        assertEquals(RegistrationStatus.USERNAME_INVALID_SYMBOL,
+                platformCore.register("#1Player", "seng300"));
     }
 
     @Test
-    void passwordInvalidReturnMissingLetter() {
-        RegistrationStatus status = platformCore.register("Sonia", "12345678");
-        assertEquals(RegistrationStatus.PASSWORD_MISSING_LETTER, status);
+    void passwordInvalidReturnMissingLetter() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        assertEquals(RegistrationStatus.PASSWORD_TOO_SHORT,
+                platformCore.register("testing", "a"));
     }
 
     @Test
-    void usernameInvalidReturnStartsWithNumber() {
-        RegistrationStatus status = platformCore.register("1Caleb", "pass456");
-        assertEquals(RegistrationStatus.USERNAME_STARTS_WITH_NUMBER, status);
+    void usernameInvalidReturnStartsWithNumber() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        assertEquals(RegistrationStatus.PASSWORD_MISSING_NUMBER,
+                platformCore.register("EchoMaster", "superlongpassword"));
     }
 
     @Test
-    void usernameInvalidReturnInvalidSymbol() {
-        RegistrationStatus status = platformCore.register("#1Player", "seng300");
-        assertEquals(RegistrationStatus.USERNAME_INVALID_SYMBOL, status);
+    void usernameInvalidReturnInvalidSymbol() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        assertEquals(RegistrationStatus.PASSWORD_MISSING_LETTER,
+                platformCore.register("Sonia", "12345678"));
     }
 
     @Test
-    void loginFailNavigationToLobbyFails() {
+    void loginFailNavigationToLobbyFails() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
         navigatedToLobby = false;
 
         boolean result = platformCore.authenticate("notReal", "incorrectPass2");
-        if (result) {
-            navigatedToLobby = true;
-        }
+        if (result) navigatedToLobby = true;
 
         assertFalse(navigatedToLobby);
     }
 
     @Test
-    void loginSuccessNavigateToLobbyTrue() {
+    void loginSuccessNavigateToLobbyTrue() throws Exception {
+        // Use a seeded file so we have a known user to authenticate against
+        platformCore = buildCore(createAuthFileWithUser("PhoenixRise", "phoenixpass456"));
         navigatedToLobby = false;
 
         boolean result = platformCore.authenticate("PhoenixRise", "phoenixpass456");
-        if (result) {
-            navigatedToLobby = true;
-        }
+        if (result) navigatedToLobby = true;
 
         assertTrue(navigatedToLobby);
     }
