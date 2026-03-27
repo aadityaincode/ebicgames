@@ -53,4 +53,22 @@ public class LoginFlowTest {
         RegistrationStatus status = platformCore.register("a","pass123");
         assertEquals(RegistrationStatus.USERNAME_TOO_SHORT, status);
     }
+
+    @Test
+    void passwordInvalidReturnTooShort() {
+        RegistrationStatus status = platformCore.register("testing", "a");
+        assertEquals(RegistrationStatus.PASSWORD_TOO_SHORT, status);
+    }
+
+    @Test
+    void passwordInvalidReturnMissingNumber() {
+        RegistrationStatus status = platformCore.register("EchoMaster", "superlongpassword");
+        assertEquals(RegistrationStatus.PASSWORD_MISSING_NUMBER, status);
+    }
+
+    @Test
+    void passwordInvalidReturnMissingLetter() {
+        RegistrationStatus status = platformCore.register("Sonia", "12345678");
+        assertEquals(RegistrationStatus.PASSWORD_MISSING_LETTER, status);
+    }
 }
