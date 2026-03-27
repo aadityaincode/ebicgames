@@ -1,16 +1,17 @@
 package ca.ucalgary.seng300.ui;
 import ca.ucalgary.seng300.domain.Player;
 import javafx.fxml.FXML;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import ca.ucalgary.seng300.game.engine.CFourGameEngine;
 import ca.ucalgary.seng300.game.state.CFourGameState;
 
 
 public class ConnectFourUIController {
 
-    @FXML private Pane pane;
+    @FXML private GridPane boardGrid;
     @FXML private Label player1;
     @FXML private Label player2;
     @FXML private Label turnLabel;
@@ -36,7 +37,21 @@ public class ConnectFourUIController {
 
 
     }
+    @FXML
+    public void handleBoardClick(MouseEvent event){
+        if (engine.evaluateEnd(gameState)) return;
+
+        double colWidth = boardGrid.getWidth()/7;
+        int col = (int) (event.getX() / colWidth);
+
+        String move = gameState.getCurrentTurnId() + ":" + col;
+
+        if(engine.validateMove(move, gameState)){
+            gameState = (CFourGameState) engine.applyMove(move, gameState);
+
+        }
 
 
+    }
 
 }
