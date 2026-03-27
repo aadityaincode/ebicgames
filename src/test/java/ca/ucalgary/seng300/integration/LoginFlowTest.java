@@ -1,18 +1,35 @@
 package ca.ucalgary.seng300.integration;
 
+import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.core.PlatformSessionManager;
+import ca.ucalgary.seng300.service.AuthenticationService;
+import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.ui.LoginController;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class LoginFlowTest {
 
-    private LoginController controller;
-    private PlatformCore testCore;
-    private boolean navigatedToLobby;
-    private boolean navigatedToSignup;
+    private AuthenticationService authenticationService;
+    private PlatformCore platformCore;
+
+    private static final String authDatabaseJson = "src/test/resources/TestAuthDatabase.json";
+    private static final String playerDatabaseJson = "src/test/resources/TestPlayerDatabase.json";
+
+    @BeforeEach
+    void setUp() {
+        authenticationService = new AuthenticationService();
+        authenticationService.setAuthDatabaseFilePath(authDatabaseJson);
+
+        platformCore = new PlatformCore(
+                authenticationService,
+                new GameSessionManager(),
+                new NotificationService(),
+                new PlatformSessionManager()
+        );
+    }
 
 }
