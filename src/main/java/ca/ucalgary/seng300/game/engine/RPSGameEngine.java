@@ -46,7 +46,7 @@ public class RPSGameEngine implements GameEngine {
         if (move == null) {
             return false;
         }
-        String[] split = move.split(", ");
+        String[] split = move.split(",");
         boolean p1Valid = split[0].equals("Rock") || split[0].equals("Paper") || split[0].equals("Scissors");
         boolean p2Valid = split[1].equals("Rock") || split[1].equals("Paper") || split[1].equals("Scissors");
         if (p1Valid && p2Valid) {
