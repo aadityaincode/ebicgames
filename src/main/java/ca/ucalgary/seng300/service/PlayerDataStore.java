@@ -177,6 +177,7 @@ public class PlayerDataStore {
             Player player = new Player(node.get("playerId").asInt());
             player.updateUsername(node.get("username").asText());
             player.setGlobalMMR(node.get("globalMMR").asInt());
+            player.setGlobalRank(player.getGlobalRank());
 
             JsonNode statsNode = node.get("statsByGame");
             if (statsNode != null){
