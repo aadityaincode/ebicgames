@@ -18,7 +18,7 @@
    <top>
       <HBox prefHeight="60.0" prefWidth="800.0" spacing="50.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" text="Exit" />
+            <Button fx:id="exitButton" mnemonicParsing="false" onAction="#switchToMainScreen" text="Exit"  />
             <Region maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="60.0" prefWidth="320.0" />
             <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="ConnectFour">
                <font>

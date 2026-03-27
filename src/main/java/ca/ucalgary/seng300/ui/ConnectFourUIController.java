@@ -10,7 +10,12 @@ import ca.ucalgary.seng300.game.state.CFourGameState;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.Node;
-
+import javafx.event.ActionEvent;
+import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import java.io.IOException;
+import java.util.Objects;
 
 public class ConnectFourUIController {
 
@@ -121,6 +126,25 @@ public class ConnectFourUIController {
             }
         } else {
             updateTurnLabel();
+        }
+    }
+    @FXML
+    public void switchToMainScreen(ActionEvent event) {
+        Stage stage = (Stage) exitButton.getScene().getWindow();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/fxml/Lobby.fxml")
+            );
+            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+            scene.setFill(Color.web("#0a0a0a"));
+            stage.setTitle("Lobby");
+            stage.setScene(scene);
+            stage.setMinWidth(1280);
+            stage.setMinHeight(800);
+            stage.setResizable(true);
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Failed to quit game: " + e.getMessage());
         }
     }
 
