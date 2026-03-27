@@ -6,8 +6,6 @@ import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.RegistrationStatus;
-import ca.ucalgary.seng300.ui.LoginController;
-import com.sun.source.tree.AssertTree;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +17,6 @@ public class LoginFlowTest {
     private PlatformCore platformCore;
 
     private static final String authDatabaseJson = "src/test/resources/TestAuthDatabase.json";
-    private static final String playerDatabaseJson = "src/test/resources/TestPlayerDatabase.json";
     private boolean navigatedToLobby;
 
     @BeforeEach
