@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MatchmakingFlowTest {
     private PlatformCore platformCore;
@@ -86,6 +87,42 @@ public class MatchmakingFlowTest {
         platformCore = buildCore(createAuthFileWithUser("invalidId", "invalid209"));
         assertDoesNotThrow(() ->
                 platformCore.joinQueue("notValidID", "RockPaperScissors", createEmptyAuthFile())
+        );
+    }
+
+    @Test
+    void joinQueueRPSCreateQueue() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("Phoenix", "phoenix56"));
+        platformCore.joinQueue("102", "Rock Paper Scissors", createEmptyAuthFile());
+        platformCore.joinQueue("102", "RPS", createEmptyAuthFile());
+
+        assertEquals(
+                platformCore.getMatchmakingQueueSize("RPS"),
+                platformCore.getMatchmakingQueueSize("Rock Paper Scissors")
+        );
+    }
+
+    @Test
+    void joinQueueC4CreateQueue() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("tictactoe", "apple3"));
+        platformCore.joinQueue("101", "Tic Tac Toe", createEmptyAuthFile());
+        platformCore.joinQueue("101", "TTT", createEmptyAuthFile());
+
+        assertEquals(
+                platformCore.getMatchmakingQueueSize("TTT"),
+                platformCore.getMatchmakingQueueSize("Tic Tac Toe")
+        );
+    }
+
+    @Test
+    void joinQueueTTTCreateQueue() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
+        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
+        platformCore.joinQueue("101", "Connect4", createEmptyAuthFile());
+
+        assertEquals(
+                platformCore.getMatchmakingQueueSize("Connect4"),
+                platformCore.getMatchmakingQueueSize("Connect4")
         );
     }
 }
