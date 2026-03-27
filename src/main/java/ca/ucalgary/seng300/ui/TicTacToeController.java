@@ -12,6 +12,7 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -297,7 +298,10 @@ public class TicTacToeController {
         }
 
         Label title = new Label(displayText);
-        title.setLayoutX(100); title.setLayoutY(200);
+        title.setLayoutX(0);
+        title.setLayoutY(200);
+        title.setPrefWidth(900);
+        title.setAlignment(Pos.CENTER);
         title.setTextFill(Color.web(displayColour));
         title.setFont(Font.font("Silom", 98));
 
