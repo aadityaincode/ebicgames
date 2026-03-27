@@ -239,4 +239,12 @@ public class MatchmakingFlowTest {
 
         assertTrue(platformCore.getMatchmakingLastRoomId("RSP").startsWith("solo-"));
     }
+
+    @Test
+    void queuesDifferentGamesAreIndependent() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("different", "quirky90"));
+
+        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
+        assertEquals(0, platformCore.getMatchmakingQueueSize("RockPaperScissors"));
+    }
 }
