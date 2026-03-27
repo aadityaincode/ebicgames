@@ -3,6 +3,7 @@ package ca.ucalgary.seng300.integration;
 import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.core.PlatformSessionManager;
+import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.RegistrationStatus;
@@ -193,5 +194,36 @@ public class LoginFlowTest {
 
         authenticationService.login("inactivity", "pass123");
         assertFalse(authenticationService.isSessionActive(session));
+    }
+
+    @Test
+    void getPlayerBySessionIDReturnCorrectPlayer() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("getMe", "getme123"));
+
+        String sessionID = authenticationService.login("getMe", "getme123");
+        assertNotNull(sessionID);
+
+        Player player = authenticationService.getPlayerBySession(sessionID);
+        assertNotNull(player);
+        assertEquals("getMe", player.getUsername());
+    }
+
+    @Test
+    void getPlayerBySessionIDLogoutReturnNull() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("getMeNot", "getmeNot123"));
+
+        String sessionID = authenticationService.login("getMeNot", "getmeNot123");
+        authenticationService.logout(sessionID);
+
+        Player player = authenticationService.getPlayerBySession(sessionID);
+        assertNull(player);
+    }
+
+    @Test
+    void getPlayerBySessionIDInvalidIDReturnNull() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        Player player = authenticationService.getPlayerBySession("invalidSessionID");
+        assertNull(player);
     }
 }
