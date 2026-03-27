@@ -44,25 +44,46 @@ public class ConnectFourUIController {
         gameState = (CFourGameState) engine.createInitialState(players);
         updateTurnLabel();
 
+        boardGrid.getChildren().clear();
+        for (int row = 0; row < 6; row++) {
+            for (int col = 0; col < 7; col++) {
+                Circle circle = new Circle(42.0);
+                circle.setFill(Color.WHITE);
+                circle.setStroke(Color.BLACK);
+                GridPane.setHalignment(circle, javafx.geometry.HPos.CENTER);
+                GridPane.setValignment(circle, javafx.geometry.VPos.CENTER);
+                boardGrid.add(circle, col, row);
+            }
+        }
 
     }
     @FXML
     public void handleBoardClick(MouseEvent event){
         if (engine.evaluateEnd(gameState)) return;
 
-        double colWidth = boardGrid.getWidth()/7;
-        int col = (int) (event.getX() / colWidth);
+        int col = -1;
+        Node clickedNode = (Node) event.getTarget();
+
+        // Check if the user clicked directly on a Circle
+        if (clickedNode instanceof Circle) {
+            Integer colIndex = GridPane.getColumnIndex(clickedNode);
+            col = (colIndex == null) ? 0 : colIndex;
+        } else {
+            // Fallback: If they managed to click the exact empty space between circles
+            double colWidth = boardGrid.getWidth() / 7;
+            col = (int) (event.getX() / colWidth);
+        }
+
+        // Failsafe to prevent out-of-bounds errors
+        if (col < 0 || col > 6) return;
 
         String move = gameState.getCurrentTurnId() + ":" + col;
 
-        if(engine.validateMove(move, gameState)){
+        if (engine.validateMove(move, gameState)) {
             gameState = (CFourGameState) engine.applyMove(move, gameState);
-
+            renderBoard();
+            checkEndState();
         }
-        renderBoard();
-        checkEndState();
-
-
     }
 
 

@@ -18,7 +18,7 @@
    <top>
       <HBox prefHeight="60.0" prefWidth="800.0" spacing="50.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="exitButton" mnemonicParsing="false" onAction="#switchToMainScreen" text="Exit"  />
+            <Button fx:id="exitButton" mnemonicParsing="false" onAction="#switchToMainScreen" text="Exit" />
             <Region maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="60.0" prefWidth="320.0" />
             <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="ConnectFour">
                <font>
@@ -29,9 +29,9 @@
       </HBox>
    </top>
    <center>
-      <StackPane prefHeight="150.0" prefWidth="180.0" style="-fx-background-color: #0a0a0a;" styleClass="#0a0a0a" BorderPane.alignment="CENTER">
+      <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" styleClass="#0a0a0a" BorderPane.alignment="CENTER">
          <children>
-             <GridPane fx:id="boardGrid" onMouseClicked="#handleBoardClick" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" StackPane.alignment="CENTER">              <columnConstraints>
+             <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" onMouseClicked="#handleBoardClick" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" StackPane.alignment="CENTER">              <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="90.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="90.0" />
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="90.0" />
@@ -99,7 +99,7 @@
    <left>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="600.0" prefWidth="250.0" BorderPane.alignment="CENTER">
          <children>
-             <Label fx:id="turnLabel" prefHeight="50.0" prefWidth="50.0" text="Turn" textAlignment="RIGHT" textFill="WHITE" />
+             <Label fx:id="turnLabel" prefHeight="50.0" prefWidth="200.0" text="Turn" textAlignment="RIGHT" textFill="WHITE" />
              <Label fx:id="timerLabel" prefHeight="200.0" prefWidth="50.0" text="Timer" textFill="WHITE" />
              <Region maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="250.0" prefWidth="250.0" />
              <Label text="Player 1" textFill="WHITE" />
