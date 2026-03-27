@@ -3,9 +3,10 @@ package ca.ucalgary.seng300.ui;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.RPSGameEngine;
-import ca.ucalgary.seng300.game.state.RPSGameState;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -82,11 +83,17 @@ public class RockPaperScissorsController {
 
     // set background colour to black
     @FXML
-    public void initialize() {
+    public void initialize() throws IOException {
         background.setStyle("-fx-background-color: #0a0a0a;");
-        players = new Player[]{new Player(1), new Player(2)};
-        engine = new RPSGameEngine();
-        gameState = (RPSGameState) engine.createInitialState(players);
+
+        Player localPlayer = PlayerDataStore.findPlayerByPlayerId(1); // TODO: UPDATE TO ACTUAL PLAYER
+        RPSGameEngine currentEngine = (RPSGameEngine) GameSessionManager.findActiveGameEngine(localPlayer);
+
+
+
+//        players = new Player[]{new Player(1), new Player(2)};
+//        engine = new RPSGameEngine();
+//        gameState = (RPSGameState) engine.createInitialState(players);
 
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));

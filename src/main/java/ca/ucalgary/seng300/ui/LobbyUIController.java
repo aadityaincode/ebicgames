@@ -96,15 +96,15 @@ public class LobbyUIController {
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
-        QueueForMatchmaking("TicTacToe");
+        QueueForMatchmaking("TTT");
     }
     @FXML
     private void QueueForConnectFour(MouseEvent event) throws IOException {
-        QueueForMatchmaking("ConnectFour");
+        QueueForMatchmaking("C4");
     }
     @FXML
     private void QueueForRockPaperScissors(MouseEvent event) throws IOException {
-        QueueForMatchmaking("Rock Paper Scissors");
+        QueueForMatchmaking("RPS");
     }
 
     /**
@@ -408,12 +408,11 @@ public class LobbyUIController {
     }
 
     // Queue for Matchmaking Function
-    private void QueueForMatchmaking(String GameName) throws IOException {
-        PlatformCore Core = MainApp.getPlatformCore();
-        Core.joinQueue("101",GameName, PlayerDataStore.filePath);
+    private void QueueForMatchmaking(String gameType) throws IOException {
+        Matchmaking.addPlayerToQueue(gameType, currentPlayer.playerId);
         // Make the queueing thing queue
-        String fxmlName = GameName.replace(" ", "");
-        showMatchmaking(GameName, fxmlName);
+        String fxmlName = gameType.replace(" ", "");
+        showMatchmaking(gameType, fxmlName);
     }
 
     // implement later
@@ -521,8 +520,6 @@ public class LobbyUIController {
         Scene scene = new Scene(root);
         popup.setScene(scene);
 
-        PlatformCore core = MainApp.getPlatformCore();
-
         // Timer logic
         int[] elapsed = {0};
         Timeline timer = new Timeline(
@@ -536,7 +533,7 @@ public class LobbyUIController {
         timer.play();
 
         // Keep queue count in sync with backend state.
-        queueCount.setText(String.valueOf(core.getMatchmakingQueueSize(gameName)));
+        queueCount.setText(String.valueOf(Matchmaking.playersQueuing.size()));
 
         final boolean[] hasTransitioned = {false};
         final Timeline[] matchPollingRef = new Timeline[1];
@@ -549,46 +546,42 @@ public class LobbyUIController {
 
                     queueCount.setText(String.valueOf(Matchmaking.playersQueuing.size()));
 
-                    String matchType = core.getMatchmakingLastMatchType(gameName);
-                    if (Matchmaking.MATCH_TYPE_REAL_PLAYER.equals(matchType)
-                            || Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType)) {
-                        hasTransitioned[0] = true;
+                    hasTransitioned[0] = true;
 
-                        // Stop live updates once backend confirms a match outcome.
-                        timer.stop();
-                        if (matchPollingRef[0] != null) {
-                            matchPollingRef[0].stop();
-                        }
-
-                        queueCount.setVisible(false);
-                        queueSubLabel.setVisible(false);
-                        timerLabel.setVisible(false);
-                        timerSubLabel.setVisible(false);
-                        leaveBtn.setVisible(false);
-                        divider2.setVisible(false);
-
-                        Label gameFound = new Label("MATCH FOUND");
-                        gameFound.setLayoutX(0); gameFound.setLayoutY(205);
-                        gameFound.setPrefWidth(510);
-                        gameFound.setAlignment(Pos.CENTER);
-                        gameFound.setTextFill(Color.web("#a78bfa"));
-                        gameFound.setFont(Font.font("Silom", 50));
-                        root.getChildren().add(gameFound);
-
-                        PauseTransition showFoundDelay =
-                                new PauseTransition(Duration.seconds(2));
-
-                        showFoundDelay.setOnFinished(ev -> {
-                            popup.close();
-                            gameFound.setVisible(false);
-                            loadFXML(fxmlName, menuBtn);
-                        });
-
-                        showFoundDelay.play();
+                    // Stop live updates once backend confirms a match outcome.
+                    timer.stop();
+                    if (matchPollingRef[0] != null) {
+                        matchPollingRef[0].stop();
                     }
+
+                    queueCount.setVisible(false);
+                    queueSubLabel.setVisible(false);
+                    timerLabel.setVisible(false);
+                    timerSubLabel.setVisible(false);
+                    leaveBtn.setVisible(false);
+                    divider2.setVisible(false);
+
+                    Label gameFound = new Label("MATCH FOUND");
+                    gameFound.setLayoutX(0); gameFound.setLayoutY(205);
+                    gameFound.setPrefWidth(510);
+                    gameFound.setAlignment(Pos.CENTER);
+                    gameFound.setTextFill(Color.web("#a78bfa"));
+                    gameFound.setFont(Font.font("Silom", 50));
+                    root.getChildren().add(gameFound);
+
+                    PauseTransition showFoundDelay =
+                            new PauseTransition(Duration.seconds(2));
+
+                    showFoundDelay.setOnFinished(ev -> {
+                        popup.close();
+                        gameFound.setVisible(false);
+                        loadFXML(fxmlName, menuBtn);
+                    });
+
+                    showFoundDelay.play();
                 })
         );
-            matchPollingRef[0] = matchPolling;
+        matchPollingRef[0] = matchPolling;
         matchPolling.setCycleCount(Animation.INDEFINITE);
         matchPolling.play();
 
