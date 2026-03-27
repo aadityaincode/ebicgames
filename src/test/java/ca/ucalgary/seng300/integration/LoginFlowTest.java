@@ -159,4 +159,39 @@ public class LoginFlowTest {
         assertNotNull(sessionTwo);
         assertNotEquals(sessionOne, sessionTwo);
     }
+
+    @Test
+    void loginThenLogoutSessionInactive() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("Supergirl", "superpass99"));
+
+        String sessionID = authenticationService.login("Supergirl", "superpass99");
+        assertNotNull(sessionID);
+        assertTrue(authenticationService.isSessionActive(sessionID));
+
+        authenticationService.logout(sessionID);
+        assertFalse(authenticationService.isSessionActive(sessionID));
+    }
+
+    @Test
+    void loginLogoutLoginNewSessionActive() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("loginLogoutlogin", "passwordis689"));
+
+        String firstSession = authenticationService.login("loginLogoutlogin", "passwordis689");
+        authenticationService.logout(firstSession);
+
+        String secondSession = authenticationService.login("loginLogoutlogin", "passwordis689");
+        assertNotNull(secondSession);
+        assertTrue(authenticationService.isSessionActive(secondSession));
+    }
+
+    @Test
+    void logoutSessionInactive() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("inactivity", "pass123"));
+
+        String session = authenticationService.login("inactivity", "pass123");
+        authenticationService.logout(session);
+
+        authenticationService.login("inactivity", "pass123");
+        assertFalse(authenticationService.isSessionActive(session));
+    }
 }
