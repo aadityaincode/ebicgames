@@ -201,7 +201,7 @@ public class Player {
 
     public void setGlobalMMR(int globalMMR) {this.globalMMR = globalMMR;}
 
-    public void setGlobalRank(Rank globalRank) {this.globalRank = globalRank;}
+    public void setGlobalRank(Rank globalRank) {this.globalRank = globalRank; updateRank();}
 
     public void setStatus(Boolean status) {this.status = status;}
     public Boolean getStatus() {return status;}
