@@ -28,7 +28,7 @@ public class RPSGameEngine implements GameEngine {
 
     // Player makes a move
     @Override
-    public GameStateUpdate submitMove(int playerId, String move) {
+    public GameStateUpdate submitMove(String move) {
         // NOTE: moves will appear in the format: "Rock,Scissors"
         // Separate using comma and break into array
         // Determine winner by checking moves

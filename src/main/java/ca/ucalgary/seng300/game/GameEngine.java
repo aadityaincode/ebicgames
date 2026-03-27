@@ -15,5 +15,5 @@ public interface GameEngine {
     String getSessionId();
     ArrayList<Player> getPlayers();
 
-    GameStateUpdate submitMove(int playerId, String move);
+    GameStateUpdate submitMove(String move);
 }

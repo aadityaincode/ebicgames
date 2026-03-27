@@ -18,7 +18,7 @@ public class CFourGameEngine implements GameEngine {
     }
 
     @Override
-    public GameStateUpdate submitMove(int playerId, String move) {
+    public GameStateUpdate submitMove(String move) {
         return null;
     }
 }
