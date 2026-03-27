@@ -37,6 +37,7 @@ public class ConnectFourUIController {
                 new Player(Integer.parseInt(p2))
         };
         gameState = (CFourGameState) engine.createInitialState(players);
+        updateTurnLabel();
 
 
     }
@@ -53,6 +54,7 @@ public class ConnectFourUIController {
             gameState = (CFourGameState) engine.applyMove(move, gameState);
 
         }
+        renderBoard();
 
 
     }
@@ -92,6 +94,9 @@ public class ConnectFourUIController {
             }
         }
         return null;
+    }
+    private void updateTurnLabel() {
+        turnLabel.setText("Player " + gameState.getCurrentTurnId() + "'s turn");
     }
 
 }
