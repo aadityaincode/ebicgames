@@ -19,7 +19,7 @@ public class PlatformSessionManager {
      * @return generated sessionId
      */
     public String createSession(Player player) {
-        
+
         if (player == null) {
             return null;
         }
