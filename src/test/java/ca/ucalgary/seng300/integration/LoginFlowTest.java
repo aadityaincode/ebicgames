@@ -5,11 +5,13 @@ import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.NotificationService;
+import ca.ucalgary.seng300.service.RegistrationStatus;
 import ca.ucalgary.seng300.ui.LoginController;
+import com.sun.source.tree.AssertTree;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LoginFlowTest {
 
@@ -37,5 +39,18 @@ public class LoginFlowTest {
         RegistrationStatus status = platformCore.register("kait", "pass12");
         assertEquals(RegistrationStatus.SUCCESS, status);
         assertTrue(platformCore.authenticate("kait", "pass12"));
+    }
+
+    @Test
+    void duplicateUserReturnAlreadyExists() {
+        platformCore.register("alex", "pass90k");
+        RegistrationStatus duplicate = platformCore.register("alex", "pass90k");
+        assertEquals(RegistrationStatus.USERNAME_EXISTS, duplicate);
+    }
+
+    @Test
+    void usernameInvalidReturnTooShort() {
+        RegistrationStatus status = platformCore.register("a","pass123");
+        assertEquals(RegistrationStatus.USERNAME_TOO_SHORT, status);
     }
 }
