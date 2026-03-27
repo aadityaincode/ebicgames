@@ -10,7 +10,7 @@ import java.util.UUID;
  */
 public class PlatformSessionManager {
 
-    private final Map<String, Player> activeSessions = new HashMap<>(); // sessionId -> Player
+    private final Map<String, Player[]> activeSessions = new HashMap<>(); // sessionId -> Player
 
     /**
      * Creates a new session for a player
@@ -18,13 +18,16 @@ public class PlatformSessionManager {
      * @param player the player starting the session
      * @return generated sessionId
      */
-    public String createSession(Player player) {
-        if (player == null) {
+    public String createSession(Player player, Player player2) {
+
+        if (player == null || player2 == null) {
             return null;
         }
 
+        Player[] Players = {player, player2};
+
         String sessionId = UUID.randomUUID().toString();
-        activeSessions.put(sessionId, player);
+        activeSessions.put(sessionId, Players);
         return sessionId;
     }
 
@@ -60,7 +63,7 @@ public class PlatformSessionManager {
      * @param sessionId (session identifier)
      * @return Player if session exists, otherwise null
      */
-    public Player getPlayer(String sessionId) {
+    public Player[] getPlayers(String sessionId) {
         if (sessionId == null) {
             return null;
         }
@@ -75,17 +78,17 @@ public class PlatformSessionManager {
      * @param player the player to search for
      * @return sessionId if found, otherwise null
      */
-    public String getSessionId(Player player) {
+    public String getSessionId(Player player, int PlayerNum) {
         if (player == null) {
             return null;
         }
-
-        for (Map.Entry<String, Player> entry : activeSessions.entrySet()) {
-            if (entry.getValue().equals(player)) {
-                return entry.getKey();
+        for (Map.Entry<String, Player[]> entry : activeSessions.entrySet()) {
+            for (Player SearchPlayer : entry.getValue()) {
+                if (SearchPlayer.equals(player)) {
+                    return entry.getKey();
+                }
             }
         }
-
         return null;
     }
 }
