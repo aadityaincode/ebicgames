@@ -46,6 +46,36 @@ public class MatchmakingFlowTest {
         return file.getAbsolutePath();
     }
 
+
+    private String createPlayerFile(int playerId, String username) throws Exception {
+        File file = tempDir.resolve("players.json").toFile();
+        Files.writeString(file.toPath(), """
+                {
+                  "players": [
+                    {
+                      "playerId": %d,
+                      "username": "%s"
+                    }
+                  ]
+                }
+                """.formatted(playerId, username));
+        return file.getAbsolutePath();
+    }
+
+
+    private String createPlayerFileWithTwo(int id1, String name1, int id2, String name2) throws Exception {
+        File file = tempDir.resolve("players.json").toFile();
+        Files.writeString(file.toPath(), """
+                {
+                  "players": [
+                    { "playerId": %d, "username": "%s" },
+                    { "playerId": %d, "username": "%s" }
+                  ]
+                }
+                """.formatted(id1, name1, id2, name2));
+        return file.getAbsolutePath();
+    }
+
     private PlatformCore buildCore(String authFilePath) {
         authenticationService = new AuthenticationService();
         authenticationService.setAuthDatabaseFilePath(authFilePath);
