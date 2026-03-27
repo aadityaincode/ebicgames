@@ -125,4 +125,22 @@ public class MatchmakingFlowTest {
                 platformCore.getMatchmakingQueueSize("Connect4")
         );
     }
+
+    @Test
+    void getQueueSizeUnknownGame() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+        assertEquals(0, platformCore.getMatchmakingQueueSize("Unknown"));
+    }
+
+    @Test
+    void getQueueSizeNullGame() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+        assertEquals(0, platformCore.getMatchmakingQueueSize(null));
+    }
+
+    @Test
+    void getQueueSizeNoJoins() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+        assertEquals(0, platformCore.getMatchmakingQueueSize("TicTacToe"));
+    }
 }
