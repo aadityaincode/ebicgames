@@ -3,6 +3,7 @@ package ca.ucalgary.seng300.app;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -21,8 +22,9 @@ public class MainApp extends Application {
             stage.setScene(scene);
             stage.show();
             Matchmaking.matchmakingLoop(); // Initialize matchmaking
+            AuthenticationService.updateRegisteredPlayers(); // Create registered players list
         } catch (IOException e) {
-            System.err.println("Failed to load login UI: " + e.getMessage());
+            System.err.println("Failed to input: " + e.getMessage());
         } catch (InterruptedException e) {
             System.err.println("Unable to start matchmaking cycle: " + e.getMessage());
         }
