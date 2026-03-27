@@ -100,7 +100,7 @@ public class ConnectFourUIController {
                 Circle circle = (Circle) getNode(row, col, boardGrid);
 
                 if (piece == 1){
-                    circle.setFill(Color.web("#28c840)"));
+                    circle.setFill(Color.web("#28c840"));
 
                 }
                 else if (piece == 2){
