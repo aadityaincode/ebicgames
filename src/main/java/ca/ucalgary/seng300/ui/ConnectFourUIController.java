@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import ca.ucalgary.seng300.game.engine.CFourGameEngine;
 import ca.ucalgary.seng300.game.state.CFourGameState;
+import javafx.scene.shape.Circle;
 
 
 public class ConnectFourUIController {
@@ -53,5 +54,19 @@ public class ConnectFourUIController {
 
 
     }
+
+
+    public void renderBoard(){
+        int[][] board = gameState.getBoard();
+        for (int row = 0; row < 6; row++) {
+            for (int col = 0; col < 7; col++) {
+                int piece = board[row][col];
+
+
+
+            }
+        }
+    }
+
 
 }
