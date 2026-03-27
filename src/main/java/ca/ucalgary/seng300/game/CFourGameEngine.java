@@ -1,5 +1,6 @@
-package ca.ucalgary.seng300.game.engine;
+package ca.ucalgary.seng300.game;
 
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.game.state.CFourGameState;
 import ca.ucalgary.seng300.domain.Player;
 
@@ -31,5 +32,13 @@ public class CFourGameEngine implements GameEngine {
     @Override
     public ArrayList<Player> getPlayers() {
         return players;
+    }
+
+
+
+    // Player makes a move
+    @Override
+    public GameStateUpdate submitMove(int playerId, String move) {
+        return null;
     }
 }

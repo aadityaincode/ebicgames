@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.game.engine.TTTGameEngine;
+import ca.ucalgary.seng300.game.TTTGameEngine;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;

@@ -1,5 +1,6 @@
-package ca.ucalgary.seng300.game.engine;
+package ca.ucalgary.seng300.game;
 
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 
 import java.util.ArrayList;
@@ -13,4 +14,7 @@ import java.util.ArrayList;
 public interface GameEngine {
     String getSessionId();
     ArrayList<Player> getPlayers();
+
+    // Player makes a move
+    GameStateUpdate submitMove(int playerId, String move);
 }

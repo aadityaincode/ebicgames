@@ -1,7 +1,8 @@
 package ca.ucalgary.seng300.core;
 
 import ca.ucalgary.seng300.domain.*;
-import ca.ucalgary.seng300.game.engine.*;
+import ca.ucalgary.seng300.game.CFourGameEngine;
+import ca.ucalgary.seng300.game.GameEngine;
 
 import java.util.ArrayList;
 

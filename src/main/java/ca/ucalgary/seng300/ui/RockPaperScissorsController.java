@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.game.engine.RPSGameEngine;
+import ca.ucalgary.seng300.game.RPSGameEngine;
 import ca.ucalgary.seng300.game.state.RPSGameState;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;

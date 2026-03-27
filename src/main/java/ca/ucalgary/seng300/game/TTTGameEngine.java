@@ -1,4 +1,4 @@
-package ca.ucalgary.seng300.game.engine;
+package ca.ucalgary.seng300.game;
 
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.state.TTTGameState;

@@ -5,7 +5,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
-import ca.ucalgary.seng300.game.engine.CFourGameEngine;
+import ca.ucalgary.seng300.game.CFourGameEngine;
 import ca.ucalgary.seng300.game.state.CFourGameState;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
