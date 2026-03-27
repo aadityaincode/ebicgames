@@ -3,9 +3,11 @@ package ca.ucalgary.seng300.ui;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.core.GameSessionManager;
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
-import ca.ucalgary.seng300.game.state.RPSGameState;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,6 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -54,10 +57,19 @@ public class RockPaperScissorsController {
     private ImageView rockImage;
 
     @FXML
+    private Rectangle rockRect;
+
+    @FXML
     private ImageView paperImage;
 
     @FXML
+    private Rectangle paperRect;
+
+    @FXML
     private ImageView scissorImage;
+
+    @FXML
+    private Rectangle scissorRect;
 
     @FXML
     private ImageView playerChoiceDisplay;
@@ -69,9 +81,8 @@ public class RockPaperScissorsController {
     private String player1Choice = "";
     private boolean isPlayer1Turn = true;
 
-    private RPSGameEngine engine;
-    private RPSGameState gameState;
-    private Player[] players;
+    private Player localPlayer;
+    private RPSGameEngine currentEngine;
 
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
@@ -82,11 +93,15 @@ public class RockPaperScissorsController {
 
     // set background colour to black
     @FXML
-    public void initialize() {
+    public void initialize() throws IOException {
         background.setStyle("-fx-background-color: #0a0a0a;");
-        players = new Player[]{new Player(1), new Player(2)};
-        engine = new RPSGameEngine();
-        gameState = (RPSGameState) engine.createInitialState(players);
+
+        localPlayer = PlayerDataStore.findPlayerByPlayerId(1); // TODO: UPDATE TO ACTUAL PLAYER
+        //currentEngine = (RPSGameEngine) GameSessionManager.findActiveGameEngine(localPlayer);
+
+//        players = new Player[]{new Player(1), new Player(2)};
+//        engine = new RPSGameEngine();
+//        gameState = (RPSGameState) engine.createInitialState(players);
 
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));
@@ -108,6 +123,23 @@ public class RockPaperScissorsController {
 
     private void selectMove(String move) {
         this.playerSelection = move;
+        if (move.equals("Rock")) {
+            rockRect.setStroke(Color.web("#a78bfa"));
+            paperRect.setStroke(Color.web("#d3ffde"));
+            scissorRect.setStroke(Color.web("#d3ffde"));
+        } else if (move.equals("Paper")) {
+            rockRect.setStroke(Color.web("#d3ffde"));
+            paperRect.setStroke(Color.web("#a78bfa"));
+            scissorRect.setStroke(Color.web("#d3ffde"));
+        } else if (move.equals("Scissors")) {
+            rockRect.setStroke(Color.web("#d3ffde"));
+            paperRect.setStroke(Color.web("#d3ffde"));
+            scissorRect.setStroke(Color.web("#a78bfa"));
+        } else {
+            rockRect.setStroke(Color.web("#d3ffde"));
+            paperRect.setStroke(Color.web("#d3ffde"));
+            scissorRect.setStroke(Color.web("#d3ffde"));
+        }
         submitChoiceButton.setDisable(false);
     }
 
@@ -146,47 +178,41 @@ public class RockPaperScissorsController {
      */
 
     private void evaluateRound(String p1Move, String p2Move) {
-        int[] winsBefore = gameState.getWins().clone();
-        gameState = (RPSGameState) engine.applyMove(p1Move + "," + p2Move, gameState);
+        //GameStateUpdate newState = currentEngine.submitMove(p1Move + "," + p2Move);
+        //showMoveDisplays(p1Move, p2Move);
 
-        String roundWinner = determineRoundWinner(p1Move, p2Move);
-        int[] correctedWins = winsBefore.clone();
-        if (players[0] != null && String.valueOf(players[0].getPlayerId()).equals(roundWinner)) {
-            correctedWins[0]++;
-        } else if (players[1] != null && String.valueOf(players[1].getPlayerId()).equals(roundWinner)) {
-            correctedWins[1]++;
-        }
-        gameState.setWins(correctedWins);
+        // TODO: this isn't working
+        // Do we assume that each player gets their own screen/controller?
+        // Do we create a win/lose screen for each player?
 
-        if (correctedWins[0] >= 2) {
-            gameState.setWinnerId(gameState.getPlayer1Id());
-        } else if (correctedWins[1] >= 2) {
-            gameState.setWinnerId(gameState.getPlayer2Id());
-        } else {
-            gameState.setWinnerId(null);
-        }
 
-        showMoveDisplays(p1Move, p2Move);
-        updateScoreDisplay();
-        showRoundResult(roundWinner);
-        scheduleNextRoundOrEnd();
-    }
 
-    /**
-     * Determines the winner of a single round based on standard RPS rules.
-     * @return The player ID of the round winner, or null if it's a draw.
-     */
 
-    private String determineRoundWinner(String p1Move, String p2Move) {
-        if (p1Move.equals(p2Move)) {
-            return null;
-        }
-
-        boolean p1Wins = (p1Move.equals("Rock") && p2Move.equals("Scissors"))
-                || (p1Move.equals("Paper") && p2Move.equals("Rock"))
-                || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
-
-        return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
+//        int[] winsBefore = gameState.getWins().clone();
+//        gameState = (RPSGameState) engine.applyMove(p1Move + "," + p2Move, gameState);
+//
+//        String roundWinner = determineRoundWinner(p1Move, p2Move);
+//        int[] correctedWins = winsBefore.clone();
+//        if (players[0] != null && String.valueOf(players[0].getPlayerId()).equals(roundWinner)) {
+//            correctedWins[0]++;
+//        } else if (players[1] != null && String.valueOf(players[1].getPlayerId()).equals(roundWinner)) {
+//            correctedWins[1]++;
+//        }
+//        gameState.setWins(correctedWins);
+//
+//        if (correctedWins[0] >= 2) {
+//            gameState.setWinnerId(gameState.getPlayer1Id());
+//        } else if (correctedWins[1] >= 2) {
+//            gameState.setWinnerId(gameState.getPlayer2Id());
+//        } else {
+//            gameState.setWinnerId(null);
+//        }
+//
+//        showMoveDisplays(p1Move, p2Move);
+//        updateScoreDisplay();
+//        showRoundResult(roundWinner);
+//        scheduleNextRoundOrEnd();
+        // TODO: make this platform-sided via game engine
     }
 
     /**
@@ -232,9 +258,10 @@ public class RockPaperScissorsController {
      */
 
     private void updateScoreDisplay() {
-        int[] wins = gameState.getWins();
-        player1ScoreLabel.setText(String.valueOf(wins[0]));
-        player2ScoreLabel.setText(String.valueOf(wins[1]));
+//        int[] wins = currentState.getWins();
+//        player1ScoreLabel.setText(String.valueOf(wins[0]));
+//        player2ScoreLabel.setText(String.valueOf(wins[1]));
+        // TODO: Make these local variables, not state-dependent
     }
 
     /**
@@ -243,17 +270,18 @@ public class RockPaperScissorsController {
      */
 
     private void showRoundResult(String roundWinnerId) {
-        resultLabel.setVisible(true);
-        int[] wins = gameState.getWins();
-        String resultText;
-        if (roundWinnerId == null) {
-            resultText = "Round result: Draw";
-        } else if (roundWinnerId.equals(gameState.getPlayer1Id())) {
-            resultText = "Round result: Player 1 wins";
-        } else {
-            resultText = "Round result: Player 2 wins";
-        }
-        resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
+//        resultLabel.setVisible(true);
+//        int[] wins = gameState.getWins();
+//        String resultText;
+//        if (roundWinnerId == null) {
+//            resultText = "Round result: Draw";
+//        } else if (roundWinnerId.equals(gameState.getPlayer1Id())) {
+//            resultText = "Round result: Player 1 wins";
+//        } else {
+//            resultText = "Round result: Player 2 wins";
+//        }
+//        resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
+        // TODO: pass in state to check winner
     }
 
     /**
@@ -263,22 +291,23 @@ public class RockPaperScissorsController {
      */
 
     private void scheduleNextRoundOrEnd() {
-        if (gameState.getWinnerId() != null) {
-            currentTurnLabel.setText(
-                    gameState.getWinnerId().equals(gameState.getPlayer1Id())
-                            ? "Player 1 wins the match"
-                            : "Player 2 wins the match"
-            );
-            submitChoiceButton.setDisable(true);
-            rockImage.setDisable(true);
-            paperImage.setDisable(true);
-            scissorImage.setDisable(true);
-            return;
-        }
-
-        PauseTransition delay = new PauseTransition(Duration.seconds(2));
-        delay.setOnFinished(event -> resetForNextRound());
-        delay.play();
+//        if (gameState.getWinnerId() != null) {
+//            currentTurnLabel.setText(
+//                    gameState.getWinnerId().equals(gameState.getPlayer1Id())
+//                            ? "Player 1 wins the match"
+//                            : "Player 2 wins the match"
+//            );
+//            submitChoiceButton.setDisable(true);
+//            rockImage.setDisable(true);
+//            paperImage.setDisable(true);
+//            scissorImage.setDisable(true);
+//            return;
+//        }
+//
+//        PauseTransition delay = new PauseTransition(Duration.seconds(2));
+//        delay.setOnFinished(event -> resetForNextRound());
+//        delay.play();
+        // TODO: pass in state to check winner
     }
 
     /**

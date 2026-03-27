@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" style="-fx-font-family: 'Silom';" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.RockPaperScissorsController">
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" style="-fx-font-family: 'Silom';" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.RockPaperScissorsController">
     <children>
         <AnchorPane fx:id="background" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" VBox.vgrow="ALWAYS">
             <children>
@@ -58,7 +58,7 @@
                 <Label fx:id="currentTurnLabel" layoutX="354.0" layoutY="300.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px; -fx-text-fill: #EE4B2B;" text="Player 1 - Choose your move" />
                 <Label fx:id="resultLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="306.0" layoutY="320.0" prefHeight="17.0" prefWidth="288.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
 
-                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
+                <Rectangle fx:id="rockRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
                 <ImageView fx:id="rockImage" fitHeight="72.0" fitWidth="72.0" layoutX="314.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/rock.png" />
@@ -70,7 +70,7 @@
                     </font>
                 </Text>
 
-                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="406.0" layoutY="340.0" stroke="#a78bfa" strokeType="INSIDE" width="90.0" />
+                <Rectangle fx:id="paperRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="406.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
                 <ImageView fx:id="paperImage" fitHeight="72.0" fitWidth="72.0" layoutX="415.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/paper.png" />
@@ -82,7 +82,7 @@
                     </font>
                 </Text>
 
-                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="507.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
+                <Rectangle fx:id="scissorRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="507.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
                 <ImageView fx:id="scissorImage" fitHeight="72.0" fitWidth="72.0" layoutX="516.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@../images/scissors.png" />
