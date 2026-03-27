@@ -54,6 +54,7 @@ public class TTTGameState {
             (board[2][0] == 'x' && board[1][1] == 'x' && board[0][2] == 'x')
         ) {
             winnerId = player1Id;
+            return;
         }
 
         if (
@@ -67,6 +68,7 @@ public class TTTGameState {
             (board[2][0] == 'o' && board[1][1] == 'o' && board[0][2] == 'o')
         ) {
             winnerId = player2Id;
+            return;
         }
 
         boolean gameTie = true;

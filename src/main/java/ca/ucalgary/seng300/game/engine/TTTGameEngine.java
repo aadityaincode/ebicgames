@@ -35,10 +35,19 @@ public class TTTGameEngine implements GameEngine {
 
         if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
             board[row][col] = 'x';
-            gameState.setCurrentTurnId(gameState.getPlayer2Id());
+            gameState.checkWinner();
+
+            if (gameState.getWinnerId() == null) {
+                gameState.setCurrentTurnId(gameState.getPlayer2Id());
+            }
+
         } else {
             board[row][col] = 'o';
-            gameState.setCurrentTurnId(gameState.getPlayer1Id());
+            gameState.checkWinner();
+
+            if (gameState.getWinnerId() == null) {
+                gameState.setCurrentTurnId(gameState.getPlayer2Id());
+            }
         }
 
         gameState.checkWinner();
