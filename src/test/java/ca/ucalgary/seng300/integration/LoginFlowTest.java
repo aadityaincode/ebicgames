@@ -71,4 +71,16 @@ public class LoginFlowTest {
         RegistrationStatus status = platformCore.register("Sonia", "12345678");
         assertEquals(RegistrationStatus.PASSWORD_MISSING_LETTER, status);
     }
+
+    @Test
+    void usernameInvalidReturnStartsWithNumber() {
+        RegistrationStatus status = platformCore.register("1Caleb", "pass456");
+        assertEquals(RegistrationStatus.USERNAME_STARTS_WITH_NUMBER, status);
+    }
+
+    @Test
+    void usernameInvalidReturnInvalidSymbol() {
+        RegistrationStatus status = platformCore.register("#1Player", "seng300");
+        assertEquals(RegistrationStatus.USERNAME_INVALID_SYMBOL, status);
+    }
 }
