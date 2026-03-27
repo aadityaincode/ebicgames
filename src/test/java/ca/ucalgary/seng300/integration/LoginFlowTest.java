@@ -226,4 +226,38 @@ public class LoginFlowTest {
         Player player = authenticationService.getPlayerBySession("invalidSessionID");
         assertNull(player);
     }
+
+//    @Test
+//    void registerThenLoginGetPlayerReturnPlayer() throws Exception {
+//        platformCore = buildCore(createEmptyAuthFile());
+//
+//        authenticationService.register("NewUsername22", "feeling22");
+//        String sessionID = authenticationService.login("NewUsername22", "feeling22");
+//        assertNotNull(sessionID);
+//
+//        Player player = authenticationService.getPlayerBySession(sessionID);
+//        assertNotNull(player);
+//        assertEquals("NewUsername22", player.getUsername());
+//    }
+
+    @Test
+    void authenticatedAfterLoginTrue() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("authenticatedMe", "authme22"));
+
+        String sessionId = authenticationService.login("authenticatedMe", "authme22");
+        Player player = authenticationService.getPlayerBySession(sessionId);
+
+        assertTrue(authenticationService.isAuthenticated(player));
+    }
+
+    @Test
+    void authenticatedAfterLogoutFalse() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("authenticatedMe", "authme22"));
+
+        String sessionId = authenticationService.login("authenticatedMe", "authme22");
+        Player player = authenticationService.getPlayerBySession(sessionId);
+
+        authenticationService.logout(sessionId);
+        assertFalse(authenticationService.isAuthenticated(player));
+    }
 }
