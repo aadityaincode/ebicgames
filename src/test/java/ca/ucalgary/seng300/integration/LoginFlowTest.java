@@ -32,4 +32,10 @@ public class LoginFlowTest {
         );
     }
 
+    @Test
+    void signUpThenLoginInSuccess() {
+        RegistrationStatus status = platformCore.register("kait", "pass12");
+        assertEquals(RegistrationStatus.SUCCESS, status);
+        assertTrue(platformCore.authenticate("kait", "pass12"));
+    }
 }
