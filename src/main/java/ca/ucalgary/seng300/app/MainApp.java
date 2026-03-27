@@ -4,13 +4,13 @@ import java.io.IOException;
 import java.util.Objects;
 
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.service.Matchmaking;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class MainApp extends Application {
-
     @Override
     public void start(Stage stage) {
         try {
@@ -21,8 +21,11 @@ public class MainApp extends Application {
             stage.setTitle("Login");
             stage.setScene(scene);
             stage.show();
+            Matchmaking.matchmakingLoop(); // Initialize matchmaking
         } catch (IOException e) {
             System.err.println("Failed to load login UI: " + e.getMessage());
+        } catch (InterruptedException e) {
+            System.err.println("Unable to start matchmaking cycle: " + e.getMessage());
         }
     }
 

@@ -26,10 +26,14 @@ public abstract class Matchmaking {
                 playersQueuing.forEach((gameType, players) -> {
                     if (players.size() >= 2) {
                         try {
-                            String sessionId = PlatformSessionManager.createSession(players.get(0).playerId, players.get(1).playerId);
+                            Player player1 = players.get(0);
+                            Player player2 = players.get(1);
+                            String sessionId = PlatformSessionManager.createSession(player1.playerId, player2.playerId);
                             GameSessionManager.startSession(sessionId, players, gameType);
+                            removePlayerFromQueue(gameType, player1.playerId);
+                            removePlayerFromQueue(gameType, player2.playerId);
                         } catch (IOException e) {
-                            System.out.println("An error occured during matchmaking loop");
+                            System.out.println("Error occurred");
                         }
                     }
                 });
@@ -42,9 +46,10 @@ public abstract class Matchmaking {
     public static void addPlayerToQueue(String gameType, int playerId) throws IOException {
         Player player = PlayerDataStore.findPlayerByPlayerId(playerId);
         if (player != null) {
-            playersQueuing.put(gameType, playersQueuing.get(gameType));
+            if (!playersQueuing.containsKey(gameType)) {
+                playersQueuing.put(gameType, new ArrayList<>());
+            }
             playersQueuing.get(gameType).add(player);
-            playersQueuing.add(player);
         }
     }
 
