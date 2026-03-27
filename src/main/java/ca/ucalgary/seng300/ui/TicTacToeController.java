@@ -123,6 +123,9 @@ public class TicTacToeController {
     private boolean BoardLocked = false;
     private int DisabledTiles = 0;
 
+    /**
+     * evaluate when game is over (one player wins or tie)
+     */
     public void EvaluateGameState() {
         if (engine.evaluateEnd(gameState) || DisabledTiles >= 9) {
             AllowPlayerPlace = false;
@@ -138,6 +141,9 @@ public class TicTacToeController {
         }
     }
 
+    /**
+     * @param mouseEvent
+     */
     public void placeXO(MouseEvent mouseEvent){
 
         // Game End
@@ -168,6 +174,9 @@ public class TicTacToeController {
         }
     }
 
+    /**
+     * AI player turn logic
+     */
     public void ShowAIPlayerTurn() {
         // Test to see if AI Can play
         EvaluateGameState();
@@ -193,6 +202,9 @@ public class TicTacToeController {
         }
     }
 
+    /**
+     * select tile
+     */
     public void SelectTile() {
         boolean ButtonSelected = false;
         while (!ButtonSelected) {
@@ -213,20 +225,10 @@ public class TicTacToeController {
         }
     }
 
-    public void setWhichPlayerTurn(){
-        /*
-
-        if (isPlayer1 && !isPlayer2){
-            whichPlayerTurn.setVisible(true);
-            whichPlayerTurn.setText("Player 1's Turn");
-        } else {
-            whichPlayerTurn.setVisible(true);
-            whichPlayerTurn.setText("Player 2's Turn");
-        }
-
-         */
-    }
-
+    /**
+     *
+     * @param event
+     */
      public void switchToMainScreen(ActionEvent event){
          Stage stage = (Stage) quitGameButton.getScene().getWindow();
          try {
@@ -246,8 +248,10 @@ public class TicTacToeController {
          }
     }
 
+    /**
+     * updates player points
+     */
     public void updatePlayerPointsLabel(){
-        // TODO: add when player wins, update points
         String winnerIdStr = gameState.getWinnerId();
         if (winnerIdStr == null || winnerIdStr.equals("tie")){
             return;
@@ -263,6 +267,10 @@ public class TicTacToeController {
     }
 
 
+    /**
+     *
+     * @param result
+     */
     public void displayWinLoseTiePopup(String result){
         System.out.println("DEBUG result = " + result);
         Stage popup = new Stage();
@@ -321,8 +329,5 @@ public class TicTacToeController {
         Scene scene = new Scene(root);
         popup.setScene(scene);
         popup.show();
-
     }
-
-
 }
