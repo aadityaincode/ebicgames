@@ -24,7 +24,12 @@ public class TurnNotificationController {
     @FXML
     private Button dismissButton;
 
+    @FXML
+    private Label messageLabel;
+
     private String sessionId;
+
+    private LobbyUIController lobbyController;
 
     /**
      * Sets the session info displayed in the popup
@@ -35,12 +40,20 @@ public class TurnNotificationController {
         sessionLabel.setText("session: " + sessionId);
     }
 
+    // sets lobby controller that opened this popup, allows the popup to call back into lobby when resume is clicked
+    public void setLobbyController(LobbyUIController lobbyController) {
+        this.lobbyController = lobbyController;
+    }
+
     /**
      * Called when the player clicks resume game
      * TODO: notify LobbyUIController to navigate to the game session
      */
     @FXML
     private void onResumeGame() {
+        if (lobbyController != null && sessionId != null && !sessionId.isBlank()) {
+            lobbyController.resumeGameSession(sessionId);
+        }
         closePopup();
     }
 
@@ -56,7 +69,11 @@ public class TurnNotificationController {
      * Closes the popup window
      */
     private void closePopup() {
-        Stage stage = (Stage) titleLabel.getScene().getWindow();
-        stage.close();
+        if (messageLabel != null && messageLabel.getScene() != null){
+            Stage stage = (Stage) messageLabel.getScene().getWindow();
+            if (stage != null){
+                stage.close();
+            }
+        }
     }
 }

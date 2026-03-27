@@ -165,6 +165,7 @@ public class LobbyUIController {
             Scene scene = new Scene(loader.load());
             TurnNotificationController controller = loader.getController();
             controller.setSessionId(sessionId);
+            controller.setLobbyController(this);
 
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL);
@@ -581,6 +582,12 @@ public class LobbyUIController {
         if (player != null) {
             menuBtn.setText(player.getUsername());
         }
+    }
+
+    // Temporary stub on client side, handles request from the turn notification popup to resume
+    // a specific game session
+    public void resumeGameSession(String sessionId){
+        System.out.println("Resume requested for session: " + sessionId);
     }
 
     // Returns the currently logged in player shown in the lobby
