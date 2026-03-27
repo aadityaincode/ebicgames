@@ -21,16 +21,17 @@ import java.util.Map;
  */
 
 public class GameSessionManager {
+    private final Map<String, Object> sessionStates = new HashMap<>();
+    private final Map<String, GameEngine> sessionEngines = new HashMap<>();
+    private final Map<String, Player[]> sessionPlayers = new HashMap<>();
+
     /**
      * Initializes the game session that players will join to play a specified game
      * @param roomId the ID representing the room in which the session will take place
      * @param gameType the type of game that will be played
+     * @param player1 the first player
+     * @param player2 the second player, possibly AI
      */
-    private final Map<String, Object> sessionStates = new HashMap<String, Object>();
-    private final Map<String, GameEngine> sessionEngines = new HashMap<>();
-    private final Map<String, Player[]> sessionPlayers = new HashMap<>();
-    private final String filePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
-    
     public void startSession(String roomId, String gameType, Player player1, Player player2) {
         GameEngine engine = switch (gameType) {
             case "RPS" -> new RPSGameEngine();
@@ -44,6 +45,7 @@ public class GameSessionManager {
         sessionEngines.put(roomId, engine);
         sessionStates.put(roomId, engine.createInitialState(InSessionPlayers));
     }
+
     /**
      * Takes a player's move and returns an event to be processed by the platform core
      * @param sessionId the ID representing the session in which the move is being played
@@ -56,13 +58,14 @@ public class GameSessionManager {
         Object state = sessionStates.get(sessionId);
         Player[] players = sessionPlayers.get(sessionId);
 
+        // Check for invalid session
         if (engine == null || state == null || players == null) {
             return new GameStateUpdate(
                     null, sessionId, "INVALID_MOVE",
                     playerId, List.of(playerId)
             );
         }
-
+        // Check if move is valid
         if (!engine.validateMove(move, state)){
             return new GameStateUpdate(
                     state, sessionId, "INVALID_MOVE",
@@ -103,16 +106,10 @@ public class GameSessionManager {
             }
             endSession(sessionId);
 
-            return new GameStateUpdate(
-                    newState, sessionId, "GAME_OVER",
-                    winnerId, recipients
-            );
+            return new GameStateUpdate(newState, sessionId, "GAME_OVER", winnerId, recipients);
         }
         String nextPlayerId = engine.getNextPlayerId(newState);
-        return new GameStateUpdate(
-                newState, sessionId, "MOVE_APPLIED",
-                nextPlayerId, recipients
-        );
+        return new GameStateUpdate(newState, sessionId, "MOVE_APPLIED", nextPlayerId, recipients);
     }
 
     /**
@@ -124,4 +121,15 @@ public class GameSessionManager {
         sessionPlayers.remove(sessionId);
         sessionEngines.remove(sessionId);
     }
+
+
+
+    // Retrieve game session states
+    public Map<String, Object> getSessionStates() { return sessionStates; }
+
+    // Retrieve game session engines
+    public Map<String, GameEngine> getSessionEngines() { return sessionEngines; }
+
+    // Retrieve game session players
+    public Map<String, Player[]> getSessionPlayers() { return sessionPlayers; }
 }
