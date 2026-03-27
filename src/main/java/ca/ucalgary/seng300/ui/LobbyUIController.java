@@ -547,7 +547,7 @@ public class LobbyUIController {
                         return;
                     }
 
-                    queueCount.setText(String.valueOf(core.getMatchmakingQueueSize(gameName)));
+                    queueCount.setText(String.valueOf(Matchmaking.playersQueuing.size()));
 
                     String matchType = core.getMatchmakingLastMatchType(gameName);
                     if (Matchmaking.MATCH_TYPE_REAL_PLAYER.equals(matchType)

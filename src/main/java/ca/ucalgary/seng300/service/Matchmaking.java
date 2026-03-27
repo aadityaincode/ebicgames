@@ -20,6 +20,7 @@ import ca.ucalgary.seng300.domain.Player;
 public abstract class Matchmaking {
     public static Map<String, ArrayList<Player>> playersQueuing;
 
+    // Main matchmaking loop (constant)
     public static void matchmakingLoop() throws InterruptedException {
         while (true) {
             if (playersQueuing.size() > 1) {
