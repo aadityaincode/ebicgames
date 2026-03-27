@@ -143,4 +143,18 @@ public class MatchmakingFlowTest {
         platformCore = buildCore(createEmptyAuthFile());
         assertEquals(0, platformCore.getMatchmakingQueueSize("TicTacToe"));
     }
+
+    @Test
+    void getLastMatchTypeBeforeMatch() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("test", "test123"));
+        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
+
+        assertEquals("NONE", platformCore.getMatchmakingLastMatchType("ConnectFour"));
+    }
+
+    @Test
+    void getLastMatchUnknownGame() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("unknown", "mysterious233"));
+        assertEquals("NONE", platformCore.getMatchmakingLastMatchType("Unknown"));
+    }
 }
