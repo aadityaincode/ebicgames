@@ -203,6 +203,7 @@ public class PlayerDataStore {
      * Return a list of all players in the database who are currently online
      * @return a list of all active player objects
      */
+    //test
     public static ArrayList<Player> getActivePlayers() throws IOException {
         ArrayList<Player> activePlayers = new ArrayList<>();
         ArrayList<Player> allPlayers = getAllPlayers();
