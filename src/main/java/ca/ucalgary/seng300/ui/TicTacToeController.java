@@ -137,7 +137,11 @@ public class TicTacToeController {
                 winnerId = "tie";
             }
             updatePlayerPointsLabel();
-            displayWinLoseTiePopup(winnerId);
+            final String finalWinnerId = winnerId;
+            PauseTransition delay = new PauseTransition(Duration.millis(500));
+            delay.setOnFinished(e -> displayWinLoseTiePopup(finalWinnerId));
+            delay.play();
+            //displayWinLoseTiePopup(winnerId);
             return;
         }
     }
@@ -197,8 +201,10 @@ public class TicTacToeController {
                 // Select Tile
                 SelectTile();
                 EvaluateGameState();
-                whichPlayerTurn.setText("Player 1's Turn");
-                AllowPlayerPlace = true;
+                if (!BoardLocked){
+                    whichPlayerTurn.setText("Player 1's Turn");
+                    AllowPlayerPlace = true;
+                }
             });
             pause.play();
         } else {
