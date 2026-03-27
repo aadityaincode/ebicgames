@@ -157,4 +157,32 @@ public class MatchmakingFlowTest {
         platformCore = buildCore(createAuthFileWithUser("unknown", "mysterious233"));
         assertEquals("NONE", platformCore.getMatchmakingLastMatchType("Unknown"));
     }
+
+    @Test
+    void getLastOpponentBeforeMatch() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("kait", "kaitty16"));
+        platformCore.joinQueue("101", "RockPaperScissors", createEmptyAuthFile());
+
+        assertEquals("", platformCore.getMatchmakingLastOpponentLabel("RockPaperScissors"));
+    }
+
+    @Test
+    void getLastOpponentUnknownGame() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("kait", "kaitty16"));
+        assertEquals("", platformCore.getMatchmakingLastOpponentLabel("Unknown"));
+    }
+
+    @Test
+    void getRoomIDBeforeMatch() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("alex", "alex99"));
+        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
+
+        assertEquals("", platformCore.getMatchmakingLastRoomId("TicTacToe"));
+    }
+
+    @Test
+    void getRoomIDUnknownGame() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("alex", "alex99"));
+        assertEquals("", platformCore.getMatchmakingLastRoomId("Unknown"));
+    }
 }
