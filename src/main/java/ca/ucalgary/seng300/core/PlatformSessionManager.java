@@ -1,91 +1,36 @@
 package ca.ucalgary.seng300.core;
-import ca.ucalgary.seng300.domain.Player;
 
-import java.util.HashMap;
+import java.io.IOException;
 import java.util.Map;
-import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * Manages active player sessions on the platform.
- */
-public class PlatformSessionManager {
+import ca.ucalgary.seng300.domain.*;
+import ca.ucalgary.seng300.service.*;
 
-    private final Map<String, Player> activeSessions = new HashMap<>(); // sessionId -> Player
+public abstract class PlatformSessionManager {
+    public static Map<String, Player[]> activeSessions;
 
-    /**
-     * Creates a new session for a player
-     *
-     * @param player the player starting the session
-     * @return generated sessionId
-     */
-    public String createSession(Player player) {
-        if (player == null) {
-            return null;
-        }
-
-        String sessionId = UUID.randomUUID().toString();
-        activeSessions.put(sessionId, player);
-        return sessionId;
+    // Create session for players
+    public static void createSession(int playerId1, int playerId2) throws IOException {
+        String sessionId = String.valueOf(Math.random());
+        Player player1 = PlayerDataStore.findPlayerByPlayerId(playerId1);
+        Player player2 = PlayerDataStore.findPlayerByPlayerId(playerId2);
+        activeSessions.put(sessionId, new Player[]{player1, player2});
     }
 
-    /**
-     * Ends an active session.
-     *
-     * @param sessionId session to terminate
-     */
-    public void endSession(String sessionId) {
-        if (sessionId == null) {
-            return;
-        }
-
-        activeSessions.remove(sessionId);
-    }
-
-    /**
-     * Checks if a session is active
-     *
-     * @param sessionId session identifier
-     * @return true if session is active, otherwise false
-     */
-    public boolean isSessionActive(String sessionId) {
-        if (sessionId == null || !activeSessions.containsKey(sessionId)) {
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * Gets the player associated with a session.
-     *
-     * @param sessionId (session identifier)
-     * @return Player if session exists, otherwise null
-     */
-    public Player getPlayer(String sessionId) {
-        if (sessionId == null) {
-            return null;
-        }
+    // Get players currently in session
+    public static Player[] getPlayersFromSession(String sessionId) {
         return activeSessions.get(sessionId);
     }
 
-
-    /**
-     * This method allows retrieving a sessionId from a Player.
-     * It can be used for checking existing sessions or enforcing session policies.
-     *
-     * @param player the player to search for
-     * @return sessionId if found, otherwise null
-     */
-    public String getSessionId(Player player) {
-        if (player == null) {
-            return null;
-        }
-
-        for (Map.Entry<String, Player> entry : activeSessions.entrySet()) {
-            if (entry.getValue().equals(player)) {
-                return entry.getKey();
+    // Get session from player
+    public static String getSessionIdFromPlayer(Player player) {
+        AtomicReference<String> sessionId = new AtomicReference<>();
+        activeSessions.forEach((key, value) -> {
+            if (value[0].playerId == player.playerId) {
+                sessionId.set(key);
             }
-        }
-
-        return null;
+        });
+        return sessionId.get();
     }
 }

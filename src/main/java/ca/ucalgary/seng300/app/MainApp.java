@@ -11,12 +11,6 @@ import javafx.stage.Stage;
 
 public class MainApp extends Application {
 
-    private static final PlatformCore PLATFORM_CORE = new PlatformCore();
-
-    public static PlatformCore getPlatformCore() {
-        return PLATFORM_CORE;
-    }
-
     @Override
     public void start(Stage stage) {
         try {

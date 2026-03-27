@@ -8,7 +8,7 @@ import java.util.Map;
  * Manages player identity, global ranking, and per-game statistics.
  */
 public class Player {
-    private int playerId;
+    public int playerId;
     private String username;
     private String password;
     private Rank globalRank;
