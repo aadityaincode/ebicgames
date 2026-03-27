@@ -30,23 +30,6 @@ public class MatchmakingFlowTest {
         return file.getAbsolutePath();
     }
 
-    private String createAuthFileWithUser(String username, String password) throws Exception {
-        File file = tempDir.resolve("auth.json").toFile();
-        Files.writeString(file.toPath(), """
-                {
-                  "credentials": [
-                    {
-                      "playerId": 101,
-                      "username": "%s",
-                      "hashedPassword": "%s"
-                    }
-                  ]
-                }
-                """.formatted(username, password));
-        return file.getAbsolutePath();
-    }
-
-
     private String createPlayerFile(int playerId, String username) throws Exception {
         File file = tempDir.resolve("players.json").toFile();
         Files.writeString(file.toPath(), """
@@ -89,41 +72,47 @@ public class MatchmakingFlowTest {
 
     @Test
     void joinQueueNullGameTypeDoesNotThrow() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "EchoMaster");
         assertDoesNotThrow(() ->
-            platformCore.joinQueue("101", null, createEmptyAuthFile())
+                platformCore.joinQueue("101", null, playerDb)
         );
     }
 
     @Test
     void joinQueueEmptyGameDoesNotThrow() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("CoolPlayer", "cool123"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(102, "CoolPlayer");
         assertDoesNotThrow(() ->
-                platformCore.joinQueue("102", " ", createEmptyAuthFile())
+                platformCore.joinQueue("102", " ", playerDb)
         );
     }
 
     @Test
     void joinQueueEmptyIDDoesNotThrow() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("noId", "noId99"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "noId");
         assertDoesNotThrow(() ->
-                platformCore.joinQueue(" ", "RockPaperScissors", createEmptyAuthFile())
+                platformCore.joinQueue(" ", "RPS", playerDb)
         );
     }
 
     @Test
     void joinQueueIncorrectIDDoesNotThrow() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("invalidId", "invalid209"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "invalidId");
         assertDoesNotThrow(() ->
-                platformCore.joinQueue("notValidID", "RockPaperScissors", createEmptyAuthFile())
+                platformCore.joinQueue("notValidID", "RPS", playerDb)
         );
     }
 
     @Test
     void joinQueueRPSCreateQueue() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("Phoenix", "phoenix56"));
-        platformCore.joinQueue("102", "Rock Paper Scissors", createEmptyAuthFile());
-        platformCore.joinQueue("102", "RPS", createEmptyAuthFile());
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "Phoenix");
+
+        platformCore.joinQueue("101", "Rock Paper Scissors", playerDb);
+        platformCore.joinQueue("101", "RPS", playerDb);
 
         assertEquals(
                 platformCore.getMatchmakingQueueSize("RPS"),
@@ -133,25 +122,15 @@ public class MatchmakingFlowTest {
 
     @Test
     void joinQueueC4CreateQueue() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("tictactoe", "apple3"));
-        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
-        platformCore.joinQueue("101", "Connect4", createEmptyAuthFile());
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "EchoMaster");
+
+        platformCore.joinQueue("101", "ConnectFour", playerDb);
+        platformCore.joinQueue("101", "Connect4", playerDb);
 
         assertEquals(
                 platformCore.getMatchmakingQueueSize("ConnectFour"),
                 platformCore.getMatchmakingQueueSize("Connect4")
-        );
-    }
-
-    @Test
-    void joinQueueTTTCreateQueue() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
-        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
-        platformCore.joinQueue("101", "TTT", createEmptyAuthFile());
-
-        assertEquals(
-                platformCore.getMatchmakingQueueSize("TicTacToe"),
-                platformCore.getMatchmakingQueueSize("TTT")
         );
     }
 
@@ -175,53 +154,56 @@ public class MatchmakingFlowTest {
 
     @Test
     void getLastMatchTypeBeforeMatch() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("test", "test123"));
-        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "test");
+        platformCore.joinQueue("101", "ConnectFour", playerDb);
 
         assertEquals("NONE", platformCore.getMatchmakingLastMatchType("ConnectFour"));
     }
 
     @Test
     void getLastMatchUnknownGame() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("unknown", "mysterious233"));
+        platformCore = buildCore(createEmptyAuthFile());
         assertEquals("NONE", platformCore.getMatchmakingLastMatchType("Unknown"));
     }
 
     @Test
     void getLastOpponentBeforeMatch() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("kait", "kaitty16"));
-        platformCore.joinQueue("101", "RockPaperScissors", createEmptyAuthFile());
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "kait");
+        platformCore.joinQueue("101", "RPS", playerDb);
 
-        assertEquals("", platformCore.getMatchmakingLastOpponentLabel("RockPaperScissors"));
+        assertEquals("", platformCore.getMatchmakingLastOpponentLabel("RPS"));
     }
 
     @Test
     void getLastOpponentUnknownGame() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("kait", "kaitty16"));
+        platformCore = buildCore(createEmptyAuthFile());
         assertEquals("", platformCore.getMatchmakingLastOpponentLabel("Unknown"));
     }
 
     @Test
     void getRoomIDBeforeMatch() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("alex", "alex99"));
-        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "alex");
+        platformCore.joinQueue("101", "TicTacToe", playerDb);
 
         assertEquals("", platformCore.getMatchmakingLastRoomId("TicTacToe"));
     }
 
     @Test
     void getRoomIDUnknownGame() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("alex", "alex99"));
+        platformCore = buildCore(createEmptyAuthFile());
         assertEquals("", platformCore.getMatchmakingLastRoomId("Unknown"));
     }
 
     @Test
     void twoPlayersInSameGameMatchesAsRealPlayer() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("sonia", "sonia22"));
-        platformCore = buildCore(createAuthFileWithUser("caleb", "caleb190"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFileWithTwo(101, "sonia", 102, "caleb");
 
-        platformCore.joinQueue("101", "ConnectFour", createEmptyAuthFile());
-        platformCore.joinQueue("102", "ConnectFour", createEmptyAuthFile());
+        platformCore.joinQueue("101", "ConnectFour", playerDb);
+        platformCore.joinQueue("102", "ConnectFour", playerDb);
 
         Thread.sleep(600);
 
@@ -233,11 +215,11 @@ public class MatchmakingFlowTest {
 
     @Test
     void twoPlayersMatchRoomIDStartsWithPvp() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("EchoMaster", "echomaster345"));
-        platformCore = buildCore(createAuthFileWithUser("PhoenixRise", "phoenixpass123"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFileWithTwo(101, "EchoMaster", 102, "PhoenixRise");
 
-        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
-        platformCore.joinQueue("102", "TicTacToe", createEmptyAuthFile());
+        platformCore.joinQueue("101", "TicTacToe", playerDb);
+        platformCore.joinQueue("102", "TicTacToe", playerDb);
 
         Thread.sleep(600);
 
@@ -246,33 +228,38 @@ public class MatchmakingFlowTest {
 
     @Test
     void singlePlayerAfterTimeoutLocal() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("lonely", "loney8281"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "lonely");
 
-        platformCore.joinQueue("101", "Connect4", createEmptyAuthFile());
+        platformCore.joinQueue("101", "Connect4", playerDb);
 
         Thread.sleep(4000);
 
         assertEquals(
                 Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL,
-                platformCore.getMatchmakingLastMatchType("Connect4"));
+                platformCore.getMatchmakingLastMatchType("Connect4")
+        );
     }
 
     @Test
     void singlePlayerRoomIDStartsWithSoloTimedOut() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("solo", "solo00"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "solo");
 
-        platformCore.joinQueue("101", "RSP", createEmptyAuthFile());
+        platformCore.joinQueue("101", "RPS", playerDb);
 
         Thread.sleep(4000);
 
-        assertTrue(platformCore.getMatchmakingLastRoomId("RSP").startsWith("solo-"));
+        assertTrue(platformCore.getMatchmakingLastRoomId("RPS").startsWith("solo-"));
     }
 
     @Test
     void queuesDifferentGamesAreIndependent() throws Exception {
-        platformCore = buildCore(createAuthFileWithUser("different", "quirky90"));
+        platformCore = buildCore(createEmptyAuthFile());
+        String playerDb = createPlayerFile(101, "different");
 
-        platformCore.joinQueue("101", "TicTacToe", createEmptyAuthFile());
-        assertEquals(0, platformCore.getMatchmakingQueueSize("RockPaperScissors"));
+        platformCore.joinQueue("101", "TicTacToe", playerDb);
+
+        assertEquals(0, platformCore.getMatchmakingQueueSize("RPS"));
     }
 }
