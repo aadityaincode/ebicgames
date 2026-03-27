@@ -19,6 +19,7 @@ public class LoginFlowTest {
 
     private PlatformCore platformCore;
     private boolean navigatedToLobby;
+    private AuthenticationService authenticationService;
 
     @TempDir
     Path tempDir;
@@ -48,10 +49,10 @@ public class LoginFlowTest {
     }
 
     private PlatformCore buildCore(String authFilePath) {
-        AuthenticationService authService = new AuthenticationService();
-        authService.setAuthDatabaseFilePath(authFilePath);
+        authenticationService = new AuthenticationService();
+        authenticationService.setAuthDatabaseFilePath(authFilePath);
         return new PlatformCore(
-                authService,
+                authenticationService,
                 new GameSessionManager(),
                 new NotificationService(),
                 new PlatformSessionManager()
@@ -145,5 +146,17 @@ public class LoginFlowTest {
         if (result) navigatedToLobby = true;
 
         assertTrue(navigatedToLobby);
+    }
+
+    @Test
+    void loginTwiceAsSameUserCreateDifferentSessionIDs() throws Exception {
+        platformCore = buildCore(createAuthFileWithUser("PhoenixRise", "phoenixpass456"));
+
+        String sessionOne = authenticationService.login("PhoenixRise", "phoenixpass456");
+        String sessionTwo = authenticationService.login("PhoenixRise", "phoenixpass456");
+
+        assertNotNull(sessionOne);
+        assertNotNull(sessionTwo);
+        assertNotEquals(sessionOne, sessionTwo);
     }
 }
