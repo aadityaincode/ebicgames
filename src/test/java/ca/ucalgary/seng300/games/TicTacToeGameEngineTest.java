@@ -26,8 +26,7 @@ public class TicTacToeGameEngineTest {
         char[][] board = gameState.getBoard();
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                assertEquals('\u0000', board[i][j],
-                        i + "," + j + "should be empty");
+                assertEquals('\u0000', board[i][j]);
             }
         }
     }

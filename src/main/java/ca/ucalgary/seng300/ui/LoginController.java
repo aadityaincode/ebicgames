@@ -114,6 +114,9 @@ public class LoginController {
 
                                 lobbyController.setCurrentPlayer(player);
 
+                                // Set player online status to true
+                                player.setStatus(true);
+
                         } catch (IOException e) {
                                 System.err.println("Failed to load lobby UI: " + e.getMessage());
                         }

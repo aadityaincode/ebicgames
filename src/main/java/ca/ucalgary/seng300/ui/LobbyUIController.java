@@ -91,6 +91,8 @@ public class LobbyUIController {
 
     private Player currentPlayer;
 
+    private static String loggedInPlayer;
+
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -105,8 +107,18 @@ public class LobbyUIController {
         QueueForMatchmaking("Rock Paper Scissors");
     }
 
+    /**
+     * Initializes our current player, all buttons, and handles the search bar input for the user
+     */
     @FXML
     public void initialize() {
+
+        // Set the username for the player
+        currentPlayer = getCurrentPlayer();
+
+        if (currentPlayer != null) {
+            menuBtn.setText(currentPlayer.getUsername());
+        }
 
         // Load active players into main list
         List<Player> active = activePlayers(listOfPlayers);
@@ -115,7 +127,7 @@ public class LobbyUIController {
         menuBtn.getItems().clear();
 
         MenuItem viewProfile = new MenuItem("view profile");
-        MenuItem backToLogin = new MenuItem("back to login");
+        MenuItem backToLogin = new MenuItem("logout");
         MenuItem exit = new MenuItem("exit");
 
         menuBtn.getItems().addAll(viewProfile, backToLogin, exit);
@@ -123,7 +135,7 @@ public class LobbyUIController {
         // Matchmaking Button set up
         matchmakingBtn.getItems().clear();
 
-        //TESTING
+        // On mouse clicked twice, get the selected user and load their profile
         listOfPlayers.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
@@ -135,6 +147,7 @@ public class LobbyUIController {
             }
         });
 
+        // Focused property to hide the search box when the user is not clicked/focused on it
         searchBar.focusedProperty().addListener((obs, oldVal, newVal) -> {
             if (!newVal) {
                 Platform.runLater(()->{
@@ -153,10 +166,18 @@ public class LobbyUIController {
         Platform.runLater(this::configureLobbyWindow);
     }
 
+    /**
+     * Sends the message entered in the chat bar to the chat box
+     * The chat will be prefixed with the current player's username
+     *
+     * @param event action triggered by pressing enter
+     */
     public void sendMessage(ActionEvent event) {
+        // Get the user's message and username
         String message = chatBar.getText().trim();
         String username = currentPlayer.getUsername();
 
+        // Display the username on the chat box and scroll once we get to the max size of the box
         if (!message.isEmpty()) {
             chatBox.getItems().add(username + ":" + " " + message);
             chatBar.clear();
@@ -192,6 +213,13 @@ public class LobbyUIController {
         lobbyRoot.setTranslateY((stageHeight - scaledHeight) / 2);
     }
 
+    /**
+     * Loads a new scene from a specific FXML file and
+     * replaces the current stage
+     *
+     * @param fxmlName the name of the fxml we are loading
+     * @param button the button the fxml loading is connected to
+     */
     public void loadFXML(String fxmlName, MenuButton button) {
         Stage stage = (Stage) button.getScene().getWindow();
         try {
@@ -206,20 +234,40 @@ public class LobbyUIController {
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
-            stage.setWidth(900);
-            stage.setHeight(600);
             stage.show();
         } catch (Exception e) {
             System.err.println("Failed to load " + fxmlName + " UI: " + e.getMessage());
         }
     }
 
-    public void backToLogin(ActionEvent event) { loadFXML("Login", menuBtn); }
+    /**
+     * Handles loading back to login scene
+     *
+     * @param event action triggered when "back to login" is pressed
+     */
+    public void backToLogin(ActionEvent event) {
+        // Set the current players status to false (since they are logging out)
+        if (currentPlayer != null) {
+            currentPlayer.setStatus(false);
+        }
+        // Clear the stored username and load the fxml back to login
+        loggedInPlayer = null;
+        loadFXML("Login", menuBtn);
+    }
 
+    /**
+     * Handles loading a player's profile
+     *
+     * @param event action triggered when "view profile" is pressed
+     */
     public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", menuBtn);}
 
+    /**
+     * Filters active usernames based on the text in the search bar
+     * Displays matching results in the plauer list view
+     */
     @FXML
-    void searchForPlayer(javafx.scene.input.KeyEvent event) {
+    void searchForPlayer() {
         listOfPlayers.getItems().clear();
 
         listOfPlayers.getItems().addAll(searchList(searchBar.getText(), activeUsernames));
@@ -233,6 +281,16 @@ public class LobbyUIController {
         );
     }
 
+    /**
+     * Returns usernames that match the user's search
+     * Each letter in the user's search must appear
+     * somewhere in the username for the search list to
+     * display it
+     *
+     * @param searchUsers the text entered in the search bar
+     * @param listOfUsers the list of usernames to search
+     * @return list of matching usernames
+     */
     private List<String> searchList(String searchUsers, List<String> listOfUsers) {
         List<String> searchNames = Arrays.asList(searchUsers.trim().split(" "));
 
@@ -243,6 +301,14 @@ public class LobbyUIController {
     }
 
 
+    /**
+     * Loads all players from the data we have stores and
+     * fills the ListView with their usernames
+     * NOTE: right now it just handles all players and not active ones (will set up in iteration 3)
+     *
+     * @param playerList the listview of strings that will store all of our active players
+     * @return our active players
+     */
     public List<Player> activePlayers(ListView<String> playerList) {
         List<Player> result = new ArrayList<>();
 
@@ -550,11 +616,32 @@ public class LobbyUIController {
         popup.show();
     }
 
+    /**
+     * Initialize our current player's username
+     * @param player our current player
+     */
     public void setCurrentPlayer(Player player) {
         this.currentPlayer = player;
 
         if (player != null) {
+            loggedInPlayer = player.getUsername();
             menuBtn.setText(player.getUsername());
         }
+    }
+
+    /**
+     * Used to return our current players username
+     *
+     * @return username
+     */
+    private Player getCurrentPlayer() {
+        if (loggedInPlayer != null) {
+            try {
+                return PlayerDataStore.findPlayerByUsername(loggedInPlayer);
+            } catch (Exception e) {
+                System.err.println("Failed to restore player");
+            }
+        }
+        return null;
     }
 }

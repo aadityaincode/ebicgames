@@ -14,7 +14,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import java.io.IOException;
 
-import java.io.IOException;
 import java.util.Map;
 
 /**

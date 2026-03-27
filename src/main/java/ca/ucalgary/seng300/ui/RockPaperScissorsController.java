@@ -74,7 +74,10 @@ public class RockPaperScissorsController {
     private Player[] players;
 
     /**
-     *
+     * Called automatically by JavaFX after the FXML file is loaded.
+     * Sets up the background colour, initializes the game engine and state,
+     * registers click listeners on the move images, and resets the UI
+     * to its default starting state.
      */
 
     // set background colour to black
@@ -99,7 +102,8 @@ public class RockPaperScissorsController {
     }
 
     /**
-     *
+     * Records the player's selected move and enables the submit button.
+     * Called when a player clicks one of the Rock, Paper, or Scissors images.
      */
 
     private void selectMove(String move) {
@@ -108,7 +112,9 @@ public class RockPaperScissorsController {
     }
 
     /**
-     *
+     * Handles the submit button click event.
+     * On Player 1's turn: stores their move and switches to Player 2's turn.
+     * On Player 2's turn: collects their move and evaluates the round.
      */
 
     @FXML
@@ -132,6 +138,12 @@ public class RockPaperScissorsController {
         playerSelection = "";
         evaluateRound(player1Choice, player2Choice);
     }
+
+    /**
+     * Evaluates the round using both players' moves.
+     * Updates the game state, corrects win counts, checks for a match winner,
+     * and triggers appropriate UI updates.
+     */
 
     private void evaluateRound(String p1Move, String p2Move) {
         int[] winsBefore = gameState.getWins().clone();
@@ -160,6 +172,11 @@ public class RockPaperScissorsController {
         scheduleNextRoundOrEnd();
     }
 
+    /**
+     * Determines the winner of a single round based on standard RPS rules.
+     * @return The player ID of the round winner, or null if it's a draw.
+     */
+
     private String determineRoundWinner(String p1Move, String p2Move) {
         if (p1Move.equals(p2Move)) {
             return null;
@@ -172,10 +189,21 @@ public class RockPaperScissorsController {
         return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
     }
 
+    /**
+     * Updates the choice display ImageViews to show both players' moves
+     * after a round is evaluated.
+     */
+
     private void showMoveDisplays(String p1Move, String p2Move) {
         playerChoiceDisplay.setImage(getImageForMove(p1Move));
         opponentChoiceDisplay.setImage(getImageForMove(p2Move));
     }
+
+    /**
+     * Returns the corresponding Image for a given move string
+     * by reusing the image already loaded into the move selection ImageViews.
+     * @return The Image associated with that move, or null if unrecognised.
+     */
 
     private Image getImageForMove(String move) {
         return switch (move) {
@@ -186,6 +214,10 @@ public class RockPaperScissorsController {
         };
     }
 
+    /**
+     * Updates the turn label to indicate which player should make their move.
+     */
+
     private void updateTurnDisplay() {
         if (isPlayer1Turn) {
             currentTurnLabel.setText("Player 1 - Choose your move");
@@ -194,11 +226,21 @@ public class RockPaperScissorsController {
         }
     }
 
+    /**
+     * Reads the current win counts from the game state and refreshes
+     * both score labels accordingly.
+     */
+
     private void updateScoreDisplay() {
         int[] wins = gameState.getWins();
         player1ScoreLabel.setText(String.valueOf(wins[0]));
         player2ScoreLabel.setText(String.valueOf(wins[1]));
     }
+
+    /**
+     * Displays the result of the completed round in the result label,
+     * including the current cumulative score.
+     */
 
     private void showRoundResult(String roundWinnerId) {
         resultLabel.setVisible(true);
@@ -213,6 +255,12 @@ public class RockPaperScissorsController {
         }
         resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
     }
+
+    /**
+     * Checks whether the match has ended after a round.
+     * If a winner exists, locks the UI and displays the final result.
+     * Otherwise, waits 2 seconds before resetting for the next round.
+     */
 
     private void scheduleNextRoundOrEnd() {
         if (gameState.getWinnerId() != null) {
@@ -233,6 +281,11 @@ public class RockPaperScissorsController {
         delay.play();
     }
 
+    /**
+     * Resets all round-specific state and UI elements in preparation
+     * for the next round of the match.
+     */
+
     private void resetForNextRound() {
         player1Choice = "";
         playerSelection = "";
@@ -248,7 +301,8 @@ public class RockPaperScissorsController {
     }
 
     /**
-     *
+     * Handles the "Quit Game" button click. Loads and transitions to the
+     * main Lobby scene, replacing the current game screen.
      */
 
     public void switchToMainScreen(ActionEvent event) {

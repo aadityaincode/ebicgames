@@ -18,7 +18,7 @@
             <Image url="@../images/Logo.png" />
          </image>
       </ImageView>
-      <MenuButton fx:id="menuBtn" layoutX="1104.0" layoutY="65.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="116.0" style="-fx-background-color: #16141C;" text="(Username)" textFill="WHITE">
+      <MenuButton fx:id="menuBtn" layoutX="1104.0" layoutY="65.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="116.0" style="-fx-background-color: #16141C;" alignment="BASELINE_RIGHT"  text="(Username)" textFill="WHITE">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />

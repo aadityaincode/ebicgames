@@ -177,6 +177,7 @@ public class PlayerDataStore {
             Player player = new Player(node.get("playerId").asInt());
             player.updateUsername(node.get("username").asText());
             player.setGlobalMMR(node.get("globalMMR").asInt());
+            player.setGlobalRank(player.getGlobalRank());
 
             JsonNode statsNode = node.get("statsByGame");
             if (statsNode != null){
@@ -202,6 +203,7 @@ public class PlayerDataStore {
      * Return a list of all players in the database who are currently online
      * @return a list of all active player objects
      */
+    //test
     public static ArrayList<Player> getActivePlayers() throws IOException {
         ArrayList<Player> activePlayers = new ArrayList<>();
         ArrayList<Player> allPlayers = getAllPlayers();

@@ -68,6 +68,16 @@ public class RankingSystemTest {
     }
 
     @Test
+    void testMMR_TieResultsInSmallChange() {
+        player.setGlobalMMR(1000);
+        int initialMMR = player.getGlobalMMR();
+        player.recordMatch("TicTacToe", MatchResult.TIE, 1000);
+        int finalMMR = player.getGlobalMMR();
+        int change = Math.abs(finalMMR - initialMMR);
+        assertTrue(change < 30);
+    }
+
+    @Test
     void winningAgainstHigherMMROpponentGivesMoreMMRThanBeatingLower() {
         Player player1 = new Player(101);
         Player player2 = new Player(102);
@@ -79,6 +89,17 @@ public class RankingSystemTest {
         player2.recordMatch("TicTacToe", MatchResult.WIN,0); // bronze opponent
 
         assertTrue(player1.getGlobalMMR()> player2.getGlobalMMR());
+    }
+
+    @Test
+    void testPlayerProgression_MultipleWins() {
+        player.setGlobalMMR(500);
+        for (int i = 0; i < 10; i++) {
+            player.recordMatch("TicTacToe", MatchResult.WIN, 500);
+        }
+        assertTrue(player.getGlobalMMR() > 500);
+        GameStats stats = player.getStatsForGame("TicTacToe");
+        assertEquals(10, stats.getWins());
     }
 
     // --- rank changes ---

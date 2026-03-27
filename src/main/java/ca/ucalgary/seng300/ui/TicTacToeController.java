@@ -12,19 +12,26 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 public class TicTacToeController {
 
     private TTTGameEngine engine;
     private TTTGameState gameState;
+
+    private Player player1;
+    private Player player2;
 
     // tracking points
     private int player1Points = 0;
@@ -80,8 +87,8 @@ public class TicTacToeController {
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
 
-        Player player1 = new Player(1); // use get player id
-        Player player2 = new Player(2);
+        player1 = new Player(1); // use get player id
+        player2 = new Player(2);
 
         engine = new TTTGameEngine();
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
@@ -106,6 +113,7 @@ public class TicTacToeController {
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare};
 
+
     }
 
     public void updatePlayerTurnLabel(){}
@@ -116,14 +124,27 @@ public class TicTacToeController {
     private boolean BoardLocked = false;
     private int DisabledTiles = 0;
 
+    /**
+     * evaluate when game is over (one player wins or tie)
+     */
     public void EvaluateGameState() {
         if (engine.evaluateEnd(gameState) || DisabledTiles >= 9) {
             AllowPlayerPlace = false;
             BoardLocked = true;
+
+            String winnerId = gameState.getWinnerId();
+            if (winnerId == null) {
+                winnerId = "tie";
+            }
+            updatePlayerPointsLabel();
+            displayWinLoseTiePopup(winnerId);
             return;
         }
     }
 
+    /**
+     * @param mouseEvent
+     */
     public void placeXO(MouseEvent mouseEvent){
 
         // Game End
@@ -154,6 +175,9 @@ public class TicTacToeController {
         }
     }
 
+    /**
+     * AI player turn logic
+     */
     public void ShowAIPlayerTurn() {
         // Test to see if AI Can play
         EvaluateGameState();
@@ -179,6 +203,9 @@ public class TicTacToeController {
         }
     }
 
+    /**
+     * select tile
+     */
     public void SelectTile() {
         boolean ButtonSelected = false;
         while (!ButtonSelected) {
@@ -199,20 +226,10 @@ public class TicTacToeController {
         }
     }
 
-    public void setWhichPlayerTurn(){
-        /*
-
-        if (isPlayer1 && !isPlayer2){
-            whichPlayerTurn.setVisible(true);
-            whichPlayerTurn.setText("Player 1's Turn");
-        } else {
-            whichPlayerTurn.setVisible(true);
-            whichPlayerTurn.setText("Player 2's Turn");
-        }
-
-         */
-    }
-
+    /**
+     *
+     * @param event
+     */
      public void switchToMainScreen(ActionEvent event){
          Stage stage = (Stage) quitGameButton.getScene().getWindow();
          try {
@@ -232,8 +249,89 @@ public class TicTacToeController {
          }
     }
 
+    /**
+     * updates player points
+     */
     public void updatePlayerPointsLabel(){
-        // TODO: add when player wins, update points
+        String winnerIdStr = gameState.getWinnerId();
+        if (winnerIdStr == null || winnerIdStr.equals("tie")){
+            return;
+        }
+        int winnerId = Integer.parseInt(winnerIdStr);
+        if (winnerId == player1.getPlayerId()){
+            player1Points += 1;
+            player1PointsLabel.setText("Player 1's Points: " + player1Points);
+        } else if (winnerId == player2.getPlayerId()) {
+            player2Points += 1;
+            player2PointsLabel.setText("Player 2's Points: " + player2Points);
+        }
     }
 
+
+    /**
+     *
+     * @param result
+     */
+    public void displayWinLoseTiePopup(String result){
+        System.out.println("DEBUG result = " + result);
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(900, 700);
+        root.setStyle("-fx-background-color: #0a0a0a;");
+
+        String displayText;
+        String displayColour;
+
+        if (result.equals(String.valueOf(player1.getPlayerId()))){
+            // show win screen
+            displayText = "You win!";
+            displayColour = "#28c840";
+        } else if (result.equals("tie")){
+            displayText = "You tied!";
+            displayColour = "#a78bfa";
+        } else {
+            displayText = "You lose!";
+            displayColour = "#a78bfa";
+        }
+
+        Label title = new Label(displayText);
+        title.setLayoutX(0);
+        title.setLayoutY(200);
+        title.setPrefWidth(900);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web(displayColour));
+        title.setFont(Font.font("Silom", 70));
+
+        Button returnToLobbyBtn = new Button("Return to lobby");
+        returnToLobbyBtn.setLayoutX(350);
+        returnToLobbyBtn.setLayoutY(450);
+        returnToLobbyBtn.setPrefSize(200, 60);
+        returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
+        returnToLobbyBtn.setOnAction(e-> popup.close());
+        // return to lobby
+        Stage stage = (Stage) quitGameButton.getScene().getWindow();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+            );
+            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+            scene.setFill(Color.web("#0a0a0a"));
+            stage.setTitle("Lobby");
+            stage.setScene(scene);
+            stage.setMinWidth(1280);
+            stage.setMinHeight(800);
+            stage.setResizable(true);
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Failed to quit game: " + e.getMessage());
+        }
+
+        root.getChildren().addAll(title, returnToLobbyBtn);
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        popup.show();
+    }
 }

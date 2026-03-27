@@ -92,14 +92,20 @@
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="208.0" layoutY="287.0" stroke="BLACK" strokeType="INSIDE" width="121.0" />
             <Label fx:id="player1PointsLabel" layoutX="254.0" layoutY="318.0" text="Label" />
             <Label fx:id="player2PointsLabel" layoutX="254.0" layoutY="387.0" text="Label" />
-            <Text layoutX="248.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1: X" />
-            <Text layoutX="248.0" layoutY="377.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2: O" />
+            <Text layoutX="232.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1: X">
+               <font>
+                  <Font name="Silom" size="13.0" />
+               </font></Text>
+            <Text layoutX="232.0" layoutY="382.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2: O">
+               <font>
+                  <Font name="Silom" size="13.0" />
+               </font></Text>
             <Label fx:id="whichPlayerTurn" layoutX="479.0" layoutY="161.0" text="whichPlayerTurn" textFill="WHITE" />
             <Line endX="-25.5" endY="-75.5" layoutX="495.0" layoutY="270.0" startX="-25.5" startY="153.5" strokeWidth="4.0" />
             <Line endX="-25.5" endY="-75.5" layoutX="584.0" layoutY="270.0" startX="-25.5" startY="153.5" strokeWidth="4.0" />
             <Line endX="143.0" endY="-10.0" layoutX="505.0" layoutY="280.0" startX="-123.0" startY="-10.0" strokeWidth="4.0" />
             <Line endX="143.0" endY="-10.0" layoutX="505.0" layoutY="358.0" startX="-123.0" startY="-10.0" strokeWidth="4.0" />
-            <Button fx:id="quitGameButton" layoutX="232.0" layoutY="122.0" mnemonicParsing="false" onAction="#switchToMainScreen" text="Quit game" />
+            <Button fx:id="quitGameButton" layoutX="231.0" layoutY="119.0" mnemonicParsing="false" onAction="#switchToMainScreen" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15px;" text="Quit game" />
       </children>
     </AnchorPane>
   </children>
