@@ -3,7 +3,6 @@ package ca.ucalgary.seng300.app;
 import java.io.IOException;
 import java.util.Objects;
 
-import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.Matchmaking;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

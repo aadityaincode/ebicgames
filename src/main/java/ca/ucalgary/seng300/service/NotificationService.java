@@ -13,38 +13,4 @@ import ca.ucalgary.seng300.ui.LobbyUIController;
 
 public class NotificationService {
 
-    // Used to check if player currently has an active session
-    private PlatformSessionManager sessionManager;
-    private LobbyUIController lobbyController;
-
-    /**
-     * Creates a turn alert for the given player and routes it to the Lobby
-     * Called by PlatformCore after the EventBus delivers a GameStateUpdate
-     * With activePlayerID set to playerId
-     * @param playerId the player whose turn it now is
-     * @param sessionId the session they should return to
-     */
-    public void createTurnAlert(String playerId, String sessionId){
-        //Temporary (add showTurnPopup in lobbyController)
-        //if(lobbyController != null){
-            //lobbyController.showTurnPopup(sessionId);
-        //}
-    }
-
-    /**
-     * Wires the PlatformSessionManager so player session status can
-     * be checked when routing alerts
-     * @param sessionManager the active platform session manager
-     */
-    public void setSessionManager(PlatformSessionManager sessionManager) {
-        this.sessionManager = sessionManager;
-    }
-
-    /**
-     * Register lobby controller so alerts can be displayed in the lobby UI when notification triggered
-     * @param lobbyController Lobby controller that will handle popups
-     */
-    public void setLobbyController(LobbyUIController lobbyController) {
-        this.lobbyController = lobbyController;
-    }
 }
