@@ -42,8 +42,8 @@ public class GameSessionManager {
         Player[] InSessionPlayers = {player1, player2};
         sessionPlayers.put(roomId,InSessionPlayers);
         sessionEngines.put(roomId, engine);
+        sessionStates.put(roomId, engine.createInitialState(InSessionPlayers));
     }
-
     /**
      * Takes a player's move and returns an event to be processed by the platform core
      * @param sessionId the ID representing the session in which the move is being played

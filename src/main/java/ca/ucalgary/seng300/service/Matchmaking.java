@@ -46,7 +46,11 @@ public class Matchmaking {
         this.Core = Core;
         // Create a Thread and Call Matchmaking Function
         enqueueThread = Thread.startVirtualThread(() -> {
-            matchmaking();
+            try {
+                matchmaking();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
@@ -64,7 +68,7 @@ public class Matchmaking {
         return RoomID.toString();
     }
 
-    private void matchmaking() {
+    private void matchmaking() throws IOException {
         // Loop while the Thread exists
         while (!Thread.currentThread().isInterrupted()) {
             attemptMatch();
@@ -72,7 +76,7 @@ public class Matchmaking {
         }
     }
 
-    private void attemptMatch() {
+    private void attemptMatch() throws IOException {
         String roomId = null;
         String matchType = null;
         String opponentLabel = null;
@@ -87,6 +91,13 @@ public class Matchmaking {
                 QueueingPlayers.remove(playerTwo);
                 enqueueTimes.remove(playerOne);
                 enqueueTimes.remove(playerTwo);
+
+                // dogshit code, fix later
+
+                Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
+                Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
+
+                Core.startSession(roomId, Game, player1, player2);
 
                 roomId = "pvp-" + GenerateString();
                 matchType = MATCH_TYPE_REAL_PLAYER;
@@ -104,7 +115,6 @@ public class Matchmaking {
                 }
             }
         }
-
         if (roomId != null) {
             lastMatchType = matchType;
             lastMatchedRoomId = roomId;
@@ -117,7 +127,6 @@ public class Matchmaking {
                     opponentLabel,
                         Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType) ? 3 : 0
             );
-            Core.startSession(roomId, Game);
         }
     }
 
