@@ -132,7 +132,7 @@ public class RockPaperScissorsController {
             return;
         }
 
-        // Check if second player has gone
+        // Check if second player has moved
         if (isPlayer1Turn) {
             player1Choice = playerSelection;
             playerSelection = "";
@@ -146,11 +146,20 @@ public class RockPaperScissorsController {
             playerSelection = "";
 
             // Determine player ID
-            // TODO: Check who is the winner of the round
-            // TODO: if there is no winner, return the first player's ID and GameSessionManager will quit anyways
-            // TODO: otherwise, return the winner ID so they get the points
+            RPSGameState checkingState = (RPSGameState) gameEngine.applyMove(player1Choice + "," + player2Choice, gameState);
+            String playerId = String.valueOf(players[0].getPlayerId());
 
-            platformCore.submitMove(sessionId, String.valueOf(players[0].getPlayerId()), player1Choice + "," + player2Choice);
+            // If there is a winner, return the winner ID and GameSessionManager will update their MMR. Otherwise, it will not do anything no matter the ID
+            if (gameEngine.evaluateEnd(checkingState)) {
+                playerId = checkingState.getWinnerId();
+            }
+            platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
+
+            // Update client screen
+            showMoveDisplays(player1Choice, player2Choice);
+            updateScoreDisplay();
+            showRoundResult(checkingState.getWinnerId());
+            scheduleNextRoundOrEnd();
         }
     }
 

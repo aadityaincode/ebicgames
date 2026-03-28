@@ -92,16 +92,13 @@ public class Matchmaking {
                 enqueueTimes.remove(playerOne);
                 enqueueTimes.remove(playerTwo);
 
-                // dogshit code, fix later
-
-                Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
-                Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
-
-                Core.startSession(roomId, Game, player1, player2);
-
                 roomId = "pvp-" + GenerateString();
                 matchType = MATCH_TYPE_REAL_PLAYER;
                 opponentLabel = "REAL_PLAYER_JOINED";
+
+                Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
+                Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
+                Core.startSession(roomId, Game, player1, player2);
             } else if (QueueingPlayers.size() == 1) {
                 Integer waitingPlayerId = QueueingPlayers.keySet().iterator().next();
                 Long enqueuedAt = enqueueTimes.get(waitingPlayerId);
@@ -112,6 +109,13 @@ public class Matchmaking {
                     roomId = "solo-" + GenerateString();
                     matchType = MATCH_TYPE_TIMEOUT_LOCAL;
                     opponentLabel = "LOCAL_SYSTEM_TIMEOUT";
+
+                    // TODO: only one player is accounted for
+                    // Set player 2 to a null player or an AI bot?
+                    // Right now player 2 is the player "EchoMaster" because why not
+                    Player player1 = PlayerDataStore.findPlayerByPlayerId(waitingPlayerId);
+                    Player player2 = PlayerDataStore.findPlayerByPlayerId(105);
+                    Core.startSession(roomId, Game, player1, player2);
                 }
             }
         }
