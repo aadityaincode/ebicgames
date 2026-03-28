@@ -2,7 +2,7 @@
   "players" : [ {
     "playerId" : 101,
     "username" : "u",
-    "globalMMR" : 1889,
+    "globalMMR" : 1859,
     "status" : false,
     "statsByGame" : {
       "connect4" : {
@@ -14,9 +14,9 @@
       },
       "rps" : {
         "gameType" : "rps",
-        "gamesPlayed" : 40,
-        "wins" : 27,
-        "losses" : 9,
+        "gamesPlayed" : 47,
+        "wins" : 31,
+        "losses" : 12,
         "ties" : 4
       },
       "tictactoe" : {
@@ -111,7 +111,7 @@
   }, {
     "playerId" : 105,
     "username" : "EchoMaster",
-    "globalMMR" : 1657,
+    "globalMMR" : 1687,
     "status" : false,
     "statsByGame" : {
       "connect4" : {
@@ -123,9 +123,9 @@
       },
       "rps" : {
         "gameType" : "rps",
-        "gamesPlayed" : 45,
-        "wins" : 21,
-        "losses" : 19,
+        "gamesPlayed" : 52,
+        "wins" : 24,
+        "losses" : 23,
         "ties" : 5
       },
       "tictactoe" : {

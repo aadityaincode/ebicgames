@@ -28,7 +28,7 @@ import javafx.scene.image.ImageView;
 /**
  * Controller UI for the Rock Paper Scissor game.
  * @author Jose Zea (jose.zea@ucalgary.ca)
- * @version 1.0
+ * @version 1.1
  */
 
 public class RockPaperScissorsController {
@@ -85,8 +85,6 @@ public class RockPaperScissorsController {
      * registers click listeners on the move images, and resets the UI
      * to its default starting state.
      */
-
-    // set background colour to black
     @FXML
     public void initialize() {
         background.setStyle("-fx-background-color: #0a0a0a;");
@@ -115,7 +113,6 @@ public class RockPaperScissorsController {
      * Records the player's selected move and enables the submit button.
      * Called when a player clicks one of the Rock, Paper, or Scissors images.
      */
-
     private void selectMove(String move) {
         this.playerSelection = move;
         submitChoiceButton.setDisable(false);
@@ -126,7 +123,6 @@ public class RockPaperScissorsController {
      * On Player 1's turn: stores their move and switches to Player 2's turn.
      * On Player 2's turn: collects their move and evaluates the round.
      */
-
     @FXML
     public void handleSubmitChoice() throws IOException {
         if (playerSelection.isEmpty()) {
@@ -147,105 +143,25 @@ public class RockPaperScissorsController {
             String player2Choice = playerSelection;
             playerSelection = "";
 
-            // Determine player ID
-//            RPSGameEngine TEMPORARY_ENGINE = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
-//            RPSGameState TEMPORARY_STATE = (RPSGameState) TEMPORARY_ENGINE.applyMove(player1Choice + "," + player2Choice, gameState);
-//            String playerId = null;
-
-            // Update the player ID to the winner of the game. Otherwise, set it to player 1 to be ignored by GameSessionManager
-            String playerId = String.valueOf(players[0].getPlayerId()); // TODO DELETE
-            GameStateUpdate updatedState = platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
-
-
-            if (updatedState.status.equals("MOVE_APPLIED")) {
-                gameState = (RPSGameState) updatedState.payload;
+            // The player ID that is selected does not matter; moves are applied at the same time
+            String playerId = gameEngine.getNextPlayerId(gameState);
+            GameStateUpdate currentState = platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
+            if (currentState.status.equals("MOVE_APPLIED")) {
+                gameState = (RPSGameState) currentState.payload;
             }
-
-
-            /*
-            RPSGameEngine checkingEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
-            RPSGameState checkingState = (RPSGameState) checkingEngine.applyMove(player1Choice + "," + player2Choice, gameState);
-            String playerId = String.valueOf(players[0].getPlayerId());
-
-            // If there is a winner, return the winner ID and GameSessionManager will update their MMR. Otherwise, it will not do anything no matter the ID
-            if (checkingEngine.evaluateEnd(checkingState)) {
-                playerId = checkingState.getWinnerId();
-            }
-            platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
-            */
 
             // Update client screen
             showMoveDisplays(player1Choice, player2Choice);
             updateScoreDisplay();
-            showRoundResult(gameState.getWinnerId());
+            showRoundResult(player1Choice, player2Choice);
             scheduleNextRoundOrEnd();
         }
-    }
-
-    /**
-     * Evaluates the round using both players' moves.
-     * Updates the game state, corrects win counts, checks for a match winner,
-     * and triggers appropriate UI updates.
-     */
-
-    private void evaluateRound(String p1Move, String p2Move) throws IOException {
-//        if (gameEngine.validateMove(p1Move + "," + p2Move, gameState)) {
-//            gameState = (RPSGameState) gameEngine.applyMove(p1Move + "," + p2Move, gameState);
-//
-//            // Check if a winner has been declared after both players play
-//            if (gameEngine.evaluateEnd(gameState)) {
-//                platformCore.submitMove();
-//            }
-//        }
-
-//        int[] winsBefore = gameState.getWins().clone();
-//        gameState = (RPSGameState) gameEngine.applyMove(p1Move + "," + p2Move, gameState);
-//
-//        String roundWinner = determineRoundWinner(p1Move, p2Move);
-//        int[] correctedWins = winsBefore.clone();
-//        if (players[0] != null && String.valueOf(players[0].getPlayerId()).equals(roundWinner)) {
-//            correctedWins[0]++;
-//        } else if (players[1] != null && String.valueOf(players[1].getPlayerId()).equals(roundWinner)) {
-//            correctedWins[1]++;
-//        }
-//        gameState.setWins(correctedWins);
-//
-//        if (correctedWins[0] >= 2) {
-//            gameState.setWinnerId(gameState.getPlayer1Id());
-//        } else if (correctedWins[1] >= 2) {
-//            gameState.setWinnerId(gameState.getPlayer2Id());
-//        } else {
-//            gameState.setWinnerId(null);
-//        }
-//
-//        showMoveDisplays(p1Move, p2Move);
-//        updateScoreDisplay();
-//        showRoundResult(roundWinner);
-//        scheduleNextRoundOrEnd();
-    }
-
-    /**
-     * Determines the winner of a single round based on standard RPS rules.
-     * @return The player ID of the round winner, or null if it's a draw.
-     */
-
-    private String determineRoundWinner(String p1Move, String p2Move) {
-        if (p1Move.equals(p2Move)) {
-            return null;
-        }
-
-        boolean p1Wins = (p1Move.equals("Rock") && p2Move.equals("Scissors"))
-                || (p1Move.equals("Paper") && p2Move.equals("Rock"))
-                || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
-
-        return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
     }
 
     /**
      * Updates the choice display ImageViews to show both players' moves
      * after a round is evaluated.
      */
-
     private void showMoveDisplays(String p1Move, String p2Move) {
         playerChoiceDisplay.setImage(getImageForMove(p1Move));
         opponentChoiceDisplay.setImage(getImageForMove(p2Move));
@@ -256,7 +172,6 @@ public class RockPaperScissorsController {
      * by reusing the image already loaded into the move selection ImageViews.
      * @return The Image associated with that move, or null if unrecognised.
      */
-
     private Image getImageForMove(String move) {
         return switch (move) {
             case "Rock" -> rockImage.getImage();
@@ -269,7 +184,6 @@ public class RockPaperScissorsController {
     /**
      * Updates the turn label to indicate which player should make their move.
      */
-
     private void updateTurnDisplay() {
         if (isPlayer1Turn) {
             currentTurnLabel.setText("Player 1 - Choose your move");
@@ -282,7 +196,6 @@ public class RockPaperScissorsController {
      * Reads the current win counts from the game state and refreshes
      * both score labels accordingly.
      */
-
     private void updateScoreDisplay() {
         int[] wins = gameState.getWins();
         player1ScoreLabel.setText(String.valueOf(wins[0]));
@@ -290,19 +203,37 @@ public class RockPaperScissorsController {
     }
 
     /**
+     * Determines the winner of a single round based on standard RPS rules.
+     * @return The player ID of the round winner, or null if it's a draw.
+     */
+    private String determineRoundWinner(String p1Move, String p2Move) {
+        if (p1Move.equals(p2Move)) {
+            return null;
+        }
+        boolean p1Wins = (p1Move.equals("Rock") && p2Move.equals("Scissors"))
+                || (p1Move.equals("Paper") && p2Move.equals("Rock"))
+                || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
+
+        return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
+    }
+
+    /**
      * Displays the result of the completed round in the result label,
      * including the current cumulative score.
      */
-
-    private void showRoundResult(String roundWinnerId) {
-        resultLabel.setVisible(true);
+    private void showRoundResult(String p1Move, String p2Move) {
         int[] wins = gameState.getWins();
-        String resultText;
-        if (roundWinnerId == null) {
+        String resultText = "";
+        resultLabel.setVisible(true);
+
+        // Check which player won the current round
+        if (determineRoundWinner(p1Move, p2Move) == null) {
             resultText = "Round result: Draw";
-        } else if (roundWinnerId.equals(gameState.getPlayer1Id())) {
+        }
+        else if (determineRoundWinner(p1Move, p2Move).equals(gameState.getPlayer1Id())) {
             resultText = "Round result: Player 1 wins";
-        } else {
+        }
+        else if (determineRoundWinner(p1Move, p2Move).equals(gameState.getPlayer2Id())) {
             resultText = "Round result: Player 2 wins";
         }
         resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
@@ -313,7 +244,6 @@ public class RockPaperScissorsController {
      * If a winner exists, locks the UI and displays the final result.
      * Otherwise, waits 2 seconds before resetting for the next round.
      */
-
     private void scheduleNextRoundOrEnd() {
         if (gameState.getWinnerId() != null) {
             currentTurnLabel.setText(
@@ -337,7 +267,6 @@ public class RockPaperScissorsController {
      * Resets all round-specific state and UI elements in preparation
      * for the next round of the match.
      */
-
     private void resetForNextRound() {
         player1Choice = "";
         playerSelection = "";
@@ -356,7 +285,6 @@ public class RockPaperScissorsController {
      * Handles the "Quit Game" button click. Loads and transitions to the
      * main Lobby scene, replacing the current game screen.
      */
-
     public void switchToMainScreen(ActionEvent event) {
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
