@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.domain.Player;
 
 public class PlatformCoreTest {
 
@@ -33,27 +34,25 @@ public class PlatformCoreTest {
 		return tempFile;
 	}
 
-	// Waits until matchmaking reports a result for the given game, or times out.
-	private static void waitForMatch(PlatformCore core, String gameType, long timeoutMs) throws InterruptedException {
-		long deadline = System.currentTimeMillis() + timeoutMs;
-		while ("NONE".equals(core.getMatchmakingLastMatchType(gameType)) && System.currentTimeMillis() < deadline) {
-			Thread.sleep(50);
-		}
-		if ("NONE".equals(core.getMatchmakingLastMatchType(gameType))) {
-			throw new AssertionError("Match did not complete before timeout");
-		}
+	// Simple wait for matchmaking to complete.
+	private static void waitForMatch(long timeoutMs) throws InterruptedException {
+		Thread.sleep(timeoutMs);
 	}
 
 	@Test
 	void startSession_rpsAlias() {
 		PlatformCore core = new PlatformCore();
-		assertDoesNotThrow(() -> core.startSession("room-1", "Rock Paper Scissors"));
+		Player player1 = new Player(1);
+		Player player2 = new Player(2);
+		assertDoesNotThrow(() -> core.startSession("room-1", "Rock Paper Scissors", player1, player2));
 	}
 
 	@Test
 	void startSession_connect4Alias() {
 		PlatformCore core = new PlatformCore();
-		assertDoesNotThrow(() -> core.startSession("room-2", "ConnectFour"));
+		Player player1 = new Player(1);
+		Player player2 = new Player(2);
+		assertDoesNotThrow(() -> core.startSession("room-2", "ConnectFour", player1, player2));
 	}
 
 	@Test
@@ -63,7 +62,7 @@ public class PlatformCoreTest {
 
 		try {
 			core.joinQueue("101", "Rock Paper Scissors", dbPath.toString());
-			waitForMatch(core, "RPS", 6_000);
+			waitForMatch(6_000);
 
 			assertTrue(core.getMatchmakingLastRoomId("RPS").startsWith("solo-"));
 		} finally {
@@ -78,7 +77,7 @@ public class PlatformCoreTest {
 
 		try {
 			core.joinQueue("101", "ConnectFour", dbPath.toString());
-			waitForMatch(core, "Connect4", 6_000);
+			waitForMatch(6_000);
 
 			assertTrue(core.getMatchmakingLastRoomId("Connect4").startsWith("solo-"));
 		} finally {
