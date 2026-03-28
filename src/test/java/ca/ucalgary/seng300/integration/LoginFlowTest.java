@@ -64,7 +64,7 @@ public class LoginFlowTest {
     void signUpThenLoginInSuccess() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        RegistrationStatus status = platformCore.register("kait", "pass12");
+        RegistrationStatus status = platformCore.register("kait"+System.nanoTime(), "pass12");
         assertEquals(RegistrationStatus.SUCCESS, status);
         assertTrue(platformCore.authenticate("kait", "pass12"));
     }
