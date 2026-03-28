@@ -6,6 +6,8 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import ca.ucalgary.seng300.domain.Player;
 import org.junit.jupiter.api.Test;
 
 import ca.ucalgary.seng300.core.PlatformCore;
@@ -47,13 +49,17 @@ public class PlatformCoreTest {
 	@Test
 	void startSession_rpsAlias() {
 		PlatformCore core = new PlatformCore();
-		assertDoesNotThrow(() -> core.startSession("room-1", "Rock Paper Scissors"));
+		Player playerOne = new Player(101);
+		Player playerTwo = new Player(102);
+		assertDoesNotThrow(() -> core.startSession("room-1", "Rock Paper Scissors", playerOne, playerTwo));
 	}
 
 	@Test
 	void startSession_connect4Alias() {
 		PlatformCore core = new PlatformCore();
-		assertDoesNotThrow(() -> core.startSession("room-2", "ConnectFour"));
+		Player playerOne = new Player(101);
+		Player playerTwo = new Player(102);
+		assertDoesNotThrow(() -> core.startSession("room-2", "ConnectFour", playerOne, playerTwo));
 	}
 
 	@Test

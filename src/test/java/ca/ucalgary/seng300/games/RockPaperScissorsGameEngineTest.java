@@ -101,15 +101,15 @@ public class RockPaperScissorsGameEngineTest {
     // validateMove() tests --------------------
     @Test
     void validPossibleCombinationsTest(){
-        assertTrue(engine.validateMove("Rock, Rock", gameState));
-        assertTrue(engine.validateMove("Rock, Paper", gameState));
-        assertTrue(engine.validateMove("Rock, Scissors", gameState));
-        assertTrue(engine.validateMove("Paper, Rock", gameState));
-        assertTrue(engine.validateMove("Paper, Paper", gameState));
-        assertTrue(engine.validateMove("Paper, Scissors", gameState));
-        assertTrue(engine.validateMove("Scissors, Rock", gameState));
-        assertTrue(engine.validateMove("Scissors, Paper", gameState));
-        assertTrue(engine.validateMove("Scissors, Scissors", gameState));
+        assertTrue(engine.validateMove("Rock,Rock", gameState));
+        assertTrue(engine.validateMove("Rock,Paper", gameState));
+        assertTrue(engine.validateMove("Rock,Scissors", gameState));
+        assertTrue(engine.validateMove("Paper,Rock", gameState));
+        assertTrue(engine.validateMove("Paper,Paper", gameState));
+        assertTrue(engine.validateMove("Paper,Scissors", gameState));
+        assertTrue(engine.validateMove("Scissors,Rock", gameState));
+        assertTrue(engine.validateMove("Scissors,Paper", gameState));
+        assertTrue(engine.validateMove("Scissors,Scissors", gameState));
     }
 
     @Test
