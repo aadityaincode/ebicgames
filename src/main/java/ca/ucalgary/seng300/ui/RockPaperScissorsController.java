@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.util.Objects;
 
 import ca.ucalgary.seng300.app.MainApp;
+import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.state.RPSGameState;
@@ -146,19 +148,36 @@ public class RockPaperScissorsController {
             playerSelection = "";
 
             // Determine player ID
-            RPSGameState checkingState = (RPSGameState) gameEngine.applyMove(player1Choice + "," + player2Choice, gameState);
+//            RPSGameEngine TEMPORARY_ENGINE = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
+//            RPSGameState TEMPORARY_STATE = (RPSGameState) TEMPORARY_ENGINE.applyMove(player1Choice + "," + player2Choice, gameState);
+//            String playerId = null;
+
+            // Update the player ID to the winner of the game. Otherwise, set it to player 1 to be ignored by GameSessionManager
+            String playerId = String.valueOf(players[0].getPlayerId()); // TODO DELETE
+            GameStateUpdate updatedState = platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
+
+
+            if (updatedState.status.equals("MOVE_APPLIED")) {
+                gameState = (RPSGameState) updatedState.payload;
+            }
+
+
+            /*
+            RPSGameEngine checkingEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
+            RPSGameState checkingState = (RPSGameState) checkingEngine.applyMove(player1Choice + "," + player2Choice, gameState);
             String playerId = String.valueOf(players[0].getPlayerId());
 
             // If there is a winner, return the winner ID and GameSessionManager will update their MMR. Otherwise, it will not do anything no matter the ID
-            if (gameEngine.evaluateEnd(checkingState)) {
+            if (checkingEngine.evaluateEnd(checkingState)) {
                 playerId = checkingState.getWinnerId();
             }
             platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
+            */
 
             // Update client screen
             showMoveDisplays(player1Choice, player2Choice);
             updateScoreDisplay();
-            showRoundResult(checkingState.getWinnerId());
+            showRoundResult(gameState.getWinnerId());
             scheduleNextRoundOrEnd();
         }
     }
