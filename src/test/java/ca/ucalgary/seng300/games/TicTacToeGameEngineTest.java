@@ -181,7 +181,7 @@ public class TicTacToeGameEngineTest {
         engine.applyMove("0, 0", gameState); // player 1
         engine.applyMove("2, 0", gameState); // player 2
         engine.applyMove("1, 0", gameState); // player 1
-        engine.applyMove("1, 2", gameState); // player 2
+        engine.applyMove("1, 1", gameState); // player 2
         engine.applyMove("0, 1", gameState); // player 1
         engine.applyMove("0, 2", gameState); // player 2
 

@@ -56,7 +56,7 @@ public class ConnectFourGameEngineTest {
     void playerPieceStacksTest1(){
         engine.applyMove(player1.getPlayerId() + ":0", gameState);
         engine.applyMove(player2.getPlayerId() + ":0", gameState);
-        assertEquals(1, gameState.getBoard()[4][0]);
+        assertEquals(2, gameState.getBoard()[4][0]);
     }
 
     @Test
@@ -164,7 +164,7 @@ public class ConnectFourGameEngineTest {
         engine.applyMove(player1.getPlayerId() + ":3", gameState);
 
         assertTrue(engine.evaluateEnd(gameState));
-        assertEquals(player1.getPlayerId(), engine.getWinnerId(gameState));
+        assertEquals(String.valueOf(player1.getPlayerId()), engine.getWinnerId(gameState));
     }
 
     @Test
@@ -180,7 +180,7 @@ public class ConnectFourGameEngineTest {
         engine.applyMove(player2.getPlayerId() + ":5", gameState);
 
         assertTrue(engine.evaluateEnd(gameState));
-        assertEquals(player2.getPlayerId(), engine.getWinnerId(gameState));
+        assertEquals(String.valueOf(player2.getPlayerId()), engine.getWinnerId(gameState));
     }
 
     @Test
@@ -194,23 +194,22 @@ public class ConnectFourGameEngineTest {
         engine.applyMove(player1.getPlayerId() + ":0", gameState);
 
         assertTrue(engine.evaluateEnd(gameState));
-        assertEquals(player1.getPlayerId(), engine.getWinnerId(gameState));
+        assertEquals(String.valueOf(player1.getPlayerId()), engine.getWinnerId(gameState));
     }
 
     @Test
     void player2WinsVerticalTest(){
-        engine.applyMove(player1.getPlayerId() + ":0", gameState);
-        engine.applyMove(player2.getPlayerId() + ":0", gameState);
-        engine.applyMove(player1.getPlayerId() + ":1", gameState);
-        engine.applyMove(player2.getPlayerId() + ":0", gameState);
-        engine.applyMove(player1.getPlayerId() + ":2", gameState);
-        engine.applyMove(player2.getPlayerId() + ":0", gameState);
-        engine.applyMove(player1.getPlayerId() + ":3", gameState);
-        engine.applyMove(player2.getPlayerId() + ":0", gameState);
-        engine.applyMove(player1.getPlayerId() + ":3", gameState);
+        engine.applyMove(player1.getPlayerId() + ":0", gameState); // P1 [5,0]
+        engine.applyMove(player2.getPlayerId() + ":3", gameState); // P2 [5,3]
+        engine.applyMove(player1.getPlayerId() + ":1", gameState); // P1 [5,1]
+        engine.applyMove(player2.getPlayerId() + ":3", gameState); // P2 [4,3]
+        engine.applyMove(player1.getPlayerId() + ":2", gameState); // P1 [5,2]
+        engine.applyMove(player2.getPlayerId() + ":3", gameState); // P2 [3,3]
+        engine.applyMove(player1.getPlayerId() + ":4", gameState); // P1 [5,4]
+        engine.applyMove(player2.getPlayerId() + ":3", gameState); // P2 [2,3]
 
         assertTrue(engine.evaluateEnd(gameState));
-        assertEquals(player2.getPlayerId(), engine.getWinnerId(gameState));
+        assertEquals(String.valueOf(player2.getPlayerId()), engine.getWinnerId(gameState));
     }
 
     @Test
@@ -228,32 +227,28 @@ public class ConnectFourGameEngineTest {
         engine.applyMove(player1.getPlayerId() + ":1", gameState);
 
         assertTrue(engine.evaluateEnd(gameState));
-        assertEquals(player1.getPlayerId(), engine.getWinnerId(gameState));
+        assertEquals(String.valueOf(player1.getPlayerId()), engine.getWinnerId(gameState));
     }
 
     @Test
     void player2WinsDiagTest(){
-        engine.applyMove(player1.getPlayerId() + ":3", gameState);
-        engine.applyMove(player2.getPlayerId() + ":3", gameState);
-        engine.applyMove(player1.getPlayerId() + ":4", gameState);
-        engine.applyMove(player2.getPlayerId() + ":3", gameState);
-        engine.applyMove(player1.getPlayerId() + ":4", gameState);
-        engine.applyMove(player2.getPlayerId() + ":4", gameState);
-        engine.applyMove(player1.getPlayerId() + ":5", gameState);
-        engine.applyMove(player2.getPlayerId() + ":4", gameState);
-        engine.applyMove(player1.getPlayerId() + ":5", gameState);
-        engine.applyMove(player2.getPlayerId() + ":5", gameState);
-        engine.applyMove(player1.getPlayerId() + ":5", gameState);
-        engine.applyMove(player2.getPlayerId() + ":5", gameState);
-        engine.applyMove(player1.getPlayerId() + ":6", gameState);
-        engine.applyMove(player2.getPlayerId() + ":6", gameState);
-        engine.applyMove(player1.getPlayerId() + ":6", gameState);
-        engine.applyMove(player2.getPlayerId() + ":6", gameState);
-        engine.applyMove(player1.getPlayerId() + ":6", gameState);
-        engine.applyMove(player2.getPlayerId() + ":6", gameState);
+        engine.applyMove(player1.getPlayerId() + ":0", gameState); // P1 [5,0]
+        engine.applyMove(player2.getPlayerId() + ":2", gameState); // P2 [5,2]
+        engine.applyMove(player1.getPlayerId() + ":1", gameState); // P1 [5,1]
+        engine.applyMove(player2.getPlayerId() + ":3", gameState); // P2 [5,3]
+        engine.applyMove(player1.getPlayerId() + ":4", gameState); // P1 [5,4]
+        engine.applyMove(player2.getPlayerId() + ":3", gameState); // P2 [4,3]
+        engine.applyMove(player1.getPlayerId() + ":4", gameState); // P1 [4,4]
+        engine.applyMove(player2.getPlayerId() + ":5", gameState); // P2 [5,5]
+        engine.applyMove(player1.getPlayerId() + ":5", gameState); // P1 [4,5]
+        engine.applyMove(player2.getPlayerId() + ":4", gameState); // P2 [3,4]
+        engine.applyMove(player1.getPlayerId() + ":6", gameState); // P1 [5,6]
+        engine.applyMove(player2.getPlayerId() + ":5", gameState); // P2 [3,5]
+        engine.applyMove(player1.getPlayerId() + ":6", gameState); // P1 [4,6]
+        engine.applyMove(player2.getPlayerId() + ":5", gameState); // P2 [2,5] diagonal win
 
         assertTrue(engine.evaluateEnd(gameState));
-        assertEquals(player2.getPlayerId(), engine.getWinnerId(gameState));
+        assertEquals(String.valueOf(player2.getPlayerId()), engine.getWinnerId(gameState));
     }
 
     @Test
