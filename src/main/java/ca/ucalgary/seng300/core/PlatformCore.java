@@ -134,7 +134,7 @@ public class PlatformCore {
      * @return true if the login succeeds, otherwise false
      */
     public boolean authenticate(String username, String password) {
-        if (isBlank(username) || isBlank(password)) {
+        if (isBlank(username) || isBlank(password) || username.equals("AI")) {
             return false;
         }
 

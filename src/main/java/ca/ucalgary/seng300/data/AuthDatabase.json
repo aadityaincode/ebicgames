@@ -1,5 +1,9 @@
 {
   "credentials" : [ {
+    "playerId" : 0,
+    "username" : "AI",
+    "hashedPassword" : "a"
+  }, {
     "playerId" : 101,
     "username" : "u",
     "hashedPassword" : "p"

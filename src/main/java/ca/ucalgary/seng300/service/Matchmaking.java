@@ -96,6 +96,7 @@ public class Matchmaking {
                 matchType = MATCH_TYPE_REAL_PLAYER;
                 opponentLabel = "REAL_PLAYER_JOINED";
 
+                // Set up match with player
                 Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
                 Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
                 Core.startSession(roomId, Game, player1, player2);
@@ -110,11 +111,9 @@ public class Matchmaking {
                     matchType = MATCH_TYPE_TIMEOUT_LOCAL;
                     opponentLabel = "LOCAL_SYSTEM_TIMEOUT";
 
-                    // TODO: only one player is accounted for
-                    // Set player 2 to a null player or an AI bot?
-                    // Right now player 2 is the player "EchoMaster" because why not
+                    // Set up match against AI player
                     Player player1 = PlayerDataStore.findPlayerByPlayerId(waitingPlayerId);
-                    Player player2 = PlayerDataStore.findPlayerByPlayerId(105);
+                    Player player2 = PlayerDataStore.findPlayerByPlayerId(0);
                     Core.startSession(roomId, Game, player1, player2);
                 }
             }
