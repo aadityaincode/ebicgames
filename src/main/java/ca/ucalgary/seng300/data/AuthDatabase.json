@@ -43,5 +43,13 @@
     "playerId" : 8354,
     "username" : "Zzzz",
     "hashedPassword" : "a12345"
+  }, {
+    "playerId" : 6909,
+    "username" : "kait",
+    "hashedPassword" : "pass12"
+  }, {
+    "playerId" : 7672,
+    "username" : "alex",
+    "hashedPassword" : "pass90k"
   } ]
 }
