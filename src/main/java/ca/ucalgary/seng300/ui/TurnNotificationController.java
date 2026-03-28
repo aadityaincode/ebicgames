@@ -31,7 +31,8 @@ public class TurnNotificationController {
      * @param sessionId the session the player should return to
      */
     public void setSessionId(String sessionId) {
-        sessionLabel.setText("session: " + sessionId);
+        this.sessionId = sessionId;
+        sessionLabel.setText("Session: " + sessionId);
     }
 
     /**
@@ -40,6 +41,7 @@ public class TurnNotificationController {
      */
     @FXML
     private void onResumeGame() {
+        System.out.println("Resume Game clicked for session: " + sessionId);
         closePopup();
     }
 
@@ -48,6 +50,7 @@ public class TurnNotificationController {
      */
     @FXML
     private void onDismiss() {
+        System.out.println("Dismiss clicked for session: " + sessionId);
         closePopup();
     }
 
@@ -55,7 +58,13 @@ public class TurnNotificationController {
      * Closes the popup window
      */
     private void closePopup() {
-        Stage stage = (Stage) titleLabel.getScene().getWindow();
-        stage.close();
+        if (titleLabel != null && titleLabel.getScene() != null) {
+            Stage stage = (Stage) titleLabel.getScene().getWindow();
+            if (stage != null){
+                stage.close();
+            }
+        } else {
+            System.err.println("Could not close popup: stage was null.");
+        }
     }
 }
