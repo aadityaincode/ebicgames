@@ -344,11 +344,23 @@ public class PlatformCore {
             return "InvalidSession";
         }
 
-        if (!platformSessionManager.isSessionActive(sessionId)) {
+        if (!gameSessionManager.hasSession(sessionId)) {
             return "InvalidSession";
         }
 
         return "Success";
+    }
+
+    /**
+     * Returns the game type for an active session
+     * @param sessionId
+     * @return
+     */
+    public String getSessionGameType(String sessionId) {
+        if (isBlank(sessionId)) {
+            return null;
+        }
+        return gameSessionManager.getSessionGameType(sessionId);
     }
 
     /**
