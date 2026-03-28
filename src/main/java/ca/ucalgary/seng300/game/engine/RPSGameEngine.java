@@ -43,17 +43,16 @@ public class RPSGameEngine implements GameEngine {
 
     @Override
     public boolean validateMove(String move, Object state) {
-        if (move == null) {
+        if (move == null || move.isEmpty()) {
             return false;
         }
         String[] split = move.split(",");
-        boolean p1Valid = split[0].equals("Rock") || split[0].equals("Paper") || split[0].equals("Scissors");
-        boolean p2Valid = split[1].equals("Rock") || split[1].equals("Paper") || split[1].equals("Scissors");
-        if (p1Valid && p2Valid) {
-            return true;
-        } else {
+        if (split.length < 2) {
             return false;
         }
+        boolean p1Valid = split[0].equals("Rock") || split[0].equals("Paper") || split[0].equals("Scissors");
+        boolean p2Valid = split[1].equals("Rock") || split[1].equals("Paper") || split[1].equals("Scissors");
+        return p1Valid && p2Valid;
     }
 
     @Override

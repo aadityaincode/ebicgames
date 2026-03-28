@@ -63,7 +63,7 @@ public class PlayerDataStoreTest {
         // Write fresh JSON to a temp file before each test
         File tempFile = tempDir.resolve("players.json").toFile();
         Files.writeString(tempFile.toPath(), BASE_JSON);
-        filePath = tempFile.getAbsolutePath();
+        PlayerDataStore.filePath = tempFile.getAbsolutePath();
     }
 
     // -------------------------------------------------------------------------
@@ -96,7 +96,7 @@ public class PlayerDataStoreTest {
 
     @Test
     void getAllPlayers_emptyFile_returnsEmptyList() throws IOException {
-        Files.writeString(Path.of(filePath), "{ \"players\": [] }");
+        Files.writeString(Path.of(PlayerDataStore.filePath), "{ \"players\": [] }");
         ArrayList<Player> players = PlayerDataStore.getAllPlayers();
         assertTrue(players.isEmpty());
     }
