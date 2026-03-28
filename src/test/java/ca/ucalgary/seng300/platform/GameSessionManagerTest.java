@@ -21,17 +21,17 @@ public class GameSessionManagerTest {
 
     @Test
     void startSessionValidRPS() {
-        assertDoesNotThrow(() -> gameSessionManager.startSession("room1","RPS"));
+        assertDoesNotThrow(() -> gameSessionManager.startSession("room1","rpc"));
     }
 
     @Test
     void startSessionValidConnect4() {
-        assertDoesNotThrow(() -> gameSessionManager.startSession("room1","Connect4"));
+        assertDoesNotThrow(() -> gameSessionManager.startSession("room1","cfour"));
     }
 
     @Test
     void startSessionValidTicTacToe() {
-        assertDoesNotThrow(() -> gameSessionManager.startSession("room1","TicTacToe"));
+        assertDoesNotThrow(() -> gameSessionManager.startSession("room1","ttt"));
     }
 
     @Test
@@ -56,7 +56,7 @@ public class GameSessionManagerTest {
 
     @Test
     void submitMoveAfterEndSession_nullPayload() throws IOException {
-        gameSessionManager.startSession("room1", "Connect4");
+        gameSessionManager.startSession("room1", "cfour");
         gameSessionManager.endSession("room1");
         GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "101:0");
         assertNull(update.payload);

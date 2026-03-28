@@ -96,15 +96,15 @@ public class LobbyUIController {
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
-        QueueForMatchmaking("TicTacToe");
+        QueueForMatchmaking("ttt");
     }
     @FXML
     private void QueueForConnectFour(MouseEvent event) throws IOException {
-        QueueForMatchmaking("ConnectFour");
+        QueueForMatchmaking("cfour");
     }
     @FXML
     private void QueueForRockPaperScissors(MouseEvent event) throws IOException {
-        QueueForMatchmaking("Rock Paper Scissors");
+        QueueForMatchmaking("rps");
     }
 
     /**
@@ -408,9 +408,9 @@ public class LobbyUIController {
     }
 
     // Queue for Matchmaking Function
-    private void QueueForMatchmaking(String GameName) throws IOException {
+    private void QueueForMatchmaking(String GameName) {
         PlatformCore Core = MainApp.getPlatformCore();
-        Core.joinQueue("101",GameName, PlayerDataStore.filePath);
+        Core.joinQueue(String.valueOf(currentPlayer.getPlayerId()),GameName, PlayerDataStore.filePath);
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
         showMatchmaking(GameName, fxmlName);

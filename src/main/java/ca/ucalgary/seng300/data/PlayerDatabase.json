@@ -140,7 +140,7 @@
     "globalMMR" : 2200.0,
     "statsByGame" : {
       "c4" : {
-        "gameType" : "c4",
+        "gameType" : "cfour",
         "gamesPlayed" : 10,
         "wins" : 2,
         "losses" : 5,

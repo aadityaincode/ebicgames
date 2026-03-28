@@ -31,14 +31,16 @@ public class GameSessionManager {
     private final Map<String, Player[]> sessionPlayers = new HashMap<>();
     private final String filePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
     
-    public void startSession(String roomId, String gameType) {
+    public void startSession(String roomId, String gameType, Player[] players) {
         GameEngine engine = switch (gameType) {
-            case "RPS" -> new RPSGameEngine();
-            case "TicTacToe" -> new TTTGameEngine();
-            case "Connect4" -> new CFourGameEngine();
+            case "rps" -> new RPSGameEngine();
+            case "ttt" -> new TTTGameEngine();
+            case "cfour" -> new CFourGameEngine();
             default -> throw new IllegalStateException("Unexpected value: " + gameType);
         };
         sessionEngines.put(roomId, engine);
+        sessionPlayers.put(roomId, players);
+        sessionStates.put(roomId, engine.createInitialState(players));
     }
 
     /**

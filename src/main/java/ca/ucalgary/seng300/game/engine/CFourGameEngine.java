@@ -129,12 +129,12 @@ public class CFourGameEngine implements GameEngine {
     }
 
     /**
-     * Returns the game type - "c4"
+     * Returns the game type - "cfour"
      * @return String
      */
     @Override
     public String getGameType() {
-        return "c4";
+        return "cfour";
     }
 
     // Helper functions

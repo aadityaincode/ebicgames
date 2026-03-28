@@ -63,18 +63,21 @@ public class RPSGameState {
                 } else if (player2Move.equals("Paper")) {
                     playerWins[1]++;
                 }
+                break;
             case "Paper":
                 if (player2Move.equals("Rock")) {
                     playerWins[0]++;
                 } else if (player2Move.equals("Scissors")) {
                     playerWins[1]++;
                 }
+                break;
             case "Scissors":
                 if (player2Move.equals("Paper")) {
                     playerWins[0]++;
                 } else if (player2Move.equals("Rock")) {
                     playerWins[1]++;
                 }
+                break;
         }
     }
 }

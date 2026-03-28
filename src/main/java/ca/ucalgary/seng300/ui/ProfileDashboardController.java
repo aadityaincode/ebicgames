@@ -60,11 +60,11 @@ public class ProfileDashboardController {
             // Safely get stats — default to 0 if player hasn't played that game
             GameStats tttStats = playerGameStats.getOrDefault("ttt", new GameStats("ttt"));
             GameStats rpsStats = playerGameStats.getOrDefault("rps", new GameStats("rps"));
-            GameStats c4Stats  = playerGameStats.getOrDefault("c4",  new GameStats("c4"));
+            GameStats cfourStats  = playerGameStats.getOrDefault("cfour",  new GameStats("cfour"));
 
-            int totalWins   = tttStats.getWins()   + c4Stats.getWins()   + rpsStats.getWins();
-            int totalLosses = tttStats.getLosses() + c4Stats.getLosses() + rpsStats.getLosses();
-            int totalTies =  tttStats.getTies() + c4Stats.getTies() +  rpsStats.getTies();
+            int totalWins   = tttStats.getWins()   + cfourStats.getWins()   + rpsStats.getWins();
+            int totalLosses = tttStats.getLosses() + cfourStats.getLosses() + rpsStats.getLosses();
+            int totalTies =  tttStats.getTies() + cfourStats.getTies() +  rpsStats.getTies();
             int rating      = player.getGlobalMMR();
 
             String[] recentMatches = {

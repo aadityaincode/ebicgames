@@ -76,27 +76,37 @@ public class Matchmaking {
         String roomId = null;
         String matchType = null;
         String opponentLabel = null;
+        Player player1 = null;
+        Player player2 = null;
 
         synchronized (queueLock) {
             if (QueueingPlayers.size() >= 2) {
-                Iterator<Integer> playerIds = QueueingPlayers.keySet().iterator();
-                Integer playerOne = playerIds.next();
-                Integer playerTwo = playerIds.next();
+                Iterator<Map.Entry<Integer, Player>> iter = QueueingPlayers.entrySet().iterator();
+                Map.Entry<Integer, Player> entryOne = iter.next();
+                Map.Entry<Integer, Player> entryTwo = iter.next();
 
-                QueueingPlayers.remove(playerOne);
-                QueueingPlayers.remove(playerTwo);
-                enqueueTimes.remove(playerOne);
-                enqueueTimes.remove(playerTwo);
+                player1 = entryOne.getValue();
+                player2 = entryTwo.getValue();
+
+                QueueingPlayers.remove(entryOne.getKey());
+                QueueingPlayers.remove(entryTwo.getKey());
+                enqueueTimes.remove(entryOne.getKey());
+                enqueueTimes.remove(entryTwo.getKey());
 
                 roomId = "pvp-" + GenerateString();
                 matchType = MATCH_TYPE_REAL_PLAYER;
                 opponentLabel = "REAL_PLAYER_JOINED";
+
             } else if (QueueingPlayers.size() == 1) {
-                Integer waitingPlayerId = QueueingPlayers.keySet().iterator().next();
-                Long enqueuedAt = enqueueTimes.get(waitingPlayerId);
+                Map.Entry<Integer, Player> entry = QueueingPlayers.entrySet().iterator().next();
+                Long enqueuedAt = enqueueTimes.get(entry.getKey());
                 if (enqueuedAt != null && (System.currentTimeMillis() - enqueuedAt) >= SOLO_TIMEOUT_MS) {
-                    QueueingPlayers.remove(waitingPlayerId);
-                    enqueueTimes.remove(waitingPlayerId);
+                    player1 = entry.getValue();
+                    player2 = new Player(-1);
+                    player2.updateUsername("LOCAL_AI");
+
+                    QueueingPlayers.remove(entry.getKey());
+                    enqueueTimes.remove(entry.getKey());
 
                     roomId = "solo-" + GenerateString();
                     matchType = MATCH_TYPE_TIMEOUT_LOCAL;
@@ -117,7 +127,7 @@ public class Matchmaking {
                     opponentLabel,
                         Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType) ? 3 : 0
             );
-            Core.startSession(roomId, Game);
+            Core.startSession(roomId, Game, player1, player2);
         }
     }
 
