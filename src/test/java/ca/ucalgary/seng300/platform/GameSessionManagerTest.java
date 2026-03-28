@@ -45,6 +45,24 @@ public class GameSessionManagerTest {
         assertThrows(IllegalStateException.class, () -> gameSessionManager.startSession("room1","game",player1,player2));
     }
 
+    @Test
+    void startSessionValidRPS_engineIsAdded() {
+        gameSessionManager.startSession("room1", "RPS", player1, player2);
+        assertNotNull(gameSessionManager.getSessionEngines().get("room1"));
+    }
+
+    @Test
+    void startSessionValidRPS_stateIsInitialized() {
+        gameSessionManager.startSession("room1", "RPS", player1, player2);
+        assertNotNull(gameSessionManager.getSessionStates().get("room1"));
+    }
+
+    @Test
+    void startSessionValidRPS_playersAreAdded() {
+        gameSessionManager.startSession("room1", "RPS", player1, player2);
+        assertNotNull(gameSessionManager.getSessionPlayers().get("room1"));
+    }
+
     // --- submitMove ---
 
     @Test
@@ -115,6 +133,13 @@ public class GameSessionManagerTest {
         assertEquals("",update.activePlayerId); // no other player taking a turn
     }
 
+    @Test
+    void submitInvalidMove_recipientExcludesOpponent() throws IOException {
+        gameSessionManager.startSession("room1", "RPS", player1, player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "InvalidMove,Rock");
+        assertEquals(List.of("101"), update.recipients); // announce bad move only to submitter of invalid move
+    }
+
     // --- endSession ---
 
     @Test
@@ -128,6 +153,27 @@ public class GameSessionManagerTest {
         gameSessionManager.endSession("room1");
         GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "101:0");
         assertNull(update.payload);
+    }
+
+    @Test
+    void endSessionClearsEngine() {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        gameSessionManager.endSession("room1");
+        assertNull(gameSessionManager.getSessionEngines().get("room1"));
+    }
+
+    @Test
+    void endSessionClearsPlayers() {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        gameSessionManager.endSession("room1");
+        assertNull(gameSessionManager.getSessionPlayers().get("room1"));
+    }
+
+    @Test
+    void endSessionClearsState() {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        gameSessionManager.endSession("room1");
+        assertNull(gameSessionManager.getSessionStates().get("room1"));
     }
 
 }
