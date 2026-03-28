@@ -23,6 +23,7 @@ import java.util.Map;
 public class GameSessionManager {
     /**
      * Initializes the game session that players will join to play a specified game
+     *
      * @param roomId the ID representing the room in which the session will take place
      * @param gameType the type of game that will be played
      */
@@ -30,7 +31,7 @@ public class GameSessionManager {
     private final Map<String, GameEngine> sessionEngines = new HashMap<>();
     private final Map<String, Player[]> sessionPlayers = new HashMap<>();
     private final String filePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
-    
+
     public void startSession(String roomId, String gameType) {
         GameEngine engine = switch (gameType) {
             case "RPS" -> new RPSGameEngine();
@@ -43,9 +44,10 @@ public class GameSessionManager {
 
     /**
      * Takes a player's move and returns an event to be processed by the platform core
+     *
      * @param sessionId the ID representing the session in which the move is being played
-     * @param playerId the ID of the player making the move
-     * @param move a string representing the move made by the player
+     * @param playerId  the ID of the player making the move
+     * @param move      a string representing the move made by the player
      * @return an event to be processed, representing the game after the move is made
      */
     public GameStateUpdate submitMove(String sessionId, String playerId, String move) throws IOException {
@@ -60,7 +62,7 @@ public class GameSessionManager {
             );
         }
 
-        if (!engine.validateMove(move, state)){
+        if (!engine.validateMove(move, state)) {
             return new GameStateUpdate(
                     state, sessionId, "INVALID_MOVE",
                     playerId, List.of(playerId)
@@ -111,6 +113,42 @@ public class GameSessionManager {
                 nextPlayerId, recipients
         );
     }
+
+    /**
+     * Returns true if the given game session exists
+     *
+     * @param sessionId: the session to check
+     * @return true if the session is active
+     */
+    public boolean hasSession(String sessionId) {
+        return sessionId != null
+                && sessionStates.containsKey(sessionId)
+                && sessionEngines.containsKey(sessionId)
+                && sessionPlayers.containsKey(sessionId);
+    }
+
+    /**
+     * Returns the canonical game type for an acitve session
+     * @param sessionId
+     * @return
+     */
+    public String getSessionGameType(String sessionId) {
+        GameEngine engine = sessionEngines.get(sessionId);
+        if (engine == null) {
+            return null;
+        }
+        if (engine instanceof TTTGameEngine) {
+            return "TicTacToe";
+        }
+        if (engine instanceof RPSGameEngine) {
+            return "RPS";
+        }
+        if (engine instanceof CFourGameEngine) {
+            return "Connect4";
+        }
+        return null;
+    }
+
 
     /**
      * Concludes a specified session containing the players of a game
