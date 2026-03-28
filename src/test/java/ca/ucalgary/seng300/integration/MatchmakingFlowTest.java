@@ -6,6 +6,7 @@ import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -37,25 +38,37 @@ public class MatchmakingFlowTest {
                   "players": [
                     {
                       "playerId": %d,
-                      "username": "%s"
+                      "username": "%s",
+                      "globalMMR": 100,
+                      "status": true,
+                      "statsByGame": {}
+                    },
+                    {
+                      "playerId": 0,
+                      "username": "AI",
+                      "globalMMR": 0,
+                      "status": true,
+                      "statsByGame": {}
                     }
                   ]
                 }
                 """.formatted(playerId, username));
+        PlayerDataStore.filePath = file.getAbsolutePath();
         return file.getAbsolutePath();
     }
-
 
     private String createPlayerFileWithTwo(int id1, String name1, int id2, String name2) throws Exception {
         File file = tempDir.resolve("players.json").toFile();
         Files.writeString(file.toPath(), """
                 {
                   "players": [
-                    { "playerId": %d, "username": "%s" },
-                    { "playerId": %d, "username": "%s" }
+                    { "playerId": %d, "username": "%s", "globalMMR": 100, "status": true, "statsByGame": {} },
+                    { "playerId": %d, "username": "%s", "globalMMR": 100, "status": true, "statsByGame": {} },
+                    { "playerId": 0, "username": "AI", "globalMMR": 0, "status": true, "statsByGame": {} }
                   ]
                 }
                 """.formatted(id1, name1, id2, name2));
+        PlayerDataStore.filePath = file.getAbsolutePath();
         return file.getAbsolutePath();
     }
 

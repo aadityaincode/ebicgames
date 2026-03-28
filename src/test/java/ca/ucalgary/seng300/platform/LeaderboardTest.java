@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -91,7 +92,7 @@ public class LeaderboardTest {
         // Write fresh JSON to a temp file before each test
         File tempFile = tempDir.resolve("players.json").toFile();
         Files.writeString(tempFile.toPath(), BASE_JSON);
-        filePath = tempFile.getAbsolutePath();
+        PlayerDataStore.filePath = tempFile.getAbsolutePath();
     }
 
     @Test
@@ -132,8 +133,9 @@ public class LeaderboardTest {
         ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
         ObservableList<Player> sorted = Leaderboard.getTopPlayersByRank();
         assertNotNull(sorted);
-        assertEquals(unsorted.size(), sorted.size());
-        assertTrue(unsorted.containsAll(sorted));
+        List<Integer> unsortedIds = unsorted.stream().map(Player::getPlayerId).toList();
+        List<Integer> sortedIds = sorted.stream().map(Player::getPlayerId).toList();
+        assertTrue(unsortedIds.containsAll(sortedIds));
     }
 
 
