@@ -136,8 +136,8 @@ public class TicTacToeController {
         };
 
         updatePlayerPointsLabel();
-        player1PointsLabel.setVisible(false);
-        player2PointsLabel.setVisible(false);
+        player1PointsLabel.setVisible(true);
+        player2PointsLabel.setVisible(true);
     }
 
     /**
@@ -158,7 +158,7 @@ public class TicTacToeController {
         // Find the current player and submit the move
         String playerId = gameEngine.getNextPlayerId(gameState);
         GameStateUpdate currentState = platformCore.submitMove(sessionId, playerId, move);
-        if (currentState.status.equals("MOVE_APPLIED")) {
+        if (currentState.status.equals("MOVE_APPLIED") || currentState.status.equals("GAME_OVER")) {
             gameState = (TTTGameState) currentState.payload;
             button.setDisable(true);
             DisabledTiles++;
@@ -168,6 +168,7 @@ public class TicTacToeController {
             else {button.setText("o");}
 
             // Update client screen
+            updateTurnDisplay();
             updatePlayerPointsLabel();
             displayWinLoseTiePopup();
         }
@@ -259,26 +260,37 @@ public class TicTacToeController {
 //        }
 //    }
 
+//    /**
+//     * select tile
+//     */
+//    public void SelectTile() {
+//        boolean ButtonSelected = false;
+//        while (!ButtonSelected) {
+//            int rnum = (int)(Math.random() * Buttons.length);
+//            Button RandomButton = Buttons[rnum];
+//            if (!RandomButton.isDisabled()) {
+//                ButtonSelected = true;
+//                RandomButton.setText("o");
+//                RandomButton.setDisable(true);
+//
+//                // AI Player's Game State
+//                // Adjust Later Below *****
+//
+//                String Move = buttonMoveMap.get(RandomButton);
+//                gameEngine.applyMove(Move, gameState); // set players game state move
+//                DisabledTiles++;
+//            }
+//        }
+//    }
+
     /**
-     * select tile
+     * Updates the turn label to indicate which player should make their move.
      */
-    public void SelectTile() {
-        boolean ButtonSelected = false;
-        while (!ButtonSelected) {
-            int rnum = (int)(Math.random() * Buttons.length);
-            Button RandomButton = Buttons[rnum];
-            if (!RandomButton.isDisabled()) {
-                ButtonSelected = true;
-                RandomButton.setText("o");
-                RandomButton.setDisable(true);
-
-                // AI Player's Game State
-                // Adjust Later Below *****
-
-                String Move = buttonMoveMap.get(RandomButton);
-                gameEngine.applyMove(Move, gameState); // set players game state move
-                DisabledTiles++;
-            }
+    private void updateTurnDisplay() {
+        if (gameEngine.getNextPlayerId(gameState).equals(String.valueOf(players[0].getPlayerId()))) {
+            whichPlayerTurn.setText("Player 1's Turn");
+        } else {
+            whichPlayerTurn.setText("Player 2's Turn");
         }
     }
 
