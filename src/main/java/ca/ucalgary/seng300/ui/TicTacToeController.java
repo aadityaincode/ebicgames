@@ -5,8 +5,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.app.MainApp;
+import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.engine.TTTGameEngine;
+import ca.ucalgary.seng300.game.state.RPSGameState;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -25,21 +29,13 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
+/**
+ * Controller UI for the TicTacToe game.
+ * @author Sonia Popa (sonia.popa@ucalgary.ca)
+ * @version 1.1
+ */
+
 public class TicTacToeController {
-
-    private TTTGameEngine engine;
-    private TTTGameState gameState;
-
-    private Player player1;
-    private Player player2;
-
-    // tracking points
-    private int player1Points = 0;
-    private int player2Points = 0;
-
-    // Map each button to its "row, col" move string
-    private Map<Button, String> buttonMoveMap;
-    Button[] Buttons;
 
     @FXML
     private Button quitGameButton;
@@ -79,20 +75,51 @@ public class TicTacToeController {
     @FXML
     private Button bottomRightSquare;
 
-    // set background colour to black
+//    private TTTGameEngine engine;
+//    private TTTGameState gameState;
 
+    private Player player1;
+    private Player player2;
+
+    // tracking points
+    private int player1Points = 0;
+    private int player2Points = 0;
+
+    // Map each button to its "row, col" move string
+    private Map<Button, String> buttonMoveMap;
+    Button[] Buttons;
+
+    private PlatformCore platformCore;
+    private String sessionId;
+    private TTTGameState gameState;
+    private TTTGameEngine gameEngine;
+    private Player[] players;
+
+    /**
+     * Called automatically by JavaFX after the FXML file is loaded.
+     * Sets up the background colour, initializes the game engine and state,
+     * registers click listeners on the move images, and resets the UI
+     * to its default starting state.
+     */
     @FXML
     public void initialize(){
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
 
-        player1 = new Player(1); // use get player id
-        player2 = new Player(2);
+        // Initialize platform variables
+        platformCore = MainApp.getPlatformCore();
+        sessionId = platformCore.getMatchmakingLastRoomId("TTT");
+        gameState = (TTTGameState) platformCore.getSessionState(sessionId);
+        gameEngine = (TTTGameEngine) platformCore.getSessionEngine(sessionId);
+        players = platformCore.getSessionPlayers(sessionId);
 
-        engine = new TTTGameEngine();
-        gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
+//        player1 = new Player(1); // use get player id
+//        player2 = new Player(2);
+//        engine = new TTTGameEngine();
+//        gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
 
+        // Initialize game board buttons
         buttonMoveMap = new HashMap<>();
         buttonMoveMap.put(topLeftSquare, "0, 0");
         buttonMoveMap.put(topMiddleSquare, "0, 1");
@@ -103,17 +130,16 @@ public class TicTacToeController {
         buttonMoveMap.put(bottomLeftSquare, "2, 0");
         buttonMoveMap.put(bottomMiddleSquare, "2, 1");
         buttonMoveMap.put(bottomRightSquare, "2, 2");
+        Buttons = new Button[]{
+                topLeftSquare, topMiddleSquare, topRightSquare,
+                middleLeftSquare, middleMiddleSquare, middleRightSquare,
+                bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
+        };
 
         updatePlayerTurnLabel();
         updatePlayerPointsLabel();
         player1PointsLabel.setVisible(false);
         player2PointsLabel.setVisible(false);
-
-        Buttons = new Button[]{topLeftSquare, topMiddleSquare, topRightSquare,
-                middleLeftSquare, middleMiddleSquare, middleRightSquare,
-                bottomLeftSquare, bottomMiddleSquare, bottomRightSquare};
-
-
     }
 
     public void updatePlayerTurnLabel(){}
@@ -128,7 +154,7 @@ public class TicTacToeController {
      * evaluate when game is over (one player wins or tie)
      */
     public void EvaluateGameState() {
-        if (engine.evaluateEnd(gameState) || DisabledTiles >= 9) {
+        if (gameEngine.evaluateEnd(gameState) || DisabledTiles >= 9) {
             AllowPlayerPlace = false;
             BoardLocked = true;
 
@@ -166,7 +192,7 @@ public class TicTacToeController {
         Button button = (Button) mouseEvent.getSource();
         // Player 1 Game State
         String Move = buttonMoveMap.get(button);
-        engine.applyMove(Move, gameState); // set players game state move
+        gameEngine.applyMove(Move, gameState); // set players game state move
 
         // Local 'Client' Version of the TicTacToe, Sync with Networking Later***********
 
@@ -231,7 +257,7 @@ public class TicTacToeController {
                 // Adjust Later Below *****
 
                 String Move = buttonMoveMap.get(RandomButton);
-                engine.applyMove(Move, gameState); // set players game state move
+                gameEngine.applyMove(Move, gameState); // set players game state move
                 DisabledTiles++;
             }
         }

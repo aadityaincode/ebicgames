@@ -10,7 +10,6 @@ import ca.ucalgary.seng300.game.state.TTTGameState;
  */
 
 public class TTTGameEngine implements GameEngine {
-
     /**
      * Player 1 is 'x', and player 2 is 'o'. Player 1 goes first.
      * @return a new tic-tac-toe game state
@@ -29,7 +28,7 @@ public class TTTGameEngine implements GameEngine {
         TTTGameState gameState = (TTTGameState) state;
         char[][] board = gameState.getBoard();
         
-        String[] split = move.split(", ");
+        String[] split = move.split(",");
         int row = Integer.parseInt(split[0]);
         int col = Integer.parseInt(split[1]);
 
@@ -51,16 +50,11 @@ public class TTTGameEngine implements GameEngine {
         }
 
         //gameState.checkWinner();
-
         return gameState;
     }
 
-    public void PlaceRandomTile() {
-
-    }
-
     /**
-     * Format the move like "row, col", so if a move is attemped at the corner of the board it would be "0, 0".
+     * Format the move like "row, col", so if a move is attempted at the corner of the board it would be "0, 0".
      * @return a boolean on whether the move can be put on the field
      */
     @Override
@@ -69,7 +63,7 @@ public class TTTGameEngine implements GameEngine {
         if (move == null) {
             return false;
         }
-        String[] split = move.split(", ");
+        String[] split = move.split(",");
         int row = Integer.parseInt(split[0]);
         int col = Integer.parseInt(split[1]);
         return board[row][col] == '\u0000';
@@ -92,6 +86,6 @@ public class TTTGameEngine implements GameEngine {
 
     @Override
     public String getGameType() {
-        return "ttt";
+        return "TicTacToe";
     }
 }

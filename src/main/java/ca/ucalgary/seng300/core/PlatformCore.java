@@ -93,8 +93,8 @@ public class PlatformCore {
 
         return switch (gameType) {
             case "Rock Paper Scissors", "RockPaperScissors", "RPS" -> "RPS";
-            case "ConnectFour", "Connect4" -> "Connect4";
-            case "TicTacToe" -> "TicTacToe";
+            case "ConnectFour", "Connect4", "C4" -> "Connect4";
+            case "TicTacToe", "TTT" -> "TicTacToe";
             default -> gameType;
         };
     }
