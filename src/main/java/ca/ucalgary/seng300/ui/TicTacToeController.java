@@ -53,10 +53,6 @@ public class TicTacToeController {
     @FXML
     private Label player2PointsLabel;
 
-    /*
-    first = top middle bottom3
-    second = left middle right
-     */
     @FXML
     private Button topLeftSquare;
     @FXML
@@ -76,22 +72,13 @@ public class TicTacToeController {
     @FXML
     private Button bottomRightSquare;
 
-//    private TTTGameEngine engine;
-//    private TTTGameState gameState;
-
-    private Player player1;
-    private Player player2;
-
-    // tracking points
     private int player1Points = 0;
     private int player2Points = 0;
 
-    // Map each button to its "row, col" move string
     private Map<Button, String> buttonMoveMap;
-    Button[] Buttons;
-
-    private boolean BoardLocked = false;
     private int DisabledTiles = 0;
+    boolean BoardLocked = false;
+    Button[] Buttons;
 
     private PlatformCore platformCore;
     private String sessionId;
@@ -173,115 +160,6 @@ public class TicTacToeController {
             displayWinLoseTiePopup();
         }
     }
-
-//    public void EvaluateGameState() {
-//        if (gameEngine.evaluateEnd(gameState) || DisabledTiles >= 9) {
-//            AllowPlayerPlace = false;
-//            BoardLocked = true;
-//
-//            String winnerId = gameState.getWinnerId();
-//            if (winnerId == null) {
-//                winnerId = "tie";
-//            }
-//            updatePlayerPointsLabel();
-//            final String finalWinnerId = winnerId;
-//            PauseTransition delay = new PauseTransition(Duration.millis(500));
-//            delay.setOnFinished(e -> displayWinLoseTiePopup(finalWinnerId));
-//            delay.play();
-//            //displayWinLoseTiePopup(winnerId);
-//        }
-//    }
-
-//    /**
-//     * @param mouseEvent
-//     */
-//    public void placeXO(MouseEvent mouseEvent){
-//
-//        // Game End
-//
-//        // Apply Moves in Game Session Manager
-//        if (BoardLocked){
-//            return;
-//        }
-//
-//        EvaluateGameState();
-//        if (BoardLocked) {
-//            return;
-//        }
-//
-//        Button button = (Button) mouseEvent.getSource();
-//        // Player 1 Game State
-//        String Move = buttonMoveMap.get(button);
-//        gameEngine.applyMove(Move, gameState); // set players game state move
-//
-//        // Local 'Client' Version of the TicTacToe, Sync with Networking Later***********
-//
-//        if (AllowPlayerPlace == true) {
-//            AllowPlayerPlace = false;
-//            // Get Pressed Button
-//            button.setText("x");
-//            button.setDisable(true);
-//            DisabledTiles++;
-//
-//            // Select Random Tile
-//            ShowAIPlayerTurn();
-//            // setWhichPlayerTurn(); // don't need this currently
-//        }
-//    }
-
-//    /**
-//     * AI player turn logic
-//     */
-//    public void ShowAIPlayerTurn() {
-//        // Test to see if AI Can play
-//        EvaluateGameState();
-//        if (BoardLocked) {
-//            return;
-//        }
-//
-//        whichPlayerTurn.setText("Player 2's Turn");
-//        // Create a Transition
-//        if (DisabledTiles < 9) {
-//            PauseTransition pause = new PauseTransition(Duration.seconds(1));
-//            pause.setOnFinished(event -> {
-//                // Select Tile
-//                SelectTile();
-//                EvaluateGameState();
-//                if (!BoardLocked){
-//                    whichPlayerTurn.setText("Player 1's Turn");
-//                    AllowPlayerPlace = true;
-//                }
-//            });
-//            pause.play();
-//        } else {
-//            // do this without the delay, duplicate code but its whatever
-//            whichPlayerTurn.setText("Player 1's Turn");
-//            AllowPlayerPlace = true;
-//        }
-//    }
-
-//    /**
-//     * select tile
-//     */
-//    public void SelectTile() {
-//        boolean ButtonSelected = false;
-//        while (!ButtonSelected) {
-//            int rnum = (int)(Math.random() * Buttons.length);
-//            Button RandomButton = Buttons[rnum];
-//            if (!RandomButton.isDisabled()) {
-//                ButtonSelected = true;
-//                RandomButton.setText("o");
-//                RandomButton.setDisable(true);
-//
-//                // AI Player's Game State
-//                // Adjust Later Below *****
-//
-//                String Move = buttonMoveMap.get(RandomButton);
-//                gameEngine.applyMove(Move, gameState); // set players game state move
-//                DisabledTiles++;
-//            }
-//        }
-//    }
 
     /**
      * Updates the turn label to indicate which player should make their move.
