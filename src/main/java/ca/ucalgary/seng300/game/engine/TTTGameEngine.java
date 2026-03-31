@@ -6,13 +6,14 @@ import ca.ucalgary.seng300.game.state.TTTGameState;
 /**
  * Game engine for tic tac toe
  * @author Quinn Schulz (quinn.schulz@ucalgary.ca) & Danny Nguyen (danny.nguyen2@ucalgary.ca)
- * @version 1.1
+ * @version 1.2
  */
 
 public class TTTGameEngine implements GameEngine {
     /**
-     * Player 1 is 'x', and player 2 is 'o'. Player 1 goes first.
-     * @return a new tic-tac-toe game state
+     * Create the initial state of the game
+     * @param players the players that are playing the game
+     * @return respective game state
      */
     @Override
     public Object createInitialState(Player[] players) {
@@ -20,7 +21,8 @@ public class TTTGameEngine implements GameEngine {
     }
 
     /**
-     * Format the move like "row, col", so if a move is attemped at the corner of the board it would be "0, 0".
+     * Apply a move submitted by the current player
+     * @param move represents the move played by the player (row,col)
      * @return the modified state of the game after the move
      */
     @Override
@@ -48,14 +50,14 @@ public class TTTGameEngine implements GameEngine {
                 gameState.setCurrentTurnId(gameState.getPlayer1Id());
             }
         }
-
-        //gameState.checkWinner();
         return gameState;
     }
 
     /**
-     * Format the move like "row, col", so if a move is attempted at the corner of the board it would be "0, 0".
-     * @return a boolean on whether the move can be put on the field
+     * Additional method for validating a move
+     * @param move represents the move played by the player (row,col)
+     * @param state the current state of the game
+     * @return whether valid or not
      */
     @Override
     public boolean validateMove(String move, Object state) {

@@ -79,7 +79,7 @@ public class ConnectFourUIController {
         // Failsafe to prevent out-of-bounds errors
         if (col < 0 || col > 6) return;
 
-        String move = gameState.getCurrentTurnId() + ":" + col;
+        String move = gameState.getCurrentTurnId() + "," + col;
 
         if (engine.validateMove(move, gameState)) {
             gameState = (CFourGameState) engine.applyMove(move, gameState);

@@ -1,5 +1,11 @@
 package ca.ucalgary.seng300.game.state;
 
+/**
+ * Game state object for tic tac toe
+ * @author Danny Nguyen (danny.nguyen2@ucalgary.ca)
+ * @version 1.0
+ */
+
 public class TTTGameState {
     private final String player1Id;
     private final String player2Id;
