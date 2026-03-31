@@ -74,15 +74,11 @@ public class GameSessionManager {
         }
 
         Object newState = engine.applyMove(move, state);
+        List<String> recipients = List.of(String.valueOf(players[0].getPlayerId()), String.valueOf(players[1].getPlayerId()));
         sessionStates.put(sessionId, newState);
 
-        List<String> recipients = List.of(
-                String.valueOf(players[0].getPlayerId()),
-                String.valueOf(players[1].getPlayerId())
-        );
-
+        // Check if game has ended
         if (engine.evaluateEnd(newState)) {
-
             String winnerId = engine.getWinnerId(newState);
             for (Player player : players) {
                 String pid = String.valueOf(player.getPlayerId());

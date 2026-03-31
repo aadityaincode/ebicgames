@@ -7,6 +7,7 @@ import java.util.Objects;
 
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.engine.TTTGameEngine;
@@ -89,6 +90,9 @@ public class TicTacToeController {
     private Map<Button, String> buttonMoveMap;
     Button[] Buttons;
 
+    private boolean BoardLocked = false;
+    private int DisabledTiles = 0;
+
     private PlatformCore platformCore;
     private String sessionId;
     private TTTGameState gameState;
@@ -114,131 +118,146 @@ public class TicTacToeController {
         gameEngine = (TTTGameEngine) platformCore.getSessionEngine(sessionId);
         players = platformCore.getSessionPlayers(sessionId);
 
-//        player1 = new Player(1); // use get player id
-//        player2 = new Player(2);
-//        engine = new TTTGameEngine();
-//        gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
-
         // Initialize game board buttons
         buttonMoveMap = new HashMap<>();
-        buttonMoveMap.put(topLeftSquare, "0, 0");
-        buttonMoveMap.put(topMiddleSquare, "0, 1");
-        buttonMoveMap.put(topRightSquare, "0, 2");
-        buttonMoveMap.put(middleLeftSquare, "1, 0");
-        buttonMoveMap.put(middleMiddleSquare, "1, 1");
-        buttonMoveMap.put(middleRightSquare, "1, 2");
-        buttonMoveMap.put(bottomLeftSquare, "2, 0");
-        buttonMoveMap.put(bottomMiddleSquare, "2, 1");
-        buttonMoveMap.put(bottomRightSquare, "2, 2");
+        buttonMoveMap.put(topLeftSquare, "0,0");
+        buttonMoveMap.put(topMiddleSquare, "0,1");
+        buttonMoveMap.put(topRightSquare, "0,2");
+        buttonMoveMap.put(middleLeftSquare, "1,0");
+        buttonMoveMap.put(middleMiddleSquare, "1,1");
+        buttonMoveMap.put(middleRightSquare, "1,2");
+        buttonMoveMap.put(bottomLeftSquare, "2,0");
+        buttonMoveMap.put(bottomMiddleSquare, "2,1");
+        buttonMoveMap.put(bottomRightSquare, "2,2");
         Buttons = new Button[]{
                 topLeftSquare, topMiddleSquare, topRightSquare,
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
         };
 
-        updatePlayerTurnLabel();
         updatePlayerPointsLabel();
         player1PointsLabel.setVisible(false);
         player2PointsLabel.setVisible(false);
     }
 
-    public void updatePlayerTurnLabel(){}
-
-    // Change logic later for networking I guess....
-
-    private boolean AllowPlayerPlace = true;
-    private boolean BoardLocked = false;
-    private int DisabledTiles = 0;
-
     /**
-     * evaluate when game is over (one player wins or tie)
+     * Handles the submit button click event.
+     * On Player 1's turn: stores their move and switches to Player 2's turn.
+     * On Player 2's turn: collects their move and evaluates the round.
      */
-    public void EvaluateGameState() {
-        if (gameEngine.evaluateEnd(gameState) || DisabledTiles >= 9) {
-            AllowPlayerPlace = false;
-            BoardLocked = true;
-
-            String winnerId = gameState.getWinnerId();
-            if (winnerId == null) {
-                winnerId = "tie";
-            }
-            updatePlayerPointsLabel();
-            final String finalWinnerId = winnerId;
-            PauseTransition delay = new PauseTransition(Duration.millis(500));
-            delay.setOnFinished(e -> displayWinLoseTiePopup(finalWinnerId));
-            delay.play();
-            //displayWinLoseTiePopup(winnerId);
-            return;
-        }
-    }
-
-    /**
-     * @param mouseEvent
-     */
-    public void placeXO(MouseEvent mouseEvent){
-
-        // Game End
-
-        // Apply Moves in Game Session Manager
-        if (BoardLocked){
-            return;
-        }
-
-        EvaluateGameState();
+    public void handleSubmitChoice(MouseEvent mouseEvent) throws IOException {
         if (BoardLocked) {
+            System.out.println("Game has ended or it is not your turn yet!");
             return;
         }
 
+        // Check current button
         Button button = (Button) mouseEvent.getSource();
-        // Player 1 Game State
-        String Move = buttonMoveMap.get(button);
-        gameEngine.applyMove(Move, gameState); // set players game state move
+        String move = buttonMoveMap.get(button);
 
-        // Local 'Client' Version of the TicTacToe, Sync with Networking Later***********
-
-        if (AllowPlayerPlace == true) {
-            AllowPlayerPlace = false;
-            // Get Pressed Button
-            button.setText("x");
+        // Find the current player and submit the move
+        String playerId = gameEngine.getNextPlayerId(gameState);
+        GameStateUpdate currentState = platformCore.submitMove(sessionId, playerId, move);
+        if (currentState.status.equals("MOVE_APPLIED")) {
+            gameState = (TTTGameState) currentState.payload;
             button.setDisable(true);
             DisabledTiles++;
 
-            // Select Random Tile
-            ShowAIPlayerTurn();
-            // setWhichPlayerTurn(); // don't need this currently
+            // Update button text to "X" or "O"
+            if (playerId.equals(String.valueOf(players[0].getPlayerId()))) {button.setText("x");}
+            else {button.setText("o");}
+
+            // Update client screen
+            updatePlayerPointsLabel();
+            displayWinLoseTiePopup();
         }
     }
 
-    /**
-     * AI player turn logic
-     */
-    public void ShowAIPlayerTurn() {
-        // Test to see if AI Can play
-        EvaluateGameState();
-        if (BoardLocked) {
-            return;
-        }
+//    public void EvaluateGameState() {
+//        if (gameEngine.evaluateEnd(gameState) || DisabledTiles >= 9) {
+//            AllowPlayerPlace = false;
+//            BoardLocked = true;
+//
+//            String winnerId = gameState.getWinnerId();
+//            if (winnerId == null) {
+//                winnerId = "tie";
+//            }
+//            updatePlayerPointsLabel();
+//            final String finalWinnerId = winnerId;
+//            PauseTransition delay = new PauseTransition(Duration.millis(500));
+//            delay.setOnFinished(e -> displayWinLoseTiePopup(finalWinnerId));
+//            delay.play();
+//            //displayWinLoseTiePopup(winnerId);
+//        }
+//    }
 
-        whichPlayerTurn.setText("Player 2's Turn");
-        // Create a Transition
-        if (DisabledTiles < 9) {
-            PauseTransition pause = new PauseTransition(Duration.seconds(1));
-            pause.setOnFinished(event -> {
-                // Select Tile
-                SelectTile();
-                EvaluateGameState();
-                if (!BoardLocked){
-                    whichPlayerTurn.setText("Player 1's Turn");
-                    AllowPlayerPlace = true;
-                }
-            });
-            pause.play();
-        } else {
-            // do this without the delay, duplicate code but its whatever
-            whichPlayerTurn.setText("Player 1's Turn");
-            AllowPlayerPlace = true;
-        }
-    }
+//    /**
+//     * @param mouseEvent
+//     */
+//    public void placeXO(MouseEvent mouseEvent){
+//
+//        // Game End
+//
+//        // Apply Moves in Game Session Manager
+//        if (BoardLocked){
+//            return;
+//        }
+//
+//        EvaluateGameState();
+//        if (BoardLocked) {
+//            return;
+//        }
+//
+//        Button button = (Button) mouseEvent.getSource();
+//        // Player 1 Game State
+//        String Move = buttonMoveMap.get(button);
+//        gameEngine.applyMove(Move, gameState); // set players game state move
+//
+//        // Local 'Client' Version of the TicTacToe, Sync with Networking Later***********
+//
+//        if (AllowPlayerPlace == true) {
+//            AllowPlayerPlace = false;
+//            // Get Pressed Button
+//            button.setText("x");
+//            button.setDisable(true);
+//            DisabledTiles++;
+//
+//            // Select Random Tile
+//            ShowAIPlayerTurn();
+//            // setWhichPlayerTurn(); // don't need this currently
+//        }
+//    }
+
+//    /**
+//     * AI player turn logic
+//     */
+//    public void ShowAIPlayerTurn() {
+//        // Test to see if AI Can play
+//        EvaluateGameState();
+//        if (BoardLocked) {
+//            return;
+//        }
+//
+//        whichPlayerTurn.setText("Player 2's Turn");
+//        // Create a Transition
+//        if (DisabledTiles < 9) {
+//            PauseTransition pause = new PauseTransition(Duration.seconds(1));
+//            pause.setOnFinished(event -> {
+//                // Select Tile
+//                SelectTile();
+//                EvaluateGameState();
+//                if (!BoardLocked){
+//                    whichPlayerTurn.setText("Player 1's Turn");
+//                    AllowPlayerPlace = true;
+//                }
+//            });
+//            pause.play();
+//        } else {
+//            // do this without the delay, duplicate code but its whatever
+//            whichPlayerTurn.setText("Player 1's Turn");
+//            AllowPlayerPlace = true;
+//        }
+//    }
 
     /**
      * select tile
@@ -264,111 +283,107 @@ public class TicTacToeController {
     }
 
     /**
-     *
-     * @param event
+     * Reads the current win counts from the game state and refreshes
+     * both score labels accordingly.
      */
-     public void switchToMainScreen(ActionEvent event){
-         Stage stage = (Stage) quitGameButton.getScene().getWindow();
-         try {
-             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
-                     "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
-             );
-             Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
-             scene.setFill(Color.web("#0a0a0a"));
-             stage.setTitle("Lobby");
-             stage.setScene(scene);
-             stage.setMinWidth(1280);
-             stage.setMinHeight(800);
-             stage.setResizable(true);
-             stage.show();
-         } catch (IOException e) {
-             System.err.println("Failed to quit game: " + e.getMessage());
-         }
-    }
-
-    /**
-     * updates player points
-     */
-    public void updatePlayerPointsLabel(){
-        String winnerIdStr = gameState.getWinnerId();
-        if (winnerIdStr == null || winnerIdStr.equals("tie")){
-            return;
-        }
-        int winnerId = Integer.parseInt(winnerIdStr);
-        if (winnerId == player1.getPlayerId()){
-            player1Points += 1;
-            player1PointsLabel.setText("Player 1's Points: " + player1Points);
-        } else if (winnerId == player2.getPlayerId()) {
-            player2Points += 1;
-            player2PointsLabel.setText("Player 2's Points: " + player2Points);
-        }
-    }
-
-
-    /**
-     *
-     * @param result
-     */
-    public void displayWinLoseTiePopup(String result){
-        System.out.println("DEBUG result = " + result);
-        Stage popup = new Stage();
-        popup.initModality(Modality.APPLICATION_MODAL);
-        popup.initStyle(StageStyle.UNDECORATED);
-
-        AnchorPane root = new AnchorPane();
-        root.setPrefSize(900, 700);
-        root.setStyle("-fx-background-color: #0a0a0a;");
-
-        String displayText;
-        String displayColour;
-
-        if (result.equals(String.valueOf(player1.getPlayerId()))){
-            // show win screen
-            displayText = "You win!";
-            displayColour = "#28c840";
-        } else if (result.equals("tie")){
-            displayText = "You tied!";
-            displayColour = "#a78bfa";
-        } else {
-            displayText = "You lose!";
-            displayColour = "#a78bfa";
-        }
-
-        Label title = new Label(displayText);
-        title.setLayoutX(0);
-        title.setLayoutY(200);
-        title.setPrefWidth(900);
-        title.setAlignment(Pos.CENTER);
-        title.setTextFill(Color.web(displayColour));
-        title.setFont(Font.font("Silom", 70));
-
-        Button returnToLobbyBtn = new Button("Return to lobby");
-        returnToLobbyBtn.setLayoutX(350);
-        returnToLobbyBtn.setLayoutY(450);
-        returnToLobbyBtn.setPrefSize(200, 60);
-        returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
-        returnToLobbyBtn.setOnAction(e-> {popup.close();
-            Stage stage = (Stage) quitGameButton.getScene().getWindow();
-            try {
-                FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
-                        "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
-                );
-                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
-                scene.setFill(Color.web("#0a0a0a"));
-                stage.setTitle("Lobby");
-                stage.setScene(scene);
-                stage.setMinWidth(1280);
-                stage.setMinHeight(800);
-                stage.setResizable(true);
-                stage.show();
-            } catch (IOException ex) {
-                System.err.println("Failed to quit game: " + ex.getMessage());
+    public void updatePlayerPointsLabel() {
+        String winnerId = gameState.getWinnerId();
+        if (winnerId != null) {
+            if (winnerId.equals(String.valueOf(players[0].getPlayerId()))) {
+                player1Points += 1;
+                player1PointsLabel.setText("Player 1's Points: " + player1Points);
             }
-        });
-        root.getChildren().addAll(title, returnToLobbyBtn);
-        Scene scene = new Scene(root);
-        popup.setScene(scene);
-        popup.show();
-        // return to lobby
+            else if (winnerId.equals(String.valueOf(players[1].getPlayerId()))) {
+                player2Points += 1;
+                player2PointsLabel.setText("Player 2's Points: " + player2Points);
+            }
+        }
+    }
+
+    /**
+     * Displays a popup when the game has ended
+     */
+    public void displayWinLoseTiePopup() {
+        if (gameState.getWinnerId() != null || DisabledTiles >= 9) {
+            Stage popup = new Stage();
+            popup.initModality(Modality.APPLICATION_MODAL);
+            popup.initStyle(StageStyle.UNDECORATED);
+
+            String displayText;
+            String displayColour;
+            AnchorPane root = new AnchorPane();
+            root.setPrefSize(900, 700);
+            root.setStyle("-fx-background-color: #0a0a0a;");
+
+            if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
+                displayText = "You win!";
+                displayColour = "#28c840";
+            } else if (gameState.getWinnerId().equals(String.valueOf(players[1].getPlayerId()))) {
+                displayText = "You lose!";
+                displayColour = "#a78bfa";
+            } else {
+                displayText = "You tied!";
+                displayColour = "#a78bfa";
+            }
+
+            Label title = new Label(displayText);
+            title.setLayoutX(0);
+            title.setLayoutY(200);
+            title.setPrefWidth(900);
+            title.setAlignment(Pos.CENTER);
+            title.setTextFill(Color.web(displayColour));
+            title.setFont(Font.font("Silom", 70));
+
+            Button returnToLobbyBtn = new Button("Return to lobby");
+            returnToLobbyBtn.setLayoutX(350);
+            returnToLobbyBtn.setLayoutY(450);
+            returnToLobbyBtn.setPrefSize(200, 60);
+            returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
+            returnToLobbyBtn.setOnAction(e-> {popup.close();
+                Stage stage = (Stage) quitGameButton.getScene().getWindow();
+                try {
+                    FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                            "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+                    );
+                    Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+                    scene.setFill(Color.web("#0a0a0a"));
+                    stage.setTitle("Lobby");
+                    stage.setScene(scene);
+                    stage.setMinWidth(1280);
+                    stage.setMinHeight(800);
+                    stage.setResizable(true);
+                    stage.show();
+                } catch (IOException ex) {
+                    System.err.println("Failed to quit game: " + ex.getMessage());
+                }
+            });
+            root.getChildren().addAll(title, returnToLobbyBtn);
+            Scene scene = new Scene(root);
+            popup.setScene(scene);
+            popup.show();
+        }
+    }
+
+    /**
+     * Handles the "Quit Game" button click. Loads and transitions to the
+     * main Lobby scene, replacing the current game screen.
+     */
+    public void switchToMainScreen(ActionEvent event){
+        Stage stage = (Stage) quitGameButton.getScene().getWindow();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+            );
+            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+            scene.setFill(Color.web("#0a0a0a"));
+            stage.setTitle("Lobby");
+            stage.setScene(scene);
+            stage.setMinWidth(1280);
+            stage.setMinHeight(800);
+            stage.setResizable(true);
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Failed to quit game: " + e.getMessage());
+        }
     }
 }
