@@ -6,6 +6,7 @@ import javafx.collections.ObservableList;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.ConcurrentModificationException;
 
 /***
  * Leaderboard class for handling Player wins and getting top scoring players
@@ -35,7 +36,12 @@ public class Leaderboard{
                 int MMR2 = player2.getGlobalMMR();
                 return Integer.compare(MMR2, MMR1); // Sort in descending order
             });
-            playerList.remove(PlayerDataStore.findPlayerByPlayerId(0)); // Remove the "shadow player"
+            // Remove "shadow player" from leaderboard (AI player object)
+            for (Player player : playerList) {
+                if (player.getPlayerId() == 0) {
+                    playerList.remove(player); break;
+                }
+            }
             return(FXCollections.observableArrayList(playerList));
         }
         catch (IOException e){
