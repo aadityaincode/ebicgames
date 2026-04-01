@@ -14,13 +14,17 @@ import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 import javafx.scene.image.ImageView;
@@ -255,6 +259,11 @@ public class RockPaperScissorsController {
             rockImage.setDisable(true);
             paperImage.setDisable(true);
             scissorImage.setDisable(true);
+
+            // Create exit screen
+            PauseTransition delay = new PauseTransition(Duration.seconds(2));
+            delay.setOnFinished(event -> switchToWinnerScreen());
+            delay.play();
             return;
         }
 
@@ -279,6 +288,68 @@ public class RockPaperScissorsController {
         paperImage.setDisable(false);
         scissorImage.setDisable(false);
         updateTurnDisplay();
+    }
+
+    /**
+     * Display game result: player 1 wins, player 2 wins, or game tied
+     */
+    public void switchToWinnerScreen() {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+
+        String displayText;
+        String displayColour;
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(900, 700);
+        root.setStyle("-fx-background-color: #0a0a0a;");
+
+        if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
+            displayText = "Player 1 Wins!";
+            displayColour = "#28c840";
+        } else if (gameState.getWinnerId().equals(String.valueOf(players[1].getPlayerId()))) {
+            displayText = "Player 2 Wins!";
+            displayColour = "#a78bfa";
+        } else {
+            displayText = "Game Tied!";
+            displayColour = "#a78bfa";
+        }
+
+        Label title = new Label(displayText);
+        title.setLayoutX(0);
+        title.setLayoutY(200);
+        title.setPrefWidth(900);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web(displayColour));
+        title.setFont(Font.font("Silom", 70));
+
+        Button returnToLobbyBtn = new Button("Return to lobby");
+        returnToLobbyBtn.setLayoutX(350);
+        returnToLobbyBtn.setLayoutY(450);
+        returnToLobbyBtn.setPrefSize(200, 60);
+        returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
+        returnToLobbyBtn.setOnAction(e-> {popup.close();
+            Stage stage = (Stage) quitGameButton.getScene().getWindow();
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                        "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
+                );
+                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+                scene.setFill(Color.web("#0a0a0a"));
+                stage.setTitle("Lobby");
+                stage.setScene(scene);
+                stage.setMinWidth(1280);
+                stage.setMinHeight(800);
+                stage.setResizable(true);
+                stage.show();
+            } catch (IOException ex) {
+                System.err.println("Failed to quit game: " + ex.getMessage());
+            }
+        });
+        root.getChildren().addAll(title, returnToLobbyBtn);
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        popup.show();
     }
 
     /**

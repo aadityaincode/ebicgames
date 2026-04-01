@@ -50,13 +50,13 @@ public class CFourGameEngine implements GameEngine {
                 break;
             }
         }
-        gameState.checkWinner();
+        gameState.setWinnerId(gameState.checkWinner());
 
         if (gameState.getWinnerId() == null) {
             if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
-                gameState.setCurrentTurnId(gameState.getPlayer1Id());
-            } else {
                 gameState.setCurrentTurnId(gameState.getPlayer2Id());
+            } else {
+                gameState.setCurrentTurnId(gameState.getPlayer1Id());
             }
         }
         return gameState;

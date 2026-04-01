@@ -205,42 +205,56 @@
   }, {
     "playerId" : 0,
     "username" : "AI",
-    "globalMMR" : 14,
+    "globalMMR" : 0,
     "status" : false,
     "statsByGame" : {
       "RPS" : {
         "gameType" : "RPS",
-        "gamesPlayed" : 1,
-        "wins" : 1,
+        "gamesPlayed" : 5,
+        "wins" : 5,
         "losses" : 0,
         "ties" : 0
       },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 10,
+        "gamesPlayed" : 16,
         "wins" : 2,
-        "losses" : 8,
+        "losses" : 14,
+        "ties" : 0
+      },
+      "Connect4" : {
+        "gameType" : "Connect4",
+        "gamesPlayed" : 10,
+        "wins" : 4,
+        "losses" : 6,
         "ties" : 0
       }
     }
   }, {
     "playerId" : 101,
     "username" : "u",
-    "globalMMR" : 0,
+    "globalMMR" : 68,
     "status" : false,
     "statsByGame" : {
       "RPS" : {
         "gameType" : "RPS",
-        "gamesPlayed" : 1,
+        "gamesPlayed" : 5,
         "wins" : 0,
-        "losses" : 1,
+        "losses" : 5,
         "ties" : 0
       },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
+        "gamesPlayed" : 16,
+        "wins" : 10,
+        "losses" : 6,
+        "ties" : 0
+      },
+      "Connect4" : {
+        "gameType" : "Connect4",
         "gamesPlayed" : 10,
-        "wins" : 5,
-        "losses" : 5,
+        "wins" : 6,
+        "losses" : 4,
         "ties" : 0
       }
     }

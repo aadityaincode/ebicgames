@@ -38,7 +38,7 @@
    <center>
       <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" styleClass="#0a0a0a" BorderPane.alignment="CENTER">
          <children>
-             <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" onMouseClicked="#handleBoardClick" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" StackPane.alignment="CENTER">              <columnConstraints>
+             <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" onMouseClicked="#handleSubmitChoice" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" StackPane.alignment="CENTER">              <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="90.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="90.0" />
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="90.0" />
