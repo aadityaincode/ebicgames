@@ -34,6 +34,7 @@ public class TurnNotificationController {
      */
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
+        // Show the session id in the popup
         if (sessionLabel != null){
             sessionLabel.setText("Session: " + sessionId);
         }
@@ -56,9 +57,11 @@ public class TurnNotificationController {
     private void onResumeGame() {
         if(lobbyController != null && sessionId != null && !sessionId.isBlank()){
             closePopup();
+            // ask the lobby to reopen the saved session
             lobbyController.openSessionFromLobby(sessionId);
             return;
         }
+        // if something is missing, just close the popup
         closePopup();
     }
 
@@ -74,6 +77,7 @@ public class TurnNotificationController {
      * Closes the popup window and notifies the lobby that popup is no longer open
      */
     private void closePopup() {
+        // notify the lobby that the popup is no longer open
         if (lobbyController != null) {
             lobbyController.onTurnPopupClosed();
         }

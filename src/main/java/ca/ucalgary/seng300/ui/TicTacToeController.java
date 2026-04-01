@@ -98,7 +98,7 @@ public class TicTacToeController {
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
 
-        // Initialize platform variables
+        // Get the shared platform core used to access session data
         platformCore = MainApp.getPlatformCore();
 
         // Initialize game board buttons
@@ -117,7 +117,7 @@ public class TicTacToeController {
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
         };
-
+        // If no session id has been injected yet, restore the last matched TTT room
         if (sessionId == null || sessionId.isBlank()) {
             sessionId = platformCore.getMatchmakingLastRoomId("TTT");
         }
@@ -164,7 +164,7 @@ public class TicTacToeController {
      */
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
-
+        // Reacquire platformcore if the controller was loaded fresh
         if (platformCore == null) {
             platformCore = MainApp.getPlatformCore();
         }
@@ -178,6 +178,7 @@ public class TicTacToeController {
         if (sessionId == null || sessionId.isBlank()) {
             return;
         }
+        // reload the saved state, engine, and players for this session
         gameState = (TTTGameState) platformCore.getSessionState(sessionId);
         gameEngine = (TTTGameEngine) platformCore.getSessionEngine(sessionId);
         players = platformCore.getSessionPlayers(sessionId);
@@ -185,7 +186,9 @@ public class TicTacToeController {
         if (gameState == null || gameEngine == null || players == null) {
             return;
         }
+        // redraw the board from the saved state
         renderBoardFromState();
+        // refresh the turn label and score labels
         updateTurnDisplay();
         updatePlayerPointsLabel();
         player1PointsLabel.setVisible(true);
@@ -196,6 +199,7 @@ public class TicTacToeController {
      * Updates all Tic-Tac-Toe buttons so they match the saved board state.
      */
     private void renderBoardFromState() {
+        // read the saved board from the current session data
         char[][] board = gameState.getBoard();
         DisabledTiles = 0;
         Button[][] uiBoard = {
@@ -222,6 +226,7 @@ public class TicTacToeController {
                 }
             }
         }
+        // lock the board if the game has already ended or all the tiles are filled
         BoardLocked = gameState.getWinnerId() != null || DisabledTiles >= 9;
     }
 
@@ -286,6 +291,7 @@ public class TicTacToeController {
                             "Resource not found: /ca.ucalgary.seng300/Lobby.fxml"
                     )
             );
+            // load the lobby scene basck into the main stage
             Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
             scene.setFill(Color.web("#0a0a0a"));
             stage.setTitle("Lobby");
@@ -296,6 +302,7 @@ public class TicTacToeController {
             stage.show();
             LobbyUIController lobbyController = fxmlLoader.getController();
 
+            // only show the popup if the player quit before the game ended
             if (showResumePopup && isGameUnfinished()) {
                 lobbyController.showTurnPopup(sessionId);
             }
@@ -343,7 +350,9 @@ public class TicTacToeController {
         returnToLobbyBtn.setPrefSize(200, 60);
         returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
         returnToLobbyBtn.setOnAction(e -> {
+            // Close the winner popup first
             popup.close();
+            // Return to the lobby without showing a resume popup, because game already done
             returnToLobby(false);
         });
         root.getChildren().addAll(title, returnToLobbyBtn);

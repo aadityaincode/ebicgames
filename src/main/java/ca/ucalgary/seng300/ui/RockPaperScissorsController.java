@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
+import java.lang.classfile.constantpool.LoadableConstantEntry;
 import java.util.Objects;
 
 import ca.ucalgary.seng300.app.MainApp;
@@ -94,9 +95,10 @@ public class RockPaperScissorsController {
     public void initialize() {
         background.setStyle("-fx-background-color: #0a0a0a;");
 
-        // Initialize platform variables
+        // Access the shared platformcore
         platformCore = MainApp.getPlatformCore();
 
+        // restore the most recent RPS session if none was injected yet
         if (sessionId == null || sessionId.isBlank()) {
             sessionId = platformCore.getMatchmakingLastRoomId("RPS");
         }
@@ -112,6 +114,7 @@ public class RockPaperScissorsController {
         playerChoiceDisplay.setImage(null);
         opponentChoiceDisplay.setImage(null);
 
+        // Refresh score and turn labels if a session was restored
         if(gameState != null) {
             updateScoreDisplay();
             updateTurnDisplay();
@@ -173,11 +176,12 @@ public class RockPaperScissorsController {
      */
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
+        // reacquire platformcore if the controller was freshly loaded
         if (platformCore == null) {
             platformCore = MainApp.getPlatformCore();
         }
         loadSession();
-
+        // refresh the visible game UI for the resumed match
         if (gameState != null) {
             updateScoreDisplay();
             updateTurnDisplay();
@@ -190,9 +194,11 @@ public class RockPaperScissorsController {
      * Reloads the current Rock Paper Scissors session from PlatformCore
      */
     private void loadSession() {
+        // Stop if the session id is invaild
         if (sessionId == null || sessionId.isBlank()) {
             return;
         }
+        // Reload the saved game state, engine, and players
         gameState = (RPSGameState) platformCore.getSessionState(sessionId);
         gameEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
         players = platformCore.getSessionPlayers(sessionId);
@@ -347,6 +353,7 @@ public class RockPaperScissorsController {
                             "Resource not found: /ca.ucalgary.seng300/Lobby.fxml"
                     )
             );
+            // Load the lobby scene back into the current stage
             Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
             scene.setFill(Color.web("#0a0a0a"));
             stage.setTitle("Lobby");
@@ -357,6 +364,7 @@ public class RockPaperScissorsController {
             stage.show();
             LobbyUIController lobbyController = fxmlLoader.getController();
 
+            // Show the popup only if the player left an unfinished match
             if (showResumePopup && isGameUnfinished()) {
                 lobbyController.showTurnPopup(sessionId);
             }

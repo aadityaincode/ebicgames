@@ -65,8 +65,9 @@ public class ConnectFourUIController {
     public void initialize(){
         boardGrid.getChildren().clear();
 
-        // Initialize platform variables
+        // Access the shared platformcore session manager
         platformCore = MainApp.getPlatformCore();
+        // restore the last matched connect four room is none was injected yet
         if (sessionId == null || sessionId.isBlank()){
             sessionId = platformCore.getMatchmakingLastRoomId("C4");
         }
@@ -83,6 +84,7 @@ public class ConnectFourUIController {
                 boardGrid.add(circle, col, row);
             }
         }
+        // only render if the session loaded successfully
         if (gameState != null && gameEngine != null && players != null){
             renderBoard();
             updateTurnLabel();
@@ -131,11 +133,12 @@ public class ConnectFourUIController {
      */
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
+        // Reacquire platformcore if needed
         if (platformCore == null) {
             platformCore = MainApp.getPlatformCore();
         }
         loadSession();
-
+        // if the board has already been created, redraw it immediately
         if (boardGrid != null && gameState != null) {
             renderBoard();
             updateTurnLabel();
@@ -149,6 +152,7 @@ public class ConnectFourUIController {
         if (sessionId == null || sessionId.isBlank()) {
             return;
         }
+        // reload the saved game session information
         gameState = (CFourGameState) platformCore.getSessionState(sessionId);
         gameEngine = (CFourGameEngine) platformCore.getSessionEngine(sessionId);
         players = platformCore.getSessionPlayers(sessionId);
@@ -291,6 +295,7 @@ public class ConnectFourUIController {
                             "Resource not found: /ca.ucalgary.seng300/Lobby.fxml"
                     )
             );
+            // load the lobby scene into the current stage
             Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
             scene.setFill(Color.web("#0a0a0a"));
             stage.setTitle("Lobby");
@@ -301,6 +306,7 @@ public class ConnectFourUIController {
             stage.show();
             LobbyUIController lobbyController = fxmlLoader.getController();
 
+            // Show the popup only when the player left before the game ended
             if (showResumePopup && isGameUnfinished()) {
                 lobbyController.showTurnPopup(sessionId);
             }
@@ -349,6 +355,7 @@ public class ConnectFourUIController {
         returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
         returnToLobbyBtn.setOnAction(e -> {
             popup.close();
+            // Return to the lobby without showing a resume popup, because game already done
             returnToLobby(false);
         });
         root.getChildren().addAll(title, returnToLobbyBtn);

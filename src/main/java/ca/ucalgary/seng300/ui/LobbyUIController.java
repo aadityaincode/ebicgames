@@ -653,9 +653,11 @@ public class LobbyUIController {
      * @param sessionId session that can be resumed
      */
     public void showTurnPopup(String sessionId) {
+        // Prevents opening another popup if one is already showing, and if session id is invalid
         if (turnPopupShowing || sessionId == null || sessionId.isBlank()) {
             return;
         }
+        // flag as active
         turnPopupShowing = true;
 
         try {
@@ -667,15 +669,18 @@ public class LobbyUIController {
             );
             Scene scene = new Scene(loader.load());
             Stage popup = new Stage();
+            // make the popup belong to the lobby window
             popup.initOwner(menuBtn.getScene().getWindow());
             popup.initModality(Modality.APPLICATION_MODAL);
             popup.initStyle(StageStyle.UNDECORATED);
             popup.setResizable(false);
             popup.setScene(scene);
             scene.setFill(Color.TRANSPARENT);
+            // Get popup controller
             TurnNotificationController controller = loader.getController();
             controller.setLobbyController(this);
             controller.setSessionId(sessionId);
+            // reset popup flag once the window closes
             popup.setOnHidden(event -> onTurnPopupClosed());
             popup.show();
         } catch (IOException e) {
@@ -698,14 +703,17 @@ public class LobbyUIController {
      * @param sessionId the session to reopen
      */
     public void openSessionFromLobby(String sessionId) {
+        // Ignore invalid resume requests
         if (sessionId == null || sessionId.isBlank()) {
             return;
         }
         PlatformCore platformCore = MainApp.getPlatformCore();
+        // Make sure the session still exists before trying to open it
         if (platformCore.getSessionState(sessionId) == null || platformCore.getSessionEngine(sessionId) == null) {
             System.err.println("Cannot resume session: " + sessionId);
             return;
         }
+        // Determine which game screen to load based on the session engine
         String gameType = platformCore.getSessionEngine(sessionId).getGameType();
         String fxmlName;
         switch (gameType) {
@@ -713,6 +721,7 @@ public class LobbyUIController {
             case "Connect4" -> fxmlName = "ConnectFour";
             case "RPS" -> fxmlName = "RockPaperScissors";
             default -> {
+                // stop if the game type is not supported
                 System.err.println("Unsupported game type for resume: " + gameType);
                 return;
             }
@@ -725,10 +734,13 @@ public class LobbyUIController {
                             "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml"
                     )
             );
+            // Load the saved game's UI into the main stage
             Scene scene = new Scene(loader.load(), 900, 600);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
             stage.show();
+            // Pass the session id into the correct game controller
+            // so it can reload the saved state from platformcore
             Object controller = loader.getController();
 
             if (controller instanceof TicTacToeController ticTacToeController) {
