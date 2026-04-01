@@ -1,8 +1,13 @@
 package ca.ucalgary.seng300.ui;
 
+import java.io.IOException;
+import java.util.Map;
+
 import ca.ucalgary.seng300.domain.GameStats;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.PlayerDataStore;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -10,11 +15,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import java.io.IOException;
-
-import java.util.Map;
 
 /**
  * Displays user statistics and match history
@@ -116,7 +116,6 @@ public class ProfileDashboardController {
     private void handleRefreshButton() throws IOException {
         System.out.println("Refresh button clicked");
         Player player = PlayerDataStore.findPlayerByUsername(username);
-        int playerId = player.getPlayerId();
         loadUserStats();
     }
 

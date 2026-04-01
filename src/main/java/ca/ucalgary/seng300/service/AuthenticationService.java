@@ -1,17 +1,13 @@
 package ca.ucalgary.seng300.service;
 
-import java.io.File;
 import java.io.IOException;
-import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.domain.Player;
@@ -21,11 +17,7 @@ import ca.ucalgary.seng300.domain.Player;
  */
 
 public class AuthenticationService {
-
-    private static final int MIN_PLAYER_ID = 100;
-    private static final int MAX_PLAYER_ID = 10_000;
     private static final String PLAYER_DATABASE_FILE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
 
@@ -65,7 +57,7 @@ public class AuthenticationService {
             return null;
         }
 
-        int playerId = createPlayerId();
+        String playerId = createPlayerId();
         Player player = new Player(playerId);
         player.updateUsername(trimmedUsername);
         player.setPassword(password);
@@ -203,29 +195,25 @@ public class AuthenticationService {
         }
 
         try {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(filePath));
-            JsonNode credentials = root.get("credentials");
-
-            if (!(credentials instanceof ArrayNode credentialArray)) {
-                return false;
-            }
-
-            for (JsonNode credential : credentialArray) {
-                String storedUsername = credential.path("username").asText("");
+            String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+            JSONObject root = new JSONObject(content);
+            JSONArray credentials = root.optJSONArray("credentials");
+            if (credentials == null) return false;
+            for (int i = 0; i < credentials.length(); i++) {
+                JSONObject credential = credentials.getJSONObject(i);
+                String storedUsername = credential.optString("username", "");
                 if (storedUsername.equalsIgnoreCase(username)) {
-                    String storedPassword = credential.path("hashedPassword").asText("");
+                    String storedPassword = credential.optString("hashedPassword", "");
                     return !storedPassword.isBlank() && storedPassword.equals(password);
                 }
             }
-        } catch (IOException ignored) {
+        } catch (IOException | org.json.JSONException ignored) {
             return false;
         }
-
         return false;
     }
 
-    /**
+    /**A
      * Checks whether a username already exists in auth database.
      */
     public boolean credentialExistsInAuthDatabase(String username, String filePath) {
@@ -234,55 +222,48 @@ public class AuthenticationService {
         }
 
         try {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(filePath));
-            JsonNode credentials = root.get("credentials");
-
-            if (!(credentials instanceof ArrayNode credentialArray)) {
+            String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+            JSONObject root = new JSONObject(content);
+            JSONArray credentials = root.optJSONArray("credentials");
+            if (credentials == null) {
                 return false;
             }
-
-            for (JsonNode credential : credentialArray) {
-                String storedUsername = credential.path("username").asText("");
+            for (int i = 0; i < credentials.length(); i++) {
+                JSONObject credential = credentials.getJSONObject(i);
+                String storedUsername = credential.optString("username", "");
                 if (storedUsername.equalsIgnoreCase(username)) {
                     return true;
                 }
             }
-        } catch (IOException ignored) {
+        } catch (IOException | org.json.JSONException ignored) {
             return false;
         }
-
         return false;
     }
 
     /**
      * Appends a credential entry to auth database.
      */
-    public boolean addCredentialToAuthDatabase(int playerId, String username, String hashedPassword, String filePath) throws IOException {
+    public boolean addCredentialToAuthDatabase(String playerId, String username, String hashedPassword, String filePath) throws IOException {
         if (username == null || username.isBlank() || hashedPassword == null || hashedPassword.isBlank()) {
             return false;
         }
-
         if (credentialExistsInAuthDatabase(username, filePath)) {
             return false;
         }
-
-        ObjectMapper mapper = new ObjectMapper();
-        File file = new File(filePath);
-        JsonNode root = mapper.readTree(file);
-        JsonNode credentialsNode = root.get("credentials");
-
-        if (!(credentialsNode instanceof ArrayNode credentialsArray)) {
-            return false;
+        String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+        org.json.JSONObject root = new org.json.JSONObject(content);
+        org.json.JSONArray credentials = root.optJSONArray("credentials");
+        if (credentials == null) {
+            credentials = new org.json.JSONArray();
+            root.put("credentials", credentials);
         }
-
-        ObjectNode credential = mapper.createObjectNode();
+        org.json.JSONObject credential = new org.json.JSONObject();
         credential.put("playerId", playerId);
         credential.put("username", username);
         credential.put("hashedPassword", hashedPassword);
-
-        credentialsArray.add(credential);
-        mapper.writerWithDefaultPrettyPrinter().writeValue(file, root);
+        credentials.put(credential);
+        java.nio.file.Files.write(java.nio.file.Paths.get(filePath), root.toString(2).getBytes());
         return true;
     }
 
@@ -295,26 +276,15 @@ public class AuthenticationService {
      * @return the generated player ID
      */
 
-    private int createPlayerId() {
-        int candidateRange = MAX_PLAYER_ID - MIN_PLAYER_ID + 1;
-
-        for (int attempt = 0; attempt < candidateRange * 2; attempt++) {
-            int candidate = MIN_PLAYER_ID + RANDOM.nextInt(candidateRange);
-            if (!playerIdExists(candidate)) {
-                return candidate;
-            }
+    private String createPlayerId() {
+        String candidate = java.util.UUID.randomUUID().toString();
+        while (playerIdExists(candidate)) {
+            candidate = java.util.UUID.randomUUID().toString();
         }
-
-        for (int candidate = MIN_PLAYER_ID; candidate <= MAX_PLAYER_ID; candidate++) {
-            if (!playerIdExists(candidate)) {
-                return candidate;
-            }
-        }
-
-        throw new IllegalStateException("No available player IDs in range 100-10000");
+        return candidate;
     }
 
-    private boolean playerIdExists(int playerId) {
+    private boolean playerIdExists(String playerId) {
         if (playerIdExistsInRegisteredPlayers(playerId)) {
             return true;
         }
@@ -326,56 +296,52 @@ public class AuthenticationService {
         return playerIdExistsInPlayerDatabase(playerId, PLAYER_DATABASE_FILE_PATH);
     }
 
-    private boolean playerIdExistsInRegisteredPlayers(int playerId) {
+    private boolean playerIdExistsInRegisteredPlayers(String playerId) {
         for (Player player : registeredPlayers.values()) {
-            if (player != null && player.getPlayerId() == playerId) {
+            if (player != null && player.getPlayerId().equals(playerId)) {
                 return true;
             }
         }
         return false;
     }
 
-    private boolean playerIdExistsInAuthDatabase(int playerId, String filePath) {
+    private boolean playerIdExistsInAuthDatabase(String playerId, String filePath) {
         try {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(filePath));
-            JsonNode credentials = root.get("credentials");
-
-            if (!(credentials instanceof ArrayNode credentialArray)) {
+            String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+            org.json.JSONObject root = new org.json.JSONObject(content);
+            org.json.JSONArray credentials = root.optJSONArray("credentials");
+            if (credentials == null) {
                 return false;
             }
-
-            for (JsonNode credential : credentialArray) {
-                if (credential.path("playerId").asInt(Integer.MIN_VALUE) == playerId) {
+            for (int i = 0; i < credentials.length(); i++) {
+                org.json.JSONObject credential = credentials.getJSONObject(i);
+                if (playerId.equals(String.valueOf(credential.opt("playerId")))) {
                     return true;
                 }
             }
-        } catch (IOException ignored) {
+        } catch (IOException | org.json.JSONException ignored) {
             return false;
         }
-
         return false;
     }
 
-    private boolean playerIdExistsInPlayerDatabase(int playerId, String filePath) {
+    private boolean playerIdExistsInPlayerDatabase(String playerId, String filePath) {
         try {
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(filePath));
-            JsonNode players = root.get("players");
-
-            if (!(players instanceof ArrayNode playerArray)) {
+            String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+            org.json.JSONObject root = new org.json.JSONObject(content);
+            org.json.JSONArray players = root.optJSONArray("players");
+            if (players == null) {
                 return false;
             }
-
-            for (JsonNode player : playerArray) {
-                if (player.path("playerId").asInt(Integer.MIN_VALUE) == playerId) {
+            for (int i = 0; i < players.length(); i++) {
+                org.json.JSONObject player = players.getJSONObject(i);
+                if (playerId.equals(String.valueOf(player.opt("playerId")))) {
                     return true;
                 }
             }
-        } catch (IOException ignored) {
+        } catch (IOException | org.json.JSONException ignored) {
             return false;
         }
-
         return false;
     }
 
@@ -391,7 +357,12 @@ public class AuthenticationService {
      * @return true if valid, false otherwise
      */
     private RegistrationStatus validateUsername(String username) {
-        String trimmedUsername = username == null ? "" : username.trim();
+        String trimmedUsername;
+        if (username == null) {
+            trimmedUsername = "";
+        } else {
+            trimmedUsername = username.trim();
+        }
         if (trimmedUsername.length() < 4) {
             return RegistrationStatus.USERNAME_TOO_SHORT;
         }

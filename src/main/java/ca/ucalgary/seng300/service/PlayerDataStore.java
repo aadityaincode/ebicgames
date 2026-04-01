@@ -1,14 +1,11 @@
 package ca.ucalgary.seng300.service;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import ca.ucalgary.seng300.domain.GameStats;
 import ca.ucalgary.seng300.domain.Player;
@@ -27,22 +24,23 @@ public class PlayerDataStore {
      * @return true if the player was successfully added, false if there was an error or the player already exists in the database
      */
     public static void addPlayer(Player player) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
         Map<String, GameStats> playerStats = player.getAllStats();
-
-        JsonNode root = mapper.readTree(new File(filePath));
-        ArrayNode playersArray = (ArrayNode) root.get("players");
-
-        ObjectNode newPlayer = mapper.createObjectNode();
-        newPlayer.put("playerId", player.getPlayerId());
+        String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+        JSONObject root = new JSONObject(content);
+        JSONArray playersArray = root.optJSONArray("players");
+        if (playersArray == null) {
+            playersArray = new JSONArray();
+            root.put("players", playersArray);
+        }
+        JSONObject newPlayer = new JSONObject();
         newPlayer.put("username", player.getUsername());
-        newPlayer.put("globalMMR", player.getGlobalMMR());
+        newPlayer.put("playerId", player.getPlayerId());
         newPlayer.put("status", player.getStatus());
-
-        ObjectNode statsByGame = mapper.createObjectNode();
+        newPlayer.put("globalMMR", player.getGlobalMMR());
+        JSONObject statsByGame = new JSONObject();
         for  (Map.Entry<String, GameStats> entry : playerStats.entrySet()) {
             GameStats s = entry.getValue();
-            ObjectNode gameNode = mapper.createObjectNode();
+            JSONObject gameNode = new JSONObject();
             gameNode.put("gameType", s.getGameType());
             gameNode.put("gamesPlayed", s.getGamesPlayed());
             gameNode.put("wins", s.getWins());
@@ -50,10 +48,9 @@ public class PlayerDataStore {
             gameNode.put("ties", s.getTies());
             statsByGame.put(entry.getKey(), gameNode);
         }
-        newPlayer.set("statsByGame", statsByGame);
-
-        playersArray.add(newPlayer);
-        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+        newPlayer.put("statsByGame", statsByGame);
+        playersArray.put(newPlayer);
+        java.nio.file.Files.write(java.nio.file.Paths.get(filePath), root.toString(2).getBytes());
     }
 
     /**
@@ -61,39 +58,40 @@ public class PlayerDataStore {
      * @param playerId the ID of the player to be removed from the database
      * @return true if the player was successfully removed, false if there was an error or the player does not exist in the database
      */
-    public static void removePlayer(int playerId) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
-
-        JsonNode root = mapper.readTree(new File(filePath));
-        ArrayNode playersArray = (ArrayNode) root.get("players");
-
-        for (int i = 0; i<playersArray.size(); i++) {
-            if (playersArray.get(i).get("playerId").asInt() == playerId) {
+    public static void removePlayer(String playerId) throws IOException {
+        String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+        org.json.JSONObject root = new org.json.JSONObject(content);
+        org.json.JSONArray playersArray = root.optJSONArray("players");
+        if (playersArray == null) return;
+        for (int i = 0; i < playersArray.length(); i++) {
+            org.json.JSONObject playerObj = playersArray.getJSONObject(i);
+            if (playerId.equals(String.valueOf(playerObj.opt("playerId")))) {
                 playersArray.remove(i);
                 break;
             }
         }
-        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+        java.nio.file.Files.write(java.nio.file.Paths.get(filePath), root.toString(2).getBytes());
     }
 
     public static Boolean updatePlayer(Player player) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        JsonNode root = mapper.readTree(new File(filePath));
-        ArrayNode playersArray = (ArrayNode) root.get("players");
-
-        for (int i = 0; i < playersArray.size(); i++) {
-            if (playersArray.get(i).get("playerId").asInt() == player.getPlayerId()) {
-                ObjectNode updatedPlayer = mapper.createObjectNode();
-                updatedPlayer.put("playerId", player.getPlayerId());
+        String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+        JSONObject root = new JSONObject(content);
+        JSONArray playersArray = root.optJSONArray("players");
+        if (playersArray == null) {
+            return false;
+        }
+        for (int i = 0; i < playersArray.length(); i++) {
+            JSONObject playerObj = playersArray.getJSONObject(i);
+            if (player.getPlayerId().equals(String.valueOf(playerObj.opt("playerId")))) {
+                JSONObject updatedPlayer = new JSONObject();
                 updatedPlayer.put("username", player.getUsername());
-                updatedPlayer.put("globalMMR", player.getGlobalMMR());
+                updatedPlayer.put("playerId", player.getPlayerId());
                 updatedPlayer.put("status", player.getStatus());
-
-
-                ObjectNode statsByGame = mapper.createObjectNode();
+                updatedPlayer.put("globalMMR", player.getGlobalMMR());
+                JSONObject statsByGame = new JSONObject();
                 for (Map.Entry<String, GameStats> entry : player.getAllStats().entrySet()) {
                     GameStats s = entry.getValue();
-                    ObjectNode gameNode = mapper.createObjectNode();
+                    JSONObject gameNode = new JSONObject();
                     gameNode.put("gameType", s.getGameType());
                     gameNode.put("gamesPlayed", s.getGamesPlayed());
                     gameNode.put("wins", s.getWins());
@@ -101,10 +99,9 @@ public class PlayerDataStore {
                     gameNode.put("ties", s.getTies());
                     statsByGame.put(entry.getKey(), gameNode);
                 }
-                updatedPlayer.set("statsByGame", statsByGame);
-
-                playersArray.set(i, updatedPlayer);
-                mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+                updatedPlayer.put("statsByGame", statsByGame);
+                playersArray.put(i, updatedPlayer);
+                java.nio.file.Files.write(java.nio.file.Paths.get(filePath), root.toString(2).getBytes());
                 return true;
             }
         }
@@ -117,10 +114,10 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return the player object represented by the player ID, or null if a player does not exist
      */
-    public static Player findPlayerByPlayerId(int playerId) throws IOException {
+    public static Player findPlayerByPlayerId(String playerId) throws IOException {
         ArrayList<Player> players = getAllPlayers();
         for (Player player : players){
-            if(player.getPlayerId() == playerId){
+            if(player.getPlayerId().equals(playerId)){
                 return player;
             }
         }
@@ -137,7 +134,6 @@ public class PlayerDataStore {
         if (username == null || username.isBlank()) {
             return null;
         }
-
         ArrayList<Player> players = getAllPlayers();
         for (Player player : players) {
             if (player.getUsername() != null && player.getUsername().equalsIgnoreCase(username)) {
@@ -152,10 +148,10 @@ public class PlayerDataStore {
      * @param playerId the ID of the player object
      * @return true if the player exists, otherwise false
      */
-    public static boolean playerExists(int playerId) throws IOException {
+    public static boolean playerExists(String playerId) throws IOException {
         ArrayList<Player> players = getAllPlayers();
         for (Player player : players) {
-            if(player.getPlayerId() == playerId){
+            if(player.getPlayerId().equals(playerId)){
                 return true;
             }
         }
@@ -167,32 +163,30 @@ public class PlayerDataStore {
      * @return a list of all player objects
      */
     public static ArrayList<Player> getAllPlayers() throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        JsonNode root = mapper.readTree(new File(filePath));
-        JsonNode playersNode = root.get("players");
-
+        String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(filePath)));
+        JSONObject root = new JSONObject(content);
+        JSONArray playersNode = root.optJSONArray("players");
         ArrayList<Player> players = new ArrayList<>();
-
-        for (JsonNode node : playersNode) {
-            Player player = new Player(node.get("playerId").asInt());
-            player.updateUsername(node.get("username").asText());
-            player.setGlobalMMR(node.get("globalMMR").asInt());
-            player.setGlobalRank(player.getGlobalRank());
-
-            JsonNode statsNode = node.get("statsByGame");
+        if (playersNode == null) return players;
+        for (int i = 0; i < playersNode.length(); i++) {
+            JSONObject node = playersNode.getJSONObject(i);
+            Player player = new Player(String.valueOf(node.opt("playerId")));
+            player.updateUsername(node.optString("username", ""));
+            player.setGlobalMMR(node.optInt("globalMMR", 0));
+            JSONObject statsNode = node.optJSONObject("statsByGame");
             if (statsNode != null){
-                statsNode.fields().forEachRemaining(entry -> {
-                    JsonNode s = entry.getValue();
-                    GameStats stats = new GameStats(s.get("gameType").asText());
+                for (String key : statsNode.keySet()) {
+                    JSONObject s = statsNode.getJSONObject(key);
+                    GameStats stats = new GameStats(s.optString("gameType", ""));
                     stats.setGameStats(
-                            s.get("gameType").asText(),
-                            s.get("gamesPlayed").asInt(),
-                            s.get("wins").asInt(),
-                            s.get("losses").asInt(),
-                            s.get("ties").asInt()
+                            s.optString("gameType", ""),
+                            s.optInt("gamesPlayed", 0),
+                            s.optInt("wins", 0),
+                            s.optInt("losses", 0),
+                            s.optInt("ties", 0)
                     );
-                    player.setGameStats(entry.getKey(), stats);
-                });
+                    player.setGameStats(key, stats);
+                }
             }
             players.add(player);
         }
@@ -208,7 +202,7 @@ public class PlayerDataStore {
         ArrayList<Player> activePlayers = new ArrayList<>();
         ArrayList<Player> allPlayers = getAllPlayers();
         for (Player player : allPlayers) {
-            if(player.getStatus() == Boolean.TRUE){
+            if (Boolean.TRUE.equals(player.getStatus())) {
                 activePlayers.add(player);
             }
         }

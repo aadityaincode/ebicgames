@@ -23,7 +23,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -108,10 +116,192 @@ public class LobbyUIController {
     }
 
     /**
+     * Handle Host Game button click - shows a dialog to select game type
+     */
+    @FXML
+    private void onHostGameSelected() {
+        showGameSelectionDialogForHost();
+    }
+
+    /**
+     * Handle Join Game button click - shows a dialog to select game type
+     */
+    @FXML
+    private void onJoinGameSelected() {
+        showGameSelectionDialogForJoin();
+    }
+
+    /**
+     * Show dialog to select which game type to host
+     */
+    private void showGameSelectionDialogForHost() {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+        popup.initOwner(menuBtn.getScene().getWindow());
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(400, 280);
+        root.setStyle(
+                "-fx-background-color: #0a0a0a;" +
+                        "-fx-border-color: #28c840;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 8;" +
+                        "-fx-background-radius: 8;"
+        );
+
+        // Title
+        Label title = new Label("SELECT GAME TO HOST");
+        title.setLayoutX(0);
+        title.setLayoutY(15);
+        title.setPrefWidth(400);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#28c840"));
+        title.setFont(Font.font("Silom", FontWeight.BOLD, 28));
+
+        // Tic Tac Toe button
+        Button tttBtn = new Button("Tic Tac Toe");
+        tttBtn.setLayoutX(50);
+        tttBtn.setLayoutY(90);
+        tttBtn.setPrefSize(300, 40);
+        tttBtn.setStyle("-fx-background-color: #0a2a0a; -fx-border-color: #28c840; -fx-border-radius: 4; -fx-background-radius: 4;");
+        tttBtn.setTextFill(Color.web("#28c840"));
+        tttBtn.setFont(Font.font("Silom", 14));
+        tttBtn.setOnAction(e -> {
+            HostMultiplayerGame("TicTacToe");
+            popup.close();
+        });
+
+        // Rock Paper Scissors button
+        Button rpsBtn = new Button("Rock Paper Scissors");
+        rpsBtn.setLayoutX(50);
+        rpsBtn.setLayoutY(145);
+        rpsBtn.setPrefSize(300, 40);
+        rpsBtn.setStyle("-fx-background-color: #0a2a0a; -fx-border-color: #28c840; -fx-border-radius: 4; -fx-background-radius: 4;");
+        rpsBtn.setTextFill(Color.web("#28c840"));
+        rpsBtn.setFont(Font.font("Silom", 14));
+        rpsBtn.setOnAction(e -> {
+            HostMultiplayerGame("Rock Paper Scissors");
+            popup.close();
+        });
+
+        // Connect Four button
+        Button cfBtn = new Button("Connect Four");
+        cfBtn.setLayoutX(50);
+        cfBtn.setLayoutY(200);
+        cfBtn.setPrefSize(300, 40);
+        cfBtn.setStyle("-fx-background-color: #0a2a0a; -fx-border-color: #28c840; -fx-border-radius: 4; -fx-background-radius: 4;");
+        cfBtn.setTextFill(Color.web("#28c840"));
+        cfBtn.setFont(Font.font("Silom", 14));
+        cfBtn.setOnAction(e -> {
+            HostMultiplayerGame("Connect4");
+            popup.close();
+        });
+
+        root.getChildren().addAll(title, tttBtn, rpsBtn, cfBtn);
+
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        popup.show();
+    }
+
+    /**
+     * Show dialog to select which game type to join
+     */
+    private void showGameSelectionDialogForJoin() {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+        popup.initOwner(menuBtn.getScene().getWindow());
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(400, 280);
+        root.setStyle(
+                "-fx-background-color: #0a0a0a;" +
+                        "-fx-border-color: #a78bfa;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 8;" +
+                        "-fx-background-radius: 8;"
+        );
+
+        // Title
+        Label title = new Label("SELECT GAME TO JOIN");
+        title.setLayoutX(0);
+        title.setLayoutY(15);
+        title.setPrefWidth(400);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#a78bfa"));
+        title.setFont(Font.font("Silom", FontWeight.BOLD, 28));
+
+        // Tic Tac Toe button
+        Button tttBtn = new Button("Tic Tac Toe");
+        tttBtn.setLayoutX(50);
+        tttBtn.setLayoutY(90);
+        tttBtn.setPrefSize(300, 40);
+        tttBtn.setStyle("-fx-background-color: #0a1a3a; -fx-border-color: #a78bfa; -fx-border-radius: 4; -fx-background-radius: 4;");
+        tttBtn.setTextFill(Color.web("#a78bfa"));
+        tttBtn.setFont(Font.font("Silom", 14));
+        tttBtn.setOnAction(e -> {
+            JoinMultiplayerGame("TicTacToe");
+            popup.close();
+        });
+
+        // Rock Paper Scissors button
+        Button rpsBtn = new Button("Rock Paper Scissors");
+        rpsBtn.setLayoutX(50);
+        rpsBtn.setLayoutY(145);
+        rpsBtn.setPrefSize(300, 40);
+        rpsBtn.setStyle("-fx-background-color: #0a1a3a; -fx-border-color: #a78bfa; -fx-border-radius: 4; -fx-background-radius: 4;");
+        rpsBtn.setTextFill(Color.web("#a78bfa"));
+        rpsBtn.setFont(Font.font("Silom", 14));
+        rpsBtn.setOnAction(e -> {
+            JoinMultiplayerGame("Rock Paper Scissors");
+            popup.close();
+        });
+
+        // Connect Four button
+        Button cfBtn = new Button("Connect Four");
+        cfBtn.setLayoutX(50);
+        cfBtn.setLayoutY(200);
+        cfBtn.setPrefSize(300, 40);
+        cfBtn.setStyle("-fx-background-color: #0a1a3a; -fx-border-color: #a78bfa; -fx-border-radius: 4; -fx-background-radius: 4;");
+        cfBtn.setTextFill(Color.web("#a78bfa"));
+        cfBtn.setFont(Font.font("Silom", 14));
+        cfBtn.setOnAction(e -> {
+            JoinMultiplayerGame("Connect4");
+            popup.close();
+        });
+
+        root.getChildren().addAll(title, tttBtn, rpsBtn, cfBtn);
+
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        popup.show();
+    }
+
+    /**
      * Initializes our current player, all buttons, and handles the search bar input for the user
      */
     @FXML
     public void initialize() {
+        // Register remote join listener for host UI
+        PlatformCore core = MainApp.getPlatformCore();
+        core.setRemoteJoinListener((roomId, gameType) -> {
+            // This runs on the server thread, so switch to JavaFX thread
+            Platform.runLater(() -> {
+                // Close the hosting popup if open
+                if (hostingPopup != null && hostingPopup.isShowing()) {
+                    hostingPopup.close();
+                    hostingPopup = null;
+                }
+                // Map canonical gameType to FXML name
+                String fxmlName = gameType;
+                if ("Connect4".equals(gameType) || "ConnectFour".equals(gameType)) fxmlName = "ConnectFour";
+                else if ("TicTacToe".equals(gameType)) fxmlName = "TicTacToe";
+                else if ("RPS".equals(gameType) || "RockPaperScissors".equals(gameType)) fxmlName = "RockPaperScissors";
+                loadFXML(fxmlName, menuBtn);
+            });
+        });
 
         // Set the username for the player
         currentPlayer = getCurrentPlayer();
@@ -221,7 +411,26 @@ public class LobbyUIController {
      * @param button the button the fxml loading is connected to
      */
     public void loadFXML(String fxmlName, MenuButton button) {
-        Stage stage = (Stage) button.getScene().getWindow();
+        Stage stage = null;
+        if (button != null && button.getScene() != null && button.getScene().getWindow() != null) {
+            stage = (Stage) button.getScene().getWindow();
+        }
+
+        // Fallback: try to find any showing stage.
+        if (stage == null) {
+            for (javafx.stage.Window window : javafx.stage.Window.getWindows()) {
+                if (window instanceof Stage && window.isShowing()) {
+                    stage = (Stage) window;
+                    break;
+                }
+            }
+        }
+
+        if (stage == null) {
+            System.err.println("Unable to find a valid stage to load: " + fxmlName);
+            return;
+        }
+
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml"),
                 "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml")
@@ -410,7 +619,9 @@ public class LobbyUIController {
     // Queue for Matchmaking Function
     private void QueueForMatchmaking(String GameName) throws IOException {
         PlatformCore Core = MainApp.getPlatformCore();
-        Core.joinQueue("101",GameName, PlayerDataStore.filePath);
+        Player currentPlayer = getCurrentPlayer();
+        String playerId = currentPlayer != null ? currentPlayer.getPlayerId() : "anonymous";
+        Core.joinQueue(playerId, GameName);
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
         showMatchmaking(GameName, fxmlName);
@@ -644,4 +855,388 @@ public class LobbyUIController {
         }
         return null;
     }
+
+    // ===== NETWORKING / MULTIPLAYER SUPPORT =====
+
+    /**
+     * Host a multiplayer game on the local network.
+     * Shows the server address and waits for opponent to connect.
+     *
+     * @param gameName the game type to host
+     */
+    @FXML
+    public void HostMultiplayerGame(String gameName) {
+        try {
+            PlatformCore core = MainApp.getPlatformCore();
+            core.hostMultiplayerGame(gameName);
+
+            // Show hosting dialog
+            showHostingDialog(gameName);
+        } catch (Exception e) {
+            showError("Hosting Error", "Failed to host game: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Join an opponent's multiplayer game.
+     * Prompts for opponent's IP address and port.
+     *
+     * @param gameName the game type to join
+     */
+    @FXML
+    public void JoinMultiplayerGame(String gameName) {
+        try {
+            // Show join dialog to get IP/port
+            showJoinGameDialog(gameName);
+        } catch (Exception e) {
+            showError("Join Error", "Failed to join game: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Show a dialog when hosting a game, displaying the server address.
+     */
+    private void showHostingDialog(String gameName) {
+        hostingPopup = new Stage();
+        hostingPopup.initModality(Modality.APPLICATION_MODAL);
+        hostingPopup.initStyle(StageStyle.UNDECORATED);
+        hostingPopup.initOwner(menuBtn.getScene().getWindow());
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(510, 350);
+        root.setStyle(
+                "-fx-background-color: #0a0a0a;" +
+                        "-fx-border-color: #28c840;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 8;" +
+                        "-fx-background-radius: 8;"
+        );
+
+        // Title
+        Label title = new Label("HOSTING GAME");
+        title.setLayoutX(0);
+        title.setLayoutY(10);
+        title.setPrefWidth(510);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#28c840"));
+        title.setFont(Font.font("Silom", FontWeight.BOLD, 35));
+
+        // Game name
+        Label gameLabel = new Label(gameName);
+        gameLabel.setLayoutX(0);
+        gameLabel.setLayoutY(70);
+        gameLabel.setPrefWidth(510);
+        gameLabel.setAlignment(Pos.CENTER);
+        gameLabel.setTextFill(Color.web("#a78bfa"));
+        gameLabel.setFont(Font.font("Silom", 20));
+
+        // Server address label
+        Label addrLabel = new Label("Share this address:");
+        addrLabel.setLayoutX(0);
+        addrLabel.setLayoutY(130);
+        addrLabel.setPrefWidth(510);
+        addrLabel.setAlignment(Pos.CENTER);
+        addrLabel.setTextFill(Color.web("#ffffff"));
+        addrLabel.setFont(Font.font("Silom", 14));
+
+        // Server address value (localhost + port or actual IP)
+        Label addressValue = new Label("localhost:9999");
+        addressValue.setLayoutX(0);
+        addressValue.setLayoutY(165);
+        addressValue.setPrefWidth(510);
+        addressValue.setAlignment(Pos.CENTER);
+        addressValue.setTextFill(Color.web("#28c840"));
+        addressValue.setFont(Font.font("Monospaced", FontWeight.BOLD, 16));
+
+        // Status label
+        Label status = new Label("Waiting for opponent...");
+        status.setLayoutX(0);
+        status.setLayoutY(220);
+        status.setPrefWidth(510);
+        status.setAlignment(Pos.CENTER);
+        status.setTextFill(Color.web("#ffd700"));
+        status.setFont(Font.font("Silom", 14));
+
+        // Close button
+        Button closeBtn = new Button("Close");
+        closeBtn.setLayoutX(165);
+        closeBtn.setLayoutY(285);
+        closeBtn.setPrefSize(180, 38);
+        closeBtn.setStyle(
+                "-fx-background-color: #3a0a0a;" +
+                        "-fx-border-color: #ff6b6b;" +
+                        "-fx-border-radius: 4;" +
+                        "-fx-background-radius: 4;"
+        );
+        closeBtn.setTextFill(Color.web("#ff6b6b"));
+        closeBtn.setFont(Font.font("Silom", 14));
+        closeBtn.setOnAction(event -> {
+            MainApp.getPlatformCore().stopHostingGame(gameName);
+            hostingPopup.close();
+            hostingPopup = null;
+        });
+
+        root.getChildren().addAll(title, gameLabel, addrLabel, addressValue, status, closeBtn);
+
+        Scene scene = new Scene(root);
+        hostingPopup.setScene(scene);
+        hostingPopup.show();
+    }
+
+    /**
+     * Show a dialog to join a remote game.
+     */
+    private void showJoinGameDialog(String gameName) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+        popup.initOwner(menuBtn.getScene().getWindow());
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(510, 380);
+        root.setStyle(
+                "-fx-background-color: #0a0a0a;" +
+                        "-fx-border-color: #a78bfa;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 8;" +
+                        "-fx-background-radius: 8;"
+        );
+
+        // Title
+        Label title = new Label("JOIN GAME");
+        title.setLayoutX(0);
+        title.setLayoutY(10);
+        title.setPrefWidth(510);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#a78bfa"));
+        title.setFont(Font.font("Silom", FontWeight.BOLD, 35));
+
+        // Game name
+        Label gameLabel = new Label(gameName);
+        gameLabel.setLayoutX(0);
+        gameLabel.setLayoutY(70);
+        gameLabel.setPrefWidth(510);
+        gameLabel.setAlignment(Pos.CENTER);
+        gameLabel.setTextFill(Color.web("#a78bfa"));
+        gameLabel.setFont(Font.font("Silom", 20));
+
+        // IP Address label
+        Label ipLabel = new Label("Host IP Address:");
+        ipLabel.setLayoutX(35);
+        ipLabel.setLayoutY(130);
+        ipLabel.setTextFill(Color.web("#ffffff"));
+        ipLabel.setFont(Font.font("Silom", 12));
+
+        // IP Address input
+        TextField ipField = new TextField();
+        ipField.setLayoutX(35);
+        ipField.setLayoutY(155);
+        ipField.setPrefWidth(440);
+        ipField.setPrefHeight(35);
+        ipField.setPromptText("e.g., 192.168.1.100");
+        ipField.setStyle(
+                "-fx-control-inner-background: #1a1a1a;" +
+                        "-fx-text-fill: #ffffff;" +
+                        "-fx-font-size: 12;"
+        );
+
+        // Port label
+        Label portLabel = new Label("Port:");
+        portLabel.setLayoutX(35);
+        portLabel.setLayoutY(205);
+        portLabel.setTextFill(Color.web("#ffffff"));
+        portLabel.setFont(Font.font("Silom", 12));
+
+        // Port input
+        TextField portField = new TextField();
+        portField.setLayoutX(35);
+        portField.setLayoutY(230);
+        portField.setPrefWidth(440);
+        portField.setPrefHeight(35);
+        portField.setPromptText("e.g., 9999");
+        portField.setText("9999");
+        portField.setStyle(
+                "-fx-control-inner-background: #1a1a1a;" +
+                        "-fx-text-fill: #ffffff;" +
+                        "-fx-font-size: 12;"
+        );
+
+        // Error label
+        Label errorLabel = new Label("");
+        errorLabel.setLayoutX(35);
+        errorLabel.setLayoutY(275);
+        errorLabel.setTextFill(Color.web("#ff6b6b"));
+        errorLabel.setFont(Font.font("Silom", 11));
+
+        // Join button
+        Button joinBtn = new Button("Connect");
+        joinBtn.setLayoutX(165);
+        joinBtn.setLayoutY(310);
+        joinBtn.setPrefSize(180, 38);
+        joinBtn.setStyle(
+                "-fx-background-color: #0a3a0a;" +
+                        "-fx-border-color: #28c840;" +
+                        "-fx-border-radius: 4;" +
+                        "-fx-background-radius: 4;"
+        );
+        joinBtn.setTextFill(Color.web("#28c840"));
+        joinBtn.setFont(Font.font("Silom", 14));
+        joinBtn.setOnAction(event -> {
+            try {
+                String ip = ipField.getText().trim();
+                String portStr = portField.getText().trim();
+
+                if (ip.isEmpty() || portStr.isEmpty()) {
+                    errorLabel.setText("IP and Port required");
+                    return;
+                }
+
+                int port = Integer.parseInt(portStr);
+                PlatformCore core = MainApp.getPlatformCore();
+                Player player = getCurrentPlayer();
+                String playerLabel = player != null ? player.getUsername() : "RemotePlayer";
+
+                boolean connected = core.joinMultiplayerGame(gameName, ip, port, playerLabel);
+
+                if (connected) {
+                    errorLabel.setText("");
+                    showConnectingDialog(gameName);
+                    popup.close();
+                } else {
+                    errorLabel.setText("Failed to connect to server");
+                }
+            } catch (NumberFormatException e) {
+                errorLabel.setText("Invalid port number");
+            } catch (Exception e) {
+                errorLabel.setText("Error: " + e.getMessage());
+            }
+        });
+
+        // Cancel button
+        Button cancelBtn = new Button("Cancel");
+        cancelBtn.setLayoutX(250);
+        cancelBtn.setLayoutY(310);
+        cancelBtn.setPrefSize(75, 38);
+        cancelBtn.setStyle(
+                "-fx-background-color: #3a0a0a;" +
+                        "-fx-border-color: #ff6b6b;" +
+                        "-fx-border-radius: 4;" +
+                        "-fx-background-radius: 4;"
+        );
+        cancelBtn.setTextFill(Color.web("#ff6b6b"));
+        cancelBtn.setFont(Font.font("Silom", 12));
+        cancelBtn.setOnAction(event -> popup.close());
+
+        root.getChildren().addAll(title, gameLabel, ipLabel, ipField, portLabel, portField, 
+                                   errorLabel, joinBtn, cancelBtn);
+
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        popup.show();
+    }
+
+    /**
+     * Show a connecting dialog while waiting for the remote game to start.
+     */
+    private void showConnectingDialog(String gameName) {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.initStyle(StageStyle.UNDECORATED);
+        popup.initOwner(menuBtn.getScene().getWindow());
+
+        AnchorPane root = new AnchorPane();
+        root.setPrefSize(460, 280);
+        root.setStyle(
+                "-fx-background-color: #0a0a0a;" +
+                        "-fx-border-color: #28c840;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-border-radius: 8;" +
+                        "-fx-background-radius: 8;"
+        );
+
+        // Title
+        Label title = new Label("CONNECTING");
+        title.setLayoutX(0);
+        title.setLayoutY(20);
+        title.setPrefWidth(460);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#28c840"));
+        title.setFont(Font.font("Silom", FontWeight.BOLD, 32));
+
+        // --- Listen for game start from NetworkingClient ---
+        PlatformCore core = MainApp.getPlatformCore();
+        ca.ucalgary.seng300.service.network.NetworkingClient netClient = core.getNetworkingClient(gameName);
+        if (netClient != null) {
+            netClient.setNetworkEventListener(new ca.ucalgary.seng300.service.network.NetworkingClient.NetworkEventListener() {
+                @Override
+                public void onGameStart(String roomId, String gameType) {
+                    Platform.runLater(() -> {
+                        popup.close();
+                        // Map canonical gameType to FXML name
+                        String fxmlName = gameType;
+                        if ("Connect4".equals(gameType) || "ConnectFour".equals(gameType)) fxmlName = "ConnectFour";
+                        else if ("TicTacToe".equals(gameType)) fxmlName = "TicTacToe";
+                        else if ("RPS".equals(gameType) || "RockPaperScissors".equals(gameType)) fxmlName = "RockPaperScissors";
+                        loadFXML(fxmlName, menuBtn);
+                    });
+                }
+                @Override
+                public void onMoveReceived(String moveData) {
+                    // TODO: Forward move to game controller if needed
+                }
+            });
+        }
+
+        // Status message
+        Label status = new Label("Connected to " + gameName + " game...");
+        status.setLayoutX(0);
+        status.setLayoutY(80);
+        status.setPrefWidth(460);
+        status.setAlignment(Pos.CENTER);
+        status.setTextFill(Color.web("#a78bfa"));
+        status.setFont(Font.font("Silom", 16));
+
+        // Loading indicator
+        Label loading = new Label("⏳");
+        loading.setLayoutX(0);
+        loading.setLayoutY(140);
+        loading.setPrefWidth(460);
+        loading.setAlignment(Pos.CENTER);
+        loading.setFont(Font.font("Silom", 48));
+
+        // Close button
+        Button closeBtn = new Button("Close");
+        closeBtn.setLayoutX(155);
+        closeBtn.setLayoutY(225);
+        closeBtn.setPrefSize(150, 35);
+        closeBtn.setStyle(
+                "-fx-background-color: #3a0a0a;" +
+                        "-fx-border-color: #ff6b6b;" +
+                        "-fx-border-radius: 4;" +
+                        "-fx-background-radius: 4;"
+        );
+        closeBtn.setTextFill(Color.web("#ff6b6b"));
+        closeBtn.setFont(Font.font("Silom", 14));
+        closeBtn.setOnAction(event -> popup.close());
+
+        root.getChildren().addAll(title, status, loading, closeBtn);
+
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        popup.show();
+    }
+
+    /**
+     * Show an error dialog.
+     */
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    // Reference to the hosting popup so it can be closed from the remote join callback
+    private Stage hostingPopup = null;
 }

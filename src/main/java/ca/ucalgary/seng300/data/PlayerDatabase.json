@@ -1,245 +1,96 @@
-{
-  "players": [
-    {
-      "playerId": 103,
-      "username": "CrimsonBlade",
-      "globalMMR": 2450,
-      "statsByGame": {
-        "tictactoe": {
-          "gameType": "ttt",
-          "gamesPlayed": 34,
-          "wins": 22,
-          "losses": 4,
-          "ties": 8
-        },
-        "rps": {
-          "gameType": "rps",
-          "gamesPlayed": 40,
-          "wins": 25,
-          "losses": 6,
-          "ties": 9
-        },
-        "connect4": {
-          "gameType": "cfour",
-          "gamesPlayed": 25,
-          "wins": 18,
-          "losses": 3,
-          "ties": 4
-        }
+{"players": [
+  {
+    "globalMMR": 2450,
+    "statsByGame": {
+      "connect4": {
+        "wins": 23,
+        "gameType": "cfour",
+        "gamesPlayed": 30,
+        "ties": 4,
+        "losses": 3
+      },
+      "rps": {
+        "wins": 23,
+        "gameType": "rps",
+        "gamesPlayed": 30,
+        "ties": 4,
+        "losses": 3
+      },
+      "tictactoe": {
+        "wins": 23,
+        "gameType": "ttt",
+        "gamesPlayed": 30,
+        "ties": 4,
+        "losses": 3
       }
     },
-    {
-      "playerId": 104,
-      "username": "StormBreaker",
-      "globalMMR": 980,
-      "statsByGame": {
-        "tictactoe": {
-          "gameType": "ttt",
-          "gamesPlayed": 16,
-          "wins": 5,
-          "losses": 9,
-          "ties": 2
-        },
-        "rps": {
-          "gameType": "rps",
-          "gamesPlayed": 26,
-          "wins": 11,
-          "losses": 14,
-          "ties": 1
-        },
-        "connect4": {
-          "gameType": "cfour",
-          "gamesPlayed": 11,
-          "wins": 3,
-          "losses": 8,
-          "ties": 0
-        }
+    "username": "AI",
+    "playerId": 0,
+    "status": false
+  },
+  {
+    "globalMMR": 2450,
+    "statsByGame": {
+      "connect4": {
+        "wins": 18,
+        "gameType": "cfour",
+        "gamesPlayed": 25,
+        "ties": 4,
+        "losses": 3
+      },
+      "rps": {
+        "wins": 25,
+        "gameType": "rps",
+        "gamesPlayed": 40,
+        "ties": 9,
+        "losses": 6
+      },
+      "tictactoe": {
+        "wins": 22,
+        "gameType": "ttt",
+        "gamesPlayed": 34,
+        "ties": 8,
+        "losses": 4
       }
     },
-    {
-      "playerId": 105,
-      "username": "EchoMaster",
-      "globalMMR": 1687,
-      "status": false,
-      "statsByGame": {
-        "connect4": {
-          "gameType": "cfour",
-          "gamesPlayed": 19,
-          "wins": 12,
-          "losses": 4,
-          "ties": 3
-        },
-        "rps": {
-          "gameType": "rps",
-          "gamesPlayed": 52,
-          "wins": 24,
-          "losses": 23,
-          "ties": 5
-        },
-        "tictactoe": {
-          "gameType": "ttt",
-          "gamesPlayed": 26,
-          "wins": 15,
-          "losses": 5,
-          "ties": 6
-        }
+    "username": "u",
+    "playerId": 102,
+    "status": false
+  },
+  {
+    "globalMMR": 2200,
+    "statsByGame": {
+      "c4": {
+        "wins": 2,
+        "gameType": "c4",
+        "gamesPlayed": 10,
+        "ties": 3,
+        "losses": 5
+      },
+      "rps": {
+        "wins": 2,
+        "gameType": "rps",
+        "gamesPlayed": 10,
+        "ties": 3,
+        "losses": 5
+      },
+      "ttt": {
+        "wins": 2,
+        "gameType": "ttt",
+        "gamesPlayed": 10,
+        "ties": 3,
+        "losses": 5
       }
     },
-    {
-      "playerId": 1738,
-      "username": "user123",
-      "globalMMR": 2200.0,
-      "statsByGame": {
-        "c4": {
-          "gameType": "c4",
-          "gamesPlayed": 10,
-          "wins": 2,
-          "losses": 5,
-          "ties": 3
-        },
-        "rps": {
-          "gameType": "rps",
-          "gamesPlayed": 10,
-          "wins": 2,
-          "losses": 5,
-          "ties": 3
-        },
-        "ttt": {
-          "gameType": "ttt",
-          "gamesPlayed": 10,
-          "wins": 2,
-          "losses": 5,
-          "ties": 3
-        }
-      }
-    },
-    {
-      "playerId": 10002130,
-      "username": "TEST123",
-      "globalMMR": 13,
-      "status": false,
-      "statsByGame": {
-        "ttt": {
-          "gameType": "ttt",
-          "gamesPlayed": 3,
-          "wins": 2,
-          "losses": 1,
-          "ties": 0
-        }
-      }
-    },
-    {
-      "playerId": 10004142,
-      "username": "",
-      "globalMMR": 15,
-      "status": false,
-      "statsByGame": {
-        "ttt": {
-          "gameType": "ttt",
-          "gamesPlayed": 3,
-          "wins": 1,
-          "losses": 2,
-          "ties": 0
-        }
-      }
-    },
-    {
-      "playerId": 267332,
-      "username": "username",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 860554,
-      "username": "username123",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 380780,
-      "username": "bonkjuice",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 8194,
-      "username": "usernnn",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 8354,
-      "username": "Zzzz",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 100099,
-      "username": "testUser",
-      "globalMMR": 500,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 100099,
-      "username": "testUser",
-      "globalMMR": 500,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 100099,
-      "username": "testUser",
-      "globalMMR": 500,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 100099,
-      "username": "testUser",
-      "globalMMR": 500,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 6909,
-      "username": "kait",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 7672,
-      "username": "alex",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 0,
-      "username": "AI",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 101,
-      "username": "u",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    },
-    {
-      "playerId": 102,
-      "username": "PhoenixRise",
-      "globalMMR": 0,
-      "status": false,
-      "statsByGame": {}
-    }
-  ]
-}
+    "username": "p",
+    "playerId": 101,
+    "status": false
+  },
+  {
+    "globalMMR": 0,
+    "statsByGame": {},
+    "username": "random",
+    "playerId": "542f9c45-88ef-49bd-80b5-0c7ad6259964",
+    "status": false
+  }
+]}

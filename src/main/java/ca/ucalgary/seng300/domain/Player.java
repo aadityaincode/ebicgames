@@ -8,29 +8,23 @@ import java.util.Map;
  * Manages player identity, global ranking, and per-game statistics.
  */
 public class Player {
-    private int playerId;
+    private final String playerId;
     private String username;
     private String password;
     private Rank globalRank;
     private Integer globalMMR;
-    private Map<String, GameStats> statsByGame;
+    private final Map<String, GameStats> statsByGame;
     private Boolean status;
 
-    private static final int MMR_K_Factor = 30;
+    private static final int MMR_K_FACTOR = 30;
 
-    private static final int startingMMR = 0;
-    /**
-     * Creates a new player with the given unique ID.
-     * Initializes with default value of Bronze rank, 0 MMR and empty stats.
-     *
-     * @param playerId Unique identifier for the player
-     */
-    public Player(int playerId) {
-        this.playerId = playerId;
+    private static final int STARTING_MMR = 0;
+    public Player(String playerIdStr) {
+        this.playerId = playerIdStr;
         this.username = "";
         this.password = "";
         this.globalRank = Rank.BRONZE;
-        this.globalMMR = startingMMR;
+        this.globalMMR = STARTING_MMR;
         this.statsByGame = new HashMap<>();
         this.status = false;
     }
@@ -82,20 +76,19 @@ public class Player {
 
         double actualScore;
         switch (result) {
-            case WIN:
+            case WIN -> {
                 stats.recordWin();
                 actualScore = 1.0;
-                break;
-            case LOSS:
+            }
+            case LOSS -> {
                 stats.recordLoss();
                 actualScore = 0.0;
-                break;
-            case TIE:
+            }
+            case TIE -> {
                 stats.recordTie();
                 actualScore = 0.5;
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid match result: " + result);
+            }
+            default -> throw new IllegalArgumentException("Invalid match result: " + result);
         }
         updateMMR(opponentMMR, actualScore);
         updateRank();
@@ -119,7 +112,7 @@ public class Player {
      */
     private void updateMMR(double opponentMMR, double actualScore) {
         double expected = expectedScore(opponentMMR);
-        globalMMR += (int) (MMR_K_Factor * (actualScore - expected));
+        globalMMR += (int) (MMR_K_FACTOR * (actualScore - expected));
         if (globalMMR < 0){
             globalMMR = 0;
         }
@@ -183,7 +176,7 @@ public class Player {
     }
 
     // Getters for basic attributes
-    public int getPlayerId() {
+    public String getPlayerId() {
         return playerId;
     }
 

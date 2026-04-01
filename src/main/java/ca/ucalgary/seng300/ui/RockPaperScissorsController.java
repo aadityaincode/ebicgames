@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.Objects;
 
 import ca.ucalgary.seng300.app.MainApp;
-import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
@@ -18,12 +17,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import javafx.scene.image.ImageView;
 
 /**
  * Controller UI for the Rock Paper Scissor game.
@@ -214,7 +212,11 @@ public class RockPaperScissorsController {
                 || (p1Move.equals("Paper") && p2Move.equals("Rock"))
                 || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
 
-        return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
+        if (p1Wins) {
+            return gameState.getPlayer1Id();
+        } else {
+            return gameState.getPlayer2Id();
+        }
     }
 
     /**

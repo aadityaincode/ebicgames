@@ -19,8 +19,38 @@ import ca.ucalgary.seng300.service.RegistrationStatus;
  * Coordinates requests between the UI and backend services.
  */
 public class PlatformCore {
+    // Listener for remote join events
+    public interface RemoteJoinListener {
+        void onRemotePlayerJoined(String roomId, String gameType);
+    }
 
-    private static final String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private RemoteJoinListener remoteJoinListener;
+
+    public void setRemoteJoinListener(RemoteJoinListener listener) {
+        this.remoteJoinListener = listener;
+    }
+
+    public void notifyRemoteJoin(String roomId, String gameType) {
+        // Connect host as client to localhost if not already connected, using the same roomId.
+        // Only notify UI after this succeeds.
+        String canonicalGameType = getCanonicalGameType(gameType);
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        boolean hostConnected = true;
+        if (matchmaking != null && !matchmaking.isConnectedToRemote()) {
+            try {
+                String playerLabel = "Host";
+                hostConnected = matchmaking.joinRemoteGameWithRoomId("127.0.0.1", 9999, roomId);
+            } catch (IOException e) {
+                System.err.println("[PlatformCore] Host failed to connect as client after remote join: " + e.getMessage());
+                hostConnected = false;
+            }
+        }
+
+        if (hostConnected && remoteJoinListener != null) {
+            remoteJoinListener.onRemotePlayerJoined(roomId, gameType);
+        }
+    }
+
     private static final String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
 
     private final AuthenticationService authenticationService;
@@ -105,7 +135,9 @@ public class PlatformCore {
      * @param event the update produced by a game session
      */
     public void dispatch(GameStateUpdate event) {
-        if (event == null) return;
+        if (event == null) {
+            return;
+        }
         switch (event.status) {
             case "MOVE_APPLIED" ->
                 notificationService.createTurnAlert(event.activePlayerId, event.sessionId);
@@ -218,7 +250,7 @@ public class PlatformCore {
      * @param playerId the player entering the queue
      * @param gameType the selected game type
      */
-    public void joinQueue(String playerId, String gameType, String filePath) {
+    public void joinQueue(String playerId, String gameType) {
         String canonicalGameType = getCanonicalGameType(gameType);
         if (isBlank(canonicalGameType)) {
             return;
@@ -236,10 +268,7 @@ public class PlatformCore {
         }
 
         try {
-            int parsedPlayerId = Integer.parseInt(playerId);
-            matchmaking.AddPlayerToQueue(parsedPlayerId, filePath);
-        } catch (NumberFormatException ignored) {
-            // Ignore malformed IDs until a typed identity/session model is finalized.
+            matchmaking.AddPlayerToQueue(playerId);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -392,4 +421,115 @@ public class PlatformCore {
 
     // Retrieve game session players
     public Player[] getSessionPlayers(String sessionId) { return gameSessionManager.getSessionPlayers().get(sessionId); }
+
+
+    // ===== NETWORKING/REMOTE GAME SUPPORT =====
+
+    /**
+     * Host a multiplayer game on the local network.
+     * Starts a server listening for remote players to connect.
+     * 
+     * @param gameType the game type to host
+     */
+    public void hostMultiplayerGame(String gameType) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
+            return;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        if (matchmaking == null) {
+            matchmaking = new Matchmaking(canonicalGameType, this);
+            matchmakingByGame.put(canonicalGameType, matchmaking);
+        }
+
+        matchmaking.startAsServer();
+        // Do NOT connect as client here!
+    }
+
+    // When a remote player joins, connect the host as a client to localhost
+
+    /**
+     * Stop hosting a multiplayer game.
+     * 
+     * @param gameType the game type being hosted
+     */
+    public void stopHostingGame(String gameType) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
+            return;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        if (matchmaking != null) {
+            matchmaking.stopServer();
+        }
+    }
+
+    /**
+     * Join a multiplayer game hosted on the remote network.
+     * Connects to the specified server as a client.
+     * 
+     * @param gameType the game type to join
+     * @param serverAddress the IP address of the hosting player
+     * @param serverPort the port the host is listening on
+     * @param playerId the local player ID
+     * @return true if connection successful, false otherwise
+     */
+    public boolean joinMultiplayerGame(String gameType, String serverAddress, int serverPort, String playerId) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
+            return false;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        if (matchmaking == null) {
+            matchmaking = new Matchmaking(canonicalGameType, this);
+            matchmakingByGame.put(canonicalGameType, matchmaking);
+        }
+
+        try {
+            return matchmaking.joinRemoteGame(serverAddress, serverPort, playerId);
+        } catch (IOException e) {
+            System.err.println("[PlatformCore] Error joining remote game: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Disconnect from a remote multiplayer game.
+     * 
+     * @param gameType the game type
+     */
+    public void disconnectFromRemoteGame(String gameType) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
+            return;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        if (matchmaking != null) {
+            matchmaking.disconnectRemoteGame();
+        }
+    }
+
+    /**
+     * Get the networking client for a game type (used by game controllers).
+     * 
+     * @param gameType the game type
+     * @return the NetworkingClient instance or null if not connected
+     */
+    public ca.ucalgary.seng300.service.network.NetworkingClient getNetworkingClient(String gameType) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
+            return null;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        if (matchmaking != null) {
+            return matchmaking.getNetworkingClient();
+        } else {
+            return null;
+        }
+    }
 }

@@ -1,18 +1,18 @@
 package ca.ucalgary.seng300.core;
 
-import ca.ucalgary.seng300.game.engine.CFourGameEngine;
-import ca.ucalgary.seng300.game.engine.GameEngine;
-import ca.ucalgary.seng300.game.engine.RPSGameEngine;
-import ca.ucalgary.seng300.game.engine.TTTGameEngine;
-import ca.ucalgary.seng300.domain.GameStateUpdate;
-import ca.ucalgary.seng300.domain.MatchResult;
-import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.service.PlayerDataStore;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import ca.ucalgary.seng300.domain.GameStateUpdate;
+import ca.ucalgary.seng300.domain.MatchResult;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.CFourGameEngine;
+import ca.ucalgary.seng300.game.engine.GameEngine;
+import ca.ucalgary.seng300.game.engine.RPSGameEngine;
+import ca.ucalgary.seng300.game.engine.TTTGameEngine;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 
 /**
  * Primary service for handling game sessions using session IDs and players
@@ -77,25 +77,24 @@ public class GameSessionManager {
         sessionStates.put(sessionId, newState);
 
         List<String> recipients = List.of(
-                String.valueOf(players[0].getPlayerId()),
-                String.valueOf(players[1].getPlayerId())
+            players[0].getPlayerId(),
+            players[1].getPlayerId()
         );
 
         if (engine.evaluateEnd(newState)) {
 
             String winnerId = engine.getWinnerId(newState);
             for (Player player : players) {
-                String pid = String.valueOf(player.getPlayerId());
                 MatchResult result;
                 if ("TIE".equals(winnerId)) {
                     result = MatchResult.TIE;
-                } else if (pid.equals(winnerId)) {
+                } else if (player.getPlayerId().equals(winnerId)) {
                     result = MatchResult.WIN;
                 } else {
                     result = MatchResult.LOSS;
                 }
                 int opponentMMR;
-                if (players[0].getPlayerId() == player.getPlayerId()) {
+                if (players[0].getPlayerId().equals(player.getPlayerId())) {
                     //Current player is players[0] so opponent is players[1]
                     opponentMMR = players[1].getGlobalMMR();
                 } else {
@@ -121,8 +120,6 @@ public class GameSessionManager {
         sessionPlayers.remove(sessionId);
         sessionEngines.remove(sessionId);
     }
-
-
 
     // Retrieve game session states
     public Map<String, Object> getSessionStates() { return sessionStates; }

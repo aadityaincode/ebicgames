@@ -92,7 +92,12 @@ public class SignupController {
         usernameStatus.setVisible(false);
         passwordStatus.setVisible(false);
 
-        String username = usernameField.getText() == null ? "" : usernameField.getText().trim();
+        String username;
+        if (usernameField.getText() == null) {
+            username = "";
+        } else {
+            username = usernameField.getText().trim();
+        }
         String password;
         String retypePassword;
         if (passwordField.isVisible()) {
@@ -170,9 +175,26 @@ public class SignupController {
     }
 
     private void updateSignupButtonState() {
-        String username = usernameField.getText() == null ? "" : usernameField.getText().trim();
-        String password = passwordField.isVisible() ? passwordField.getText() : passwordVisible.getText();
-        String retypePassword = retypePasswordField.isVisible() ? retypePasswordField.getText() : retypePasswordVisible.getText();
+        String username;
+        if (usernameField.getText() == null) {
+            username = "";
+        } else {
+            username = usernameField.getText().trim();
+        }
+
+        String password;
+        if (passwordField.isVisible()) {
+            password = passwordField.getText();
+        } else {
+            password = passwordVisible.getText();
+        }
+
+        String retypePassword;
+        if (retypePasswordField.isVisible()) {
+            retypePassword = retypePasswordField.getText();
+        } else {
+            retypePassword = retypePasswordVisible.getText();
+        }
 
         boolean isReady = !username.isEmpty()
                 && password != null && !password.isBlank()

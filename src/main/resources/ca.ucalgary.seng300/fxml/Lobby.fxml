@@ -92,6 +92,16 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Text>
+      <Button layoutX="72.0" layoutY="155.0" mnemonicParsing="false" onAction="#onHostGameSelected" prefHeight="34.0" prefWidth="130.0" style="-fx-background-color: #0a3a0a; -fx-border-color: #28c840; -fx-border-radius: 4; -fx-background-radius: 4;" text="Host Game" textFill="#28c840">
+         <font>
+            <Font name="Silom" size="13.0" />
+         </font>
+      </Button>
+      <Button layoutX="215.0" layoutY="155.0" mnemonicParsing="false" onAction="#onJoinGameSelected" prefHeight="34.0" prefWidth="130.0" style="-fx-background-color: #0a1a3a; -fx-border-color: #a78bfa; -fx-border-radius: 4; -fx-background-radius: 4;" text="Join Game" textFill="#a78bfa">
+         <font>
+            <Font name="Silom" size="13.0" />
+         </font>
+      </Button>
       <Pane fx:id="TicTacToePanel" layoutX="76.0" layoutY="228.0" onMouseClicked="#QueueForTicTacToe" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
          <children>
             <ImageView fitHeight="110.0" fitWidth="170.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">

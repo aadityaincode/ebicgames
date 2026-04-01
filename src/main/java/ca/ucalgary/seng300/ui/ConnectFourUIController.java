@@ -1,21 +1,22 @@
 package ca.ucalgary.seng300.ui;
-import ca.ucalgary.seng300.domain.Player;
-import javafx.fxml.FXML;
-import javafx.scene.layout.GridPane;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-import javafx.scene.input.MouseEvent;
-import ca.ucalgary.seng300.game.engine.CFourGameEngine;
-import ca.ucalgary.seng300.game.state.CFourGameState;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.Node;
-import javafx.event.ActionEvent;
-import javafx.stage.Stage;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import java.io.IOException;
 import java.util.Objects;
+
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.CFourGameEngine;
+import ca.ucalgary.seng300.game.state.CFourGameState;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 
 public class ConnectFourUIController {
 
@@ -38,8 +39,8 @@ public class ConnectFourUIController {
         engine = new CFourGameEngine();
 
         Player[] players = new Player[]{
-                new Player(Integer.parseInt(p1)),
-                new Player(Integer.parseInt(p2))
+            new Player(p1),
+            new Player(p2)
         };
         gameState = (CFourGameState) engine.createInitialState(players);
         updateTurnLabel();
@@ -61,7 +62,9 @@ public class ConnectFourUIController {
     //handles mouse clicks on the game board
     @FXML
     public void handleBoardClick(MouseEvent event){
-        if (engine.evaluateEnd(gameState)) return;
+        if (engine.evaluateEnd(gameState)) {
+            return;
+        }
 
         int col = -1;
         Node clickedNode = (Node) event.getTarget();
@@ -69,7 +72,11 @@ public class ConnectFourUIController {
         // Check if the user clicked directly on a Circle
         if (clickedNode instanceof Circle) {
             Integer colIndex = GridPane.getColumnIndex(clickedNode);
-            col = (colIndex == null) ? 0 : colIndex;
+            if (colIndex == null) {
+                col = 0;
+            } else {
+                col = colIndex;
+            }
         } else {
             // Fallback: If they managed to click the exact empty space between circles
             double colWidth = boardGrid.getWidth() / 7;
@@ -77,7 +84,9 @@ public class ConnectFourUIController {
         }
 
         // Failsafe to prevent out-of-bounds errors
-        if (col < 0 || col > 6) return;
+        if (col < 0 || col > 6) {
+            return;
+        }
 
         String move = gameState.getCurrentTurnId() + ":" + col;
 
@@ -95,8 +104,18 @@ public class ConnectFourUIController {
             if (node instanceof Circle) {
                 Integer r = GridPane.getRowIndex(node);
                 Integer c = GridPane.getColumnIndex(node);
-                int row = (r == null) ? 0 : r;
-                int col = (c == null) ? 0 : c;
+                int row;
+                if (r == null) {
+                    row = 0;
+                } else {
+                    row = r;
+                }
+                int col;
+                if (c == null) {
+                    col = 0;
+                } else {
+                    col = c;
+                }
 
                 int piece = board[row][col];
                 Circle circle = (Circle) getNode(row, col, boardGrid);

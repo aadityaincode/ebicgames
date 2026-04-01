@@ -10,6 +10,8 @@ import java.util.concurrent.locks.LockSupport;
 
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.network.NetworkingClient;
+import ca.ucalgary.seng300.service.network.NetworkingServer;
 
 /**
      * Matchmaking Service that queues players based on the specific game type.
@@ -83,9 +85,9 @@ public class Matchmaking {
 
         synchronized (queueLock) {
             if (QueueingPlayers.size() >= 2) {
-                Iterator<Integer> playerIds = QueueingPlayers.keySet().iterator();
-                Integer playerOne = playerIds.next();
-                Integer playerTwo = playerIds.next();
+                Iterator<String> playerIds = QueueingPlayers.keySet().iterator();
+                String playerOne = playerIds.next();
+                String playerTwo = playerIds.next();
 
                 QueueingPlayers.remove(playerOne);
                 QueueingPlayers.remove(playerTwo);
@@ -101,7 +103,7 @@ public class Matchmaking {
                 Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
                 Core.startSession(roomId, Game, player1, player2);
             } else if (QueueingPlayers.size() == 1) {
-                Integer waitingPlayerId = QueueingPlayers.keySet().iterator().next();
+                String waitingPlayerId = QueueingPlayers.keySet().iterator().next();
                 Long enqueuedAt = enqueueTimes.get(waitingPlayerId);
                 if (enqueuedAt != null && (System.currentTimeMillis() - enqueuedAt) >= SOLO_TIMEOUT_MS) {
                     QueueingPlayers.remove(waitingPlayerId);
@@ -111,9 +113,9 @@ public class Matchmaking {
                     matchType = MATCH_TYPE_TIMEOUT_LOCAL;
                     opponentLabel = "LOCAL_SYSTEM_TIMEOUT";
 
-                    // Set up match against AI player
+                    // Set up match against AI player (legacy fallback: use int 0 for AI)
                     Player player1 = PlayerDataStore.findPlayerByPlayerId(waitingPlayerId);
-                    Player player2 = PlayerDataStore.findPlayerByPlayerId(0);
+                    Player player2 = new Player("AI");
                     Core.startSession(roomId, Game, player1, player2);
                 }
             }
@@ -134,20 +136,18 @@ public class Matchmaking {
     }
 
     // Current Players Queueing
-    HashMap<Integer, Player> QueueingPlayers = new HashMap<>();
-    private final Map<Integer, Long> enqueueTimes = new HashMap<>();
+    HashMap<String, Player> QueueingPlayers = new HashMap<>();
+    private final Map<String, Long> enqueueTimes = new HashMap<>();
 
-    /** Adds players to queue
-     * @param playerID player to enqueue into the matchmaking
-     * @param filePath file path for json player database
+    /**
+     * Adds players to queue
      */
 
     // Adds a Player to the Queue
-    public void AddPlayerToQueue(Integer playerID, String filePath) throws IOException {
-        // Retrieve Player Object by PlayerID
-        // Temp Player Variable for Now
-        if (PlayerDataStore.playerExists(playerID)){
-            Player player = PlayerDataStore.findPlayerByPlayerId(playerID);
+    public void AddPlayerToQueue(String playerIdStr) throws IOException {
+        // Retrieve Player Object by playerIdStr
+        if (PlayerDataStore.playerExists(playerIdStr)){
+            Player player = PlayerDataStore.findPlayerByPlayerId(playerIdStr);
             synchronized (queueLock) {
                 if (!QueueingPlayers.containsKey(player.getPlayerId())) {
                     QueueingPlayers.put(player.getPlayerId(), player);
@@ -155,20 +155,7 @@ public class Matchmaking {
                 }
             }
         } else {
-            throw new IllegalStateException("Player " + playerID + " does not exist");
-        }
-    }
-
-    // Removes Player from hashmap of players queueing
-
-    /** Removes Player from Queue
-     * @param PlayerID player to de-queue into the matchmaking
-     */
-
-    public void RemovePlayerFromQueue(Integer PlayerID) {
-        synchronized (queueLock) {
-            QueueingPlayers.remove(PlayerID);
-            enqueueTimes.remove(PlayerID);
+            throw new IllegalStateException("Player " + playerIdStr + " does not exist");
         }
     }
 
@@ -199,6 +186,102 @@ public class Matchmaking {
         synchronized (queueLock) {
             return QueueingPlayers.size();
         }
+    }
+
+    // ===== REMOTE NETWORKING SUPPORT =====
+
+    private NetworkingServer networkingServer;
+    private NetworkingClient networkingClient;
+    private int remoteServerPort = 9999;
+
+    /**
+     * Start the app as a server to host a game.
+     * Call this when user clicks "Host Game" button.
+     */
+    public void startAsServer() {
+        if (networkingServer == null) {
+            networkingServer = new NetworkingServer(remoteServerPort);
+            networkingServer.start();
+            System.out.println("[Matchmaking] Started server on port " + remoteServerPort);
+        }
+    }
+
+    /**
+     * Stop the server when done hosting.
+     */
+    public void stopServer() {
+        if (networkingServer != null) {
+            networkingServer.stop();
+            networkingServer = null;
+            System.out.println("[Matchmaking] Server stopped");
+        }
+    }
+
+    /**
+     * Join a remote game by connecting to the specified server.
+     */
+    public boolean joinRemoteGame(String serverAddress, int serverPort, String playerLabel) throws IOException {
+        this.remoteServerPort = serverPort;
+
+        networkingClient = new NetworkingClient(serverAddress, serverPort);
+        if (networkingClient.connect()) {
+            System.out.println("[Matchmaking] Connected to remote server at " + serverAddress + ":" + serverPort);
+            // Register to room after connecting
+            String roomId = "remote-room-" + System.currentTimeMillis();
+            String opponentId = "host";
+            String opponentLabel = "Host";
+            networkingClient.registerToRoom(roomId, opponentId, opponentLabel, this.Game);
+            return true;
+        } else {
+            System.err.println("[Matchmaking] Failed to connect to remote server");
+            return false;
+        }
+    }
+
+    /**
+     * Join a remote game by connecting to the specified server, specifying the roomId.
+     * Used for host to join the same room as the remote client.
+     */
+    public boolean joinRemoteGameWithRoomId(String serverAddress, int serverPort, String roomId) throws IOException {
+        this.remoteServerPort = serverPort;
+
+        networkingClient = new NetworkingClient(serverAddress, serverPort);
+        if (networkingClient.connect()) {
+            System.out.println("[Matchmaking] Host connected to own server at " + serverAddress + ":" + serverPort);
+            // Register to the same room as the remote client
+            String opponentId = "remote";
+            String opponentLabel = "RemotePlayer";
+            networkingClient.registerToRoom(roomId, opponentId, opponentLabel, this.Game);
+            return true;
+        } else {
+            System.err.println("[Matchmaking] Host failed to connect to own server");
+            return false;
+        }
+    }
+
+    /**
+     * Disconnect from remote game.
+     */
+    public void disconnectRemoteGame() {
+        if (networkingClient != null) {
+            networkingClient.disconnect();
+            networkingClient = null;
+            System.out.println("[Matchmaking] Disconnected from remote game");
+        }
+    }
+
+    /**
+     * Check if currently connected to a remote server.
+     */
+    public boolean isConnectedToRemote() {
+        return networkingClient != null && networkingClient.isConnected();
+    }
+
+    /**
+     * Get the current networking client instance.
+     */
+    public NetworkingClient getNetworkingClient() {
+        return networkingClient;
     }
 
 }
