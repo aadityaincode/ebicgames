@@ -266,6 +266,45 @@ public class TicTacToeController {
     }
 
     /**
+     * Returns true only when the current game has not ended yet
+     * @return true if the player can still resume this session
+     */
+    private boolean isGameUnfinished() {
+        return gameState != null && gameState.getWinnerId() == null && DisabledTiles < 9;
+    }
+
+    /**
+     * Returns the user to the lobby and optionally shows the resume popup
+     * @param showResumePopup true when quitting an unfinished game, false when the game already ended
+     */
+    private void returnToLobby(boolean showResumePopup) {
+        Stage stage = (Stage) quitGameButton.getScene().getWindow();
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(
+                    Objects.requireNonNull(
+                            getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                            "Resource not found: /ca.ucalgary.seng300/Lobby.fxml"
+                    )
+            );
+            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+            scene.setFill(Color.web("#0a0a0a"));
+            stage.setTitle("Lobby");
+            stage.setScene(scene);
+            stage.setMinWidth(1280);
+            stage.setMinHeight(800);
+            stage.setResizable(true);
+            stage.show();
+            LobbyUIController lobbyController = fxmlLoader.getController();
+
+            if (showResumePopup && isGameUnfinished()) {
+                lobbyController.showTurnPopup(sessionId);
+            }
+        } catch (IOException e) {
+            System.err.println("Failed to quit game: " + e.getMessage());
+        }
+    }
+
+    /**
      * Display game result: player 1 wins, player 2 wins, or game tied
      */
     public void switchToWinnerScreen() {
@@ -303,23 +342,9 @@ public class TicTacToeController {
         returnToLobbyBtn.setLayoutY(450);
         returnToLobbyBtn.setPrefSize(200, 60);
         returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
-        returnToLobbyBtn.setOnAction(e-> {popup.close();
-            Stage stage = (Stage) quitGameButton.getScene().getWindow();
-            try {
-                FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
-                        "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
-                );
-                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
-                scene.setFill(Color.web("#0a0a0a"));
-                stage.setTitle("Lobby");
-                stage.setScene(scene);
-                stage.setMinWidth(1280);
-                stage.setMinHeight(800);
-                stage.setResizable(true);
-                stage.show();
-            } catch (IOException ex) {
-                System.err.println("Failed to quit game: " + ex.getMessage());
-            }
+        returnToLobbyBtn.setOnAction(e -> {
+            popup.close();
+            returnToLobby(false);
         });
         root.getChildren().addAll(title, returnToLobbyBtn);
         Scene scene = new Scene(root);
@@ -328,25 +353,11 @@ public class TicTacToeController {
     }
 
     /**
-     * Handles the "Quit Game" button click. Loads and transitions to the
-     * main Lobby scene, replacing the current game screen.
+     * Handles the in game quit button by returning the player to the lobby
+     * A resume popup is shown only if the game is still unfinished
+     * @param event action triggered by the Quit button
      */
-    public void switchToMainScreen(ActionEvent event){
-        Stage stage = (Stage) quitGameButton.getScene().getWindow();
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
-                    "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
-            );
-            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
-            scene.setFill(Color.web("#0a0a0a"));
-            stage.setTitle("Lobby");
-            stage.setScene(scene);
-            stage.setMinWidth(1280);
-            stage.setMinHeight(800);
-            stage.setResizable(true);
-            stage.show();
-        } catch (IOException e) {
-            System.err.println("Failed to quit game: " + e.getMessage());
-        }
+    public void switchToMainScreen(ActionEvent event) {
+        returnToLobby(true);
     }
 }
