@@ -34,7 +34,9 @@ public class TurnNotificationController {
      */
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
-        sessionLabel.setText("Session: " + sessionId);
+        if (sessionLabel != null){
+            sessionLabel.setText("Session: " + sessionId);
+        }
     }
 
     /**
@@ -48,11 +50,15 @@ public class TurnNotificationController {
 
     /**
      * Called when the player clicks resume game
-     * TODO: notify LobbyUIController to navigate to the game session
+     * Resumes game from saved session (right now for p1 and p2 on same machine)
      */
     @FXML
     private void onResumeGame() {
-        System.out.println("Resume Game clicked for session: " + sessionId);
+        if(lobbyController != null && sessionId != null && !sessionId.isBlank()){
+            closePopup();
+            lobbyController.openSessionFromLobby(sessionId);
+            return;
+        }
         closePopup();
     }
 
@@ -61,21 +67,19 @@ public class TurnNotificationController {
      */
     @FXML
     private void onDismiss() {
-        System.out.println("Dismiss clicked for session: " + sessionId);
         closePopup();
     }
 
     /**
-     * Closes the popup window
+     * Closes the popup window and notifies the lobby that popup is no longer open
      */
     private void closePopup() {
-        if (titleLabel != null && titleLabel.getScene() != null) {
-            Stage stage = (Stage) titleLabel.getScene().getWindow();
-            if (stage != null){
-                stage.close();
-            }
-        } else {
-            System.err.println("Could not close popup: stage was null.");
+        if (lobbyController != null) {
+            lobbyController.onTurnPopupClosed();
+        }
+        Stage stage = (Stage) dismissButton.getScene().getWindow();
+        if (stage != null) {
+            stage.close();
         }
     }
 }
