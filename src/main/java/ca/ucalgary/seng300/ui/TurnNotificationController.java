@@ -26,6 +26,8 @@ public class TurnNotificationController {
 
     private String sessionId;
 
+    private LobbyUIController lobbyController;
+
     /**
      * Sets the session info displayed in the popup
      * @param sessionId the session the player should return to
@@ -33,6 +35,15 @@ public class TurnNotificationController {
     public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
         sessionLabel.setText("Session: " + sessionId);
+    }
+
+    /**
+     * Stores the lobby controller that opened this popup.
+     *
+     * @param lobbyController the active lobby controller
+     */
+    public void setLobbyController(LobbyUIController lobbyController) {
+        this.lobbyController = lobbyController;
     }
 
     /**

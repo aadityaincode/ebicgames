@@ -93,6 +93,8 @@ public class LobbyUIController {
 
     private static String loggedInPlayer;
 
+    private boolean turnPopupShowing = false;
+
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -643,5 +645,48 @@ public class LobbyUIController {
             }
         }
         return null;
+    }
+
+    /**
+     * Displays the turn notification popup for a resumable session
+     * this popup is only shown from the lobby after a player quits an unfinished game
+     * @param sessionId session that can be resumed
+     */
+    public void showTurnPopup(String sessionId) {
+        if (turnPopupShowing || sessionId == null || sessionId.isBlank()) {
+            return;
+        }
+        turnPopupShowing = true;
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    Objects.requireNonNull(
+                            getClass().getResource("/ca.ucalgary.seng300/fxml/TurnNotificationPopup.fxml"),
+                            "Resource not found: /ca.ucalgary.seng300/fxml/TurnNotificationPopup.fxml"
+                    )
+            );
+            Scene scene = new Scene(loader.load());
+            Stage popup = new Stage();
+            popup.initOwner(menuBtn.getScene().getWindow());
+            popup.initModality(Modality.APPLICATION_MODAL);
+            popup.setResizable(false);
+            popup.setTitle("Resume Game");
+            popup.setScene(scene);
+            TurnNotificationController controller = loader.getController();
+            controller.setLobbyController(this);
+            controller.setSessionId(sessionId);
+            popup.setOnHidden(event -> onTurnPopupClosed());
+            popup.show();
+        } catch (IOException e) {
+            turnPopupShowing = false;
+            System.err.println("Failed to load turn notification popup: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Resets the popup tracking flag after the resume popup option is closed.
+     */
+    public void onTurnPopupClosed() {
+        turnPopupShowing = false;
     }
 }
