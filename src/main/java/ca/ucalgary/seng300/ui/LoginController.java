@@ -3,6 +3,7 @@ package ca.ucalgary.seng300.ui;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
@@ -54,7 +55,7 @@ public class LoginController {
         @FXML
         private TextField usernameField;
 
-        private final PlatformCore platformCore = MainApp.getPlatformCore();
+        //private final PlatformCore platformCore = MainApp.getPlatformCore();
 
         /**
          * Toggle password visibility as the checkbox is checked off or not.
@@ -73,12 +74,14 @@ public class LoginController {
                 }
         }
 
+        ClientNetworkingBus Client = MainApp.getNetworkingClient();
+
         /**
          * Handles clicking login button. Authenticates user using provided username and password. Navigate to lobby on success.
          *
          * @param event action triggered by login button
          */
-        public void login(ActionEvent event) {
+        public void login(ActionEvent event) throws IOException, InterruptedException {
                 String username = usernameField.getText();
                 String password;
                 if (passwordField.isVisible()) {
@@ -87,7 +90,7 @@ public class LoginController {
                         password = passwordVisible.getText();
                 }
 
-                if (!platformCore.authenticate(username,password)) {
+                if (!Client.authenticate(username,password)) {
                         usernameStatus.setVisible(true);
                         usernameStatus.setText("Invalid credentials");
                 }

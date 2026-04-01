@@ -1,0 +1,85 @@
+package ca.ucalgary.seng300.NetworkingBusses;
+
+import ca.ucalgary.seng300.service.RegistrationStatus;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class ClientNetworkingBus {
+
+    HttpClient Client;
+
+    public ClientNetworkingBus() {
+        this.Client = HttpClient.newHttpClient();
+    }
+
+    public RegistrationStatus Register(String Username, String Password) throws IOException, InterruptedException {
+        String body = "username=" + Username + "&password=" + Password;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/register"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+        try {
+            return RegistrationStatus.valueOf(response.body().trim());
+        } catch (IllegalArgumentException e) {
+            return RegistrationStatus.PERSISTENCE_ERROR;
+        }
+    }
+
+    public String GetMatchmakingQueueSize(String gameType) {
+        String body = "gameType=" + gameType;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getmatchmakingqueuesize"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "0";
+        }
+    }
+
+    public String getMatchmakingLastMatchType(String gameType) {
+        String body = "gameType=" + gameType;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getmatchmakinglastmatchtype"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "0";
+        }
+    }
+
+    public Boolean authenticate(String username, String password) throws IOException, InterruptedException {
+        String body = "username=" + username + "&password=" + password;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/authenticate"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+        return Boolean.parseBoolean(response.body().trim());
+    }
+
+}

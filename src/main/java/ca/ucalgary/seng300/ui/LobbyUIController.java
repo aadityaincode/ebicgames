@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
@@ -94,7 +95,7 @@ public class LobbyUIController {
     private static String loggedInPlayer;
 
     // Functions
-    @FXML
+    /*@FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
         QueueForMatchmaking("TicTacToe");
     }
@@ -105,7 +106,7 @@ public class LobbyUIController {
     @FXML
     private void QueueForRockPaperScissors(MouseEvent event) throws IOException {
         QueueForMatchmaking("Rock Paper Scissors");
-    }
+    }*/
 
     /**
      * Initializes our current player, all buttons, and handles the search bar input for the user
@@ -408,13 +409,13 @@ public class LobbyUIController {
     }
 
     // Queue for Matchmaking Function
-    private void QueueForMatchmaking(String GameName) throws IOException {
+    /*private void QueueForMatchmaking(String GameName) throws IOException {
         PlatformCore Core = MainApp.getPlatformCore();
         Core.joinQueue("101",GameName, PlayerDataStore.filePath);
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
         showMatchmaking(GameName, fxmlName);
-    }
+    }*/
 
     // implement later
     public void StartGame(String GameName) {
@@ -521,7 +522,7 @@ public class LobbyUIController {
         Scene scene = new Scene(root);
         popup.setScene(scene);
 
-        PlatformCore core = MainApp.getPlatformCore();
+        ClientNetworkingBus Client = MainApp.getNetworkingClient();
 
         // Timer logic
         int[] elapsed = {0};
@@ -536,7 +537,7 @@ public class LobbyUIController {
         timer.play();
 
         // Keep queue count in sync with backend state.
-        queueCount.setText(String.valueOf(core.getMatchmakingQueueSize(gameName)));
+        queueCount.setText(String.valueOf(Client.GetMatchmakingQueueSize(gameName)));
 
         final boolean[] hasTransitioned = {false};
         final Timeline[] matchPollingRef = new Timeline[1];
@@ -547,9 +548,9 @@ public class LobbyUIController {
                         return;
                     }
 
-                    queueCount.setText(String.valueOf(core.getMatchmakingQueueSize(gameName)));
+                    queueCount.setText(String.valueOf(Client.GetMatchmakingQueueSize(gameName)));
 
-                    String matchType = core.getMatchmakingLastMatchType(gameName);
+                    String matchType = Client.getMatchmakingLastMatchType(gameName);
                     if (Matchmaking.MATCH_TYPE_REAL_PLAYER.equals(matchType)
                             || Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL.equals(matchType)) {
                         hasTransitioned[0] = true;

@@ -1,8 +1,11 @@
 package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
@@ -57,8 +60,6 @@ public class SignupController {
     @FXML
     private Text usernameStatus;
 
-    private final PlatformCore platformCore = MainApp.getPlatformCore();
-
     /**
         * Toggle password visibility as the checkbox is checked off or not.
      */
@@ -88,7 +89,7 @@ public class SignupController {
      *
      * @param event action triggered by sign up button
      */
-    public void signup(ActionEvent event) {
+    public void signup(ActionEvent event) throws IOException, InterruptedException {
         usernameStatus.setVisible(false);
         passwordStatus.setVisible(false);
 
@@ -108,7 +109,9 @@ public class SignupController {
             return;
         }
 
-        RegistrationStatus registrationStatus = platformCore.register(username, password);
+        ClientNetworkingBus Client = MainApp.getNetworkingClient();
+
+        RegistrationStatus registrationStatus = Client.Register(username,password);
         switch (registrationStatus) {
             case SUCCESS -> switchToLogin(event);
             case USERNAME_EXISTS -> showUsernameError("Username already exists.");

@@ -3,6 +3,7 @@ package ca.ucalgary.seng300.app;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.core.PlatformCore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,10 +12,10 @@ import javafx.stage.Stage;
 
 public class MainApp extends Application {
 
-    private static final PlatformCore PLATFORM_CORE = new PlatformCore();
+    static ClientNetworkingBus NetworkingClient = new ClientNetworkingBus();
 
-    public static PlatformCore getPlatformCore() {
-        return PLATFORM_CORE;
+    public static ClientNetworkingBus getNetworkingClient() {
+        return NetworkingClient;
     }
 
     @Override

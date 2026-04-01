@@ -1,0 +1,67 @@
+package ca.ucalgary.seng300.app;
+
+import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.service.RegistrationStatus;
+import io.javalin.Javalin;
+
+public class ServerApp {
+
+    // Create Platform Core
+    private static final PlatformCore PLATFORM_CORE = new PlatformCore();
+
+    public static PlatformCore getPlatformCore() {
+        return PLATFORM_CORE;
+    }
+
+    // Main Server Entrypoint
+    public static void main(String[] args) {
+
+        // Create Server Instance
+        Javalin app = Javalin.create().start(3000);
+
+        // Server Running
+        app.get("/", ctx -> ctx.result("Server is running"));
+
+        // API Calls
+
+        // Registration Endpoint
+        app.post("/register", ctx -> {
+            // Get Data Request
+            String username = ctx.formParam("username");
+            String password = ctx.formParam("password");
+
+            // Attempt to register
+            RegistrationStatus status = PLATFORM_CORE.register(username,password);
+
+            // Send Success/Fail back to client
+            if (status == RegistrationStatus.SUCCESS) {
+                ctx.status(201).result("SUCCESS"); // ← was "Account created successfully."
+            } else {
+                ctx.status(400).result(status.name());
+            }
+        });
+
+        // Get Queue Size Endpoint
+        app.post("/getmatchmakingqueuesize", ctx -> {
+            String gameType = ctx.formParam("gameType");
+            int QueueSize = PLATFORM_CORE.getMatchmakingQueueSize(gameType);
+            ctx.result(String.valueOf(QueueSize));
+        });
+
+        // Get Matchmaking Last Type
+        app.post("/getmatchmakinglastmatchtype", ctx -> {
+            String gameType = ctx.formParam("gameType");
+            String LastMatchType = PLATFORM_CORE.getMatchmakingLastMatchType(gameType);
+            ctx.result(String.valueOf(LastMatchType));
+        });
+
+        app.post("/authenticate", ctx -> {
+            String username = ctx.formParam("username");
+            String password = ctx.formParam("password");
+
+            boolean success = PLATFORM_CORE.authenticate(username, password);
+            ctx.result(String.valueOf(success));
+        });
+
+    }
+}
