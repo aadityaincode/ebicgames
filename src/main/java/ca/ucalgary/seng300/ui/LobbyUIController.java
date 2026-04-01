@@ -669,9 +669,10 @@ public class LobbyUIController {
             Stage popup = new Stage();
             popup.initOwner(menuBtn.getScene().getWindow());
             popup.initModality(Modality.APPLICATION_MODAL);
+            popup.initStyle(StageStyle.UNDECORATED);
             popup.setResizable(false);
-            popup.setTitle("Resume Game");
             popup.setScene(scene);
+            scene.setFill(Color.TRANSPARENT);
             TurnNotificationController controller = loader.getController();
             controller.setLobbyController(this);
             controller.setSessionId(sessionId);
@@ -684,7 +685,7 @@ public class LobbyUIController {
     }
 
     /**
-     * Resets the popup tracking flag after the resume popup option is closed.
+     * Resets the popup tracking flag after the resume popup option is closed
      */
     public void onTurnPopupClosed() {
         turnPopupShowing = false;
@@ -693,7 +694,7 @@ public class LobbyUIController {
     /**
      * Reopens a saved session from the lobby.
      * The session state already exists in Platformcore so this method only
-     * loads the correct game and passes the session id to that controller.
+     * loads the correct game and passes the session id to that controller
      * @param sessionId the session to reopen
      */
     public void openSessionFromLobby(String sessionId) {
@@ -731,14 +732,11 @@ public class LobbyUIController {
             Object controller = loader.getController();
 
             if (controller instanceof TicTacToeController ticTacToeController) {
-                // add in
-                //ticTacToeController.setSessionId(sessionId);
+                ticTacToeController.setSessionId(sessionId);
             } else if (controller instanceof ConnectFourUIController connectFourUIController) {
-                // add in
-                //connectFourUIController.setSessionId(sessionId);
+                connectFourUIController.setSessionId(sessionId);
             } else if (controller instanceof RockPaperScissorsController rpsController) {
-                // add in
-                //rpsController.setSessionId(sessionId);
+                rpsController.setSessionId(sessionId);
             }
         } catch (IOException e) {
             System.err.println("Failed to resume session: " + e.getMessage());
