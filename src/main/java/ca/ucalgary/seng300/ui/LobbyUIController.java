@@ -689,4 +689,59 @@ public class LobbyUIController {
     public void onTurnPopupClosed() {
         turnPopupShowing = false;
     }
+
+    /**
+     * Reopens a saved session from the lobby.
+     * The session state already exists in Platformcore so this method only
+     * loads the correct game and passes the session id to that controller.
+     * @param sessionId the session to reopen
+     */
+    public void openSessionFromLobby(String sessionId) {
+        if (sessionId == null || sessionId.isBlank()) {
+            return;
+        }
+        PlatformCore platformCore = MainApp.getPlatformCore();
+        if (platformCore.getSessionState(sessionId) == null || platformCore.getSessionEngine(sessionId) == null) {
+            System.err.println("Cannot resume session: " + sessionId);
+            return;
+        }
+        String gameType = platformCore.getSessionEngine(sessionId).getGameType();
+        String fxmlName;
+        switch (gameType) {
+            case "TicTacToe" -> fxmlName = "TicTacToe";
+            case "Connect4" -> fxmlName = "ConnectFour";
+            case "RPS" -> fxmlName = "RockPaperScissors";
+            default -> {
+                System.err.println("Unsupported game type for resume: " + gameType);
+                return;
+            }
+        }
+        Stage stage = (Stage) menuBtn.getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    Objects.requireNonNull(
+                            getClass().getResource("/ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml"),
+                            "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml"
+                    )
+            );
+            Scene scene = new Scene(loader.load(), 900, 600);
+            stage.setTitle(fxmlName);
+            stage.setScene(scene);
+            stage.show();
+            Object controller = loader.getController();
+
+            if (controller instanceof TicTacToeController ticTacToeController) {
+                // add in
+                //ticTacToeController.setSessionId(sessionId);
+            } else if (controller instanceof ConnectFourUIController connectFourUIController) {
+                // add in
+                //connectFourUIController.setSessionId(sessionId);
+            } else if (controller instanceof RockPaperScissorsController rpsController) {
+                // add in
+                //rpsController.setSessionId(sessionId);
+            }
+        } catch (IOException e) {
+            System.err.println("Failed to resume session: " + e.getMessage());
+        }
+    }
 }
