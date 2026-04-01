@@ -100,10 +100,6 @@ public class TicTacToeController {
 
         // Initialize platform variables
         platformCore = MainApp.getPlatformCore();
-        sessionId = platformCore.getMatchmakingLastRoomId("TTT");
-        gameState = (TTTGameState) platformCore.getSessionState(sessionId);
-        gameEngine = (TTTGameEngine) platformCore.getSessionEngine(sessionId);
-        players = platformCore.getSessionPlayers(sessionId);
 
         // Initialize game board buttons
         buttonMoveMap = new HashMap<>();
@@ -122,9 +118,10 @@ public class TicTacToeController {
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
         };
 
-        updatePlayerPointsLabel();
-        player1PointsLabel.setVisible(true);
-        player2PointsLabel.setVisible(true);
+        if (sessionId == null || sessionId.isBlank()) {
+            sessionId = platformCore.getMatchmakingLastRoomId("TTT");
+        }
+        loadSession();
     }
 
     /**
@@ -159,6 +156,73 @@ public class TicTacToeController {
             updatePlayerPointsLabel();
             displayWinLoseTiePopup();
         }
+    }
+
+    /**
+     * Allows the lobby to reopen a specific Tic-Tac-Toe session.
+     * @param sessionId the session to restore
+     */
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+
+        if (platformCore == null) {
+            platformCore = MainApp.getPlatformCore();
+        }
+        loadSession();
+    }
+
+    /**
+     * Reloads the saved session from PlatformCore and refreshes the board UI.
+     */
+    private void loadSession() {
+        if (sessionId == null || sessionId.isBlank()) {
+            return;
+        }
+        gameState = (TTTGameState) platformCore.getSessionState(sessionId);
+        gameEngine = (TTTGameEngine) platformCore.getSessionEngine(sessionId);
+        players = platformCore.getSessionPlayers(sessionId);
+
+        if (gameState == null || gameEngine == null || players == null) {
+            return;
+        }
+        renderBoardFromState();
+        updateTurnDisplay();
+        updatePlayerPointsLabel();
+        player1PointsLabel.setVisible(true);
+        player2PointsLabel.setVisible(true);
+    }
+
+    /**
+     * Updates all Tic-Tac-Toe buttons so they match the saved board state.
+     */
+    private void renderBoardFromState() {
+        char[][] board = gameState.getBoard();
+        DisabledTiles = 0;
+        Button[][] uiBoard = {
+                {topLeftSquare, topMiddleSquare, topRightSquare},
+                {middleLeftSquare, middleMiddleSquare, middleRightSquare},
+                {bottomLeftSquare, bottomMiddleSquare, bottomRightSquare}
+        };
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                Button button = uiBoard[row][col];
+                char value = board[row][col];
+
+                if (value == 'x' || value == 'X') {
+                    button.setText("x");
+                    button.setDisable(true);
+                    DisabledTiles++;
+                } else if (value == 'o' || value == 'O') {
+                    button.setText("o");
+                    button.setDisable(true);
+                    DisabledTiles++;
+                } else {
+                    button.setText("");
+                    button.setDisable(false);
+                }
+            }
+        }
+        BoardLocked = gameState.getWinnerId() != null || DisabledTiles >= 9;
     }
 
     /**
