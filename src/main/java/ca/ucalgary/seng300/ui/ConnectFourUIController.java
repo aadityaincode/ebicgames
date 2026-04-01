@@ -6,6 +6,7 @@ import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.engine.TTTGameEngine;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.service.PlayerDataStore;
+import com.sun.javafx.scene.control.GlobalMenuAdapter;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -66,10 +67,10 @@ public class ConnectFourUIController {
 
         // Initialize platform variables
         platformCore = MainApp.getPlatformCore();
-        sessionId = platformCore.getMatchmakingLastRoomId("C4");
-        gameState = (CFourGameState) platformCore.getSessionState(sessionId);
-        gameEngine = (CFourGameEngine) platformCore.getSessionEngine(sessionId);
-        players = platformCore.getSessionPlayers(sessionId);
+        if (sessionId == null || sessionId.isBlank()){
+            sessionId = platformCore.getMatchmakingLastRoomId("C4");
+        }
+        loadSession();
 
         // Create initial connect four grid (6x7)
         for (int row = 0; row < 6; row++) {
@@ -82,7 +83,10 @@ public class ConnectFourUIController {
                 boardGrid.add(circle, col, row);
             }
         }
-        updateTurnLabel();
+        if (gameState != null && gameEngine != null && players != null){
+            renderBoard();
+            updateTurnLabel();
+        }
     }
 
     /**
@@ -119,6 +123,35 @@ public class ConnectFourUIController {
                 checkEndState();
             }
         }
+    }
+
+    /**
+     * Allows the lobby to reopen a Connect Four session.
+     * @param sessionId the session to restore
+     */
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+        if (platformCore == null) {
+            platformCore = MainApp.getPlatformCore();
+        }
+        loadSession();
+
+        if (boardGrid != null && gameState != null) {
+            renderBoard();
+            updateTurnLabel();
+        }
+    }
+
+    /**
+     * Reloads the current Connect Four session from PlatformCore.
+     */
+    private void loadSession() {
+        if (sessionId == null || sessionId.isBlank()) {
+            return;
+        }
+        gameState = (CFourGameState) platformCore.getSessionState(sessionId);
+        gameEngine = (CFourGameEngine) platformCore.getSessionEngine(sessionId);
+        players = platformCore.getSessionPlayers(sessionId);
     }
 
     /**
