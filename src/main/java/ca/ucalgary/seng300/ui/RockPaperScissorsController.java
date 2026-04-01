@@ -10,6 +10,7 @@ import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.state.RPSGameState;
+import com.sun.javafx.scene.control.GlobalMenuAdapter;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -95,10 +96,11 @@ public class RockPaperScissorsController {
 
         // Initialize platform variables
         platformCore = MainApp.getPlatformCore();
-        sessionId = platformCore.getMatchmakingLastRoomId("RPS");
-        gameState = (RPSGameState) platformCore.getSessionState(sessionId);
-        gameEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
-        players = platformCore.getSessionPlayers(sessionId);
+
+        if (sessionId == null || sessionId.isBlank()) {
+            sessionId = platformCore.getMatchmakingLastRoomId("RPS");
+        }
+        loadSession();
 
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));
@@ -109,8 +111,11 @@ public class RockPaperScissorsController {
         resultLabel.setVisible(false);
         playerChoiceDisplay.setImage(null);
         opponentChoiceDisplay.setImage(null);
-        updateScoreDisplay();
-        updateTurnDisplay();
+
+        if(gameState != null) {
+            updateScoreDisplay();
+            updateTurnDisplay();
+        }
     }
 
     /**
@@ -160,6 +165,37 @@ public class RockPaperScissorsController {
             showRoundResult(player1Choice, player2Choice);
             scheduleNextRoundOrEnd();
         }
+    }
+
+    /**
+     * Allows the lobby to reopen a Rock Paper Scissors session
+     * @param sessionId the session to restore
+     */
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+        if (platformCore == null) {
+            platformCore = MainApp.getPlatformCore();
+        }
+        loadSession();
+
+        if (gameState != null) {
+            updateScoreDisplay();
+            updateTurnDisplay();
+            resultLabel.setVisible(false);
+            submitChoiceButton.setDisable(true);
+        }
+    }
+
+    /**
+     * Reloads the current Rock Paper Scissors session from PlatformCore
+     */
+    private void loadSession() {
+        if (sessionId == null || sessionId.isBlank()) {
+            return;
+        }
+        gameState = (RPSGameState) platformCore.getSessionState(sessionId);
+        gameEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
+        players = platformCore.getSessionPlayers(sessionId);
     }
 
     /**
