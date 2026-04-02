@@ -40,13 +40,8 @@ import java.util.Objects;
 public class ConnectFourUIController {
 
     @FXML private GridPane boardGrid;
-    @FXML private Label player1ScoreLabel;
-    @FXML private Label player2ScoreLabel;
     @FXML private Label turnLabel;
     @FXML private Button exitButton;
-
-    private int player1Points = 0;
-    private int player2Points = 0;
 
     private PlatformCore platformCore;
     private String sessionId;
@@ -133,24 +128,6 @@ public class ConnectFourUIController {
     }
 
     /**
-     * Reads the current win counts from the game state and refreshes
-     * both score labels accordingly.
-     */
-    private void updateScores(){
-        String winnerId = gameState.getWinnerId();
-        if (winnerId != null) {
-            if (winnerId.equals(String.valueOf(players[0].getPlayerId()))) {
-                player1Points += 1;
-                player1ScoreLabel.setText(String.valueOf(player1Points));
-            }
-            else if (winnerId.equals(String.valueOf(players[1].getPlayerId()))) {
-                player2Points += 1;
-                player2ScoreLabel.setText(String.valueOf(player2Points));
-            }
-        }
-    }
-
-    /**
      * Evaluates win conditions and then updates the turn label
      */
     private void checkEndState() throws IOException {
@@ -169,7 +146,6 @@ public class ConnectFourUIController {
                 } else {
                     Player winningPlayer = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(winner));
                     turnLabel.setText("Player " + winningPlayer.getUsername() + " Wins!");
-                    updateScores();
                 }
             }
         }
