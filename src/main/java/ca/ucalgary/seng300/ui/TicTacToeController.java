@@ -143,6 +143,7 @@ public class TicTacToeController {
 
             // Update client screen
             updateTurnDisplay();
+            updateWinnerLabel();
             displayWinLoseTiePopup();
         }
     }
@@ -155,6 +156,22 @@ public class TicTacToeController {
             whichPlayerTurn.setText("Player 1's Turn");
         } else {
             whichPlayerTurn.setText("Player 2's Turn");
+        }
+    }
+
+    /**
+     * Updates the turn label to indicate which player won the game
+     */
+    private void updateWinnerLabel() {
+        if (gameEngine.getWinnerId(gameState) != null) {
+            if (gameEngine.getWinnerId(gameState).equals(String.valueOf(players[0].getPlayerId()))) {
+                whichPlayerTurn.setText("Player 1 Wins!");
+            } else {
+                whichPlayerTurn.setText("Player 2 Wins!");
+            }
+        }
+        if (DisabledTiles >= 9) {
+            whichPlayerTurn.setText("Draw!");
         }
     }
 
@@ -183,13 +200,18 @@ public class TicTacToeController {
         root.setPrefSize(900, 700);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
-        if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
-            displayText = "Player 1 Wins!";
-            displayColour = "#28c840";
-        } else if (gameState.getWinnerId().equals(String.valueOf(players[1].getPlayerId()))) {
-            displayText = "Player 2 Wins!";
-            displayColour = "#a78bfa";
-        } else {
+        // Display which player won
+        if (gameState.getWinnerId() != null) {
+            if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
+                displayText = "Player 1 Wins!";
+                displayColour = "#28c840";
+            }
+            else {
+                displayText = "Player 2 Wins!";
+                displayColour = "#a78bfa";
+            }
+        }
+        else {
             displayText = "Game Tied!";
             displayColour = "#a78bfa";
         }

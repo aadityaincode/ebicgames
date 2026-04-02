@@ -111,6 +111,7 @@ public class ConnectFourUIController {
                 // Update client screen
                 renderBoard();
                 updateTurnLabel();
+                updateWinnerLabel();
                 checkEndState();
             }
         }
@@ -128,6 +129,22 @@ public class ConnectFourUIController {
     }
 
     /**
+     * Updates the turn label to indicate which player won the game
+     */
+    private void updateWinnerLabel() {
+        if (gameEngine.getWinnerId(gameState) != null) {
+            if (gameEngine.getWinnerId(gameState).equals(String.valueOf(players[0].getPlayerId()))) {
+                turnLabel.setText("Player 1 Wins!");
+            } else {
+                turnLabel.setText("Player 2 Wins!");
+            }
+        }
+        if (isBoardFull(gameState.getBoard())) {
+            turnLabel.setText("Draw!");
+        }
+    }
+
+    /**
      * Evaluates win conditions and then updates the turn label
      */
     private void checkEndState() throws IOException {
@@ -135,19 +152,6 @@ public class ConnectFourUIController {
             PauseTransition delay = new PauseTransition(Duration.seconds(2));
             delay.setOnFinished(event -> switchToWinnerScreen());
             delay.play();
-        }
-
-        // Check for match winner
-        if (gameEngine.evaluateEnd(gameState)) {
-            String winner = gameEngine.getWinnerId(gameState);
-            if (winner != null) {
-                if (winner.equals("TIE")) {
-                    turnLabel.setText("Draw!");
-                } else {
-                    Player winningPlayer = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(winner));
-                    turnLabel.setText("Player " + winningPlayer.getUsername() + " Wins!");
-                }
-            }
         }
     }
 
@@ -227,13 +231,18 @@ public class ConnectFourUIController {
         root.setPrefSize(900, 700);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
-        if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
-            displayText = "Player 1 Wins!";
-            displayColour = "#28c840";
-        } else if (gameState.getWinnerId().equals(String.valueOf(players[1].getPlayerId()))) {
-            displayText = "Player 2 Wins!";
-            displayColour = "#a78bfa";
-        } else {
+        // Display which player won
+        if (gameState.getWinnerId() != null) {
+            if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
+                displayText = "Player 1 Wins!";
+                displayColour = "#28c840";
+            }
+            else {
+                displayText = "Player 2 Wins!";
+                displayColour = "#a78bfa";
+            }
+        }
+        else {
             displayText = "Game Tied!";
             displayColour = "#a78bfa";
         }

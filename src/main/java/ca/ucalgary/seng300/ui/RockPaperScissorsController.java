@@ -304,13 +304,18 @@ public class RockPaperScissorsController {
         root.setPrefSize(900, 700);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
-        if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
-            displayText = "Player 1 Wins!";
-            displayColour = "#28c840";
-        } else if (gameState.getWinnerId().equals(String.valueOf(players[1].getPlayerId()))) {
-            displayText = "Player 2 Wins!";
-            displayColour = "#a78bfa";
-        } else {
+        // Display which player won
+        if (gameState.getWinnerId() != null) {
+            if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
+                displayText = "Player 1 Wins!";
+                displayColour = "#28c840";
+            }
+            else {
+                displayText = "Player 2 Wins!";
+                displayColour = "#a78bfa";
+            }
+        }
+        else {
             displayText = "Game Tied!";
             displayColour = "#a78bfa";
         }
