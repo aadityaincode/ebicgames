@@ -55,12 +55,21 @@ public class ServerApp {
             ctx.result(String.valueOf(LastMatchType));
         });
 
+        // Login
         app.post("/authenticate", ctx -> {
             String username = ctx.formParam("username");
             String password = ctx.formParam("password");
 
             boolean success = PLATFORM_CORE.authenticate(username, password);
             ctx.result(String.valueOf(success));
+        });
+
+        // Join Queue
+        app.put("/joinqueue", ctx -> {
+            String playerid = ctx.formParam("playerid");
+            String gametype = ctx.formParam("gametype");
+
+            PLATFORM_CORE.joinQueue(playerid,gametype);
         });
 
     }

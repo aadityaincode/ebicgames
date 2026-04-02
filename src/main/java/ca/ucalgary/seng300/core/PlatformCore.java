@@ -15,6 +15,8 @@ import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
 
+import static ca.ucalgary.seng300.service.PlayerDataStore.filePath;
+
 /**
  * Coordinates requests between the UI and backend services.
  */
@@ -218,7 +220,7 @@ public class PlatformCore {
      * @param playerId the player entering the queue
      * @param gameType the selected game type
      */
-    public void joinQueue(String playerId, String gameType, String filePath) {
+    public void joinQueue(String playerId, String gameType) {
         String canonicalGameType = getCanonicalGameType(gameType);
         if (isBlank(canonicalGameType)) {
             return;

@@ -90,7 +90,6 @@ public class RockPaperScissorsController {
         background.setStyle("-fx-background-color: #0a0a0a;");
 
         // Initialize platform variables
-        platformCore = MainApp.getPlatformCore();
         sessionId = platformCore.getMatchmakingLastRoomId("RPS");
         gameState = (RPSGameState) platformCore.getSessionState(sessionId);
         gameEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);

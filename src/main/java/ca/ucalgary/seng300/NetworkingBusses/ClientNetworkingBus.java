@@ -82,4 +82,20 @@ public class ClientNetworkingBus {
         return Boolean.parseBoolean(response.body().trim());
     }
 
+    public void JoinQueue(Integer PlayerID, String GameType) {
+        String body = "playerid=" + PlayerID + "&gametype=" + GameType;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/joinqueue"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            Client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
