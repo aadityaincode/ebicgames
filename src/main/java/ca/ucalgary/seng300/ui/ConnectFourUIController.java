@@ -20,8 +20,6 @@ import java.util.Objects;
 public class ConnectFourUIController {
 
     @FXML private GridPane boardGrid;
-    @FXML private Label player1ScoreLabel;
-    @FXML private Label player2ScoreLabel;
     @FXML private Label turnLabel;
     @FXML private Button exitButton;
 
@@ -132,17 +130,6 @@ public class ConnectFourUIController {
     private void updateTurnLabel() {
         turnLabel.setText("Player " + gameState.getCurrentTurnId() + "'s turn");
     }
-    //updates score of winning player
-    private void updateScores(String winnerId){
-        if(winnerId.equals(p1)){
-            p1Score++;
-            player1ScoreLabel.setText(String.valueOf(p1Score));
-        }
-        else if(winnerId.equals(p2)){
-            p2Score++;
-            player2ScoreLabel.setText(String.valueOf(p2Score));
-        }
-    }
 
     //evaluates win conditions and then updates the turn label
     private void checkEndState(){
@@ -152,7 +139,6 @@ public class ConnectFourUIController {
                 turnLabel.setText("Draw!");
             } else {
                 turnLabel.setText("Player " + winner + " Wins!");
-                updateScores(winner);
             }
         } else {
             updateTurnLabel();
