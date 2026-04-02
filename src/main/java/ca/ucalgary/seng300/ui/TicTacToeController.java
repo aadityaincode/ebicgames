@@ -33,10 +33,6 @@ public class TicTacToeController {
     private Player player1;
     private Player player2;
 
-    // tracking points
-    private int player1Points = 0;
-    private int player2Points = 0;
-
     // Map each button to its "row, col" move string
     private Map<Button, String> buttonMoveMap;
     Button[] Buttons;
@@ -49,12 +45,6 @@ public class TicTacToeController {
 
     @FXML
     private Label whichPlayerTurn;
-
-    @FXML
-    private Label player1PointsLabel;
-
-    @FXML
-    private Label player2PointsLabel;
 
     /*
     first = top middle bottom3
@@ -105,9 +95,6 @@ public class TicTacToeController {
         buttonMoveMap.put(bottomRightSquare, "2, 2");
 
         updatePlayerTurnLabel();
-        updatePlayerPointsLabel();
-        player1PointsLabel.setVisible(false);
-        player2PointsLabel.setVisible(false);
 
         Buttons = new Button[]{topLeftSquare, topMiddleSquare, topRightSquare,
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
@@ -136,7 +123,6 @@ public class TicTacToeController {
             if (winnerId == null) {
                 winnerId = "tie";
             }
-            updatePlayerPointsLabel();
             final String finalWinnerId = winnerId;
             PauseTransition delay = new PauseTransition(Duration.millis(500));
             delay.setOnFinished(e -> displayWinLoseTiePopup(finalWinnerId));
@@ -258,24 +244,6 @@ public class TicTacToeController {
          } catch (IOException e) {
              System.err.println("Failed to quit game: " + e.getMessage());
          }
-    }
-
-    /**
-     * updates player points
-     */
-    public void updatePlayerPointsLabel(){
-        String winnerIdStr = gameState.getWinnerId();
-        if (winnerIdStr == null || winnerIdStr.equals("tie")){
-            return;
-        }
-        int winnerId = Integer.parseInt(winnerIdStr);
-        if (winnerId == player1.getPlayerId()){
-            player1Points += 1;
-            player1PointsLabel.setText("Player 1's Points: " + player1Points);
-        } else if (winnerId == player2.getPlayerId()) {
-            player2Points += 1;
-            player2PointsLabel.setText("Player 2's Points: " + player2Points);
-        }
     }
 
 
