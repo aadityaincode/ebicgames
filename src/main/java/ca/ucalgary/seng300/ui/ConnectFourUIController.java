@@ -9,6 +9,8 @@ import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
@@ -42,6 +44,12 @@ public class ConnectFourUIController {
     @FXML private GridPane boardGrid;
     @FXML private Label turnLabel;
     @FXML private Button exitButton;
+
+    @FXML
+    private TextField chatBar;
+
+    @FXML
+    private ListView<String> chatBox;
 
     private PlatformCore platformCore;
     private String sessionId;
