@@ -9,7 +9,7 @@
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourUIController">
     <top>
         <StackPane>
-         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="BLACK" strokeType="INSIDE" width="330.0">
+         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0">
             <StackPane.margin>
                <Insets bottom="17.0" />
             </StackPane.margin>
