@@ -35,6 +35,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.stage.Window;
 import javafx.util.Duration;
 
 public class LobbyUIController {
@@ -614,6 +615,18 @@ public class LobbyUIController {
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
         popup.show();
+
+        popup.show();
+
+        Platform.runLater(() -> {
+            Window owner = menuBtn.getScene().getWindow();
+
+            double centerX = owner.getX() + owner.getWidth() / 2;
+            double centerY = owner.getY() + owner.getHeight() / 2;
+
+            popup.setX(centerX - popup.getWidth() / 2);
+            popup.setY(centerY - popup.getHeight() / 2);
+        });
     }
 
     /**
