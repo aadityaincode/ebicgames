@@ -387,4 +387,24 @@ public class RockPaperScissorsController {
             System.err.println("Failed to quit game: " + e.getMessage());
         }
     }
+
+    /**
+     * Sends the message entered in the chat bar to the chat box
+     * The chat will be prefixed with the current player's username
+     *
+     * @param event action triggered by pressing enter
+     */
+    public void sendMessage(ActionEvent event) {
+        // Get the user's message and username
+        String message = chatBar.getText().trim();
+        Player currentUser = LobbyUIController.getCurrentPlayer();
+        String username = currentUser.getUsername();
+
+        // Display the username on the chat box and scroll once we get to the max size of the box
+        if (!message.isEmpty()) {
+            chatBox.getItems().add(username + ":" + " " + message);
+            chatBar.clear();
+            chatBox.scrollTo(chatBox.getItems().size() - 1);
+        }
+    }
 }
