@@ -645,7 +645,7 @@ public class LobbyUIController {
      *
      * @return username
      */
-    private Player getCurrentPlayer() {
+    public static Player getCurrentPlayer() {
         if (loggedInPlayer != null) {
             try {
                 return PlayerDataStore.findPlayerByUsername(loggedInPlayer);

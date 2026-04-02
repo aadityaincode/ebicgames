@@ -324,15 +324,8 @@ public class ConnectFourUIController {
     public void sendMessage(ActionEvent event) {
         // Get the user's message and username
         String message = chatBar.getText().trim();
-        String currentPlayerID = gameState.getCurrentTurnId();
-        String username = "";
-
-        for (Player p : players) {
-            if (String.valueOf(p.getPlayerId()).equals(currentPlayerID)) {
-                username = p.getUsername();
-                break;
-            }
-        }
+        Player currentUser = LobbyUIController.getCurrentPlayer();
+        String username = currentUser.getUsername();
 
         // Display the username on the chat box and scroll once we get to the max size of the box
         if (!message.isEmpty()) {
