@@ -48,12 +48,6 @@ public class TicTacToeController {
     private Label whichPlayerTurn;
 
     @FXML
-    private Label player1PointsLabel;
-
-    @FXML
-    private Label player2PointsLabel;
-
-    @FXML
     private Button topLeftSquare;
     @FXML
     private Button topMiddleSquare;
@@ -71,9 +65,6 @@ public class TicTacToeController {
     private Button bottomMiddleSquare;
     @FXML
     private Button bottomRightSquare;
-
-    private int player1Points = 0;
-    private int player2Points = 0;
 
     private Map<Button, String> buttonMoveMap;
     private int DisabledTiles = 0;
@@ -121,10 +112,6 @@ public class TicTacToeController {
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
         };
-
-        updatePlayerPointsLabel();
-        player1PointsLabel.setVisible(true);
-        player2PointsLabel.setVisible(true);
     }
 
     /**
@@ -156,7 +143,6 @@ public class TicTacToeController {
 
             // Update client screen
             updateTurnDisplay();
-            updatePlayerPointsLabel();
             displayWinLoseTiePopup();
         }
     }
@@ -169,24 +155,6 @@ public class TicTacToeController {
             whichPlayerTurn.setText("Player 1's Turn");
         } else {
             whichPlayerTurn.setText("Player 2's Turn");
-        }
-    }
-
-    /**
-     * Reads the current win counts from the game state and refreshes
-     * both score labels accordingly.
-     */
-    public void updatePlayerPointsLabel() {
-        String winnerId = gameState.getWinnerId();
-        if (winnerId != null) {
-            if (winnerId.equals(String.valueOf(players[0].getPlayerId()))) {
-                player1Points += 1;
-                player1PointsLabel.setText("Player 1 Wins!");
-            }
-            else if (winnerId.equals(String.valueOf(players[1].getPlayerId()))) {
-                player2Points += 1;
-                player2PointsLabel.setText("Player 2 Wins!");
-            }
         }
     }
 
