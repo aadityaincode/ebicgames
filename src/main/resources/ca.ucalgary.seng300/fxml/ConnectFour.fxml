@@ -123,7 +123,7 @@
                      <VBox.margin>
                         <Insets />
                      </VBox.margin></ListView>
-                  <TextField fx:id="chatBar" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
+                  <TextField fx:id="chatBar" onAction="#sendMessage" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin></TextField>
