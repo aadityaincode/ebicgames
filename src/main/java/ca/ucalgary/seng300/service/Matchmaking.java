@@ -100,22 +100,6 @@ public class Matchmaking {
                 Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
                 Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
                 Core.startSession(roomId, Game, player1, player2);
-            } else if (QueueingPlayers.size() == 1) {
-                Integer waitingPlayerId = QueueingPlayers.keySet().iterator().next();
-                Long enqueuedAt = enqueueTimes.get(waitingPlayerId);
-                if (enqueuedAt != null && (System.currentTimeMillis() - enqueuedAt) >= SOLO_TIMEOUT_MS) {
-                    QueueingPlayers.remove(waitingPlayerId);
-                    enqueueTimes.remove(waitingPlayerId);
-
-                    roomId = "solo-" + GenerateString();
-                    matchType = MATCH_TYPE_TIMEOUT_LOCAL;
-                    opponentLabel = "LOCAL_SYSTEM_TIMEOUT";
-
-                    // Set up match against AI player
-                    Player player1 = PlayerDataStore.findPlayerByPlayerId(waitingPlayerId);
-                    Player player2 = PlayerDataStore.findPlayerByPlayerId(0);
-                    Core.startSession(roomId, Game, player1, player2);
-                }
             }
         }
         if (roomId != null) {
