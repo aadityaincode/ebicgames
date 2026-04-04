@@ -4,6 +4,8 @@ import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
 import io.javalin.Javalin;
 
+import java.util.Objects;
+
 public class ServerApp {
 
     // Create Platform Core
@@ -70,6 +72,25 @@ public class ServerApp {
             String gametype = ctx.formParam("gametype");
 
             PLATFORM_CORE.joinQueue(playerid,gametype);
+        });
+
+        // Get Session ID
+        app.get("/getsessionid", ctx -> {
+            int playerid = Integer.parseInt(Objects.requireNonNull(ctx.formParam("playerid")));
+            String SessionID = PLATFORM_CORE.GetSessionIDByPlayer(playerid);
+            ctx.result(String.valueOf(SessionID));
+        });
+
+        app.put("/submitmove", ctx -> {
+            String SessionId = ctx.formParam("sessionid");
+            String playerid = ctx.formParam("playerid");
+            String Move = ctx.formParam("move");
+            PLATFORM_CORE.submitMove(SessionId,playerid,Move);
+        });
+
+        app.get("/getstate", ctx -> {
+            String SessionId = ctx.formParam("sessionid");
+
         });
 
     }

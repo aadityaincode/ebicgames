@@ -32,6 +32,8 @@ public class PlatformCore {
     private final Map<String, Matchmaking> matchmakingByGame;
     private final List<String> availableGames;
 
+    public Map<String, Player[]> ActiveGames;
+
     /**
      * Creates a platform core with default service instances.
      */
@@ -110,11 +112,11 @@ public class PlatformCore {
         if (event == null) return;
         switch (event.status) {
             case "MOVE_APPLIED" ->
-                notificationService.createTurnAlert(event.activePlayerId, event.sessionId);
+                    notificationService.createTurnAlert(event.activePlayerId, event.sessionId);
             case "GAME_OVER" ->
-                event.recipients.forEach(id -> notifyPlayer(id, "GAME_OVER"));
+                    event.recipients.forEach(id -> notifyPlayer(id, "GAME_OVER"));
             case "INVALID_MOVE" ->
-                notifyPlayer(event.activePlayerId, "INVALID_MOVE");
+                    notifyPlayer(event.activePlayerId, "INVALID_MOVE");
         }
     }
 
@@ -131,7 +133,7 @@ public class PlatformCore {
     /**
      * Checks whether the given login credentials are valid.
      *
-    * @param username the username entered by the user
+     * @param username the username entered by the user
      * @param password the password entered by the user
      * @return true if the login succeeds, otherwise false
      */
@@ -280,16 +282,6 @@ public class PlatformCore {
     }
 
     /**
-     * Submits a move when the caller does not provide a player id.
-     *
-     * @param sessionId the game session receiving the move
-     * @param move the move submitted by the player
-     */
-    public void submitMove(String sessionId, String move) throws IOException {
-        submitMove(sessionId, "", move);
-    }
-
-    /**
      * Submits a move to the game session manager.
      *
      * @param sessionId the game session receiving the move
@@ -364,11 +356,22 @@ public class PlatformCore {
         if (isBlank(roomId) || isBlank(canonicalGameType)) {
             return;
         }
-
         // Tell LobbyUIController to Open Game Session
-
-
+        Player[] ActivePlayers = {player1, player2};
+        ActiveGames.put(roomId, ActivePlayers);
         gameSessionManager.startSession(roomId, canonicalGameType, player1, player2);
+    }
+
+    // Returns Session ID
+    public String GetSessionIDByPlayer(int PlayerID) {
+        for (Map.Entry<String, Player[]> entry: ActiveGames.entrySet()) {
+            for (Player player : entry.getValue()) {
+                if (player.getPlayerId() == PlayerID) {
+                    return entry.getKey();
+                }
+            }
+        }
+        return null;
     }
 
     /**
@@ -383,8 +386,6 @@ public class PlatformCore {
 
         gameSessionManager.endSession(sessionId);
     }
-
-
 
     // Retrieve game session states
     public Object getSessionState(String sessionId) { return gameSessionManager.getSessionStates().get(sessionId); }

@@ -92,7 +92,7 @@ public class Matchmaking {
                 enqueueTimes.remove(playerOne);
                 enqueueTimes.remove(playerTwo);
 
-                roomId = "pvp-" + GenerateString();
+                roomId = GenerateString();
                 matchType = MATCH_TYPE_REAL_PLAYER;
                 opponentLabel = "REAL_PLAYER_JOINED";
 

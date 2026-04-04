@@ -627,6 +627,7 @@ public class LobbyUIController {
         if (player != null) {
             loggedInPlayer = player.getUsername();
             menuBtn.setText(player.getUsername());
+            MainApp.CurrentPlayer = player;
         }
     }
 

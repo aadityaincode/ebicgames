@@ -5,6 +5,7 @@ import java.util.Objects;
 
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.domain.Player;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -17,6 +18,8 @@ public class MainApp extends Application {
     public static ClientNetworkingBus getNetworkingClient() {
         return NetworkingClient;
     }
+    public static Player CurrentPlayer;
+    public static Player getCurrentPlayer() { return CurrentPlayer; }
 
     @Override
     public void start(Stage stage) {

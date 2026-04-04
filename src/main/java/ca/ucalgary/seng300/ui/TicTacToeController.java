@@ -1,5 +1,9 @@
 package ca.ucalgary.seng300.ui;
 
+import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
+import ca.ucalgary.seng300.app.MainApp;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -24,10 +28,14 @@ public class TicTacToeController {
     @FXML private Button bottomMiddleSquare;
     @FXML private Button bottomRightSquare;
 
+    public String SessionID;
+    public ClientNetworkingBus Client = MainApp.getNetworkingClient();
+
     @FXML
     public void initialize() {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setText("Player 1's Turn");
+        SessionID = Client.GetSessionID(MainApp.getCurrentPlayer().getPlayerId());
     }
 
     @FXML
@@ -40,5 +48,6 @@ public class TicTacToeController {
     private void switchToMainScreen() {
         // TODO: implement screen switching logic here
     }
+
 
 }
