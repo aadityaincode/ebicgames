@@ -150,8 +150,9 @@ public class TicTacToeController {
 
     // Winner End Condition, might need to get changed
     public void EvaluateWinner(String WinnerID) {
-        if (WinnerID == null || WinnerID.isEmpty()) return;
-        if (Integer.parseInt(WinnerID) == PlayerID) {
+        if (WinnerID == null || WinnerID.isEmpty() || !WinnerID.matches("\\d+")) return;
+        int winnerId = Integer.parseInt(WinnerID);
+        if (winnerId == PlayerID) {
             // Set Win Condition
         }
     }
