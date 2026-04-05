@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
@@ -74,6 +77,15 @@ public class LobbyUIController {
     private Label playersOnline;
 
     @FXML
+    private Label tttQueueLabel;
+
+    @FXML
+    private Label rpsQueueLabel;
+
+    @FXML
+    private Label c4QueueLabel;
+
+    @FXML
     private TextField searchBar;
 
     @FXML
@@ -93,6 +105,8 @@ public class LobbyUIController {
     private Player currentPlayer;
 
     private static String loggedInPlayer;
+
+    private ScheduledExecutorService scheduler;
 
     // Functions
     @FXML
@@ -165,6 +179,10 @@ public class LobbyUIController {
         leaderboardBtn.setOnAction(e -> showLeaderboard());
 
         Platform.runLater(this::configureLobbyWindow);
+
+        // Start background polling for queue sizes
+        scheduler = Executors.newScheduledThreadPool(1);
+        scheduler.scheduleAtFixedRate(this::pollAndUpdateQueueSizes, 0, 1500, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -338,6 +356,48 @@ public class LobbyUIController {
     public void getUsername(Player player) {
         String username = player.getUsername();
         menuBtn.setText(username);
+    }
+
+    /**
+     * Polls backend for current queue sizes and updates the queue labels.
+     * Runs continuously in background thread every 1.5 seconds.
+     */
+    private void pollAndUpdateQueueSizes() {
+        try {
+            ClientNetworkingBus client = MainApp.getNetworkingClient();
+            
+            // Get queue sizes for each game
+            String tttQueueStr = client.GetMatchmakingQueueSize("TicTacToe");
+            String rpsQueueStr = client.GetMatchmakingQueueSize("RockPaperScissors");
+            String c4QueueStr = client.GetMatchmakingQueueSize("ConnectFour");
+            
+            int tttQueue = parseInt(tttQueueStr);
+            int rpsQueue = parseInt(rpsQueueStr);
+            int c4Queue = parseInt(c4QueueStr);
+            
+            // Update UI on JavaFX thread
+            Platform.runLater(() -> {
+                tttQueueLabel.setText(tttQueue + " players queueing");
+                rpsQueueLabel.setText(rpsQueue + " players queueing");
+                c4QueueLabel.setText(c4Queue + " players queueing");
+            });
+        } catch (Exception e) {
+            // Silently fail - networking may be temporarily unavailable
+        }
+    }
+
+    /**
+     * Safely parse queue size string to integer.
+     */
+    private int parseInt(String value) {
+        try {
+            if (value == null) {
+                return 0;
+            }
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     public void setTttActivePlayers(int activePlayers) {

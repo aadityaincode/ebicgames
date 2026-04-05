@@ -104,7 +104,7 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <Label layoutX="15.0" layoutY="161.0" prefHeight="17.0" prefWidth="170.0" text="0 players queueing" textFill="#ffffff7f">
+            <Label fx:id="tttQueueLabel" layoutX="15.0" layoutY="161.0" prefHeight="17.0" prefWidth="170.0" text="0 players queueing" textFill="#ffffff7f">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
@@ -130,7 +130,7 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <Label layoutX="15.0" layoutY="161.0" prefHeight="17.0" prefWidth="170.0" text="0 players queueing" textFill="#ffffff7f">
+            <Label fx:id="rpsQueueLabel" layoutX="15.0" layoutY="161.0" prefHeight="17.0" prefWidth="170.0" text="0 players queueing" textFill="#ffffff7f">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
@@ -149,7 +149,7 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <Label layoutX="15.0" layoutY="161.0" prefHeight="17.0" prefWidth="170.0" text="0 players queueing" textFill="#ffffff7f">
+            <Label fx:id="c4QueueLabel" layoutX="15.0" layoutY="161.0" prefHeight="17.0" prefWidth="170.0" text="0 players queueing" textFill="#ffffff7f">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
