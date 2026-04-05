@@ -181,7 +181,7 @@ public class ConnectFourUIController {
                 // Update circle colour
                 if (circle != null) {
                     if (piece == 1){
-                        circle.setFill(Color.web("#28c840"));
+                        circle.setFill(Color.web("#d3ffde"));
                     }
                     else if (piece == 2){
                         circle.setFill(Color.web("#a78bfa"));
@@ -243,7 +243,7 @@ public class ConnectFourUIController {
         if (gameState.getWinnerId() != null) {
             if (gameState.getWinnerId().equals(String.valueOf(players[0].getPlayerId()))) {
                 displayText = "Player 1 Wins!";
-                displayColour = "#28c840";
+                displayColour = "#d3ffde";
             }
             else {
                 displayText = "Player 2 Wins!";
@@ -252,7 +252,7 @@ public class ConnectFourUIController {
         }
         else {
             displayText = "Game Tied!";
-            displayColour = "#a78bfa";
+            displayColour = "#ffffff";
         }
 
         Label title = new Label(displayText);
