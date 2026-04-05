@@ -16,6 +16,7 @@ public class ClientNetworkingBus {
         this.Client = HttpClient.newHttpClient();
     }
 
+    // Register Method, submits Username and Password to the server
     public RegistrationStatus Register(String Username, String Password) throws IOException, InterruptedException {
         String body = "username=" + Username + "&password=" + Password;
 
@@ -33,6 +34,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Returns matchmaking Queue Size
     public String GetMatchmakingQueueSize(String gameType) {
         String body = "gameType=" + gameType;
 
@@ -51,6 +53,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Returns Matchmaking Last Match Type
     public String getMatchmakingLastMatchType(String gameType) {
         String body = "gameType=" + gameType;
 
@@ -69,6 +72,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Submits Login to the Server, returns if login is successful.
     public Boolean authenticate(String username, String password) throws IOException, InterruptedException {
         String body = "username=" + username + "&password=" + password;
 
@@ -82,6 +86,7 @@ public class ClientNetworkingBus {
         return Boolean.parseBoolean(response.body().trim());
     }
 
+    // Join Queue Method
     public void JoinQueue(Integer PlayerID, String GameType) {
         String body = "playerid=" + PlayerID + "&gametype=" + GameType;
 
@@ -98,6 +103,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Returns Session ID
     public String GetSessionID(Integer PlayerID) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:3000/getsessionid?playerid=" + PlayerID))
@@ -113,6 +119,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Submits a Move to the server
     public void SubmitMove(String SessionID, int PlayerID, String Move) {
         String body = "playerid=" + PlayerID + "&sessionid=" + SessionID + "&move=" + Move;
 
@@ -129,6 +136,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Gets Current State of the game
     public String GetState(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:3000/getstate?sessionid=" + SessionID))
@@ -144,6 +152,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Get Current Turn, Returns PlayerID
     public String GetCurrentTurn(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:3000/getcurrentturn?sessionid=" + SessionID))
@@ -158,6 +167,7 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Gets the ID of the winner of the game based off of SessionID.
     public String GetWinnerID(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:3000//getwinnerid?sessionid=" + SessionID))

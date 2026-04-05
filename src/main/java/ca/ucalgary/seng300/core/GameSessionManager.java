@@ -123,6 +123,7 @@ public class GameSessionManager {
         sessionEngines.remove(sessionId);
     }
 
+    // Returns Game State Info.
     public String GetGameStateInfo(String SessionID) {
         Object state = sessionStates.get(SessionID);
         GameEngine engine = sessionEngines.get(SessionID);
@@ -133,6 +134,7 @@ public class GameSessionManager {
 
         return switch (engine.getGameType()) {
             case "ttt" -> {
+                // Parses Game board into "x,1,1|o,0,0" format. Returns String.
                 TTTGameState tttState = (TTTGameState) state;
                 char[][] board = tttState.getBoard();
                 StringBuilder sb = new StringBuilder();
@@ -151,6 +153,7 @@ public class GameSessionManager {
 
     }
 
+    // Returns PlayerID of Current Turn
     public String GetCurrentTurn(String SessionID) {
         Object state = sessionStates.get(SessionID);
         GameEngine engine = sessionEngines.get(SessionID);
@@ -169,6 +172,7 @@ public class GameSessionManager {
 
     }
 
+    // Returns Winner ID
     public String GetWinnerID(String SessionID) {
         Object state = sessionStates.get(SessionID);
         GameEngine engine = sessionEngines.get(SessionID);
@@ -177,6 +181,7 @@ public class GameSessionManager {
             return "INVALID_SESSION";
         }
 
+        // Switch case based on Current Game Type
         return switch (engine.getGameType()) {
             case "ttt" -> {
                 TTTGameState tttState = (TTTGameState) state;

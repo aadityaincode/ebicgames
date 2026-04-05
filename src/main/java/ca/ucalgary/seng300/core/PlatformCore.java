@@ -120,16 +120,19 @@ public class PlatformCore {
         }
     }
 
+    // Return Current Info of the game (I.E Board for TicTacToe)
     public String getGameStateInfo(String sessionId) {
         if (isBlank(sessionId)) return "INVALID_SESSION";
         return gameSessionManager.GetGameStateInfo(sessionId);
     }
 
+    // Returns PlayerID of the Current Turn Player
     public String getCurrentTurn(String sessionId) {
         if (isBlank(sessionId)) return "INVALID_SESSION";
         return gameSessionManager.GetCurrentTurn(sessionId);
     }
 
+    // Returns Winner ID
     public String getWinnerID(String sessionId) {
         if (isBlank(sessionId)) return "INVALID_SESSION";
         return gameSessionManager.GetWinnerID(sessionId);

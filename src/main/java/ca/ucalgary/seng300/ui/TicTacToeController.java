@@ -48,6 +48,7 @@ public class TicTacToeController {
 
     @FXML
     public void initialize() {
+        // maps each button to a board
         boardMap.put("0,0", topLeftSquare);
         boardMap.put("0,1", topMiddleSquare);
         boardMap.put("0,2", topRightSquare);
@@ -59,9 +60,14 @@ public class TicTacToeController {
         boardMap.put("2,2", bottomRightSquare);
 
         background.setStyle("-fx-background-color: #0a0a0a;");
+        // Gets Session ID & Player ID
         PlayerID = MainApp.getCurrentPlayer().getPlayerId();
         SessionID = Client.GetSessionID(PlayerID);
-        if (MainApp.getCurrentPlayer().getPlayerId() == Integer.parseInt(Client.GetCurrentTurn(SessionID))) {
+
+        whichPlayerTurn.setText(SessionID);
+
+        // Sets up board based on the current session
+        if (PlayerID == Integer.parseInt(Client.GetCurrentTurn(SessionID))) {
             whichPlayerTurn.setText("Your Turn");
             YourTurn = true;
             XorO = "x";
@@ -71,16 +77,20 @@ public class TicTacToeController {
             SetOtherPlayerTurn();
             XorO = "o";
         }
+        // Starts Polling
         startPolling();
     }
 
+    // Disables every button
     private void SetOtherPlayerTurn() {
         for (Map.Entry<String, Button> entry : boardMap.entrySet()) {
             entry.getValue().setDisable(true);
         }
     }
 
+    // Sets Current Players Turn
     private void setCurrentPlayerTurn() {
+        // Checks if text label contains x or o, if not then re-enable button
         for (Map.Entry<String, Button> entry : boardMap.entrySet()) {
             String text = entry.getValue().getText();
             if (text == null || text.isEmpty()) {
@@ -89,6 +99,7 @@ public class TicTacToeController {
         }
     }
 
+    // Places XO and calls Submit Move on Client Networking Bus
     @FXML
     private void placeXO(MouseEvent event) {
         Button clicked = (Button) event.getSource();
@@ -100,10 +111,12 @@ public class TicTacToeController {
                 break;
             }
         }
+        // Submits Current Move
         Client.SubmitMove(SessionID, PlayerID, move);
-        SetOtherPlayerTurn();
+        SetOtherPlayerTurn(); // Redundant with current polling setup but extra safety
     }
 
+    // Updates the current players turn
     public void UpdateTurn(String currentTurn) {
         if (MainApp.getCurrentPlayer().getPlayerId() == Integer.parseInt(currentTurn)) {
             whichPlayerTurn.setText("Your Turn");
@@ -116,9 +129,11 @@ public class TicTacToeController {
         }
     }
 
+    // Updates the board based on String Parameters
     public void UpdateBoard(String boardState) {
         if (boardState == null || boardState.isEmpty()) return;
 
+        // Board Format = "x,0,1|o,1,1|.. etc, decompiles string into parameters.
         String[] tiles = boardState.split("\\|");
         for (String tile : tiles) {
             String[] parts = tile.split(",");
@@ -133,7 +148,9 @@ public class TicTacToeController {
         }
     }
 
+    // Winner End Condition, might need to get changed
     public void EvaluateWinner(String WinnerID) {
+        if (WinnerID == null || WinnerID.isEmpty()) return;
         if (Integer.parseInt(WinnerID) == PlayerID) {
             // Set Win Condition
         }
@@ -142,12 +159,17 @@ public class TicTacToeController {
     // Data Poller
     private ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
+
+    // Start Polling, calls ClientNetworkingBus methods to gather additional
+    // data from the server, and does actions based on the data.
     private void startPolling() {
         scheduler.scheduleAtFixedRate(() -> {
+            // Gets Current Data from Server
             String currentTurn = Client.GetCurrentTurn(SessionID);
             String CurrentBoard = Client.GetState(SessionID);
             String CurrentWinner = Client.GetWinnerID(SessionID);
             Platform.runLater(() -> {
+                // Calls Function Updates
                 UpdateTurn(currentTurn);
                 UpdateBoard(CurrentBoard);
                 EvaluateWinner(CurrentWinner);
