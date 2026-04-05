@@ -352,11 +352,6 @@ public class LobbyUIController {
         return result;
     }
 
-    public void getUsername(Player player) {
-        String username = player.getUsername();
-        menuBtn.setText(username);
-    }
-
     /**
      * Polls backend for current queue sizes and updates the queue labels.
      * Runs continuously in background thread every 1.5 seconds.
