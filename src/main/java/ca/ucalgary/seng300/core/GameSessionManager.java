@@ -105,7 +105,7 @@ public class GameSessionManager {
                 player.recordMatch(engine.getGameType(), result, opponentMMR);
                 PlayerDataStore.updatePlayer(player);
             }
-            endSession(sessionId);
+            //endSession(sessionId);
 
             return new GameStateUpdate(newState, sessionId, "GAME_OVER", winnerId, recipients);
         }

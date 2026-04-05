@@ -50,7 +50,7 @@ public class TTTGameEngine implements GameEngine {
             }
         }
 
-        //gameState.checkWinner();
+        gameState.checkWinner();
 
         return gameState;
     }
