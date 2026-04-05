@@ -42,7 +42,7 @@
             <Font name="Silom" size="13.0" />
          </font>
       </TextArea>
-      <MenuButton fx:id="matchmakingBtn" alignment="CENTER" layoutX="1068.0" layoutY="605.0" mnemonicParsing="false" popupSide="TOP" prefHeight="64.0" prefWidth="185.0" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="Matchmaking" textFill="#00000078" visible="false">
+      <MenuButton fx:id="matchmakingBtn" alignment="CENTER" layoutX="1074.0" layoutY="589.0" mnemonicParsing="false" popupSide="TOP" prefHeight="64.0" prefWidth="185.0" style="-fx-background-color: #d3ffde; -fx-border-color: #28c840;" text="Matchmaking" textFill="#00000078" visible="false">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -88,7 +88,7 @@
             <Font name="Silom" size="25.0" />
          </font>
       </Button>
-      <Label fx:id="playersOnline" layoutX="1094.0" layoutY="669.0" prefHeight="31.0" prefWidth="134.0" text="(players online)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
+      <Label fx:id="playersOnline" layoutX="1096.0" layoutY="675.0" prefHeight="31.0" prefWidth="134.0" text="(players online)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
@@ -126,8 +126,8 @@
             <Font name="System Bold Italic" size="12.0" />
          </font>
       </Label>
-      <ListView fx:id="chatBox" layoutX="932.0" layoutY="433.0" prefHeight="291.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28;" />
-      <TextField fx:id="chatBar" layoutX="933.0" layoutY="734.0" onAction="#sendMessage" prefHeight="34.0" prefWidth="304.0" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;" />
+      <ListView fx:id="chatBox" layoutX="938.0" layoutY="417.0" prefHeight="291.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28;" />
+      <TextField fx:id="chatBar" layoutX="939.0" layoutY="718.0" onAction="#sendMessage" prefHeight="34.0" prefWidth="304.0" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;" />
       <Pane fx:id="TicTacToePanel1" layoutX="309.0" layoutY="268.0" onMouseClicked="#QueueForRockPaperScissors" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
          <children>
             <ImageView fitHeight="110.0" fitWidth="170.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
