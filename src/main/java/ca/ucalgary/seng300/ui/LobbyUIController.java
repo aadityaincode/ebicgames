@@ -233,6 +233,8 @@ public class LobbyUIController {
             stage.setMinHeight(0);
 
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+            stage.setWidth(900);
+            stage.setHeight(750);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
             stage.show();

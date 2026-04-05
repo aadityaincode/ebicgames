@@ -170,7 +170,7 @@ public class ClientNetworkingBus {
     // Gets the ID of the winner of the game based off of SessionID.
     public String GetWinnerID(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:3000//getwinnerid?sessionid=" + SessionID))
+                .uri(URI.create("http://localhost:3000/getwinnerid?sessionid=" + SessionID))
                 .GET()
                 .build();
         try {

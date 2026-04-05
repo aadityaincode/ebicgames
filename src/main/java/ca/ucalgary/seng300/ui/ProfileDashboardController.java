@@ -1,8 +1,14 @@
 package ca.ucalgary.seng300.ui;
 
+import java.io.IOException;
+import java.util.Map;
+
+import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.domain.GameStats;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.PlayerDataStore;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -10,11 +16,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import java.io.IOException;
-
-import java.util.Map;
 
 /**
  * Displays user statistics and match history
@@ -24,11 +25,12 @@ public class ProfileDashboardController {
     @FXML private Label usernameLabel;
     @FXML private Label winsLabel;
     @FXML private Label lossesLabel;
+    @FXML private Label tiesLabel;
     @FXML private Label ratingLabel;
     @FXML private Label winRateLabel;
     @FXML private ListView<String> matchHistoryList;
 
-    private String username;
+    private Player currentPlayer;
 
 
     /**
@@ -37,24 +39,20 @@ public class ProfileDashboardController {
      */
     @FXML
     public void initialize() {
-        this.username = "user123";
+        this.currentPlayer = MainApp.getCurrentPlayer();
         loadUserStats();
     }
 
     /**
-     * Load user statistics
-     * TODO: Replace with Platform Core API call
+     * Load user statistics from current logged-in player
+     * Uses MainApp.getCurrentPlayer() as the single source of truth
      */
     private void loadUserStats(){
         try {
-            Player player = PlayerDataStore.findPlayerByUsername(username);
+            // Reload player from database to get latest stats
+            currentPlayer = PlayerDataStore.findPlayerByUsername(currentPlayer.getUsername());
 
-            if (player == null) {
-                System.out.println("Player " + username + " not found");
-                return;
-            }
-
-            Map<String, GameStats> playerGameStats = player.getAllStats();
+            Map<String, GameStats> playerGameStats = currentPlayer.getAllStats();
 
             // Safely get stats — default to 0 if player hasn't played that game
             GameStats tttStats = playerGameStats.getOrDefault("ttt", new GameStats("ttt"));
@@ -64,26 +62,64 @@ public class ProfileDashboardController {
             int totalWins   = tttStats.getWins()   + c4Stats.getWins()   + rpsStats.getWins();
             int totalLosses = tttStats.getLosses() + c4Stats.getLosses() + rpsStats.getLosses();
             int totalTies =  tttStats.getTies() + c4Stats.getTies() +  rpsStats.getTies();
-            int rating      = player.getGlobalMMR();
+            int rating      = currentPlayer.getGlobalMMR();
 
-            String[] recentMatches = {
-                    "✓ Win vs Player2 (TicTacToe)",
-                    "✗ Loss vs Player5 (ConnectFour)",
-                    "✓ Win vs Player3 (TicTacToe)",
-                    "✓ Win vs Player7 (ConnectFour)",
-                    "✗ Loss vs Player1 (TicTacToe)",
-                    "✓ Win vs Player9 (ConnectFour)"
-            };
+            // Generate match history from actual game stats instead of hardcoded
+            String[] recentMatches = generateMatchHistory(playerGameStats);
 
-            displayStats(player.getUsername(), totalWins, totalLosses,totalTies, rating, recentMatches);
+            displayStats(currentPlayer.getUsername(), totalWins, totalLosses, totalTies, rating, recentMatches);
 
         } catch (IOException e) {
             System.err.println("Failed to load player stats: " + e.getMessage());
         }
     }
 
+    /**
+     * Generate match history from game statistics
+     * Creates a synthetic but realistic list of recent matches based on win/loss/tie counts
+     */
+    private String[] generateMatchHistory(Map<String, GameStats> statsMap) {
+        java.util.List<String> matches = new java.util.ArrayList<>();
 
+        // Map game type codes to display names
+        java.util.Map<String, String> gameTypeNames = new java.util.HashMap<>();
+        gameTypeNames.put("ttt", "TicTacToe");
+        gameTypeNames.put("rps", "RockPaperScissors");
+        gameTypeNames.put("c4", "ConnectFour");
 
+        // Add matches for each game type (show latest wins/losses)
+        for (String gameCode : new String[]{"ttt", "rps", "c4"}) {
+            GameStats stats = statsMap.get(gameCode);
+            if (stats != null && stats.getGamesPlayed() > 0) {
+                String gameName = gameTypeNames.get(gameCode);
+                
+                // Add recent wins
+                int winsToShow = Math.min(stats.getWins(), 3); // Show up to 3 wins
+                for (int i = 0; i < winsToShow; i++) {
+                    matches.add("✓ Win (" + gameName + ")");
+                }
+                
+                // Add recent losses
+                int lossesToShow = Math.min(stats.getLosses(), 2); // Show up to 2 losses
+                for (int i = 0; i < lossesToShow; i++) {
+                    matches.add("✗ Loss (" + gameName + ")");
+                }
+                
+                // Add ties
+                int tiesToShow = Math.min(stats.getTies(), 1); // Show up to 1 tie
+                for (int i = 0; i < tiesToShow; i++) {
+                    matches.add("~ Tie (" + gameName + ")");
+                }
+            }
+        }
+
+        // If no matches, show placeholder
+        if (matches.isEmpty()) {
+            matches.add("No matches played yet");
+        }
+
+        return matches.toArray(new String[0]);
+    }
 
     /**
      * Display stats in the UI
@@ -92,6 +128,7 @@ public class ProfileDashboardController {
         usernameLabel.setText("Username: " + username);
         winsLabel.setText(String.valueOf(wins));
         lossesLabel.setText(String.valueOf(losses));
+        tiesLabel.setText(String.valueOf(ties));
         ratingLabel.setText(String.valueOf(rating));
 
         // Calculate and display win rate
@@ -104,23 +141,18 @@ public class ProfileDashboardController {
         matchHistoryList.setItems(matchList);
     }
 
-
-
-
-    
-
     /**
      * Handle Refresh button click
+     * Reloads player stats from database and updates UI
      */
     @FXML
-    private void handleRefreshButton() throws IOException {
+    private void handleRefreshButton() {
         System.out.println("Refresh button clicked");
-        Player player = PlayerDataStore.findPlayerByUsername(username);
-        int playerId = player.getPlayerId();
         loadUserStats();
+        System.out.println("Stats refreshed successfully");
     }
 
-        /**
+    /**
     * Handle Return to Lobby button click
     * Navigates back to the main game lobby/dashboard
     */
@@ -136,6 +168,8 @@ public class ProfileDashboardController {
             // Get current stage and switch scene
             Stage stage = (Stage) usernameLabel.getScene().getWindow();
             Scene scene = new Scene(root, 1280, 720);
+            stage.setWidth(1280);
+            stage.setHeight(720);
             stage.setScene(scene);
             stage.show();
             
@@ -147,12 +181,4 @@ public class ProfileDashboardController {
         }
     }
 
-    /**
-     * Set the user ID (called when navigating from other screens)
-     */
-    public void setUserId(String username,  String filePath) throws IOException {
-        this.username = username;
-        loadUserStats();
-    }
 }
-

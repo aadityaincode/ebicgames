@@ -83,6 +83,19 @@
                         </font>
                     </Label>
                 </HBox>
+
+                <HBox spacing="10.0">
+                    <Label text="Ties:" textFill="#ffffff">
+                        <font>
+                            <Font name="Silom" size="13.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="tiesLabel" text="0" textFill="#28c840">
+                        <font>
+                            <Font name="Silom" size="16.0"/>
+                        </font>
+                    </Label>
+                </HBox>
             </VBox>
 
             <!-- Rating -->

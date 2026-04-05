@@ -221,13 +221,29 @@
     "username" : "u",
     "globalMMR" : 0,
     "status" : false,
-    "statsByGame" : { }
+    "statsByGame" : {
+      "ttt" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 10,
+        "wins" : 4,
+        "losses" : 6,
+        "ties" : 0
+      }
+    }
   }, {
     "playerId" : 102,
-    "username" : "PhoenixRise",
-    "globalMMR" : 0,
+    "username" : "p",
+    "globalMMR" : 67,
     "status" : false,
-    "statsByGame" : { }
+    "statsByGame" : {
+      "ttt" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 10,
+        "wins" : 6,
+        "losses" : 4,
+        "ties" : 0
+      }
+    }
   }, {
     "playerId" : 5865,
     "username" : "testingaccount",
