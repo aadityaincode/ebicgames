@@ -29,7 +29,7 @@ public class TTTGameEngine implements GameEngine {
         TTTGameState gameState = (TTTGameState) state;
         char[][] board = gameState.getBoard();
         
-        String[] split = move.split(", ");
+        String[] split = move.split(",");
         int row = Integer.parseInt(split[0]);
         int col = Integer.parseInt(split[1]);
 
@@ -71,7 +71,7 @@ public class TTTGameEngine implements GameEngine {
         if (move == null) {
             return false;
         }
-        String[] split = move.split(", ");
+        String[] split = move.split(",");
         int row = Integer.parseInt(split[0]);
         int col = Integer.parseInt(split[1]);
         return board[row][col] == '\u0000';

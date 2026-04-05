@@ -2,13 +2,23 @@ package ca.ucalgary.seng300.ui;
 
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
-import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.service.PlayerDataStore;
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.util.Duration;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class TicTacToeController {
 
@@ -29,25 +39,126 @@ public class TicTacToeController {
     @FXML private Button bottomRightSquare;
 
     public String SessionID;
+    public int PlayerID;
     public ClientNetworkingBus Client = MainApp.getNetworkingClient();
+    public boolean YourTurn;
+
+    private Map<String, Button> boardMap = new HashMap<>();
+    public String XorO = "x";
 
     @FXML
     public void initialize() {
+        boardMap.put("0,0", topLeftSquare);
+        boardMap.put("0,1", topMiddleSquare);
+        boardMap.put("0,2", topRightSquare);
+        boardMap.put("1,0", middleLeftSquare);
+        boardMap.put("1,1", middleMiddleSquare);
+        boardMap.put("1,2", middleRightSquare);
+        boardMap.put("2,0", bottomLeftSquare);
+        boardMap.put("2,1", bottomMiddleSquare);
+        boardMap.put("2,2", bottomRightSquare);
+
         background.setStyle("-fx-background-color: #0a0a0a;");
-        whichPlayerTurn.setText("Player 1's Turn");
-        SessionID = Client.GetSessionID(MainApp.getCurrentPlayer().getPlayerId());
+        PlayerID = MainApp.getCurrentPlayer().getPlayerId();
+        SessionID = Client.GetSessionID(PlayerID);
+        if (MainApp.getCurrentPlayer().getPlayerId() == Integer.parseInt(Client.GetCurrentTurn(SessionID))) {
+            whichPlayerTurn.setText("Your Turn");
+            YourTurn = true;
+            XorO = "x";
+        } else {
+            whichPlayerTurn.setText("Other players turn");
+            YourTurn = false;
+            SetOtherPlayerTurn();
+            XorO = "o";
+        }
+        startPolling();
+    }
+
+    private void SetOtherPlayerTurn() {
+        for (Map.Entry<String, Button> entry : boardMap.entrySet()) {
+            entry.getValue().setDisable(true);
+        }
+    }
+
+    private void setCurrentPlayerTurn() {
+        for (Map.Entry<String, Button> entry : boardMap.entrySet()) {
+            String text = entry.getValue().getText();
+            if (text == null || text.isEmpty()) {
+                entry.getValue().setDisable(false);
+            }
+        }
     }
 
     @FXML
     private void placeXO(MouseEvent event) {
         Button clicked = (Button) event.getSource();
-        // TODO: implement game logic here
+        clicked.setText(XorO);
+        String move = null;
+        for (Map.Entry<String, Button> entry : boardMap.entrySet()) {
+            if (entry.getValue() == clicked) {
+                move = entry.getKey();
+                break;
+            }
+        }
+        Client.SubmitMove(SessionID, PlayerID, move);
+        SetOtherPlayerTurn();
+    }
+
+    public void UpdateTurn(String currentTurn) {
+        if (MainApp.getCurrentPlayer().getPlayerId() == Integer.parseInt(currentTurn)) {
+            whichPlayerTurn.setText("Your Turn");
+            YourTurn = true;
+            setCurrentPlayerTurn();
+        } else {
+            whichPlayerTurn.setText("Other player turns");
+            YourTurn = false;
+            SetOtherPlayerTurn();
+        }
+    }
+
+    public void UpdateBoard(String boardState) {
+        if (boardState == null || boardState.isEmpty()) return;
+
+        String[] tiles = boardState.split("\\|");
+        for (String tile : tiles) {
+            String[] parts = tile.split(",");
+            String piece = parts[0];
+            String coord = parts[1] + "," + parts[2];
+
+            Button button = boardMap.get(coord);
+            if (button != null) {
+                button.setText(piece);
+                button.setDisable(true);
+            }
+        }
+    }
+
+    public void EvaluateWinner(String WinnerID) {
+        if (Integer.parseInt(WinnerID) == PlayerID) {
+            // Set Win Condition
+        }
+    }
+
+    // Data Poller
+    private ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+
+    private void startPolling() {
+        scheduler.scheduleAtFixedRate(() -> {
+            String currentTurn = Client.GetCurrentTurn(SessionID);
+            String CurrentBoard = Client.GetState(SessionID);
+            String CurrentWinner = Client.GetWinnerID(SessionID);
+            Platform.runLater(() -> {
+                UpdateTurn(currentTurn);
+                UpdateBoard(CurrentBoard);
+                EvaluateWinner(CurrentWinner);
+            });
+
+        }, 0, 500, TimeUnit.MILLISECONDS); // poll every 500ms
     }
 
     @FXML
     private void switchToMainScreen() {
         // TODO: implement screen switching logic here
     }
-
 
 }

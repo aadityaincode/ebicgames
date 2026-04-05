@@ -99,12 +99,9 @@ public class ClientNetworkingBus {
     }
 
     public String GetSessionID(Integer PlayerID) {
-        String body = "playerid=" + PlayerID;
-
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:3000/getsessionid"))
-                .header("Content-Type", "application/x-www-form-urlencoded")
-                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .uri(URI.create("http://localhost:3000/getsessionid?playerid=" + PlayerID))
+                .GET()
                 .build();
 
         try {
@@ -132,15 +129,40 @@ public class ClientNetworkingBus {
         }
     }
 
-    public String GetMove(String SessionID) {
-        String body = "&sessionid=" + SessionID;
-
+    public String GetState(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:3000/getstate"))
-                .header("Content-Type", "application/x-www-form-urlencoded")
-                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .uri(URI.create("http://localhost:3000/getstate?sessionid=" + SessionID))
+                .GET()
                 .build();
 
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "0";
+        }
+    }
+
+    public String GetCurrentTurn(String SessionID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getcurrentturn?sessionid=" + SessionID))
+                .GET()
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "0";
+        }
+    }
+
+    public String GetWinnerID(String SessionID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000//getwinnerid?sessionid=" + SessionID))
+                .GET()
+                .build();
         try {
             HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
             return response.body();

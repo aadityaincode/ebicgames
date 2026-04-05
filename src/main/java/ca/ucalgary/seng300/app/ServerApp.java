@@ -76,9 +76,9 @@ public class ServerApp {
 
         // Get Session ID
         app.get("/getsessionid", ctx -> {
-            int playerid = Integer.parseInt(Objects.requireNonNull(ctx.formParam("playerid")));
+            int playerid = Integer.parseInt(Objects.requireNonNull(ctx.queryParam("playerid")));
             String SessionID = PLATFORM_CORE.GetSessionIDByPlayer(playerid);
-            ctx.result(String.valueOf(SessionID));
+            ctx.result(SessionID);
         });
 
         app.put("/submitmove", ctx -> {
@@ -89,8 +89,21 @@ public class ServerApp {
         });
 
         app.get("/getstate", ctx -> {
-            String SessionId = ctx.formParam("sessionid");
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getGameStateInfo(SessionID);
+            ctx.result(state);
+        });
 
+        app.get("/getcurrentturn", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getCurrentTurn(SessionID);
+            ctx.result(state);
+        });
+
+        app.get("/getwinnerid", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getWinnerID(SessionID);
+            ctx.result(state);
         });
 
     }

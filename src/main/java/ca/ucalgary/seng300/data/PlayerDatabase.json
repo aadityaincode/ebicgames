@@ -163,9 +163,17 @@
   }, {
     "playerId" : 8354,
     "username" : "Zzzz",
-    "globalMMR" : 0,
+    "globalMMR" : 13,
     "status" : false,
-    "statsByGame" : { }
+    "statsByGame" : {
+      "ttt" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 3,
+        "wins" : 2,
+        "losses" : 1,
+        "ties" : 0
+      }
+    }
   }, {
     "playerId" : 100099,
     "username" : "testUser",
@@ -247,8 +255,16 @@
   }, {
     "playerId" : 6068,
     "username" : "testingacc123",
-    "globalMMR" : 0,
+    "globalMMR" : 15,
     "status" : false,
-    "statsByGame" : { }
+    "statsByGame" : {
+      "ttt" : {
+        "gameType" : "ttt",
+        "gamesPlayed" : 3,
+        "wins" : 1,
+        "losses" : 2,
+        "ties" : 0
+      }
+    }
   } ]
 }

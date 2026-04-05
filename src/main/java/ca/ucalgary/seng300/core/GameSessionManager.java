@@ -7,6 +7,7 @@ import ca.ucalgary.seng300.game.engine.TTTGameEngine;
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.MatchResult;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 
 import java.io.IOException;
@@ -122,7 +123,69 @@ public class GameSessionManager {
         sessionEngines.remove(sessionId);
     }
 
+    public String GetGameStateInfo(String SessionID) {
+        Object state = sessionStates.get(SessionID);
+        GameEngine engine = sessionEngines.get(SessionID);
 
+        if (state == null || engine == null) {
+            return "INVALID_SESSION";
+        }
+
+        return switch (engine.getGameType()) {
+            case "ttt" -> {
+                TTTGameState tttState = (TTTGameState) state;
+                char[][] board = tttState.getBoard();
+                StringBuilder sb = new StringBuilder();
+                for (int row = 0; row < 3; row++) {
+                    for (int col = 0; col < 3; col++) {
+                        if (board[row][col] != '\u0000') {
+                            if (!sb.isEmpty()) sb.append("|");
+                            sb.append(board[row][col]).append(",").append(row).append(",").append(col);
+                        }
+                    }
+                }
+                yield sb.toString();
+            }
+            default -> "UNSUPPORTED_GAME";
+        };
+
+    }
+
+    public String GetCurrentTurn(String SessionID) {
+        Object state = sessionStates.get(SessionID);
+        GameEngine engine = sessionEngines.get(SessionID);
+
+        if (state == null || engine == null) {
+            return "INVALID_SESSION";
+        }
+
+        return switch (engine.getGameType()) {
+            case "ttt" -> {
+                TTTGameState tttState = (TTTGameState) state;
+                yield tttState.getCurrentTurnId();
+            }
+            default -> "UNSUPPORTED_GAME";
+        };
+
+    }
+
+    public String GetWinnerID(String SessionID) {
+        Object state = sessionStates.get(SessionID);
+        GameEngine engine = sessionEngines.get(SessionID);
+
+        if (state == null || engine == null) {
+            return "INVALID_SESSION";
+        }
+
+        return switch (engine.getGameType()) {
+            case "ttt" -> {
+                TTTGameState tttState = (TTTGameState) state;
+                yield tttState.getWinnerId();
+            }
+            default -> "UNSUPPORTED_GAME";
+        };
+
+    }
 
     // Retrieve game session states
     public Map<String, Object> getSessionStates() { return sessionStates; }

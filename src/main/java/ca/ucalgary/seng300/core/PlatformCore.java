@@ -32,7 +32,7 @@ public class PlatformCore {
     private final Map<String, Matchmaking> matchmakingByGame;
     private final List<String> availableGames;
 
-    public Map<String, Player[]> ActiveGames;
+    public Map<String, Player[]> ActiveGames = new HashMap<>();
 
     /**
      * Creates a platform core with default service instances.
@@ -118,6 +118,21 @@ public class PlatformCore {
             case "INVALID_MOVE" ->
                     notifyPlayer(event.activePlayerId, "INVALID_MOVE");
         }
+    }
+
+    public String getGameStateInfo(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetGameStateInfo(sessionId);
+    }
+
+    public String getCurrentTurn(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetCurrentTurn(sessionId);
+    }
+
+    public String getWinnerID(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetWinnerID(sessionId);
     }
 
     /**
