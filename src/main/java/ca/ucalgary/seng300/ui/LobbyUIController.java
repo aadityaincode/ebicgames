@@ -426,12 +426,12 @@ public class LobbyUIController {
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         Label titleShadow = new Label("Leaderboard");
-        titleShadow.setLayoutX(93); titleShadow.setLayoutY(-30);
+        titleShadow.setLayoutX(163); titleShadow.setLayoutY(-10);
         titleShadow.setTextFill(Color.web("#7d51b8"));
         titleShadow.setFont(Font.font("Silom", 100));
 
         Label title = new Label("Leaderboard");
-        title.setLayoutX(100); title.setLayoutY(-30);
+        title.setLayoutX(170); title.setLayoutY(-10);
         title.setTextFill(Color.web("#a78bfa"));
         title.setFont(Font.font("Silom", 98));
 
@@ -451,13 +451,13 @@ public class LobbyUIController {
         //end Vipula's changes
 
 
-        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(72);
+        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(120);
         leaderboardList.setPrefSize(446, 468);
         leaderboardList.setStyle("-fx-background-color: #d4ffde6e; -fx-border-color: #d4ffde; -fx-border-width: 5;");
 
         Button backBtn = new Button("Back");
-        backBtn.setLayoutX(347); backBtn.setLayoutY(547);
-        backBtn.setPrefSize(201, 29);
+        backBtn.setLayoutX(387); backBtn.setLayoutY(597);
+        backBtn.setPrefSize(101, 29);
         backBtn.setTextFill(Color.web("#a78bfa"));
         backBtn.setStyle("-fx-background-color: #d4ffde;");
         backBtn.setFont(Font.font("Silom", 22));
