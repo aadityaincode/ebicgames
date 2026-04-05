@@ -157,7 +157,7 @@ public class LobbyUIController {
                 if (selectedPlayer != null) {
                     listOfPlayers.setVisible(false);
 
-                    loadFXML("ProfileDashboard", menuBtn);
+                    loadFXML("ProfileDashboard", 1280, 720, menuBtn);
                 }
             }
         });
@@ -239,21 +239,20 @@ public class LobbyUIController {
      * @param fxmlName the name of the fxml we are loading
      * @param button the button the fxml loading is connected to
      */
-    public void loadFXML(String fxmlName, MenuButton button) {
+    public void loadFXML(String fxmlName, int width, int height, MenuButton button) {
         Stage stage = (Stage) button.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml"),
                 "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml")
             );
 
-            // Set window constraints for non-game screens (900x600 and not resizable).
-            stage.setMinWidth(900);
-            stage.setMinHeight(600);
+            stage.setMinWidth(width);
+            stage.setMinHeight(height);
             stage.setResizable(false);
 
-            Scene scene = new Scene(fxmlLoader.load(), 900, 600);
-            stage.setWidth(900);
-            stage.setHeight(600);
+            Scene scene = new Scene(fxmlLoader.load(), width, height);
+            stage.setWidth(width);
+            stage.setHeight(height);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
             stage.show();
@@ -274,7 +273,7 @@ public class LobbyUIController {
         }
         // Clear the stored username and load the fxml back to login
         loggedInPlayer = null;
-        loadFXML("Login", menuBtn);
+        loadFXML("Login", 900, 600, menuBtn);
     }
 
     /**
@@ -282,7 +281,7 @@ public class LobbyUIController {
      *
      * @param event action triggered when "view profile" is pressed
      */
-    public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", menuBtn);}
+    public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", 1280, 720, menuBtn);}
 
     /**
      * Filters active usernames based on the text in the search bar
@@ -645,7 +644,7 @@ public class LobbyUIController {
                         showFoundDelay.setOnFinished(ev -> {
                             popup.close();
                             gameFound.setVisible(false);
-                            loadFXML(fxmlName, menuBtn);
+                            loadFXML(fxmlName, 900, 600, menuBtn);
                         });
 
                         showFoundDelay.play();
