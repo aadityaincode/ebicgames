@@ -23,7 +23,7 @@
             <Font name="Silom" size="13.0" />
          </font>
       </TextField>
-      <ImageView fitHeight="298.0" fitWidth="292.0" layoutX="-25.0" layoutY="-37.0">
+      <ImageView fitHeight="298.0" fitWidth="292.0" layoutX="2.0" layoutY="-32.0">
          <image>
             <Image url="@../images/Logo.png" />
          </image>
@@ -37,7 +37,7 @@
             <Font name="Silom" size="12.0" />
          </font>
       </MenuButton>
-      <TextArea layoutX="10.0" layoutY="234.0" prefHeight="491.0" prefWidth="289.0" promptText="chat..." style="-fx-border-color: #a78bfa;" visible="false">
+      <TextArea layoutX="37.0" layoutY="239.0" prefHeight="491.0" prefWidth="289.0" promptText="chat..." style="-fx-border-color: #a78bfa;" visible="false">
          <font>
             <Font name="Silom" size="13.0" />
          </font>
@@ -58,22 +58,22 @@
             <Font name="Silom" size="24.0" />
          </font>
       </Text>
-      <Text fill="#d3ffde" layoutX="569.0" layoutY="277.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock, Paper, Scissors" textAlignment="CENTER" visible="false" wrappingWidth="297.2454136548971">
+      <Text fill="#d3ffde" layoutX="596.0" layoutY="282.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock, Paper, Scissors" textAlignment="CENTER" visible="false" wrappingWidth="297.2454136548971">
          <font>
             <Font name="Silom" size="24.0" />
          </font>
       </Text>
-      <Text fill="#d3ffde" layoutX="382.0" layoutY="279.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic-Tac-Toe" textAlignment="CENTER" visible="false" wrappingWidth="169.71638199875747">
+      <Text fill="#d3ffde" layoutX="409.0" layoutY="284.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic-Tac-Toe" textAlignment="CENTER" visible="false" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="24.0" />
          </font>
       </Text>
-      <Label fx:id="rpsActivePlayers" layoutX="639.0" layoutY="313.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
+      <Label fx:id="rpsActivePlayers" layoutX="666.0" layoutY="318.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="tttActivePlayers" layoutX="390.0" layoutY="312.0" prefHeight="31.0" prefWidth="137.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
+      <Label fx:id="tttActivePlayers" layoutX="417.0" layoutY="317.0" prefHeight="31.0" prefWidth="137.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
@@ -83,7 +83,7 @@
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <Button fx:id="leaderboardBtn" layoutX="266.0" layoutY="66.0" mnemonicParsing="false" prefHeight="64.0" prefWidth="215.0" style="-fx-background-color: #16141C; -fx-border-color: #a68bfa; -fx-border-radius: 10;" text="Leaderboard" textAlignment="CENTER" textFill="#f2f0f5">
+      <Button fx:id="leaderboardBtn" layoutX="293.0" layoutY="71.0" mnemonicParsing="false" prefHeight="64.0" prefWidth="215.0" style="-fx-background-color: #16141C; -fx-border-color: #a68bfa; -fx-border-radius: 10;" text="Leaderboard" textAlignment="CENTER" textFill="#f2f0f5">
          <font>
             <Font name="Silom" size="25.0" />
          </font>
@@ -94,15 +94,15 @@
          </font>
       </Label>
       <ListView fx:id="listOfPlayers" layoutX="813.0" layoutY="108.0" prefHeight="77.0" prefWidth="235.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
-      <ListView fx:id="tttPlayers" layoutX="643.0" layoutY="291.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
+      <ListView fx:id="tttPlayers" layoutX="670.0" layoutY="296.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
       <ListView fx:id="rpsPlayers" layoutX="891.0" layoutY="249.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
-      <ListView fx:id="c4Players" layoutX="393.0" layoutY="290.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
-      <Text fill="WHITE" layoutX="70.0" layoutY="241.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Games" wrappingWidth="169.71638199875747">
+      <ListView fx:id="c4Players" layoutX="420.0" layoutY="295.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
+      <Text fill="WHITE" layoutX="97.0" layoutY="246.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Games" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="24.0" />
          </font>
       </Text>
-      <Pane fx:id="TicTacToePanel" layoutX="74.0" layoutY="268.0" onMouseClicked="#QueueForTicTacToe" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
+      <Pane fx:id="TicTacToePanel" layoutX="101.0" layoutY="273.0" onMouseClicked="#QueueForTicTacToe" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
          <children>
             <ImageView fitHeight="110.0" fitWidth="170.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -128,7 +128,7 @@
       </Label>
       <ListView fx:id="chatBox" layoutX="938.0" layoutY="417.0" prefHeight="291.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28;" />
       <TextField fx:id="chatBar" layoutX="939.0" layoutY="718.0" onAction="#sendMessage" prefHeight="34.0" prefWidth="304.0" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;" />
-      <Pane fx:id="TicTacToePanel1" layoutX="309.0" layoutY="268.0" onMouseClicked="#QueueForRockPaperScissors" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
+      <Pane fx:id="TicTacToePanel1" layoutX="336.0" layoutY="273.0" onMouseClicked="#QueueForRockPaperScissors" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
          <children>
             <ImageView fitHeight="110.0" fitWidth="170.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -147,7 +147,7 @@
             </Label>
          </children>
       </Pane>
-      <Pane fx:id="TicTacToePanel11" layoutX="543.0" layoutY="268.0" onMouseClicked="#QueueForConnectFour" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
+      <Pane fx:id="TicTacToePanel11" layoutX="570.0" layoutY="273.0" onMouseClicked="#QueueForConnectFour" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6;">
          <children>
             <ImageView fitHeight="110.0" fitWidth="170.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
                <image>
