@@ -167,9 +167,12 @@ public class ProfileDashboardController {
             
             // Get current stage and switch scene
             Stage stage = (Stage) usernameLabel.getScene().getWindow();
-            Scene scene = new Scene(root, 1280, 720);
+            Scene scene = new Scene(root, 1280, 800);
             stage.setWidth(1280);
-            stage.setHeight(720);
+            stage.setHeight(800);
+            stage.setMinWidth(1280);
+            stage.setMinHeight(800);
+            stage.setResizable(true);
             stage.setScene(scene);
             stage.show();
             

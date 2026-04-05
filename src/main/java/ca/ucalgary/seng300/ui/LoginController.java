@@ -104,6 +104,8 @@ public class LoginController {
                                 scene.setFill(Color.web("#0a0a0a"));
                                 stage.setTitle("Lobby");
                                 stage.setScene(scene);
+                                stage.setWidth(1280);
+                                stage.setHeight(800);
                                 stage.setMinWidth(1280);
                                 stage.setMinHeight(800);
                                 stage.setResizable(true);

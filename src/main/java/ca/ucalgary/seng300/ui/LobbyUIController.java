@@ -228,13 +228,14 @@ public class LobbyUIController {
                 "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml")
             );
 
-            // Clear lobby-specific window constraints before switching scenes.
-            stage.setMinWidth(0);
-            stage.setMinHeight(0);
+            // Set window constraints for non-game screens (900x600 and not resizable).
+            stage.setMinWidth(900);
+            stage.setMinHeight(600);
+            stage.setResizable(false);
 
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
             stage.setWidth(900);
-            stage.setHeight(750);
+            stage.setHeight(600);
             stage.setTitle(fxmlName);
             stage.setScene(scene);
             stage.show();

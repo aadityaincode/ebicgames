@@ -30,6 +30,11 @@ public class MainApp extends Application {
             Scene scene = new Scene(fxmlLoader.load(), 900, 600);
             stage.setTitle("Login");
             stage.setScene(scene);
+            stage.setWidth(900);
+            stage.setHeight(600);
+            stage.setMinWidth(900);
+            stage.setMinHeight(600);
+            stage.setResizable(false);
             stage.show();
         } catch (IOException e) {
             System.err.println("Failed to load login UI: " + e.getMessage());
