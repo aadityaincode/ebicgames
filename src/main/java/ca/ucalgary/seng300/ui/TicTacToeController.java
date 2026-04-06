@@ -160,7 +160,7 @@ public class TicTacToeController {
                 updateBoard(currentBoard);
                 updateWinnerLabel(currentWinner);
             });
-        }, 0, 500, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
+        }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
 
     /**
@@ -255,7 +255,7 @@ public class TicTacToeController {
      */
     public void displayWinLoseTiePopup() {
         if (!client.GetWinnerID(sessionId).isEmpty() || DisabledTiles >= 9) {
-            PauseTransition delay = new PauseTransition(Duration.seconds(2));
+            PauseTransition delay = new PauseTransition(Duration.seconds(1));
             delay.setOnFinished(event -> switchToWinnerScreen());
             delay.play();
         }
