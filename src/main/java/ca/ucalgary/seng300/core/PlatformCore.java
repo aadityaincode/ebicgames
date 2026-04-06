@@ -120,24 +120,23 @@ public class PlatformCore {
         }
     }
 
-    // TODO: remove these once finished
-//    // Return Current Info of the game (I.E Board for TicTacToe)
-//    public String getGameStateInfo(String sessionId) {
-//        if (isBlank(sessionId)) return "INVALID_SESSION";
-//        return gameSessionManager.GetGameStateInfo(sessionId);
-//    }
-//
-//    // Returns PlayerID of the Current Turn Player
-//    public String getCurrentTurn(String sessionId) {
-//        if (isBlank(sessionId)) return "INVALID_SESSION";
-//        return gameSessionManager.GetCurrentTurn(sessionId);
-//    }
-//
-//    // Returns Winner ID
-//    public String getWinnerID(String sessionId) {
-//        if (isBlank(sessionId)) return "INVALID_SESSION";
-//        return gameSessionManager.GetWinnerID(sessionId);
-//    }
+    // Return Current Info of the game (I.E Board for TicTacToe)
+    public String getGameStateInfo(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetGameStateInfo(sessionId);
+    }
+
+    // Returns PlayerID of the Current Turn Player
+    public String getCurrentTurn(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetCurrentTurn(sessionId);
+    }
+
+    // Returns Winner ID
+    public String getWinnerID(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetWinnerID(sessionId);
+    }
 
     /**
      * Sends a message to one player.
@@ -404,15 +403,4 @@ public class PlatformCore {
         }
         gameSessionManager.endSession(sessionId);
     }
-
-
-
-    // Retrieve game session states
-    public Object getSessionState(String sessionId) { return gameSessionManager.getSessionStates().get(sessionId); }
-
-    // Retrieve game session engines
-    public GameEngine getSessionEngine(String sessionId) { return gameSessionManager.getSessionEngines().get(sessionId); }
-
-    // Retrieve game session players
-    public Player[] getSessionPlayers(String sessionId) { return gameSessionManager.getSessionPlayers().get(sessionId); }
 }

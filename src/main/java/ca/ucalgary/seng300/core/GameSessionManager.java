@@ -122,8 +122,8 @@ public class GameSessionManager {
         sessionEngines.remove(sessionId);
     }
 
-    // TODO: remove this once finished
-    /*
+
+
     // Returns Game State Info.
     public String GetGameStateInfo(String SessionID) {
         Object state = sessionStates.get(SessionID);
@@ -191,16 +191,5 @@ public class GameSessionManager {
             default -> "UNSUPPORTED_GAME";
         };
 
-    }*/
-
-
-
-    // Retrieve game session states
-    public Map<String, Object> getSessionStates() { return sessionStates; }
-
-    // Retrieve game session engines
-    public Map<String, GameEngine> getSessionEngines() { return sessionEngines; }
-
-    // Retrieve game session players
-    public Map<String, Player[]> getSessionPlayers() { return sessionPlayers; }
+    }
 }
