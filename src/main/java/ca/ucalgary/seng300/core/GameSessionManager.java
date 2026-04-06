@@ -9,6 +9,8 @@ import ca.ucalgary.seng300.domain.MatchResult;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.service.PlayerDataStore;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -105,7 +107,11 @@ public class GameSessionManager {
                 player.recordMatch(engine.getGameType(), result, opponentMMR);
                 PlayerDataStore.updatePlayer(player);
             }
-            endSession(sessionId);
+
+            // End current game
+            PauseTransition delay = new PauseTransition(Duration.seconds(1));
+            delay.setOnFinished(event -> endSession(sessionId));
+            delay.play();
             return new GameStateUpdate(newState, sessionId, "GAME_OVER", winnerId, recipients);
         }
         String nextPlayerId = engine.getNextPlayerId(newState);
@@ -134,7 +140,7 @@ public class GameSessionManager {
         }
 
         return switch (engine.getGameType()) {
-            case "ttt" -> {
+            case "TicTacToe" -> {
                 // Parses Game board into "x,1,1|o,0,0" format. Returns String.
                 TTTGameState tttState = (TTTGameState) state;
                 char[][] board = tttState.getBoard();
@@ -164,7 +170,7 @@ public class GameSessionManager {
         }
 
         return switch (engine.getGameType()) {
-            case "ttt" -> {
+            case "TicTacToe" -> {
                 TTTGameState tttState = (TTTGameState) state;
                 yield tttState.getCurrentTurnId();
             }
@@ -184,7 +190,7 @@ public class GameSessionManager {
 
         // Switch case based on Current Game Type
         return switch (engine.getGameType()) {
-            case "ttt" -> {
+            case "TicTacToe" -> {
                 TTTGameState tttState = (TTTGameState) state;
                 yield tttState.getWinnerId();
             }

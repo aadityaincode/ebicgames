@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
@@ -11,6 +14,7 @@ import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -71,15 +75,15 @@ public class TicTacToeController {
     @FXML
     private Button bottomRightSquare;
 
-    private Map<Button, String> buttonMoveMap;
+    private ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    private Map<String, Button> buttonMoveMap;
+    private Button[] Buttons;
     private int DisabledTiles = 0;
-    boolean BoardLocked = false;
-    Button[] Buttons;
+    private String CurrentTile = "x";
 
     private ClientNetworkingBus client;
     private Player player;
     private String sessionId;
-    private String gameState;
 
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
@@ -97,24 +101,43 @@ public class TicTacToeController {
         client = MainApp.getNetworkingClient();
         player = MainApp.getCurrentPlayer();
         sessionId = client.GetSessionID(player.getPlayerId());
-        gameState = client.GetState(sessionId);
 
         // Initialize game board buttons
         buttonMoveMap = new HashMap<>();
-        buttonMoveMap.put(topLeftSquare, "0,0");
-        buttonMoveMap.put(topMiddleSquare, "0,1");
-        buttonMoveMap.put(topRightSquare, "0,2");
-        buttonMoveMap.put(middleLeftSquare, "1,0");
-        buttonMoveMap.put(middleMiddleSquare, "1,1");
-        buttonMoveMap.put(middleRightSquare, "1,2");
-        buttonMoveMap.put(bottomLeftSquare, "2,0");
-        buttonMoveMap.put(bottomMiddleSquare, "2,1");
-        buttonMoveMap.put(bottomRightSquare, "2,2");
+        buttonMoveMap.put("0,0", topLeftSquare);
+        buttonMoveMap.put("0,1", topMiddleSquare);
+        buttonMoveMap.put("0,2", topRightSquare);
+        buttonMoveMap.put("1,0", middleLeftSquare);
+        buttonMoveMap.put("1,1", middleMiddleSquare);
+        buttonMoveMap.put("1,2", middleRightSquare);
+        buttonMoveMap.put("2,0", bottomLeftSquare);
+        buttonMoveMap.put("2,1", bottomMiddleSquare);
+        buttonMoveMap.put("2,2", bottomRightSquare);
         Buttons = new Button[]{
                 topLeftSquare, topMiddleSquare, topRightSquare,
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
         };
+        startClientLoop();
+    }
+
+    /**
+     * Loop through turns and winners every second. Update turns, board, and the winner
+     */
+    private void startClientLoop() {
+        scheduler.scheduleAtFixedRate(() -> {
+            String currentTurn = client.GetCurrentTurn(sessionId);
+            String currentBoard = client.GetState(sessionId);
+            String currentWinner = client.GetWinnerID(sessionId);
+            Platform.runLater(() -> {
+                updateTurnDisplay(currentTurn);
+                updateBoard(currentBoard);
+                updateWinnerLabel(currentWinner);
+            });
+            System.out.println("Turn:" + currentTurn);
+            System.out.println("Board:" + currentBoard);
+            System.out.println("Winner:" + currentWinner);
+        }, 0, 500, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
 
     /**
@@ -122,81 +145,47 @@ public class TicTacToeController {
      * On Player 1's turn: stores their move and switches to Player 2's turn.
      * On Player 2's turn: collects their move and evaluates the round.
      */
-    public void handleSubmitChoice(MouseEvent mouseEvent) throws IOException {
+    public void handleSubmitChoice(MouseEvent mouseEvent) {
         Button button = (Button) mouseEvent.getSource();
-        String move = buttonMoveMap.get(button);
+        button.setText(CurrentTile);
+        String move = null;
+        for (Map.Entry<String, Button> entry : buttonMoveMap.entrySet()) {
+            if (entry.getValue() == button) {
+                move = entry.getKey();
+                break;
+            }
+        }
 
         // Submit the current move
         DisabledTiles++;
         client.SubmitMove(sessionId, player.getPlayerId(), move);
-
-        // Update client screen
-        updateTurnDisplay();
-        updateWinnerLabel();
-        displayWinLoseTiePopup();
-
-//        Button clicked = (Button) event.getSource();
-//        clicked.setText(XorO);
-//        String move = null;
-//        for (Map.Entry<String, Button> entry : boardMap.entrySet()) {
-//            if (entry.getValue() == clicked) {
-//                move = entry.getKey();
-//                break;
-//            }
-//        }
-//        // Submits Current Move
-//        Client.SubmitMove(SessionID, PlayerID, move);
-//        SetOtherPlayerTurn(); // Redundant with current polling setup but extra safety
-
-//        if (BoardLocked) {
-//            System.out.println("Game has ended or it is not your turn yet!");
-//            return;
-//        }
-//
-//        // Check current button
-//        Button button = (Button) mouseEvent.getSource();
-//        String move = buttonMoveMap.get(button);
-//
-//        // Find the current player and submit the move
-//        String playerId = gameEngine.getNextPlayerId(gameState);
-//        GameStateUpdate currentState = platformCore.submitMove(sessionId, playerId, move);
-//        if (currentState.status.equals("MOVE_APPLIED") || currentState.status.equals("GAME_OVER")) {
-//            gameState = (TTTGameState) currentState.payload;
-//            button.setDisable(true);
-//            DisabledTiles++;
-//
-//            // Update button text to "X" or "O"
-//            if (playerId.equals(String.valueOf(players[0].getPlayerId()))) {button.setText("x");}
-//            else {button.setText("o");}
-//
-//            // Update client screen
-//            updateTurnDisplay();
-//            updateWinnerLabel();
-//            displayWinLoseTiePopup();
-//        }
     }
 
     /**
      * Updates the turn label to indicate which player should make their move.
      */
-    private void updateTurnDisplay() {
-        if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
+    private void updateTurnDisplay(String currentTurn) {
+        if (currentTurn.equals(String.valueOf(player.getPlayerId()))) {
             whichPlayerTurn.setText("Your Turn");
+            updateBoardEnabled(true);
         } else {
             whichPlayerTurn.setText("Other Player's Turn");
+            updateBoardEnabled(false);
         }
     }
 
     /**
      * Updates the turn label to indicate which player won the game
      */
-    private void updateWinnerLabel() {
-        if (client.GetWinnerID(sessionId) != null) {
-            if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
+    private void updateWinnerLabel(String currentWinner) {
+        if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
+            if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 whichPlayerTurn.setText("You Win!");
             } else {
                 whichPlayerTurn.setText("You Lost!");
             }
+            scheduler.close();
+            displayWinLoseTiePopup();
         }
         if (DisabledTiles >= 9) {
             whichPlayerTurn.setText("Draw!");
@@ -204,10 +193,41 @@ public class TicTacToeController {
     }
 
     /**
+     * Update the current session board
+     * @param boardState the state of the client board
+     */
+    public void updateBoard(String boardState) {
+        if (boardState == null || boardState.isEmpty()) return;
+
+        // Board Format = "x,0,1|o,1,1|.. etc, decompiles string into parameters.
+        String[] tiles = boardState.split("\\|");
+        for (String tile : tiles) {
+            String[] parts = tile.split(",");
+            String piece = parts[0];
+            String coord = parts[1] + "," + parts[2];
+            Button button = buttonMoveMap.get(coord);
+            if (button != null) {
+                button.setText(piece);
+                button.setDisable(true);
+            }
+        }
+    }
+
+    /**
+     * Toggles the tiles on the board to lock/unlock them for player turns
+     * @param enabled true to enable tiles, false to disable
+     */
+    private void updateBoardEnabled(boolean enabled) {
+        for (Button entry : Buttons) {
+            entry.setDisable(!enabled);
+        }
+    }
+
+    /**
      * Displays a popup when the game has ended
      */
     public void displayWinLoseTiePopup() {
-        if (client.GetWinnerID(sessionId) != null || DisabledTiles >= 9) {
+        if (!client.GetWinnerID(sessionId).isEmpty() || DisabledTiles >= 9) {
             PauseTransition delay = new PauseTransition(Duration.seconds(2));
             delay.setOnFinished(event -> switchToWinnerScreen());
             delay.play();
@@ -229,7 +249,7 @@ public class TicTacToeController {
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         // Display which player won
-        if (client.GetWinnerID(sessionId) != null) {
+        if (!client.GetWinnerID(sessionId).isEmpty()) {
             if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
                 displayText = "You Win!";
                 displayColour = "#28c840";
