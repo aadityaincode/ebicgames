@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -83,7 +84,9 @@ public class TicTacToeController {
 
     private ClientNetworkingBus client;
     private Player player;
+    private Player playerOpponent;
     private String sessionId;
+    private String sessionPlayers;
 
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
@@ -92,28 +95,32 @@ public class TicTacToeController {
      * to its default starting state.
      */
     @FXML
-    public void initialize(){
+    public void initialize() throws IOException {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
-        whichPlayerTurn.setText("Player 1's Turn");
         whichPlayerTurn.setStyle("-fx-font-size: 16px;");
 
         // Initialize platform variables
         client = MainApp.getNetworkingClient();
         player = MainApp.getCurrentPlayer();
         sessionId = client.GetSessionID(player.getPlayerId());
+        sessionPlayers = client.GetPlayers(sessionId);
+        String[] sessionPlayerTable = sessionPlayers.split(",");
 
-        // Display player name
-        playerNameLabel.setText("Player: " + player.getUsername());
+        // Determine opponent player
+        if (String.valueOf(player.getPlayerId()).equals(sessionPlayerTable[0])) {
+            playerOpponent = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[1]));
+        }
+        else {
+            playerOpponent = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[0]));
+        }
 
-        // Reset game state variables
-        DisabledTiles = 0;
-        
         // Create a new scheduler for this game session
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdownNow();
         }
         scheduler = Executors.newSingleThreadScheduledExecutor();
+        DisabledTiles = 0;
 
         // Initialize game board buttons
         buttonMoveMap = new HashMap<>();
@@ -133,6 +140,8 @@ public class TicTacToeController {
         };
         
         // Clear board state from previous games
+        playerNameLabel.setText("Player: " + player.getUsername());
+        updateTurnDisplay(client.GetCurrentTurn(sessionId));
         clearBoard();
         startClientLoop();
     }
@@ -191,7 +200,7 @@ public class TicTacToeController {
             whichPlayerTurn.setText("Your Turn");
             updateBoardEnabled(true);
         } else {
-            whichPlayerTurn.setText("Other Player's Turn");
+            whichPlayerTurn.setText(playerOpponent.getUsername() + "'s Turn");
             updateBoardEnabled(false);
         }
     }
@@ -202,20 +211,21 @@ public class TicTacToeController {
     private void updateWinnerLabel(String currentWinner) {
         if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
             if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
-                whichPlayerTurn.setText("You Win!");
+                whichPlayerTurn.setText(player.getUsername() + " wins!");
             } else {
-                whichPlayerTurn.setText("You Lost!");
+                whichPlayerTurn.setText(playerOpponent.getUsername() + " wins!");
             }
-            // Set smaller font for win/lose messages to fit on screen
             whichPlayerTurn.setStyle("-fx-font-size: 20px;");
-            scheduler.close();
+            scheduler.shutdown();
             updateBoardEnabled(false);
             displayWinLoseTiePopup(currentWinner);
         }
+
+        // All tiles have been played on (full board)
         if (DisabledTiles >= 9) {
-            whichPlayerTurn.setText("Draw!"); // All tiles have been played on (full board)
+            whichPlayerTurn.setText("Draw!");
             whichPlayerTurn.setStyle("-fx-font-size: 20px;");
-            scheduler.close();
+            scheduler.shutdown();
             updateBoardEnabled(false);
             displayWinLoseTiePopup(currentWinner);
         }
