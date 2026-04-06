@@ -108,12 +108,18 @@ public class TicTacToeController {
         String[] sessionPlayerTable = sessionPlayers.split(",");
 
         // Determine opponent player
+        Player player1 = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[0]));
+        Player player2 = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[1]));
+        
         if (String.valueOf(player.getPlayerId()).equals(sessionPlayerTable[0])) {
-            playerOpponent = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[1]));
+            playerOpponent = player2;
         }
         else {
-            playerOpponent = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[0]));
+            playerOpponent = player1;
         }
+        
+        // Display both players vs each other
+        playerNameLabel.setText(player1.getUsername() + " VS " + player2.getUsername());
 
         // Create a new scheduler for this game session
         if (scheduler != null && !scheduler.isShutdown()) {
@@ -140,7 +146,6 @@ public class TicTacToeController {
         };
         
         // Clear board state from previous games
-        playerNameLabel.setText("Player: " + player.getUsername());
         updateTurnDisplay(client.GetCurrentTurn(sessionId));
         clearBoard();
         startClientLoop();

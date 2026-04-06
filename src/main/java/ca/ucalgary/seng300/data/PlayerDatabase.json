@@ -219,7 +219,7 @@
   }, {
     "playerId" : 101,
     "username" : "u",
-    "globalMMR" : 201,
+    "globalMMR" : 208,
     "status" : false,
     "statsByGame" : {
       "ttt" : {
@@ -231,8 +231,8 @@
       },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 39,
-        "wins" : 32,
+        "gamesPlayed" : 40,
+        "wins" : 33,
         "losses" : 7,
         "ties" : 0
       }
@@ -252,9 +252,9 @@
       },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 39,
+        "gamesPlayed" : 40,
         "wins" : 7,
-        "losses" : 32,
+        "losses" : 33,
         "ties" : 0
       }
     }
