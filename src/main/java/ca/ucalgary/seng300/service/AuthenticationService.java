@@ -72,11 +72,36 @@ public class AuthenticationService {
         int playerId = createPlayerId();
         Player player = new Player(playerId);
         player.updateUsername(trimmedUsername);
-        player.setPassword(password);
+
+        String hashedPassword;
+        try {
+            hashedPassword = hashedPassword(password);
+        } catch (Exception e) {
+            return null;
+        }
+
+        player.setPassword(hashedPassword);
 
         //make username case-insensitive
         String normalizedUsername = trimmedUsername.toLowerCase();
         registeredPlayers.put(normalizedUsername, player);
+
+        try {
+            boolean added = addCredentialToAuthDatabase(
+                    playerId,
+                    trimmedUsername,
+                    hashedPassword,
+                    authenticationFilePath
+            );
+
+            if (!added) {
+                registeredPlayers.remove(normalizedUsername);
+                return null;
+            }
+        } catch (IOException e) {
+            registeredPlayers.remove(normalizedUsername);
+            return null;
+        }
 
         return player;
     }
@@ -103,12 +128,18 @@ public class AuthenticationService {
      * @return generated sessionId if authentication succeeds, otherwise null
      */
     public String login(String username, String password) {
-        if (username == null || password == null || username.isEmpty() || password.isEmpty()) {
+        if (username == null || password == null) {
             return null;
         }
 
+        String trimmedUsername = username.trim();
+        if (trimmedUsername.isEmpty() || password.isEmpty()) {
+            return null;
+        }
+
+
         boolean valid = authenticateFromAuthDatabase(
-                username,
+                trimmedUsername,
                 password,
                 authenticationFilePath
         );
@@ -117,13 +148,19 @@ public class AuthenticationService {
             return null;
         }
 
-        String normalizedUsername = username.toLowerCase();
+        String normalizedUsername = trimmedUsername.toLowerCase();
         Player player = registeredPlayers.get(normalizedUsername);
 
         if (player == null) {
             player = new Player(createPlayerId());
-            player.updateUsername(username);
-            player.setPassword(password);
+            player.updateUsername(trimmedUsername);
+
+            try {
+                player.setPassword(hashedPassword(password));
+            } catch (Exception e) {
+                return null;
+            }
+
             registeredPlayers.put(normalizedUsername, player);
         }
 
@@ -227,6 +264,11 @@ public class AuthenticationService {
                 String storedUsername = credential.path("username").asText("");
                 if (storedUsername.equalsIgnoreCase(username)) {
                     String storedPassword = credential.path("hashedPassword").asText("");
+
+                    if (storedPassword.equals(password)) {
+                        return true;
+                    }
+
                     return !storedPassword.isBlank() && storedPassword.equals(enteredHashed);
                 }
             }
