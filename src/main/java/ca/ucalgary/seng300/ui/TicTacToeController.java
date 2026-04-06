@@ -55,6 +55,9 @@ public class TicTacToeController {
     private Label whichPlayerTurn;
 
     @FXML
+    private Label playerNameLabel;
+
+    @FXML
     private Button topLeftSquare;
     @FXML
     private Button topMiddleSquare;
@@ -73,7 +76,7 @@ public class TicTacToeController {
     @FXML
     private Button bottomRightSquare;
 
-    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    private ScheduledExecutorService scheduler;
     private Map<String, Button> buttonMoveMap;
     private Button[] Buttons;
     private int DisabledTiles = 0;
@@ -93,11 +96,24 @@ public class TicTacToeController {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
         whichPlayerTurn.setText("Player 1's Turn");
+        whichPlayerTurn.setStyle("-fx-font-size: 16px;");
 
         // Initialize platform variables
         client = MainApp.getNetworkingClient();
         player = MainApp.getCurrentPlayer();
         sessionId = client.GetSessionID(player.getPlayerId());
+
+        // Display player name
+        playerNameLabel.setText("Player: " + player.getUsername());
+
+        // Reset game state variables
+        DisabledTiles = 0;
+        
+        // Create a new scheduler for this game session
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdownNow();
+        }
+        scheduler = Executors.newSingleThreadScheduledExecutor();
 
         // Initialize game board buttons
         buttonMoveMap = new HashMap<>();
@@ -115,7 +131,20 @@ public class TicTacToeController {
                 middleLeftSquare, middleMiddleSquare, middleRightSquare,
                 bottomLeftSquare, bottomMiddleSquare, bottomRightSquare
         };
+        
+        // Clear board state from previous games
+        clearBoard();
         startClientLoop();
+    }
+
+    /**
+     * Clear all board state from the previous game
+     */
+    private void clearBoard() {
+        for (Button button : Buttons) {
+            button.setText("");
+            button.setDisable(false);
+        }
     }
 
     /**
@@ -178,12 +207,15 @@ public class TicTacToeController {
             } else {
                 whichPlayerTurn.setText("You Lost!");
             }
+            // Set smaller font for win/lose messages to fit on screen
+            whichPlayerTurn.setStyle("-fx-font-size: 20px;");
             scheduler.close(); // Break out of update loop
             updateBoardEnabled(false); // Disable board for both players
             displayWinLoseTiePopup(); // Switch to winner screen
         }
         if (DisabledTiles >= 9) {
             whichPlayerTurn.setText("Draw!");
+            whichPlayerTurn.setStyle("-fx-font-size: 20px;");
         }
     }
 
@@ -272,7 +304,17 @@ public class TicTacToeController {
         returnToLobbyBtn.setLayoutY(450);
         returnToLobbyBtn.setPrefSize(200, 60);
         returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
-        returnToLobbyBtn.setOnAction(e-> {popup.close();
+        returnToLobbyBtn.setOnAction(e-> {
+            popup.close();
+            
+            // End the game session on the server before leaving
+            client.EndGameSession(sessionId);
+            
+            // Properly shut down the scheduler before leaving
+            if (scheduler != null && !scheduler.isShutdown()) {
+                scheduler.shutdownNow();
+            }
+            
             Stage stage = (Stage) quitGameButton.getScene().getWindow();
             try {
                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
@@ -301,6 +343,14 @@ public class TicTacToeController {
      * main Lobby scene, replacing the current game screen.
      */
     public void switchToMainScreen(ActionEvent event){
+        // End the game session on the server before leaving
+        client.EndGameSession(sessionId);
+        
+        // Properly shut down the scheduler before leaving
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdownNow();
+        }
+        
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),

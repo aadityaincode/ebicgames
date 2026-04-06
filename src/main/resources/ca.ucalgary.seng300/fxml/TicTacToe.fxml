@@ -104,7 +104,8 @@
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Label fx:id="whichPlayerTurn" contentDisplay="CENTER" layoutX="342.0" layoutY="123.0" text="whichPlayerTurn" textFill="WHITE" />
+                <Label fx:id="playerNameLabel" layoutX="550.0" layoutY="100.0" text="Player: " textFill="#C7BFDD" style="-fx-font-family: 'Silom'; -fx-font-size: 14px;" />
+                <Label fx:id="whichPlayerTurn" contentDisplay="CENTER" layoutX="342.0" layoutY="123.0" text="whichPlayerTurn" textFill="WHITE" style="-fx-font-size: 16px;" />
                 <Line endX="-24.999969482421875" endY="-117.00001525878906" layoutX="354.0" layoutY="275.0" startX="-24.999969482421875" startY="217.0" strokeWidth="5.0" />
                 <Button fx:id="quitGameButton" layoutX="353.0" layoutY="509.0" mnemonicParsing="false" onAction="#switchToMainScreen" prefWidth="73.0" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15px;" text="Quit" />
                 <Line endX="-24.999969482421875" endY="-117.00001525878906" layoutX="474.0" layoutY="278.0" startX="-24.999969482421875" startY="217.0" strokeWidth="5.0" />

@@ -100,6 +100,8 @@ public class Matchmaking {
                 Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
                 Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
                 Core.startSession(roomId, Game, player1, player2);
+                System.out.println("Game session " + roomId + " started on server");
+                System.out.flush();
             }
         }
         if (roomId != null) {

@@ -1,12 +1,12 @@
 package ca.ucalgary.seng300.NetworkingBusses;
 
-import ca.ucalgary.seng300.service.RegistrationStatus;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+
+import ca.ucalgary.seng300.service.RegistrationStatus;
 
 public class ClientNetworkingBus {
 
@@ -179,6 +179,21 @@ public class ClientNetworkingBus {
         } catch (IOException | InterruptedException e) {
             e.printStackTrace();
             return "0";
+        }
+    }
+
+    // Ends a game session on the server
+    public void EndGameSession(String SessionID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/endsession?sessionid=" + SessionID))
+                .DELETE()
+                .build();
+        try {
+            Client.send(request, HttpResponse.BodyHandlers.ofString());
+            System.out.println("Game session " + SessionID + " ended on server");
+            System.out.flush();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
         }
     }
 

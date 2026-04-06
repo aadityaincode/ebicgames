@@ -8,14 +8,12 @@ import java.util.Map;
 
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.game.engine.GameEngine;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
-import ca.ucalgary.seng300.service.RegistrationStatus;
-
 import static ca.ucalgary.seng300.service.PlayerDataStore.filePath;
+import ca.ucalgary.seng300.service.RegistrationStatus;
 
 /**
  * Coordinates requests between the UI and backend services.
@@ -378,6 +376,8 @@ public class PlatformCore {
         Player[] ActivePlayers = {player1, player2};
         ActiveGames.put(roomId, ActivePlayers);
         gameSessionManager.startSession(roomId, canonicalGameType, player1, player2);
+        System.out.println("Game session " + roomId + " started on server");
+        System.out.flush();
     }
 
     // Returns Session ID
@@ -402,5 +402,7 @@ public class PlatformCore {
             return;
         }
         gameSessionManager.endSession(sessionId);
+        // Remove from ActiveGames to ensure GetSessionIDByPlayer won't return stale sessions
+        ActiveGames.remove(sessionId);
     }
 }

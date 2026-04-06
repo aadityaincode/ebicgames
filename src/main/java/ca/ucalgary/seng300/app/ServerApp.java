@@ -1,10 +1,10 @@
 package ca.ucalgary.seng300.app;
 
+import java.util.Objects;
+
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
 import io.javalin.Javalin;
-
-import java.util.Objects;
 
 public class ServerApp {
 
@@ -104,6 +104,13 @@ public class ServerApp {
             String SessionID = ctx.queryParam("sessionid");
             String state = PLATFORM_CORE.getWinnerID(SessionID);
             ctx.result(state);
+        });
+
+        // End Game Session
+        app.delete("/endsession", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            PLATFORM_CORE.endSession(SessionID);
+            ctx.result("OK");
         });
 
     }
