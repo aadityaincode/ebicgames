@@ -26,8 +26,6 @@ import java.util.Map;
 
 public class TicTacToeController {
 
-    @FXML private Label player1PointsLabel;
-    @FXML private Label player2PointsLabel;
     @FXML private Button quitGameButton;
     @FXML private AnchorPane background;
     @FXML private Label whichPlayerTurn;  // <-- removed the stray 's' below this
@@ -108,7 +106,7 @@ public class TicTacToeController {
 
     // Places XO and calls Submit Move on Client Networking Bus
     @FXML
-    private void placeXO(MouseEvent event) {
+    private void handleSubmitChoice(MouseEvent event) {
         Button clicked = (Button) event.getSource();
         clicked.setText(XorO);
         String move = null;

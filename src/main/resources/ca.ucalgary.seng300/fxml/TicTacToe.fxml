@@ -32,20 +32,26 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.TicTacToeController">
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.TicTacToeController">
     <children>
         <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" VBox.vgrow="ALWAYS">
             <children>
                 <VBox alignment="CENTER" layoutX="575.0" layoutY="345.0">
                     <children>
                         <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="290.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28;" />
-                        <TextField fx:id="chatBar" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
+                        <TextField fx:id="chatBar" onAction="#sendMessage" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
                             <VBox.margin>
                                 <Insets top="10.0" />
                             </VBox.margin>
@@ -61,40 +67,40 @@
                         <Font name="Silom" size="25.0" />
                     </font>
                 </Text>
-                <Button fx:id="topLeftSquare" layoutX="209.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="topLeftSquare" layoutX="209.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="topRightSquare" layoutX="449.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="topRightSquare" layoutX="449.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="middleLeftSquare" layoutX="209.0" layoutY="270.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="middleLeftSquare" layoutX="209.0" layoutY="270.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="middleMiddleSquare" layoutX="329.0" layoutY="270.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="middleMiddleSquare" layoutX="329.0" layoutY="270.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="middleRightSquare" layoutX="449.0" layoutY="270.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="middleRightSquare" layoutX="449.0" layoutY="270.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="topMiddleSquare" layoutX="329.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="topMiddleSquare" layoutX="329.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="bottomLeftSquare" layoutX="209.0" layoutY="382.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="bottomLeftSquare" layoutX="209.0" layoutY="382.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font>
                 </Button>
-                <Button fx:id="bottomMiddleSquare" layoutX="329.0" layoutY="382.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="bottomMiddleSquare" layoutX="329.0" layoutY="382.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Button fx:id="bottomRightSquare" layoutX="449.0" layoutY="382.0" mnemonicParsing="false" onMouseClicked="#placeXO" prefHeight="110.0" prefWidth="120.0">
+                <Button fx:id="bottomRightSquare" layoutX="449.0" layoutY="382.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
