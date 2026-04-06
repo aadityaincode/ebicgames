@@ -87,6 +87,7 @@ public class TicTacToeController {
     private Player playerOpponent;
     private String sessionId;
     private String sessionPlayers;
+    private int lastMessageCount = 0;  // Track last message count to detect new messages
 
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
@@ -169,10 +170,13 @@ public class TicTacToeController {
             String currentTurn = client.GetCurrentTurn(sessionId);
             String currentBoard = client.GetState(sessionId);
             String currentWinner = client.GetWinnerID(sessionId);
+            String chatMessages = client.GetChatMessages(sessionId);
+            
             Platform.runLater(() -> {
                 updateTurnDisplay(currentTurn);
                 updateBoard(currentBoard);
                 updateWinnerLabel(currentWinner);
+                updateChatDisplay(chatMessages);
             });
         }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
@@ -384,22 +388,38 @@ public class TicTacToeController {
     }
 
     /**
-     * Sends the message entered in the chat bar to the chat box
-     * The chat will be prefixed with the current player's username
+     * Sends the message entered in the chat bar to the server
      *
      * @param event action triggered by pressing enter
      */
     public void sendMessage(ActionEvent event) {
-        // Get the user's message and username
         String message = chatBar.getText().trim();
-        Player currentUser = LobbyUIController.getCurrentPlayer();
-        String username = currentUser.getUsername();
 
-        // Display the username on the chat box and scroll once we get to the max size of the box
         if (!message.isEmpty()) {
-            chatBox.getItems().add(username + ":" + " " + message);
+            // Send message to server
+            client.SendChatMessage(sessionId, player.getPlayerId(), message);
             chatBar.clear();
+        }
+    }
+
+    /**
+     * Updates the chat display with all messages from the session
+     * @param allMessages concatenated messages separated by "|"
+     */
+    private void updateChatDisplay(String allMessages) {
+        if (allMessages == null || allMessages.isEmpty()) {
+            return;
+        }
+
+        // Count messages to detect new ones
+        String[] messages = allMessages.split("\\|");
+        if (messages.length > lastMessageCount) {
+            // Display new messages
+            for (int i = lastMessageCount; i < messages.length; i++) {
+                chatBox.getItems().add(messages[i]);
+            }
             chatBox.scrollTo(chatBox.getItems().size() - 1);
+            lastMessageCount = messages.length;
         }
     }
 }

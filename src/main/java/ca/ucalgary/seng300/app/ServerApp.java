@@ -119,5 +119,21 @@ public class ServerApp {
             ctx.result("OK");
         });
 
+        // Send Chat Message
+        app.put("/sendchat", ctx -> {
+            String SessionID = ctx.formParam("sessionid");
+            int PlayerID = Integer.parseInt(ctx.formParam("playerid"));
+            String Message = ctx.formParam("message");
+            PLATFORM_CORE.sendChatMessage(SessionID, PlayerID, Message);
+            ctx.result("OK");
+        });
+
+        // Get Chat Messages
+        app.get("/getchat", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String messages = PLATFORM_CORE.getChatMessages(SessionID);
+            ctx.result(messages);
+        });
+
     }
 }

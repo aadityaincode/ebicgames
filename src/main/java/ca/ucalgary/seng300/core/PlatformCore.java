@@ -31,6 +31,7 @@ public class PlatformCore {
     private final List<String> availableGames;
 
     public Map<String, Player[]> ActiveGames = new HashMap<>();
+    private final Map<String, String> sessionChatMessages = new HashMap<>();  // Store chat messages per session
 
     /**
      * Creates a platform core with default service instances.
@@ -410,5 +411,48 @@ public class PlatformCore {
         gameSessionManager.endSession(sessionId);
         // Remove from ActiveGames to ensure GetSessionIDByPlayer won't return stale sessions
         ActiveGames.remove(sessionId);
+        // Remove chat messages when session ends
+        sessionChatMessages.remove(sessionId);
+    }
+
+    /**
+     * Send a chat message in a game session
+     */
+    public void sendChatMessage(String sessionId, int playerId, String message) {
+        if (isBlank(sessionId) || isBlank(message)) {
+            return;
+        }
+        
+        Player player = null;
+        try {
+            player = PlayerDataStore.findPlayerByPlayerId(playerId);
+        } catch (IOException e) {
+            System.err.println("Error finding player for chat: " + e.getMessage());
+            return;
+        }
+        
+        if (player == null) {
+            return;
+        }
+        
+        String chatEntry = player.getUsername() + ": " + message;
+        
+        // Append to existing chat or create new chat log
+        String existingChat = sessionChatMessages.getOrDefault(sessionId, "");
+        if (existingChat.isEmpty()) {
+            sessionChatMessages.put(sessionId, chatEntry);
+        } else {
+            sessionChatMessages.put(sessionId, existingChat + "|" + chatEntry);
+        }
+    }
+
+    /**
+     * Get all chat messages from a session
+     */
+    public String getChatMessages(String sessionId) {
+        if (isBlank(sessionId)) {
+            return "";
+        }
+        return sessionChatMessages.getOrDefault(sessionId, "");
     }
 }

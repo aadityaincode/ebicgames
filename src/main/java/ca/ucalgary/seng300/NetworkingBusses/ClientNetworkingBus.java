@@ -212,4 +212,38 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Send a chat message to the session
+    public void SendChatMessage(String SessionID, int PlayerID, String Message) {
+        String body = "sessionid=" + SessionID + "&playerid=" + PlayerID + "&message=" + 
+                java.net.URLEncoder.encode(Message, java.nio.charset.StandardCharsets.UTF_8);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/sendchat"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            Client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Get all chat messages from a session
+    public String GetChatMessages(String SessionID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getchat?sessionid=" + SessionID))
+                .GET()
+                .build();
+
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+
 }
