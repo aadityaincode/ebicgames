@@ -130,7 +130,50 @@ public class GameSessionManager {
 
 
 
-    // Returns Game State Info.
+    /**
+     * Return the player ID of the current turn
+     * @param SessionID the session taking place
+     * @return the next player ID
+     */
+    public String GetCurrentTurn(String SessionID) {
+        Object state = sessionStates.get(SessionID);
+        GameEngine engine = sessionEngines.get(SessionID);
+
+        if (state == null || engine == null) {
+            return "INVALID_SESSION";
+        }
+        return engine.getNextPlayerId(state);
+    }
+
+    /**
+     * Returns the winner ID of the current session
+     * @param SessionID the session taking place
+     * @return the winner ID, or invalid session string statement
+     */
+    public String GetWinnerID(String SessionID) {
+        Object state = sessionStates.get(SessionID);
+        GameEngine engine = sessionEngines.get(SessionID);
+
+        if (state == null || engine == null) {
+            return "INVALID_SESSION";
+        }
+        return engine.getWinnerId(state);
+    }
+
+    /**
+     * Retrieve the list of players in a given session
+     * @param SessionID the session taking place
+     * @return an array of players associated with the current session
+     */
+    public String GetPlayers(String SessionID) {
+        return sessionPlayers.get(SessionID)[0].getPlayerId() + "," + sessionPlayers.get(SessionID)[1].getPlayerId();
+    }
+
+    /**
+     * Format the current game state into readable string
+     * @param SessionID the session taking place
+     * @return formatted string representing the current game state
+     */
     public String GetGameStateInfo(String SessionID) {
         Object state = sessionStates.get(SessionID);
         GameEngine engine = sessionEngines.get(SessionID);
@@ -157,45 +200,5 @@ public class GameSessionManager {
             }
             default -> "UNSUPPORTED_GAME";
         };
-
-    }
-
-    // Returns PlayerID of Current Turn
-    public String GetCurrentTurn(String SessionID) {
-        Object state = sessionStates.get(SessionID);
-        GameEngine engine = sessionEngines.get(SessionID);
-
-        if (state == null || engine == null) {
-            return "INVALID_SESSION";
-        }
-
-        return switch (engine.getGameType()) {
-            case "TicTacToe" -> {
-                TTTGameState tttState = (TTTGameState) state;
-                yield tttState.getCurrentTurnId();
-            }
-            default -> "UNSUPPORTED_GAME";
-        };
-
-    }
-
-    // Returns Winner ID
-    public String GetWinnerID(String SessionID) {
-        Object state = sessionStates.get(SessionID);
-        GameEngine engine = sessionEngines.get(SessionID);
-
-        if (state == null || engine == null) {
-            return "INVALID_SESSION";
-        }
-
-        // Switch case based on Current Game Type
-        return switch (engine.getGameType()) {
-            case "TicTacToe" -> {
-                TTTGameState tttState = (TTTGameState) state;
-                yield tttState.getWinnerId();
-            }
-            default -> "UNSUPPORTED_GAME";
-        };
-
     }
 }

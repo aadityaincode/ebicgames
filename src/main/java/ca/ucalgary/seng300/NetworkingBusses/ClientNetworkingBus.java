@@ -182,6 +182,21 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Gets the list of players in a session
+    public String GetPlayers(String SessionID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getplayers?sessionid=" + SessionID))
+                .GET()
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "0";
+        }
+    }
+
     // Ends a game session on the server
     public void EndGameSession(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()

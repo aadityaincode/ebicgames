@@ -106,6 +106,12 @@ public class ServerApp {
             ctx.result(state);
         });
 
+        app.get("/getplayers", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getPlayers(SessionID);
+            ctx.result(state);
+        });
+
         // End Game Session
         app.delete("/endsession", ctx -> {
             String SessionID = ctx.queryParam("sessionid");

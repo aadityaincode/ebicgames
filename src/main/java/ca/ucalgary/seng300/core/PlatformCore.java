@@ -136,6 +136,12 @@ public class PlatformCore {
         return gameSessionManager.GetWinnerID(sessionId);
     }
 
+    // Returns Player List
+    public String getPlayers(String sessionId) {
+        if (isBlank(sessionId)) return "INVALID_SESSION";
+        return gameSessionManager.GetPlayers(sessionId);
+    }
+
     /**
      * Sends a message to one player.
      *
