@@ -82,8 +82,8 @@ public class GameSessionManager {
                 String.valueOf(players[1].getPlayerId())
         );
 
+        // Check if game has ended
         if (engine.evaluateEnd(newState)) {
-
             String winnerId = engine.getWinnerId(newState);
             for (Player player : players) {
                 String pid = String.valueOf(player.getPlayerId());
@@ -105,8 +105,7 @@ public class GameSessionManager {
                 player.recordMatch(engine.getGameType(), result, opponentMMR);
                 PlayerDataStore.updatePlayer(player);
             }
-            //endSession(sessionId);
-
+            endSession(sessionId);
             return new GameStateUpdate(newState, sessionId, "GAME_OVER", winnerId, recipients);
         }
         String nextPlayerId = engine.getNextPlayerId(newState);
@@ -123,6 +122,8 @@ public class GameSessionManager {
         sessionEngines.remove(sessionId);
     }
 
+    // TODO: remove this once finished
+    /*
     // Returns Game State Info.
     public String GetGameStateInfo(String SessionID) {
         Object state = sessionStates.get(SessionID);
@@ -190,7 +191,9 @@ public class GameSessionManager {
             default -> "UNSUPPORTED_GAME";
         };
 
-    }
+    }*/
+
+
 
     // Retrieve game session states
     public Map<String, Object> getSessionStates() { return sessionStates; }

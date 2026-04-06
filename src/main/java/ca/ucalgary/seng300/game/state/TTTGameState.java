@@ -1,5 +1,11 @@
 package ca.ucalgary.seng300.game.state;
 
+/**
+ * Game state object for tic tac toe
+ * @author Danny Nguyen (danny.nguyen2@ucalgary.ca)
+ * @version 1.0
+ */
+
 public class TTTGameState {
     private final String player1Id;
     private final String player2Id;
@@ -44,50 +50,31 @@ public class TTTGameState {
 
     public void checkWinner() {
         if (
-            (board[0][0] == 'x' && board[0][1] == 'x' && board[0][2] == 'x') ||
-            (board[1][0] == 'x' && board[1][1] == 'x' && board[1][2] == 'x') ||
-            (board[2][0] == 'x' && board[2][1] == 'x' && board[2][2] == 'x') ||
-            (board[0][0] == 'x' && board[1][0] == 'x' && board[2][0] == 'x') ||
-            (board[0][1] == 'x' && board[1][1] == 'x' && board[2][1] == 'x') ||
-            (board[0][2] == 'x' && board[1][2] == 'x' && board[2][2] == 'x') ||
-            (board[0][0] == 'x' && board[1][1] == 'x' && board[2][2] == 'x') ||
-            (board[2][0] == 'x' && board[1][1] == 'x' && board[0][2] == 'x')
+                (board[0][0] == 'x' && board[0][1] == 'x' && board[0][2] == 'x') ||
+                        (board[1][0] == 'x' && board[1][1] == 'x' && board[1][2] == 'x') ||
+                        (board[2][0] == 'x' && board[2][1] == 'x' && board[2][2] == 'x') ||
+                        (board[0][0] == 'x' && board[1][0] == 'x' && board[2][0] == 'x') ||
+                        (board[0][1] == 'x' && board[1][1] == 'x' && board[2][1] == 'x') ||
+                        (board[0][2] == 'x' && board[1][2] == 'x' && board[2][2] == 'x') ||
+                        (board[0][0] == 'x' && board[1][1] == 'x' && board[2][2] == 'x') ||
+                        (board[2][0] == 'x' && board[1][1] == 'x' && board[0][2] == 'x')
         ) {
             winnerId = player1Id;
             return;
         }
 
         if (
-            (board[0][0] == 'o' && board[0][1] == 'o' && board[0][2] == 'o') ||
-            (board[1][0] == 'o' && board[1][1] == 'o' && board[1][2] == 'o') ||
-            (board[2][0] == 'o' && board[2][1] == 'o' && board[2][2] == 'o') ||
-            (board[0][0] == 'o' && board[1][0] == 'o' && board[2][0] == 'o') ||
-            (board[0][1] == 'o' && board[1][1] == 'o' && board[2][1] == 'o') ||
-            (board[0][2] == 'o' && board[1][2] == 'o' && board[2][2] == 'o') ||
-            (board[0][0] == 'o' && board[1][1] == 'o' && board[2][2] == 'o') ||
-            (board[2][0] == 'o' && board[1][1] == 'o' && board[0][2] == 'o')
+                (board[0][0] == 'o' && board[0][1] == 'o' && board[0][2] == 'o') ||
+                        (board[1][0] == 'o' && board[1][1] == 'o' && board[1][2] == 'o') ||
+                        (board[2][0] == 'o' && board[2][1] == 'o' && board[2][2] == 'o') ||
+                        (board[0][0] == 'o' && board[1][0] == 'o' && board[2][0] == 'o') ||
+                        (board[0][1] == 'o' && board[1][1] == 'o' && board[2][1] == 'o') ||
+                        (board[0][2] == 'o' && board[1][2] == 'o' && board[2][2] == 'o') ||
+                        (board[0][0] == 'o' && board[1][1] == 'o' && board[2][2] == 'o') ||
+                        (board[2][0] == 'o' && board[1][1] == 'o' && board[0][2] == 'o')
         ) {
             winnerId = player2Id;
             return;
-        }
-
-        boolean gameTie = true;
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (!gameTie) {
-                    break;
-                }
-                if (board[i][j] == '\u0000') {
-                    gameTie = false;
-                }
-            }
-            if (!gameTie) {
-                break;
-            }
-        }
-
-        if (gameTie) {
-            winnerId = "tie";
         }
     }
 }
