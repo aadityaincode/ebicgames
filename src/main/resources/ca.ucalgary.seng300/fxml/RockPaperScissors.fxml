@@ -1,36 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" style="-fx-font-family: 'Silom';" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.RockPaperScissorsController">
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" style="-fx-font-family: 'Silom';" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.RockPaperScissorsController">
     <children>
         <AnchorPane fx:id="background" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" VBox.vgrow="ALWAYS">
             <children>
+                <VBox alignment="CENTER" layoutX="575.0" layoutY="345.0" prefWidth="340.0">
+                    <children>
+                        <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28;" />
+                        <TextField fx:id="chatBar" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD; -fx-font-family: 'System';">
+                            <VBox.margin>
+                                <Insets top="10.0" />
+                            </VBox.margin>
+                        </TextField>
+                    </children>
+                    <padding>
+                        <Insets bottom="20.0" left="55.0" right="23.0" />
+                    </padding>
+                </VBox>
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="36.0" layoutX="272.0" layoutY="32.0" stroke="#d3ffde" strokeType="INSIDE" width="356.0" />
-                <Text fill="#0a0a0a" layoutX="385.0" layoutY="55.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock Paper Scissors">
+                <Text fill="#0a0a0a" layoutX="345.0" layoutY="56.5" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock Paper Scissors">
                     <font>
-                        <Font name="Silom" size="15.0" />
+                        <Font name="Silom" size="20.0" />
                     </font>
                 </Text>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="58.0" layoutY="194.0" stroke="BLACK" strokeType="INSIDE" width="170.0" />
-                <Text layoutX="83.0" layoutY="230.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
+                <Text layoutX="83.0" layoutY="231.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
                     <font>
                         <Font name="Silom" size="20.0" />
                     </font>
                 </Text>
                 <Label fx:id="player1ScoreLabel" layoutX="183.0" layoutY="209.0" style="-fx-font-family: 'Silom'; -fx-font-size: 20;" text="0">
-               <font>
-                  <Font name="Silom" size="12.0" />
-               </font></Label>
+                    <font>
+                        <Font name="Silom" size="12.0" />
+                    </font></Label>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="58.0" layoutY="271.0" stroke="BLACK" strokeType="INSIDE" width="170.0" />
                 <Label fx:id="player2ScoreLabel" layoutX="183.0" layoutY="287.0" style="-fx-font-family: 'Silom'; -fx-font-size: 20;" text="0" />
@@ -39,65 +49,100 @@
                 <Button fx:id="submitChoiceButton" layoutX="57.0" layoutY="343.0" mnemonicParsing="false" onAction="#handleSubmitChoice" prefWidth="170.0" style="-fx-background-color: #d3ffde; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15;" text="Submit selection" />
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="140.0" layoutX="287.0" layoutY="119.0" stroke="#d3ffde" strokeType="INSIDE" width="140.0" />
-                <Text fill="#d3ffde" layoutX="324.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Text>
-                <ImageView fx:id="playerChoiceDisplay" fitHeight="100.0" fitWidth="100.0" layoutX="307.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" />
+                <VBox alignment="CENTER" layoutX="307.0" layoutY="97.53299713134766" spacing="25.0">
+                    <children>
+                        <Text fill="#d3ffde" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
+                            <font>
+                                <Font name="Silom" size="13.0" />
+                            </font>
+                        </Text>
+                        <ImageView fx:id="playerChoiceDisplay" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
+                    </children>
+                </VBox>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="140.0" layoutX="474.0" layoutY="119.0" stroke="#d3ffde" strokeType="INSIDE" width="140.0" />
-                <Text fill="#d3ffde" layoutX="503.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Text>
-                <ImageView fx:id="opponentChoiceDisplay" fitHeight="100.0" fitWidth="100.0" layoutX="494.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" />
+                <VBox alignment="CENTER" layoutX="494.0" layoutY="97.53299713134766" spacing="25.0">
+                    <children>
+                        <Text fill="#d3ffde" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
+                            <font>
+                                <Font name="Silom" size="13.0" />
+                            </font>
+                        </Text>
+                        <ImageView fx:id="opponentChoiceDisplay" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
+                    </children>
+                </VBox>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="196.0" layoutX="287.0" layoutY="289.0" stroke="#a78bfa" strokeType="INSIDE" width="327.0" />
-                <Label fx:id="currentTurnLabel" layoutX="354.0" layoutY="300.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px; -fx-text-fill: #EE4B2B;" text="Player 1 - Choose your move" />
+                <Label fx:id="currentTurnLabel" layoutX="351.0" layoutY="300.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px; -fx-text-fill: #EE4B2B;" text="Player 1 - Choose your move" />
                 <Label fx:id="resultLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="306.0" layoutY="320.0" prefHeight="17.0" prefWidth="288.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
 
                 <Rectangle fx:id="rockRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
-                <ImageView fx:id="rockImage" fitHeight="72.0" fitWidth="72.0" layoutX="314.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@../images/rock.png" />
-                    </image>
-                </ImageView>
-                <Text fill="#ffffff" layoutX="337.0" layoutY="446.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock">
-                    <font>
-                        <Font name="Silom" size="12.0" />
-                    </font>
-                </Text>
+                <VBox alignment="CENTER" layoutX="314.0" layoutY="353.0">
+                    <children>
+                        <ImageView fx:id="rockImage" fitHeight="77.0" fitWidth="77.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/rock.png" />
+                            </image>
+                            <VBox.margin>
+                                <Insets top="5.0" />
+                            </VBox.margin>
+                        </ImageView>
+                        <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Rock">
+                            <font>
+                                <Font name="Silom" size="12.0" />
+                            </font>
+                            <VBox.margin>
+                                <Insets />
+                            </VBox.margin>
+                        </Text>
+                    </children>
+                </VBox>
 
                 <Rectangle fx:id="paperRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="406.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
-                <ImageView fx:id="paperImage" fitHeight="72.0" fitWidth="72.0" layoutX="415.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@../images/paper.png" />
-                    </image>
-                </ImageView>
-                <Text fill="#ffffff" layoutX="436.0" layoutY="446.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Paper">
-                    <font>
-                        <Font name="Silom" size="12.0" />
-                    </font>
-                </Text>
+                <VBox alignment="CENTER" layoutX="415.0" layoutY="356.0">
+                    <children>
+                        <ImageView fx:id="paperImage" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/paper.png" />
+                            </image>
+                            <VBox.margin>
+                                <Insets />
+                            </VBox.margin>
+                        </ImageView>
+                        <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Paper">
+                            <font>
+                                <Font name="Silom" size="12.0" />
+                            </font>
+                        </Text>
+                    </children>
+                </VBox>
 
                 <Rectangle fx:id="scissorRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="507.0" layoutY="340.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
-                <ImageView fx:id="scissorImage" fitHeight="72.0" fitWidth="72.0" layoutX="516.0" layoutY="356.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@../images/scissors.png" />
-                    </image>
-                </ImageView>
-                <Text fill="#ffffff" layoutX="530.0" layoutY="446.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Scissors">
+                <VBox alignment="CENTER" layoutX="516.0" layoutY="354.0">
+                    <children>
+                        <ImageView fx:id="scissorImage" fitHeight="72.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/scissors.png" />
+                            </image>
+                            <VBox.margin>
+                                <Insets bottom="10.0" left="5.0" />
+                            </VBox.margin>
+                        </ImageView>
+                        <Text fill="#ffffff" strokeType="OUTSIDE" strokeWidth="0.0" text="Scissors">
+                            <font>
+                                <Font name="Silom" size="12.0" />
+                            </font>
+                            <VBox.margin>
+                                <Insets left="5.0" />
+                            </VBox.margin>
+                        </Text>
+                    </children>
+                </VBox>
+                <Text layoutX="83.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
                     <font>
-                        <Font name="Silom" size="12.0" />
+                        <Font name="Silom" size="20.0" />
                     </font>
                 </Text>
-            <Text layoutX="83.0" layoutY="308.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
-               <font>
-                  <Font name="Silom" size="20.0" />
-               </font>
-            </Text>
             </children>
         </AnchorPane>
     </children>
