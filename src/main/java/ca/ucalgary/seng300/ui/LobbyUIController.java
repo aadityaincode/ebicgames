@@ -157,7 +157,7 @@ public class LobbyUIController {
                 if (selectedPlayer != null) {
                     listOfPlayers.setVisible(false);
 
-                    loadFXML("ProfileDashboard", 1280, 720, menuBtn);
+                    loadFXML("ProfileDashboard", 900, 720, menuBtn);
                 }
             }
         });
