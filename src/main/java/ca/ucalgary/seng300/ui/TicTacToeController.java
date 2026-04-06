@@ -180,7 +180,6 @@ public class TicTacToeController {
         }
 
         // Submit the current move
-        DisabledTiles++;
         client.SubmitMove(sessionId, player.getPlayerId(), move);
     }
 
@@ -209,13 +208,16 @@ public class TicTacToeController {
             }
             // Set smaller font for win/lose messages to fit on screen
             whichPlayerTurn.setStyle("-fx-font-size: 20px;");
-            scheduler.close(); // Break out of update loop
-            updateBoardEnabled(false); // Disable board for both players
-            displayWinLoseTiePopup(); // Switch to winner screen
+            scheduler.close();
+            updateBoardEnabled(false);
+            displayWinLoseTiePopup(currentWinner);
         }
         if (DisabledTiles >= 9) {
-            whichPlayerTurn.setText("Draw!");
+            whichPlayerTurn.setText("Draw!"); // All tiles have been played on (full board)
             whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+            scheduler.close();
+            updateBoardEnabled(false);
+            displayWinLoseTiePopup(currentWinner);
         }
     }
 
@@ -226,7 +228,7 @@ public class TicTacToeController {
     public void updateBoard(String boardState) {
         if (boardState == null || boardState.isEmpty()) return;
 
-        // Board format = "x,0,1|o,1,1|...
+        // Board format = "x,0,1|o,1,1|..."
         String[] tiles = boardState.split("\\|");
         for (String tile : tiles) {
             String[] parts = tile.split(",");
@@ -238,6 +240,7 @@ public class TicTacToeController {
                 button.setDisable(true);
             }
         }
+        DisabledTiles = tiles.length;
     }
 
     /**
@@ -253,18 +256,16 @@ public class TicTacToeController {
     /**
      * Displays a popup when the game has ended
      */
-    public void displayWinLoseTiePopup() {
-        if (!client.GetWinnerID(sessionId).isEmpty() || DisabledTiles >= 9) {
-            PauseTransition delay = new PauseTransition(Duration.seconds(1));
-            delay.setOnFinished(event -> switchToWinnerScreen());
-            delay.play();
-        }
+    public void displayWinLoseTiePopup(String currentWinner) {
+        PauseTransition delay = new PauseTransition(Duration.seconds(2));
+        delay.setOnFinished(event -> switchToWinnerScreen(currentWinner));
+        delay.play();
     }
 
     /**
      * Display game result: player 1 wins, player 2 wins, or game tied
      */
-    public void switchToWinnerScreen() {
+    public void switchToWinnerScreen(String currentWinner) {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.initStyle(StageStyle.UNDECORATED);
@@ -276,8 +277,8 @@ public class TicTacToeController {
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         // Display which player won
-        if (!client.GetWinnerID(sessionId).isEmpty()) {
-            if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
+        if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
+            if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 displayText = "You Win!";
                 displayColour = "#28c840";
             }
@@ -343,13 +344,11 @@ public class TicTacToeController {
      * main Lobby scene, replacing the current game screen.
      */
     public void switchToMainScreen(ActionEvent event){
-        // End the game session on the server before leaving
-        client.EndGameSession(sessionId);
-        
         // Properly shut down the scheduler before leaving
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdownNow();
         }
+        client.EndGameSession(sessionId);
         
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
