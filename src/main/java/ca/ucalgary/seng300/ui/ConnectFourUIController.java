@@ -1,6 +1,8 @@
 package ca.ucalgary.seng300.ui;
 import ca.ucalgary.seng300.domain.Player;
 import javafx.fxml.FXML;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
@@ -24,6 +26,9 @@ public class ConnectFourUIController {
     @FXML private Label player2ScoreLabel;
     @FXML private Label turnLabel;
     @FXML private Button exitButton;
+
+    @FXML private ListView<String> chatBox;
+    @FXML private TextField chatBar;
 
     private CFourGameState gameState;
     private CFourGameEngine engine;
@@ -179,5 +184,23 @@ public class ConnectFourUIController {
         }
     }
 
+    /**
+     * Sends the message entered in the chat bar to the chat box
+     * The chat will be prefixed with the current player's username
+     *
+     * @param event action triggered by pressing enter
+     */
+    public void sendMessage(ActionEvent event) {
+        // Get the user's message and username
+        String message = chatBar.getText().trim();
+        Player currentUser = LobbyUIController.getCurrentPlayer();
+        String username = currentUser.getUsername();
 
+        // Display the username on the chat box and scroll once we get to the max size of the box
+        if (!message.isEmpty()) {
+            chatBox.getItems().add(username + ":" + " " + message);
+            chatBar.clear();
+            chatBox.scrollTo(chatBox.getItems().size() - 1);
+        }
+    }
 }

@@ -2,12 +2,16 @@ package ca.ucalgary.seng300.ui;
 
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
+import ca.ucalgary.seng300.domain.Player;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.util.Duration;
@@ -37,6 +41,9 @@ public class TicTacToeController {
     @FXML private Button bottomLeftSquare;
     @FXML private Button bottomMiddleSquare;
     @FXML private Button bottomRightSquare;
+
+    @FXML private ListView<String> chatBox;
+    @FXML private TextField chatBar;
 
     public String SessionID;
     public int PlayerID;
@@ -184,4 +191,23 @@ public class TicTacToeController {
         // TODO: implement screen switching logic here
     }
 
+    /**
+     * Sends the message entered in the chat bar to the chat box
+     * The chat will be prefixed with the current player's username
+     *
+     * @param event action triggered by pressing enter
+     */
+    public void sendMessage(ActionEvent event) {
+        // Get the user's message and username
+        String message = chatBar.getText().trim();
+        Player currentUser = LobbyUIController.getCurrentPlayer();
+        String username = currentUser.getUsername();
+
+        // Display the username on the chat box and scroll once we get to the max size of the box
+        if (!message.isEmpty()) {
+            chatBox.getItems().add(username + ":" + " " + message);
+            chatBar.clear();
+            chatBox.scrollTo(chatBox.getItems().size() - 1);
+        }
+    }
 }
