@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourUIController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="800.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourController">
     <top>
         <StackPane>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0">
@@ -25,6 +25,12 @@
                             <Insets top="10.0" />
                         </VBox.margin>
                     </Text>
+
+                    <Label fx:id="playerNameLabel" style="-fx-font-family: 'Silom';" text="Player 1 VS Player 2" textFill="WHITE">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
 
                     <Label fx:id="turnLabel" style="-fx-font-family: 'Silom';" text="Turn" textFill="WHITE">
                         <font>

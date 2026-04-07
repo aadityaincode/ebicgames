@@ -645,7 +645,19 @@ public class LobbyUIController {
                         showFoundDelay.setOnFinished(ev -> {
                             popup.close();
                             gameFound.setVisible(false);
-                            loadFXML(fxmlName, 900, 600, menuBtn);
+
+                            // Custom Size for Connect4 game and default for others is 900x600
+                            int width;
+                            int height;
+
+                            if (fxmlName.equals("ConnectFour")) {
+                                width = 900;
+                                height = 800;
+                            } else {
+                                width = 900;
+                                height = 600;
+                            }
+                            loadFXML(fxmlName, width, height, menuBtn);
                         });
 
                         showFoundDelay.play();
