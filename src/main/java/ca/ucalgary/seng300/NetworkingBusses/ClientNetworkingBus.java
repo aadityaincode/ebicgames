@@ -182,6 +182,90 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Gets the game type for a session so the correct game can be reopened
+    public String GetGameType(String SessionID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getgametype?sessionid=" + SessionID))
+                .GET()
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+
+    // Gets the current quit status for a player in a session
+    public String GetQuitStatus(String SessionID, int PlayerID) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getquitstatus?sessionid=" + SessionID + "&playerid=" + PlayerID))
+                .GET()
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "NONE";
+        }
+    }
+
+    // marks the session as pending quit without ending it immediately
+    public boolean RequestQuit(String SessionID, int PlayerID) {
+        String body = "playerid=" + PlayerID + "&sessionid=" + SessionID;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/requestquit"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return "OK".equalsIgnoreCase(response.body().trim());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Resumes a session that is currently pending quit
+    public boolean ResumeQuit(String SessionID, int PlayerID) {
+        String body = "playerid=" + PlayerID + "&sessionid=" + SessionID;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/resumequit"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return "OK".equalsIgnoreCase(response.body().trim());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // dismisses a pending quit session and treats it as a forfeit
+    public boolean DismissQuit(String SessionID, int PlayerID) {
+        String body = "playerid=" + PlayerID + "&sessionid=" + SessionID;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/dismissquit"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return "OK".equalsIgnoreCase(response.body().trim());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     // Gets the list of players in a session
     public String GetPlayers(String SessionID) {
         HttpRequest request = HttpRequest.newBuilder()
