@@ -736,7 +736,7 @@ public class LobbyUIController {
             Scene scene = new Scene(loader.load());
             TurnNotificationController controller = loader.getController();
             controller.setSessionId(sessionId);
-            //controller.setLobbyController(this);
+            controller.setLobbyController(this);
 
             // create the popup window
             Stage popup = new Stage();
