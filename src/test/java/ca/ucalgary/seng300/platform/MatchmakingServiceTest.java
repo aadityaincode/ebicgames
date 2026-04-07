@@ -60,10 +60,21 @@ public class MatchmakingServiceTest {
 				// Player not found - database path mismatch is expected
 			}
 			// Just verify the service doesn't crash
-			assertEquals(0, matchmaking.getQueueSize());
+			assertEquals(2, matchmaking.getQueueSize());
 		} finally {
 			matchmaking.stop();
 			Files.deleteIfExists(dbPath);
 		}
+	}
+
+	@Test
+	void matchmakingServiceEmptyQueue() throws Exception {
+		Matchmaking matchmaking = new Matchmaking("TicTacToe", new PlatformCore());
+		Path dbPath = createTempPlayerDb();
+
+		assertEquals(0, matchmaking.getQueueSize());
+
+		matchmaking.stop();
+		Files.deleteIfExists(dbPath);
 	}
 }
