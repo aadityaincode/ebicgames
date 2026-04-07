@@ -198,4 +198,14 @@ public class GameSessionManager {
             default -> "UNSUPPORTED_GAME";
         };
     }
+
+    //ALEX'S ADDITIONS
+    /** Returns session engines map (for testing). */
+    public Map<String, GameEngine> getSessionEngines() { return sessionEngines; }
+
+    /** Returns session states map (for testing). */
+    public Map<String, Object> getSessionStates() { return sessionStates; }
+
+    /** Returns session players map (for testing). */
+    public Map<String, Player[]> getSessionPlayers() { return sessionPlayers; }
 }
