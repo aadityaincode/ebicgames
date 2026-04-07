@@ -31,7 +31,7 @@
                         <Font name="Silom" size="13.0" />
                      </font>
                   </Button>
-                  <Hyperlink fx:id="signupLink" layoutX="140.0" layoutY="372.0" onAction="#switchToSignup" text="Create an account" textFill="#a78bfa">
+                  <Hyperlink fx:id="signupLink" layoutX="154.0" layoutY="372.0" onAction="#switchToSignup" text="Create an account" textFill="#a78bfa">
                      <font>
                         <Font name="Silom" size="13.0" />
                      </font>
