@@ -150,7 +150,138 @@ public class GameSessionManager {
         sessionEngines.remove(sessionId);
     }
 
+    /**
+     * Marks a session as pending quit for the player who left the game page
+     * @param sessionId active session id
+     * @param playerId quitting player id
+     * @return true if request was accepted
+     */
+    public boolean requestQuit(String sessionId, String playerId) {
+        GameEngine engine = sessionEngines.get(sessionId);
+        Object state = sessionStates.get(sessionId);
+        Player[] players = sessionPlayers.get(sessionId);
 
+        // reject the request if the session is missing req data
+        if (engine == null || state == null || players == null) {
+            return false;
+        }
+        // do not allow a quit request after the game has already ended
+        if (engine.evaluateEnd(state)) {
+            return false;
+        }
+        // only one pending quit request can exist per session
+        if (pendingQuitStates.containsKey(sessionId)) {
+            return false;
+        }
+
+        String playerOneId = String.valueOf(players[0].getPlayerId());
+        String playerTwoId = String.valueOf(players[1].getPlayerId());
+        String opponentId;
+        // work out which player is the opponent of the quitter
+        if (playerOneId.equals(playerId)) {
+            opponentId = playerTwoId;
+        } else if (playerTwoId.equals(playerId)) {
+            opponentId = playerOneId;
+        // reject the request if the player is not part of this session
+        } else {
+            return false;
+        }
+        pendingQuitStates.put(sessionId, new PendingQuitState(playerId, opponentId, engine.getGameType()));
+        return true;
+    }
+
+    /**
+     * Clears a pending quit when the quitting player chooses to resume
+     * @param sessionId active session id
+     * @param playerId player resuming the session
+     * @return true if resume succeeded
+     */
+    public boolean resumeQuit(String sessionId, String playerId) {
+        PendingQuitState pendingState = pendingQuitStates.get(sessionId);
+        // Resume fails if there is no opening quit state
+        if (pendingState == null) {
+            return false;
+        }
+        // only the player who initiated the quit can resume the game
+        if (!pendingState.quitterId.equals(playerId)) {
+            return false;
+        }
+        // clear the pending quit state so normal play can continue
+        pendingQuitStates.remove(sessionId);
+        return true;
+    }
+
+    /**
+     * Finalizes a pending quit as a forfeit
+     * for TTT this sets the winner on the saved state so the
+     * remaining player can receive the winner flow
+     * @param sessionId active session id
+     * @param playerId player dismissing the pending session
+     * @return true if dismiss succeeded
+     * @throws IOException if player fails
+     */
+    public boolean dismissQuit(String sessionId, String playerId) throws IOException {
+        PendingQuitState pendingState = pendingQuitStates.get(sessionId);
+        GameEngine engine = sessionEngines.get(sessionId);
+        Object state = sessionStates.get(sessionId);
+        Player[] players = sessionPlayers.get(sessionId);
+
+        // Dismiss fails if the session or pending quit data cannot be found
+        if (pendingState == null || engine == null || state == null || players == null) {
+            return false;
+        }
+        // Only the player who initiated the quit can dismiss it
+        if (!pendingState.quitterId.equals(playerId)) {
+            return false;
+        }
+        String winnerId = pendingState.opponentId;
+        // For TTT, store the winner directly in a saved state
+        if ("TicTacToe".equals(engine.getGameType()) && state instanceof TTTGameState tttState) {
+            tttState.setWinnerId(winnerId);
+            sessionStates.put(sessionId, tttState);
+        }
+        // recordMatchResults(players, engine, winnerId);
+        pendingQuitStates.remove(sessionId);
+        return true;
+    }
+
+    /**
+     * Returns the current pending quit status for a player in the session
+     * @param sessionId active session id
+     * @param playerId player requesting status
+     * @return quit status string
+     */
+    public String getQuitStatus(String sessionId, String playerId) {
+        PendingQuitState pendingState = pendingQuitStates.get(sessionId);
+        // No pending quit means there is no special quit status to report
+        if (pendingState == null) {
+            return "NONE";
+        }
+        // Tell the quitter that their own session is waiting
+        if (pendingState.quitterId.equals(playerId)) {
+            return "QUIT_PENDING_SELF";
+        }
+        // Tell the opp that the other player has quit and not decided yet
+        if (pendingState.opponentId.equals(playerId)) {
+            return "QUIT_PENDING_OPPONENT";
+        }
+        return "NONE";
+    }
+
+    /**
+     * Returns the game type for a session
+     * @param sessionId active session id
+     * @return game type string or empty string
+     */
+    public String getGameType(String sessionId) {
+        GameEngine engine = sessionEngines.get(sessionId);
+        // return an empty string if the session DNE
+        if (engine == null) {
+            return "";
+        }
+        // return the game type so client can reopen the current screen
+        return engine.getGameType();
+    }
 
     /**
      * Return the player ID of the current turn
