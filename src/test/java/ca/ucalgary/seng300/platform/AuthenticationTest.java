@@ -330,35 +330,35 @@ public class AuthenticationTest {
     @Test
     void addCredentialNullOrEmpty_false() throws Exception {
         String authPath = createEmptyAuthFile();
-        assertFalse(authenticationService.addCredentialToAuthDatabase(100, null, "pass", authPath));
-        assertFalse(authenticationService.addCredentialToAuthDatabase(100, "user", null, authPath));
-        assertFalse(authenticationService.addCredentialToAuthDatabase(100, "", "pass", authPath));
-        assertFalse(authenticationService.addCredentialToAuthDatabase(100, "user", "", authPath));
+        assertFalse(authenticationService.addCredentialToAuthDatabase("100", null, "pass", authPath));
+        assertFalse(authenticationService.addCredentialToAuthDatabase("100", "user", null, authPath));
+        assertFalse(authenticationService.addCredentialToAuthDatabase("100", "", "pass", authPath));
+        assertFalse(authenticationService.addCredentialToAuthDatabase("100", "user", "", authPath));
     }
 
     @Test
     void addCredentialDuplicate_false() throws Exception {
         String authPath = createAuthFileWithUsers();
-        assertFalse(authenticationService.addCredentialToAuthDatabase(150, "alice_1", "newpass", authPath));
+        assertFalse(authenticationService.addCredentialToAuthDatabase("150", "alice_1", "newpass", authPath));
     }
 
     @Test
     void addCredentialSuccessful_true() throws Exception {
         String authPath = createEmptyAuthFile();
-        assertTrue(authenticationService.addCredentialToAuthDatabase(200, "new_user", "Pass123", authPath));
+        assertTrue(authenticationService.addCredentialToAuthDatabase("200", "new_user", "Pass123", authPath));
     }
 
     @Test
     void addCredentialThenVerifyExists() throws Exception {
         String authPath = createEmptyAuthFile();
-        authenticationService.addCredentialToAuthDatabase(200, "new_user", "Pass123", authPath);
+        authenticationService.addCredentialToAuthDatabase("200", "new_user", "Pass123", authPath);
         assertTrue(authenticationService.credentialExistsInAuthDatabase("new_user", authPath));
     }
 
     @Test
     void addCredentialThenAuthenticate() throws Exception {
         String authPath = createEmptyAuthFile();
-        authenticationService.addCredentialToAuthDatabase(200, "new_user", "Pass123", authPath);
+        authenticationService.addCredentialToAuthDatabase("200", "new_user", "Pass123", authPath);
         assertTrue(authenticationService.authenticateFromAuthDatabase("new_user", "Pass123", authPath));
     }
 

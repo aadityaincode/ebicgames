@@ -133,8 +133,8 @@ public class LeaderboardTest {
         ArrayList<Player> unsorted = PlayerDataStore.getAllPlayers();
         ObservableList<Player> sorted = Leaderboard.getTopPlayersByRank();
         assertNotNull(sorted);
-        List<Integer> unsortedIds = unsorted.stream().map(Player::getPlayerId).toList();
-        List<Integer> sortedIds = sorted.stream().map(Player::getPlayerId).toList();
+        List<String> unsortedIds = unsorted.stream().map(Player::getPlayerId).toList();
+        List<String> sortedIds = sorted.stream().map(Player::getPlayerId).toList();
         assertTrue(unsortedIds.containsAll(sortedIds));
     }
 

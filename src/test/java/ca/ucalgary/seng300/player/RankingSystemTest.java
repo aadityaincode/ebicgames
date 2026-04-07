@@ -14,7 +14,7 @@ public class RankingSystemTest {
 
     @BeforeEach
     void setup() {
-        player = new Player(100);
+        player = new Player("100");
     }
 
     // --- initial state ---
@@ -55,8 +55,8 @@ public class RankingSystemTest {
 
     @Test
     void tieChangesMMRLessThanWin() {
-        Player player1 = new Player(101);
-        Player player2 = new Player(102);
+        Player player1 = new Player("101");
+        Player player2 = new Player("102");
 
         player1.setGlobalMMR(0);
         player2.setGlobalMMR(0);
@@ -79,8 +79,8 @@ public class RankingSystemTest {
 
     @Test
     void winningAgainstHigherMMROpponentGivesMoreMMRThanBeatingLower() {
-        Player player1 = new Player(101);
-        Player player2 = new Player(102);
+        Player player1 = new Player("101");
+        Player player2 = new Player("102");
         // silver players
         player1.setGlobalMMR(300);
         player2.setGlobalMMR(300);

@@ -15,8 +15,8 @@ public class RockPaperScissorsGameEngineTest {
 
     @BeforeEach
     void setup() {
-        player1 = new Player(1);
-        player2 = new Player(2);
+        player1 = new Player("1");
+        player2 = new Player("2");
         engine = new RPSGameEngine();
         gameState = (RPSGameState) engine.createInitialState(new Player[]{player1, player2});
     }

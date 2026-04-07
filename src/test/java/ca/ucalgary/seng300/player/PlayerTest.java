@@ -14,7 +14,7 @@ public class PlayerTest {
 
     @BeforeEach
     void setup() {
-        player = new Player(100);
+        player = new Player("100");
     }
 
     // --- getStatsForGame ---
@@ -67,13 +67,13 @@ public class PlayerTest {
 
     @Test
     void testPlayerCreation_CorrectPlayerId() {
-        Player newPlayer = new Player(42);
+        Player newPlayer = new Player("42");
         assertEquals(42, newPlayer.getPlayerId());
     }
 
     @Test
     void testPlayerCreation_DefaultValues() {
-        Player newPlayer = new Player(1);
+        Player newPlayer = new Player("1");
         assertEquals("", newPlayer.getUsername());
         assertEquals("", newPlayer.getPassword());
         assertEquals(Rank.BRONZE, newPlayer.getGlobalRank());

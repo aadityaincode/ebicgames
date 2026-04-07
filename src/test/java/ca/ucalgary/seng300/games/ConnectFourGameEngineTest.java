@@ -17,8 +17,8 @@ public class ConnectFourGameEngineTest {
     @BeforeEach
     void setup(){
         engine = new CFourGameEngine();
-        player1 = new Player(1);
-        player2 = new Player(2);
+        player1 = new Player("1");
+        player2 = new Player("2");
         gameState = (CFourGameState) engine.createInitialState(new Player[]{player1, player2});
     }
 

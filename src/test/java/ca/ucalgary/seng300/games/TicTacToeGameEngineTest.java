@@ -15,8 +15,8 @@ public class TicTacToeGameEngineTest {
     @BeforeEach
     void setup(){
         engine = new TTTGameEngine();
-        player1 = new Player(1);
-        player2 = new Player(2);
+        player1 = new Player("1");
+        player2 = new Player("2");
         gameState = (TTTGameState) engine.createInitialState(new Player[]{player1, player2});
     }
 

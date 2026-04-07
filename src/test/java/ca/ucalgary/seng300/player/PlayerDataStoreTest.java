@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -85,7 +86,7 @@ public class PlayerDataStoreTest {
     @Test
     void getAllPlayers_correctlyMapsPlayerId() throws IOException {
         ArrayList<Player> players = PlayerDataStore.getAllPlayers();
-        assertEquals(100001, players.get(0).getPlayerId());
+        assertEquals("100001", players.get(0).getPlayerId());
     }
 
     @Test
@@ -107,7 +108,7 @@ public class PlayerDataStoreTest {
 
     @Test
     void addPlayer_increasesPlayerCount() throws IOException {
-        Player newPlayer = new Player(100099);
+        Player newPlayer = new Player("100099");
         newPlayer.updateUsername("testUser");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
@@ -120,21 +121,21 @@ public class PlayerDataStoreTest {
 
     @Test
     void addPlayer_newPlayerIsRetrievable() throws IOException {
-        Player newPlayer = new Player(100099);
+        Player newPlayer = new Player("100099");
         newPlayer.updateUsername("testUser");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
 
         PlayerDataStore.addPlayer(newPlayer);
 
-        Player retrieved = PlayerDataStore.findPlayerByPlayerId(100099);
+        Player retrieved = PlayerDataStore.findPlayerByPlayerId("100099");
         assertNotNull(retrieved);
         assertEquals("testUser", retrieved.getUsername());
     }
 
     @Test
     void addPlayer_persistsToSameFile() throws IOException {
-        Player newPlayer = new Player(100099);
+        Player newPlayer = new Player("100099");
         newPlayer.updateUsername("testUser");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
@@ -143,7 +144,7 @@ public class PlayerDataStoreTest {
 
         // Re-read the file from scratch to confirm it was persisted
         ArrayList<Player> players = PlayerDataStore.getAllPlayers();
-        assertTrue(players.stream().anyMatch(p -> p.getPlayerId() == 100099));
+        assertTrue(players.stream().anyMatch(p -> Objects.equals(p.getPlayerId(), "100099")));
     }
 
     // -------------------------------------------------------------------------
@@ -152,28 +153,28 @@ public class PlayerDataStoreTest {
 
     @Test
     void removePlayer_decreasesPlayerCount() throws IOException {
-        PlayerDataStore.removePlayer(100001);
+        PlayerDataStore.removePlayer("100001");
         ArrayList<Player> players = PlayerDataStore.getAllPlayers();
         assertEquals(1, players.size());
     }
 
     @Test
     void removePlayer_correctPlayerIsRemoved() throws IOException {
-        PlayerDataStore.removePlayer(100001);
-        Player removed = PlayerDataStore.findPlayerByPlayerId(100001);
+        PlayerDataStore.removePlayer("100001");
+        Player removed = PlayerDataStore.findPlayerByPlayerId("100001");
         assertNull(removed);
     }
 
     @Test
     void removePlayer_otherPlayersUnaffected() throws IOException {
-        PlayerDataStore.removePlayer(100001);
-        Player remaining = PlayerDataStore.findPlayerByPlayerId(100002);
+        PlayerDataStore.removePlayer("100001");
+        Player remaining = PlayerDataStore.findPlayerByPlayerId("100002");
         assertNotNull(remaining);
     }
 
     @Test
     void removePlayer_nonExistentId_doesNothing() throws IOException {
-        PlayerDataStore.removePlayer(999999);
+        PlayerDataStore.removePlayer("999999");
         ArrayList<Player> players = PlayerDataStore.getAllPlayers();
         assertEquals(2, players.size()); // unchanged
     }
@@ -184,14 +185,14 @@ public class PlayerDataStoreTest {
 
     @Test
     void findPlayerByPlayerId_returnsCorrectPlayer() throws IOException {
-        Player player = PlayerDataStore.findPlayerByPlayerId(100002);
+        Player player = PlayerDataStore.findPlayerByPlayerId("100002");
         assertNotNull(player);
         assertEquals("pixelKnight", player.getUsername());
     }
 
     @Test
     void findPlayerByPlayerId_nonExistentId_returnsNull() throws IOException {
-        Player player = PlayerDataStore.findPlayerByPlayerId(999999);
+        Player player = PlayerDataStore.findPlayerByPlayerId("999999");
         assertNull(player);
     }
 
@@ -201,29 +202,29 @@ public class PlayerDataStoreTest {
 
     @Test
     void playerExists_existingPlayer_returnsTrue() throws IOException {
-        assertTrue(PlayerDataStore.playerExists(100001));
+        assertTrue(PlayerDataStore.playerExists("100001"));
     }
 
     @Test
     void playerExists_nonExistentPlayer_returnsFalse() throws IOException {
-        assertFalse(PlayerDataStore.playerExists(999999));
+        assertFalse(PlayerDataStore.playerExists("999999"));
     }
 
     @Test
     void playerExists_afterRemoval_returnsFalse() throws IOException {
-        PlayerDataStore.removePlayer(100001);
-        assertFalse(PlayerDataStore.playerExists(100001));
+        PlayerDataStore.removePlayer("100001");
+        assertFalse(PlayerDataStore.playerExists("100001"));
     }
 
     @Test
     void playerExists_afterAdd_returnsTrue() throws IOException {
-        Player newPlayer = new Player(100099);
+        Player newPlayer = new Player("100099");
         newPlayer.updateUsername("testUser");
         newPlayer.setPassword("pass123");
         newPlayer.setGlobalMMR(500);
 
         PlayerDataStore.addPlayer(newPlayer);
-        assertTrue(PlayerDataStore.playerExists(100099));
+        assertTrue(PlayerDataStore.playerExists("100099"));
     }
 
     // -------------------------------------------------------------------------

@@ -23,8 +23,8 @@ public class GameSessionFlowTest {
     @BeforeEach
     void setUp() {
         gameSessionManager = new GameSessionManager();
-        player1 = new Player(101);
-        player2 = new Player(102);
+        player1 = new Player("101");
+        player2 = new Player("102");
     }
     
     // --- Rock Paper Scissors Flow ---

@@ -19,8 +19,8 @@ public class GameSessionManagerTest {
     @BeforeEach
     void setUp() {
         gameSessionManager = new GameSessionManager();
-        player1 = new Player(101);
-        player2 = new Player(102);
+        player1 = new Player("101");
+        player2 = new Player("102");
     }
 
     // --- startSession ---
