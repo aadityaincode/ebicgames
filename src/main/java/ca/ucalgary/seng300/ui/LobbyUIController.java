@@ -163,7 +163,7 @@ public class LobbyUIController {
                 if (selectedPlayer != null) {
                     listOfPlayers.setVisible(false);
 
-                    loadFXML("ProfileDashboard", 900, 720, menuBtn);
+                    loadFXML("ProfileDashboard", 900, 800, menuBtn);
                 }
             }
         });
@@ -287,7 +287,7 @@ public class LobbyUIController {
      *
      * @param event action triggered when "view profile" is pressed
      */
-    public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", 1280, 720, menuBtn);}
+    public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", 900, 800, menuBtn);}
 
     /**
      * Filters active usernames based on the text in the search bar

@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.TextFlow?>
 
 <VBox prefHeight="720.0" prefWidth="900.0" spacing="20.0" style="-fx-background-color: #0a0a0a; -fx-padding: 20;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ProfileDashboardController">
 
@@ -39,6 +40,12 @@
                 <Font name="Silom" size="18.0" />
             </font>
         </Label>
+        
+        <Label fx:id="rankLabel" text="Rank: Loading..." textFill="#a78bfa">
+            <font>
+                <Font name="Silom" size="18.0" />
+            </font>
+        </Label>
     </VBox>
 
     <!-- Stats Section -->
@@ -49,15 +56,15 @@
             </font>
         </Label>
 
-        <HBox spacing="40.0">
-            <!-- Wins/Losses -->
-            <VBox spacing="5.0">
-                <Label text="Record:" textFill="#ffffff">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Label>
+        <!-- Record Section -->
+        <VBox spacing="8.0">
+            <Label text="Record:" textFill="#ffffff">
+                <font>
+                    <Font name="Silom" size="13.0" />
+                </font>
+            </Label>
 
+            <HBox spacing="30.0">
                 <HBox spacing="10.0">
                     <Label text="Wins:" textFill="#ffffff">
                         <font>
@@ -66,20 +73,48 @@
                     </Label>
                     <Label fx:id="winsLabel" text="0" textFill="#28c840">
                         <font>
-                            <Font name="Silom" size="16.0" />
+                            <Font name="Silom" size="13.0" />
                         </font>
                     </Label>
                 </HBox>
 
+                <HBox spacing="10.0">
+                    <Label text="Total Games:" textFill="#ffffff">
+                        <font>
+                            <Font name="Silom" size="13.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="totalGamesLabel" text="0" textFill="#28c840">
+                        <font>
+                            <Font name="Silom" size="13.0" />
+                        </font>
+                    </Label>
+                </HBox>
+
+                <HBox spacing="10.0">
+                    <Label text="Win Rate:" textFill="#ffffff">
+                        <font>
+                            <Font name="Silom" size="13.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="winRateLabel" text="0.0%" textFill="#28c840">
+                        <font>
+                            <Font name="Silom" size="13.0" />
+                        </font>
+                    </Label>
+                </HBox>
+            </HBox>
+
+            <HBox spacing="30.0">
                 <HBox spacing="10.0">
                     <Label text="Losses:" textFill="#ffffff">
                         <font>
                             <Font name="Silom" size="13.0" />
                         </font>
                     </Label>
-                    <Label fx:id="lossesLabel" text="0" textFill="#28c840">
+                    <Label fx:id="lossesLabel" text="0" textFill="#ffffff">
                         <font>
-                            <Font name="Silom" size="16.0" />
+                            <Font name="Silom" size="13.0" />
                         </font>
                     </Label>
                 </HBox>
@@ -90,42 +125,24 @@
                             <Font name="Silom" size="13.0" />
                         </font>
                     </Label>
-                    <Label fx:id="tiesLabel" text="0" textFill="#28c840">
+                    <Label fx:id="tiesLabel" text="0" textFill="#ffffff">
                         <font>
-                            <Font name="Silom" size="16.0" />
+                            <Font name="Silom" size="13.0" />
                         </font>
                     </Label>
                 </HBox>
-            </VBox>
+            </HBox>
+        </VBox>
 
-            <!-- Rating -->
-            <VBox spacing="5.0">
-                <Label text="Rating:" textFill="#ffffff">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Label>
-                <Label fx:id="ratingLabel" text="0" textFill="#28c840">
-                    <font>
-                        <Font name="Silom" size="16.0" />
-                    </font>
-                </Label>
-            </VBox>
-
-            <!-- Win Rate -->
-            <VBox spacing="5.0">
-                <Label text="Win Rate:" textFill="#ffffff">
-                    <font>
-                        <Font name="Silom" size="13.0" />
-                    </font>
-                </Label>
-                <Label fx:id="winRateLabel" text="0.0%" textFill="#28c840">
-                    <font>
-                        <Font name="Silom" size="16.0" />
-                    </font>
-                </Label>
-            </VBox>
-        </HBox>
+        <!-- Games by Type Section -->
+        <VBox spacing="8.0">
+            <Label text="Games by Type:" textFill="#a78bfa">
+                <font>
+                    <Font name="Silom" size="13.0" />
+                </font>
+            </Label>
+            <TextFlow fx:id="gamesBreakdownLabel" style="-fx-font-family: Silom; -fx-font-size: 13;" />
+        </VBox>
     </VBox>
 
     <!-- Recent Matches Section -->
