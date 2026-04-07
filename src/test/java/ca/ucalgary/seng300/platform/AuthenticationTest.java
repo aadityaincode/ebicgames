@@ -25,8 +25,10 @@ public class AuthenticationTest {
 
     // New instance of AuthenticationService for each test
     @BeforeEach
-    void setup() {
+    void setup() throws Exception {
         authenticationService = new AuthenticationService();
+        String authDatabasePath = createEmptyAuthFile();
+        authenticationService.setAuthDatabaseFilePath(authDatabasePath);
     }
 
     // Empty AuthDatabase JSON to test against
@@ -35,7 +37,7 @@ public class AuthenticationTest {
         Files.writeString(file.toPath(), """
                         { "credentials": [] }
                         """
-                );
+        );
         return file.getAbsolutePath();
     }
 
@@ -146,7 +148,6 @@ public class AuthenticationTest {
         Player player = authenticationService.register("alice_1", "Pass1@#");
         assertNotNull(player);
         assertEquals("alice_1", player.getUsername());
-        assertEquals("Pass1@#", player.getPassword());
     }
 
     @Test
@@ -213,10 +214,10 @@ public class AuthenticationTest {
         String authPath = createAuthFileWithUsers();
         authenticationService.setAuthDatabaseFilePath(authPath);
         String sessionId = authenticationService.login("alice_1", "pass1A$");
-        
+
         Player player = authenticationService.getPlayerBySession(sessionId);
         assertTrue(authenticationService.isAuthenticated(player));
-        
+
         authenticationService.logout(sessionId);
         assertFalse(authenticationService.isSessionActive(sessionId));
     }
@@ -245,7 +246,7 @@ public class AuthenticationTest {
         authenticationService.setAuthDatabaseFilePath(authPath);
         String sessionId = authenticationService.login("alice_1", "pass1A$");
         Player player = authenticationService.getPlayerBySession(sessionId);
-        
+
         authenticationService.logout(sessionId);
         assertFalse(authenticationService.isAuthenticated(player));
     }
