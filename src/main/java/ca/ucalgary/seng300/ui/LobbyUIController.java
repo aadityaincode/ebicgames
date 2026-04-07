@@ -114,6 +114,8 @@ public class LobbyUIController {
 
     private ScheduledExecutorService scheduler;
 
+    private volatile boolean turnPopupShowing = false;
+
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -186,9 +188,12 @@ public class LobbyUIController {
 
         Platform.runLater(this::configureLobbyWindow);
 
-        // Start background polling for queue sizes
+        // Start background polling for queue sizes and pending quit popup checks
         scheduler = Executors.newScheduledThreadPool(1);
-        scheduler.scheduleAtFixedRate(this::pollAndUpdateQueueSizes, 0, 1500, TimeUnit.MILLISECONDS);
+        scheduler.scheduleAtFixedRate(() -> {
+            pollAndUpdateQueueSizes();
+            pollForPendingQuitPopup();
+        }, 0, 1500, TimeUnit.MILLISECONDS);
     }
 
     /**
@@ -383,6 +388,32 @@ public class LobbyUIController {
             });
         } catch (Exception e) {
             // Silently fail - networking may be temporarily unavailable
+        }
+    }
+
+    /**
+     * Polls for a pending quit state belonging to the current player
+     * if found it opens the resume/dismiss popup in the lobby
+     */
+    private void pollForPendingQuitPopup() {
+        try {
+            // Do nothing if no player is loaded or popup is already on screen
+            if (currentPlayer == null || turnPopupShowing) {
+                return;
+            }
+            ClientNetworkingBus client = MainApp.getNetworkingClient();
+            String sessionId = client.GetSessionID(currentPlayer.getPlayerId());
+
+            // Ignore empty or invaild session ids
+            if (sessionId == null || sessionId.isBlank() || sessionId.equals("0")) {
+                return;
+            }
+            String quitStatus = client.GetQuitStatus(sessionId, currentPlayer.getPlayerId());
+            // Show the popup only when this player is the one who quit
+            if ("QUIT_PENDING_SELF".equals(quitStatus)) {
+                //Platform.runLater(() -> showTurnPopup(sessionId));
+            }
+        } catch (Exception e) {
         }
     }
 
