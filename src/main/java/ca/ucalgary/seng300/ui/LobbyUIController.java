@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 
 import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
-import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.Leaderboard;
 import ca.ucalgary.seng300.service.Matchmaking;
@@ -27,7 +26,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -671,6 +677,11 @@ public class LobbyUIController {
 
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
+        
+        Stage parentWindow = (Stage) menuBtn.getScene().getWindow();
+        popup.setX(parentWindow.getX() + (parentWindow.getWidth() - 510) / 2);
+        popup.setY(parentWindow.getY() + (parentWindow.getHeight() - 450) / 2);
+        
         popup.show();
     }
 

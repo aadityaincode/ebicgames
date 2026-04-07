@@ -285,14 +285,17 @@ public class TicTacToeController {
      * Display game result: player 1 wins, player 2 wins, or game tied
      */
     public void switchToWinnerScreen(String currentWinner) {
+        Stage gameWindow = (Stage) quitGameButton.getScene().getWindow();
+        
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
         popup.initStyle(StageStyle.UNDECORATED);
+        popup.initOwner(gameWindow);  // Set the game window as owner so it stays on top
 
         String displayText;
         String displayColour;
         AnchorPane root = new AnchorPane();
-        root.setPrefSize(900, 700);
+        root.setPrefSize(500, 350);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
         // Display which player won
@@ -313,15 +316,15 @@ public class TicTacToeController {
 
         Label title = new Label(displayText);
         title.setLayoutX(0);
-        title.setLayoutY(200);
-        title.setPrefWidth(900);
+        title.setLayoutY(80);
+        title.setPrefWidth(500);
         title.setAlignment(Pos.CENTER);
         title.setTextFill(Color.web(displayColour));
-        title.setFont(Font.font("Silom", 70));
+        title.setFont(Font.font("Silom", 45));
 
         Button returnToLobbyBtn = new Button("Return to lobby");
-        returnToLobbyBtn.setLayoutX(350);
-        returnToLobbyBtn.setLayoutY(450);
+        returnToLobbyBtn.setLayoutX(150);
+        returnToLobbyBtn.setLayoutY(220);
         returnToLobbyBtn.setPrefSize(200, 60);
         returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
         returnToLobbyBtn.setOnAction(e-> {
@@ -355,6 +358,11 @@ public class TicTacToeController {
         root.getChildren().addAll(title, returnToLobbyBtn);
         Scene scene = new Scene(root);
         popup.setScene(scene);
+        
+        // Center the popup on the game window
+        popup.setX(gameWindow.getX() + (gameWindow.getWidth() - 500) / 2);
+        popup.setY(gameWindow.getY() + (gameWindow.getHeight() - 350) / 2);
+        
         popup.show();
     }
 
