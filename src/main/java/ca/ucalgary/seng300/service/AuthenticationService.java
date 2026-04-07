@@ -27,7 +27,8 @@ public class AuthenticationService {
 
     private static final int MIN_PLAYER_ID = 100;
     private static final int MAX_PLAYER_ID = 10_000;
-    private static final String PLAYER_DATABASE_FILE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
@@ -36,9 +37,6 @@ public class AuthenticationService {
 
     // single instance responsible for managing platform sessions (sessionId → Player)
     private final PlatformSessionManager platformSessionManager = new PlatformSessionManager();
-
-    // Auth database file path
-    private String authenticationFilePath = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
 
     // Main methods
     /**
@@ -64,7 +62,7 @@ public class AuthenticationService {
 
         if (credentialExistsInAuthDatabase(
                 trimmedUsername,
-                authenticationFilePath)) {
+                AUTH_DATABASE_PATH)) {
             return null;
         }
 
@@ -90,7 +88,7 @@ public class AuthenticationService {
                     playerId,
                     trimmedUsername,
                     hashedPassword,
-                    authenticationFilePath
+                    AUTH_DATABASE_PATH
             );
 
             if (!added) {
@@ -139,8 +137,7 @@ public class AuthenticationService {
 
         boolean valid = authenticateFromAuthDatabase(
                 trimmedUsername,
-                password,
-                authenticationFilePath
+                password
         );
 
         if (!valid) {
@@ -237,7 +234,7 @@ public class AuthenticationService {
     /**
      * Validates credentials against the auth database JSON.
      */
-    public boolean authenticateFromAuthDatabase(String username, String password, String filePath) {
+    public boolean authenticateFromAuthDatabase(String username, String password) {
         if (username == null || password == null || username.isBlank() || password.isBlank()) {
             return false;
         }
@@ -252,7 +249,7 @@ public class AuthenticationService {
 
         try {
             ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode root = mapper.readTree(new File(AUTH_DATABASE_PATH));
             JsonNode credentials = root.get("credentials");
 
             if (!(credentials instanceof ArrayNode credentialArray)) {
@@ -372,11 +369,11 @@ public class AuthenticationService {
             return true;
         }
 
-        if (playerIdExistsInAuthDatabase(playerId, authenticationFilePath)) {
+        if (playerIdExistsInAuthDatabase(playerId, AUTH_DATABASE_PATH)) {
             return true;
         }
 
-        return playerIdExistsInPlayerDatabase(playerId, PLAYER_DATABASE_FILE_PATH);
+        return playerIdExistsInPlayerDatabase(playerId, PLAYER_DATABASE_PATH);
     }
 
     private boolean playerIdExistsInRegisteredPlayers(int playerId) {
@@ -569,17 +566,16 @@ public class AuthenticationService {
     /**
      * Retrieves the playerId for a given username from the auth database.
      * @param username the username to look up
-     * @param filePath the path to the auth database file
      * @return the playerId if found, or 0 if not found
      */
-    public int getPlayerIdFromAuthDatabase(String username, String filePath) {
-        if (username == null || username.isBlank() || filePath == null) {
+    public int getPlayerIdFromAuthDatabase(String username) {
+        if (username == null || username.isBlank() || AUTH_DATABASE_PATH == null) {
             return 0;
         }
 
         try {
             ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode root = mapper.readTree(new File(AUTH_DATABASE_PATH));
             JsonNode credentials = root.get("credentials");
 
             if (!(credentials instanceof ArrayNode credentialArray)) {
@@ -602,7 +598,12 @@ public class AuthenticationService {
     // Configuration methods
     public void setAuthDatabaseFilePath(String authDatabaseFilePath) {
         if (authDatabaseFilePath != null && !authDatabaseFilePath.isBlank()) {
-            this.authenticationFilePath = authDatabaseFilePath;
+            AUTH_DATABASE_PATH = authDatabaseFilePath;
+        }
+    }
+    public void setPlayerDatabaseFilePath(String playerDatabaseFilePath) {
+        if (playerDatabaseFilePath != null && !playerDatabaseFilePath.isBlank()) {
+            PLAYER_DATABASE_PATH = playerDatabaseFilePath;
         }
     }
 }
