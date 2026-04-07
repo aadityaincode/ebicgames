@@ -12,10 +12,9 @@ import ca.ucalgary.seng300.game.engine.CFourGameEngine;
 import ca.ucalgary.seng300.game.engine.GameEngine;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.engine.TTTGameEngine;
+import ca.ucalgary.seng300.game.state.CFourGameState;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.service.PlayerDataStore;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
 
 /**
  * Primary service for handling game sessions using session IDs and players
@@ -148,13 +147,20 @@ public class GameSessionManager {
      * @return the winner ID, or invalid session string statement
      */
     public String GetWinnerID(String SessionID) {
-        Object state = sessionStates.get(SessionID);
-        GameEngine engine = sessionEngines.get(SessionID);
+        try {
+            Object state = sessionStates.get(SessionID);
+            GameEngine engine = sessionEngines.get(SessionID);
 
-        if (state == null || engine == null) {
-            return "INVALID_SESSION";
+            if (state == null || engine == null) {
+                return "INVALID_SESSION";
+            }
+            String winnerId = engine.getWinnerId(state);
+            return winnerId != null ? winnerId : "";
+        } catch (Exception e) {
+            System.err.println("Error in GetWinnerID: " + e.getMessage());
+            e.printStackTrace();
+            return "";  // Return empty string on error, not error message
         }
-        return engine.getWinnerId(state);
     }
 
     /**
@@ -188,6 +194,20 @@ public class GameSessionManager {
                 for (int row = 0; row < 3; row++) {
                     for (int col = 0; col < 3; col++) {
                         if (board[row][col] != '\u0000') {
+                            if (!sb.isEmpty()) sb.append("|");
+                            sb.append(board[row][col]).append(",").append(row).append(",").append(col);
+                        }
+                    }
+                }
+                yield sb.toString();
+            }
+            case "Connect4" -> {
+                CFourGameState c4State = (CFourGameState) state;
+                int[][] board = c4State.getBoard();
+                StringBuilder sb = new StringBuilder();
+                for (int row = 0; row < 6; row++) {
+                    for (int col = 0; col < 7; col++) {
+                        if (board[row][col] != 0) {
                             if (!sb.isEmpty()) sb.append("|");
                             sb.append(board[row][col]).append(",").append(row).append(",").append(col);
                         }
