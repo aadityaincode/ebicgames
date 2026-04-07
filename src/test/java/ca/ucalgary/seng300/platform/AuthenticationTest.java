@@ -257,39 +257,39 @@ public class AuthenticationTest {
     @Test
     void authenticateFromDbNullOrEmptyParams_false() throws Exception {
         String authPath = createAuthFileWithUsers();
-        assertFalse(authenticationService.authenticateFromAuthDatabase(null, "pass", authPath));
-        assertFalse(authenticationService.authenticateFromAuthDatabase("user", null, authPath));
-        assertFalse(authenticationService.authenticateFromAuthDatabase("", "pass", authPath));
-        assertFalse(authenticationService.authenticateFromAuthDatabase("user", "", authPath));
+        assertFalse(authenticationService.authenticateFromAuthDatabase(null, "pass"));
+        assertFalse(authenticationService.authenticateFromAuthDatabase("user", null));
+        assertFalse(authenticationService.authenticateFromAuthDatabase("", "pass"));
+        assertFalse(authenticationService.authenticateFromAuthDatabase("user", ""));
     }
 
     @Test
     void authenticateFromDbWrongUsername_false() throws Exception {
         String authPath = createAuthFileWithUsers();
-        assertFalse(authenticationService.authenticateFromAuthDatabase("wrong_user", "pass1A$", authPath));
+        assertFalse(authenticationService.authenticateFromAuthDatabase("wrong_user", "pass1A$"));
     }
 
     @Test
     void authenticateFromDbWrongPassword_false() throws Exception {
         String authPath = createAuthFileWithUsers();
-        assertFalse(authenticationService.authenticateFromAuthDatabase("alice_1", "wrongpass", authPath));
+        assertFalse(authenticationService.authenticateFromAuthDatabase("alice_1", "wrongpass"));
     }
 
     @Test
     void authenticateFromDbCorrect_true() throws Exception {
         String authPath = createAuthFileWithUsers();
-        assertTrue(authenticationService.authenticateFromAuthDatabase("alice_1", "pass1A$", authPath));
+        assertTrue(authenticationService.authenticateFromAuthDatabase("alice_1", "pass1A$"));
     }
 
     @Test
     void authenticateFromDbCaseInsensitive_true() throws Exception {
         String authPath = createAuthFileWithUsers();
-        assertTrue(authenticationService.authenticateFromAuthDatabase("ALICE_1", "pass1A$", authPath));
+        assertTrue(authenticationService.authenticateFromAuthDatabase("ALICE_1", "pass1A$"));
     }
 
     @Test
     void authenticateFromDbInvalidPath_false() {
-        assertFalse(authenticationService.authenticateFromAuthDatabase("alice_1", "pass1A$", "/invalid/path.json"));
+        assertFalse(authenticationService.authenticateFromAuthDatabase("alice_1", "pass1A$"));
     }
 
 
@@ -360,7 +360,7 @@ public class AuthenticationTest {
     void addCredentialThenAuthenticate() throws Exception {
         String authPath = createEmptyAuthFile();
         authenticationService.addCredentialToAuthDatabase(200, "new_user", "Pass123", authPath);
-        assertTrue(authenticationService.authenticateFromAuthDatabase("new_user", "Pass123", authPath));
+        assertTrue(authenticationService.authenticateFromAuthDatabase("new_user", "Pass123"));
     }
 
 }
