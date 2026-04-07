@@ -11,6 +11,9 @@ import java.util.HashSet; //creates hash
 import java.util.Map; //encodes hash into the readable text (64 possible symbols to use)
 import java.util.Set; //use standard encodings
 
+import ca.ucalgary.seng300.app.MainApp;
+import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.core.PlatformCore;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -24,21 +27,24 @@ import ca.ucalgary.seng300.domain.Player;
  */
 
 public class AuthenticationService {
-
     private static final int MIN_PLAYER_ID = 100;
     private static final int MAX_PLAYER_ID = 10_000;
-    private static String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
-    private static String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final Map<String, Player> registeredPlayers = new HashMap<>(); // username (key) -> Player (value)
-
     private final Set<Player> authenticatedPlayers = new HashSet<>(); // all players who are now logged in
 
-    // single instance responsible for managing platform sessions (sessionId → Player)
-    private final PlatformSessionManager platformSessionManager = new PlatformSessionManager();
+    private PlatformSessionManager platformSessionManager;
+    private PlatformCore platformCore;
 
-    // Main methods
+    /**
+     * Initialize authentication (waits for server to process platform core)
+     */
+    public void initialize(PlatformSessionManager currentSessionManager) {
+        this.platformCore = ServerApp.getPlatformCore();
+        this.platformSessionManager = currentSessionManager;
+    }
+
     /**
      * Registers a new player in the platform.
      * Validates the provided username, and password before creating a new Player.
@@ -62,7 +68,7 @@ public class AuthenticationService {
 
         if (credentialExistsInAuthDatabase(
                 trimmedUsername,
-                AUTH_DATABASE_PATH)) {
+                platformCore.getAuthenticationDatabasePath())) {
             return null;
         }
 
@@ -88,7 +94,7 @@ public class AuthenticationService {
                     playerId,
                     trimmedUsername,
                     hashedPassword,
-                    AUTH_DATABASE_PATH
+                    platformCore.getAuthenticationDatabasePath()
             );
 
             if (!added) {
@@ -249,7 +255,7 @@ public class AuthenticationService {
 
         try {
             ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(AUTH_DATABASE_PATH));
+            JsonNode root = mapper.readTree(new File(platformCore.getAuthenticationDatabasePath()));
             JsonNode credentials = root.get("credentials");
 
             if (!(credentials instanceof ArrayNode credentialArray)) {
@@ -369,11 +375,11 @@ public class AuthenticationService {
             return true;
         }
 
-        if (playerIdExistsInAuthDatabase(playerId, AUTH_DATABASE_PATH)) {
+        if (playerIdExistsInAuthDatabase(playerId, platformCore.getAuthenticationDatabasePath())) {
             return true;
         }
 
-        return playerIdExistsInPlayerDatabase(playerId, PLAYER_DATABASE_PATH);
+        return playerIdExistsInPlayerDatabase(playerId, platformCore.getPlayerDatabasePath());
     }
 
     private boolean playerIdExistsInRegisteredPlayers(int playerId) {
@@ -569,13 +575,13 @@ public class AuthenticationService {
      * @return the playerId if found, or 0 if not found
      */
     public int getPlayerIdFromAuthDatabase(String username) {
-        if (username == null || username.isBlank() || AUTH_DATABASE_PATH == null) {
+        if (username == null || username.isBlank() || platformCore.getAuthenticationDatabasePath() == null) {
             return 0;
         }
 
         try {
             ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(new File(AUTH_DATABASE_PATH));
+            JsonNode root = mapper.readTree(new File(platformCore.getAuthenticationDatabasePath()));
             JsonNode credentials = root.get("credentials");
 
             if (!(credentials instanceof ArrayNode credentialArray)) {
@@ -593,17 +599,5 @@ public class AuthenticationService {
         }
 
         return 0;
-    }
-
-    // Configuration methods
-    public void setAuthDatabaseFilePath(String authDatabaseFilePath) {
-        if (authDatabaseFilePath != null && !authDatabaseFilePath.isBlank()) {
-            AUTH_DATABASE_PATH = authDatabaseFilePath;
-        }
-    }
-    public void setPlayerDatabaseFilePath(String playerDatabaseFilePath) {
-        if (playerDatabaseFilePath != null && !playerDatabaseFilePath.isBlank()) {
-            PLAYER_DATABASE_PATH = playerDatabaseFilePath;
-        }
     }
 }

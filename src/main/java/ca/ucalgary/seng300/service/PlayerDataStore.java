@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 
+import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.core.PlatformCore;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -20,7 +22,8 @@ import ca.ucalgary.seng300.domain.Player;
  */
 
 public class PlayerDataStore {
-    public static String filePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static final PlatformCore platformCore = ServerApp.getPlatformCore();
+
     /**
      * Primary method for adding a player to the database
      * @param player the player instance that will be added to the database
@@ -30,7 +33,7 @@ public class PlayerDataStore {
         ObjectMapper mapper = new ObjectMapper();
         Map<String, GameStats> playerStats = player.getAllStats();
 
-        JsonNode root = mapper.readTree(new File(filePath));
+        JsonNode root = mapper.readTree(new File(platformCore.getPlayerDatabasePath()));
         ArrayNode playersArray = (ArrayNode) root.get("players");
 
         ObjectNode newPlayer = mapper.createObjectNode();
@@ -53,7 +56,7 @@ public class PlayerDataStore {
         newPlayer.set("statsByGame", statsByGame);
 
         playersArray.add(newPlayer);
-        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(platformCore.getPlayerDatabasePath()), root);
     }
 
     /**
@@ -64,7 +67,7 @@ public class PlayerDataStore {
     public static void removePlayer(int playerId) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
-        JsonNode root = mapper.readTree(new File(filePath));
+        JsonNode root = mapper.readTree(new File(platformCore.getPlayerDatabasePath()));
         ArrayNode playersArray = (ArrayNode) root.get("players");
 
         for (int i = 0; i<playersArray.size(); i++) {
@@ -73,12 +76,12 @@ public class PlayerDataStore {
                 break;
             }
         }
-        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(platformCore.getPlayerDatabasePath()), root);
     }
 
     public static Boolean updatePlayer(Player player) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
-        JsonNode root = mapper.readTree(new File(filePath));
+        JsonNode root = mapper.readTree(new File(platformCore.getPlayerDatabasePath()));
         ArrayNode playersArray = (ArrayNode) root.get("players");
 
         for (int i = 0; i < playersArray.size(); i++) {
@@ -104,7 +107,7 @@ public class PlayerDataStore {
                 updatedPlayer.set("statsByGame", statsByGame);
 
                 playersArray.set(i, updatedPlayer);
-                mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), root);
+                mapper.writerWithDefaultPrettyPrinter().writeValue(new File(platformCore.getPlayerDatabasePath()), root);
                 return true;
             }
         }
@@ -168,7 +171,7 @@ public class PlayerDataStore {
      */
     public static ArrayList<Player> getAllPlayers() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
-        JsonNode root = mapper.readTree(new File(filePath));
+        JsonNode root = mapper.readTree(new File(platformCore.getPlayerDatabasePath()));
         JsonNode playersNode = root.get("players");
 
         ArrayList<Player> players = new ArrayList<>();

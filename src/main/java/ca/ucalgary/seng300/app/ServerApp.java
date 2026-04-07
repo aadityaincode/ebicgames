@@ -17,6 +17,7 @@ public class ServerApp {
 
     // Main Server Entrypoint
     public static void main(String[] args) {
+        PLATFORM_CORE.initialize();
 
         // Create Server Instance
         Javalin app = Javalin.create().start(3000);

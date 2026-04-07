@@ -12,7 +12,6 @@ import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
-import static ca.ucalgary.seng300.service.PlayerDataStore.filePath;
 import ca.ucalgary.seng300.service.RegistrationStatus;
 
 /**
@@ -29,6 +28,9 @@ public class PlatformCore {
     public Map<String, Player[]> ActiveGames = new HashMap<>();
     private final Map<String, String> sessionChatMessages = new HashMap<>();  // Store chat messages per session
 
+    private String authenticationDatabasePath = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
+    private String playerDatabasePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+
     /**
      * Creates a platform core with default service instances.
      */
@@ -39,7 +41,6 @@ public class PlatformCore {
         this.platformSessionManager = new PlatformSessionManager();
         this.matchmakingByGame = new HashMap<>();
         this.availableGames = new ArrayList<>();
-        initializeAvailableGames();
         this.notificationService.setSessionManager(this.platformSessionManager);
     }
 
@@ -58,18 +59,18 @@ public class PlatformCore {
         this.platformSessionManager = platformSessionManager;
         this.matchmakingByGame = new HashMap<>();
         this.availableGames = new ArrayList<>();
-        initializeAvailableGames();
         this.notificationService.setSessionManager(this.platformSessionManager);
     }
 
     /**
-     * Adds the game types that can be shown in the lobby.
+     * Initializes the platform core
      */
-    private void initializeAvailableGames() {
+    public void initialize() {
         this.availableGames.add("Random");
         this.availableGames.add("TicTacToe");
         this.availableGames.add("RPS");
         this.availableGames.add("Connect4");
+        this.authenticationService.initialize(this.platformSessionManager);
     }
 
     /**
@@ -158,7 +159,7 @@ public class PlatformCore {
      * @return true if the login succeeds, otherwise false
      */
     public boolean authenticate(String username, String password) {
-        if (isBlank(username) || isBlank(password) || username.equals("AI")) {
+        if (isBlank(username) || isBlank(password)) {
             return false;
         }
 
@@ -254,7 +255,7 @@ public class PlatformCore {
 
         try {
             int parsedPlayerId = Integer.parseInt(playerId);
-            matchmaking.AddPlayerToQueue(parsedPlayerId, filePath);
+            matchmaking.AddPlayerToQueue(parsedPlayerId);
         } catch (NumberFormatException ignored) {
             // Ignore malformed IDs until a typed identity/session model is finalized.
         } catch (IOException e) {
@@ -444,5 +445,46 @@ public class PlatformCore {
             return "";
         }
         return sessionChatMessages.getOrDefault(sessionId, "");
+    }
+
+
+
+    // File path getter/setter methods
+    // Used across classes to access and modify database files
+
+    /**
+     * Get the authentication database file path attribute
+     * @return the database file path
+     */
+    public String getAuthenticationDatabasePath() {
+        return this.authenticationDatabasePath;
+    }
+
+    /**
+     * Get the general player database file path attribute
+     * @return the database file path
+     */
+    public String getPlayerDatabasePath() {
+        return this.playerDatabasePath;
+    }
+
+    /**
+     * Update the authentication database file path
+     * @param newPath the new path that represents the database location
+     */
+    public void setAuthenticationDatabasePath(String newPath) {
+        if (newPath != null && !newPath.isEmpty()) {
+            this.authenticationDatabasePath = newPath;
+        }
+    }
+
+    /**
+     * Update the player database file path
+     * @param newPath the new path that represents the database location
+     */
+    public void setPlayerDatabasePath(String newPath) {
+        if (newPath != null && !newPath.isEmpty()) {
+            this.playerDatabasePath = newPath;
+        }
     }
 }

@@ -125,11 +125,10 @@ public class Matchmaking {
 
     /** Adds players to queue
      * @param playerID player to enqueue into the matchmaking
-     * @param filePath file path for json player database
      */
 
     // Adds a Player to the Queue
-    public void AddPlayerToQueue(Integer playerID, String filePath) throws IOException {
+    public void AddPlayerToQueue(Integer playerID) throws IOException {
         // Retrieve Player Object by PlayerID
         // Temp Player Variable for Now
         if (PlayerDataStore.playerExists(playerID)){
