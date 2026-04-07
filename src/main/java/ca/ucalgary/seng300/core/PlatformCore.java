@@ -201,21 +201,6 @@ public class PlatformCore {
             return RegistrationStatus.PERSISTENCE_ERROR;
         }
 
-        try {
-            PlayerDataStore.addPlayer(createdPlayer);
-            boolean savedCredential = authenticationService.addCredentialToAuthDatabase(
-                    createdPlayer.getPlayerId(),
-                    createdPlayer.getUsername(),
-                    password,
-                    AUTH_DATABASE_PATH
-            );
-            if (!savedCredential) {
-                return RegistrationStatus.PERSISTENCE_ERROR;
-            }
-        } catch (IOException e) {
-            return RegistrationStatus.PERSISTENCE_ERROR;
-        }
-
         return RegistrationStatus.SUCCESS;
     }
 
