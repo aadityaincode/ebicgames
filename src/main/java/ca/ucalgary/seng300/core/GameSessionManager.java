@@ -240,7 +240,7 @@ public class GameSessionManager {
             tttState.setWinnerId(winnerId);
             sessionStates.put(sessionId, tttState);
         }
-        // recordMatchResults(players, engine, winnerId);
+        recordMatchResults(players, engine, winnerId);
         pendingQuitStates.remove(sessionId);
         return true;
     }
@@ -353,5 +353,38 @@ public class GameSessionManager {
             }
             default -> "UNSUPPORTED_GAME";
         };
+    }
+
+    /**
+     * Records the final result of a match for both players and updates
+     * @param players players in the session
+     * @param engine game engine for the session
+     * @param winnerId winning player id, or "TIE" for a tie
+     * @throws IOException if player fails
+     */
+    private void recordMatchResults(Player[] players, GameEngine engine, String winnerId) throws IOException {
+        for (Player player : players) {
+            // get this players id as a string for comparison
+            String pid = String.valueOf(player.getPlayerId());
+            MatchResult result;
+            // decide whether this player won or lost or tied
+            if ("TIE".equals(winnerId)) {
+                result = MatchResult.TIE;
+            } else if (pid.equals(winnerId)) {
+                result = MatchResult.WIN;
+            } else {
+                result = MatchResult.LOSS;
+            }
+            // get the opponents MMR for rating calculation.
+            int opponentMMR;
+            if (players[0].getPlayerId() == player.getPlayerId()) {
+                opponentMMR = players[1].getGlobalMMR();
+            } else {
+                opponentMMR = players[0].getGlobalMMR();
+            }
+            // update the players match history
+            player.recordMatch(engine.getGameType(), result, opponentMMR);
+            PlayerDataStore.updatePlayer(player);
+        }
     }
 }
