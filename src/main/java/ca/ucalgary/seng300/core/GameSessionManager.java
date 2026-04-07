@@ -27,6 +27,7 @@ public class GameSessionManager {
     private final Map<String, Object> sessionStates = new HashMap<>();
     private final Map<String, GameEngine> sessionEngines = new HashMap<>();
     private final Map<String, Player[]> sessionPlayers = new HashMap<>();
+    private final Map<String, PendingQuitState> pendingQuitStates = new HashMap<>();
 
     /**
      * Initializes the game session that players will join to play a specified game
@@ -47,6 +48,21 @@ public class GameSessionManager {
         sessionPlayers.put(roomId,InSessionPlayers);
         sessionEngines.put(roomId, engine);
         sessionStates.put(roomId, engine.createInitialState(InSessionPlayers));
+    }
+
+    /**
+     * Stores pending quit information for a networked game session
+     */
+    private static class PendingQuitState {
+        private final String quitterId;
+        private final String opponentId;
+        private final String gameType;
+
+        private PendingQuitState(String quitterId, String opponentId, String gameType) {
+            this.quitterId = quitterId;
+            this.opponentId = opponentId;
+            this.gameType = gameType;
+        }
     }
 
     /**
