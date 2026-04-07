@@ -48,6 +48,7 @@ public class GameSessionManager {
         sessionPlayers.put(roomId,InSessionPlayers);
         sessionEngines.put(roomId, engine);
         sessionStates.put(roomId, engine.createInitialState(InSessionPlayers));
+        pendingQuitStates.remove(roomId);
     }
 
     /**
@@ -83,6 +84,10 @@ public class GameSessionManager {
                     null, sessionId, "INVALID_MOVE",
                     playerId, List.of(playerId)
             );
+        }
+        // Prevents move while quit decision is pending for session
+        if (pendingQuitStates.containsKey(sessionId)) {
+            return new GameStateUpdate(state, sessionId, "INVALID_MOVE", playerId, List.of(playerId));
         }
         // Check if move is valid
         if (!engine.validateMove(move, state)){
@@ -139,6 +144,7 @@ public class GameSessionManager {
      * @param sessionId the ID representing the session that will be closing
      */
     public void endSession(String sessionId) {
+        pendingQuitStates.remove(sessionId);
         sessionStates.remove(sessionId);
         sessionPlayers.remove(sessionId);
         sessionEngines.remove(sessionId);
