@@ -227,16 +227,15 @@ public class TicTacToeController {
             whichPlayerTurn.setStyle("-fx-font-size: 20px;");
             scheduler.shutdown();
             updateBoardEnabled(false);
-            displayWinLoseTiePopup(currentWinner);
+            displayWinLoseTiePopup(currentWinner, false);
         }
-
-        // All tiles have been played on (full board)
-        if (DisabledTiles >= 9) {
+        // All tiles have been played on (full board) - only check if no winner detected
+        else if (DisabledTiles >= 9) {
             whichPlayerTurn.setText("Draw!");
             whichPlayerTurn.setStyle("-fx-font-size: 20px;");
             scheduler.shutdown();
             updateBoardEnabled(false);
-            displayWinLoseTiePopup(currentWinner);
+            displayWinLoseTiePopup(currentWinner, true);
         }
     }
 
@@ -272,19 +271,16 @@ public class TicTacToeController {
         }
     }
 
-    /**
-     * Displays a popup when the game has ended
-     */
-    public void displayWinLoseTiePopup(String currentWinner) {
+    public void displayWinLoseTiePopup(String currentWinner, boolean isTie) {
         PauseTransition delay = new PauseTransition(Duration.seconds(2));
-        delay.setOnFinished(event -> switchToWinnerScreen(currentWinner));
+        delay.setOnFinished(event -> switchToWinnerScreen(currentWinner, isTie));
         delay.play();
     }
 
     /**
      * Display game result: player 1 wins, player 2 wins, or game tied
      */
-    public void switchToWinnerScreen(String currentWinner) {
+    public void switchToWinnerScreen(String currentWinner, boolean isTie) {
         Stage gameWindow = (Stage) quitGameButton.getScene().getWindow();
         
         Stage popup = new Stage();
@@ -298,8 +294,13 @@ public class TicTacToeController {
         root.setPrefSize(500, 350);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
+        // Check if it's a tie first
+        if (isTie) {
+            displayText = "Game Tied!";
+            displayColour = "#fbbf24";
+        }
         // Display which player won
-        if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
+        else if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
             if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 displayText = "You Win!";
                 displayColour = "#28c840";
@@ -311,7 +312,7 @@ public class TicTacToeController {
         }
         else {
             displayText = "Game Tied!";
-            displayColour = "#a78bfa";
+            displayColour = "#fbbf24";
         }
 
         Label title = new Label(displayText);
