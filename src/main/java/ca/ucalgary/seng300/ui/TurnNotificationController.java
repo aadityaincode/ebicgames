@@ -62,7 +62,7 @@ public class TurnNotificationController {
     @FXML
     private void onDismiss() {
         if (lobbyController != null) {
-            lobbyController.resumePendingGame(sessionId);
+            lobbyController.dismissPendingGame(sessionId);
         }
         closePopup();
     }

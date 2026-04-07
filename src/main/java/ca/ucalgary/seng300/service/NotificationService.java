@@ -4,6 +4,7 @@ import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.ui.LobbyUIController;
 
 /**
+ * NOT CURRENTLY BEING USED IN POPUP FLOW
  * Handles delivery of turn alerts to the appropriate player
  * Notifies the Lobby with a popup if the player is currently
  * viewing it, or queues the alert as a badge notification if they are not

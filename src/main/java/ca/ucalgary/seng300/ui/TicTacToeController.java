@@ -243,6 +243,10 @@ public class TicTacToeController {
             whichPlayerTurn.setText("Opponent quit - waiting...");
             whichPlayerTurn.setStyle("-fx-font-size: 16px;");
             updateBoardEnabled(false);
+            quitGameButton.setDisable(true);
+        } else {
+            // re-enable the quit button once the pending quit state is gone
+            quitGameButton.setDisable(false);
         }
     }
 
@@ -410,6 +414,10 @@ public class TicTacToeController {
      * main Lobby scene, replacing the current game screen.
      */
     public void switchToMainScreen(ActionEvent event){
+        // do not allow this player to quit while the opponent already has a pending decision
+        if (opponentQuitPending) {
+            return;
+        }
         // Properly shut down the scheduler before leaving
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdownNow();
