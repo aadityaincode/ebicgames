@@ -169,7 +169,7 @@ public class RockPaperScissorsGameEngineTest {
     // getGameType() tests --------------------
     @Test
     void correctGameTypeRPSTest() {
-        assertEquals("rps", engine.getGameType());
+        assertEquals("RPS", engine.getGameType());
     }
 }
 
