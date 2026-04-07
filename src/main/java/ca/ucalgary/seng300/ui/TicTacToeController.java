@@ -81,6 +81,7 @@ public class TicTacToeController {
     private Map<String, Button> buttonMoveMap;
     private Button[] Buttons;
     private int DisabledTiles = 0;
+    private boolean opponentQuitPending = false;
 
     private ClientNetworkingBus client;
     private Player player;
@@ -127,6 +128,7 @@ public class TicTacToeController {
             scheduler.shutdownNow();
         }
         scheduler = Executors.newSingleThreadScheduledExecutor();
+        opponentQuitPending = false;  // reset opponen quit state
         DisabledTiles = 0;
 
         // Initialize game board buttons
@@ -171,12 +173,21 @@ public class TicTacToeController {
             String currentBoard = client.GetState(sessionId);
             String currentWinner = client.GetWinnerID(sessionId);
             String chatMessages = client.GetChatMessages(sessionId);
+            // Poll the server to see if this session is in pending quit state
+            String quitStatus = client.GetQuitStatus(sessionId, player.getPlayerId());
             
             Platform.runLater(() -> {
-                updateTurnDisplay(currentTurn);
-                updateBoard(currentBoard);
-                updateWinnerLabel(currentWinner);
-                updateChatDisplay(chatMessages);
+                Platform.runLater(() -> {
+                    updateBoard(currentBoard);
+                    updateQuitState(quitStatus);
+                    // only show normal turn text while the game is not waiting on a quit decision
+                    if (!opponentQuitPending) {
+                        updateTurnDisplay(currentTurn);
+                    }
+                    updateWinnerLabel(currentWinner);
+                    // refresh chat with any newly received messages
+                    updateChatDisplay(chatMessages);
+                });
             });
         }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
@@ -187,6 +198,10 @@ public class TicTacToeController {
      * On Player 2's turn: collects their move and evaluates the round.
      */
     public void handleSubmitChoice(MouseEvent mouseEvent) {
+        // do not allow moves while the opponent is deciding whether to resume or dismiss
+        if (opponentQuitPending) {
+            return;
+        }
         Button button = (Button) mouseEvent.getSource();
         button.setText(" ");
         String move = null;
@@ -210,6 +225,23 @@ public class TicTacToeController {
             updateBoardEnabled(true);
         } else {
             whichPlayerTurn.setText(playerOpponent.getUsername() + "'s Turn");
+            updateBoardEnabled(false);
+        }
+    }
+
+    /**
+     * Updates the local UI when the opponent has left the game page
+     * deciding whether to resume or dismiss from the lobby
+     * @param quitStatus latest quit status returned by the server
+     */
+    private void updateQuitState(String quitStatus) {
+        // track whether the other player has a pending quit decision
+        opponentQuitPending = "QUIT_PENDING_OPPONENT".equals(quitStatus);
+
+        // while the opponent is deciding, lock the board and show a waiting message
+        if (opponentQuitPending) {
+            whichPlayerTurn.setText("Opponent quit - waiting...");
+            whichPlayerTurn.setStyle("-fx-font-size: 16px;");
             updateBoardEnabled(false);
         }
     }
@@ -376,8 +408,9 @@ public class TicTacToeController {
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdownNow();
         }
-        client.EndGameSession(sessionId);
-        
+        // mark this session as pending quit instead of ending it right away
+        client.RequestQuit(sessionId, player.getPlayerId());
+
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
@@ -391,6 +424,10 @@ public class TicTacToeController {
             stage.setMinHeight(800);
             stage.setResizable(true);
             stage.show();
+
+            // restore the current player on the newly loaded lobby controller
+            LobbyUIController lobbyController = fxmlLoader.getController();
+            lobbyController.setCurrentPlayer(player);
         } catch (IOException e) {
             System.err.println("Failed to quit game: " + e.getMessage());
         }
