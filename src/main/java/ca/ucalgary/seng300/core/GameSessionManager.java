@@ -1,21 +1,21 @@
 package ca.ucalgary.seng300.core;
 
-import ca.ucalgary.seng300.game.engine.CFourGameEngine;
-import ca.ucalgary.seng300.game.engine.GameEngine;
-import ca.ucalgary.seng300.game.engine.RPSGameEngine;
-import ca.ucalgary.seng300.game.engine.TTTGameEngine;
-import ca.ucalgary.seng300.domain.GameStateUpdate;
-import ca.ucalgary.seng300.domain.MatchResult;
-import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.game.state.TTTGameState;
-import ca.ucalgary.seng300.service.PlayerDataStore;
-import javafx.animation.PauseTransition;
-import javafx.util.Duration;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import ca.ucalgary.seng300.domain.GameStateUpdate;
+import ca.ucalgary.seng300.domain.MatchResult;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.game.engine.CFourGameEngine;
+import ca.ucalgary.seng300.game.engine.GameEngine;
+import ca.ucalgary.seng300.game.engine.RPSGameEngine;
+import ca.ucalgary.seng300.game.engine.TTTGameEngine;
+import ca.ucalgary.seng300.game.state.TTTGameState;
+import ca.ucalgary.seng300.service.PlayerDataStore;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 /**
  * Primary service for handling game sessions using session IDs and players
@@ -109,9 +109,6 @@ public class GameSessionManager {
             }
 
             // End current game
-            PauseTransition delay = new PauseTransition(Duration.seconds(1));
-            delay.setOnFinished(event -> endSession(sessionId));
-            delay.play();
             return new GameStateUpdate(newState, sessionId, "GAME_OVER", winnerId, recipients);
         }
         String nextPlayerId = engine.getNextPlayerId(newState);

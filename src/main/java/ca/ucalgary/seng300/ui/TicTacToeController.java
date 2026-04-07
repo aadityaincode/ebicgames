@@ -219,15 +219,26 @@ public class TicTacToeController {
      */
     private void updateWinnerLabel(String currentWinner) {
         if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
-            if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
+            // Check if it's a tie first
+            if (currentWinner.equals("TIE")) {
+                whichPlayerTurn.setText("Draw!");
+                whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+                scheduler.shutdown();
+                updateBoardEnabled(false);
+                displayWinLoseTiePopup(currentWinner, true);
+            } else if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 whichPlayerTurn.setText(player.getUsername() + " wins!");
+                whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+                scheduler.shutdown();
+                updateBoardEnabled(false);
+                displayWinLoseTiePopup(currentWinner, false);
             } else {
                 whichPlayerTurn.setText(playerOpponent.getUsername() + " wins!");
+                whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+                scheduler.shutdown();
+                updateBoardEnabled(false);
+                displayWinLoseTiePopup(currentWinner, false);
             }
-            whichPlayerTurn.setStyle("-fx-font-size: 20px;");
-            scheduler.shutdown();
-            updateBoardEnabled(false);
-            displayWinLoseTiePopup(currentWinner, false);
         }
         // All tiles have been played on (full board) - only check if no winner detected
         else if (DisabledTiles >= 9) {
