@@ -1,63 +1,35 @@
 {
   "credentials" : [ {
-    "playerId" : 0,
-    "username" : "AI",
-    "hashedPassword" : "a"
-  }, {
     "playerId" : 101,
     "username" : "u",
-    "hashedPassword" : "p"
+    "hashedPassword" : "FI3pxaekTRnlbNmuGlVL9nhHr7DFj24S+imsfd/KmUA="
   }, {
     "playerId" : 102,
     "username" : "p",
-    "hashedPassword" : "u"
+    "hashedPassword" : "C/6TXnDDIcfKOvx1zg0MovmLVCLgCLsxwAxtfx8cCtY="
   }, {
-    "playerId" : 103,
-    "username" : "CrimsonBlade",
-    "hashedPassword" : "crimsonblade789"
+    "playerId" : 7547,
+    "username" : "random",
+    "hashedPassword" : "18FflHymTR/bGnkQk1jZGp/MP2LRQUq4pRIhh3f7lQo="
   }, {
-    "playerId" : 104,
-    "username" : "StormBreaker",
-    "hashedPassword" : "stormpass012"
+    "playerId" : 7548,
+    "username" : "wizard",
+    "hashedPassword" : "KF7f3xPkvz4DZHWipvvHdfDNZBhYqlPETZ3Tj/pO4c8="
   }, {
-    "playerId" : 105,
-    "username" : "EchoMaster",
-    "hashedPassword" : "echomaster345"
+    "playerId" : 7549,
+    "username" : "knight",
+    "hashedPassword" : "CF7kpOCwm5IRyu/8jMamClCL5/3H//upW78MBP+NqBU="
   }, {
-    "playerId" : 267332,
-    "username" : "username",
-    "hashedPassword" : "password1"
+    "playerId" : 7550,
+    "username" : "dragon",
+    "hashedPassword" : "wgz5h5Zmp2UAuxNq89DPTRVoMGSz71va1c7Uygg5Jro="
   }, {
-    "playerId" : 860554,
-    "username" : "username123",
-    "hashedPassword" : "password123"
+    "playerId" : 7551,
+    "username" : "phoenix",
+    "hashedPassword" : "DcJOrm0EAU4ARmdWoKJr8nQMvg1tyU/RNpgmn0dOoec="
   }, {
-    "playerId" : 380780,
-    "username" : "bonkjuice",
-    "hashedPassword" : "password1"
-  }, {
-    "playerId" : 8194,
-    "username" : "usernnn",
-    "hashedPassword" : "pass123"
-  }, {
-    "playerId" : 8354,
-    "username" : "Zzzz",
-    "hashedPassword" : "a12345"
-  }, {
-    "playerId" : 6909,
-    "username" : "kait",
-    "hashedPassword" : "pass12"
-  }, {
-    "playerId" : 7672,
-    "username" : "alex",
-    "hashedPassword" : "pass90k"
-  }, {
-    "playerId" : 5865,
-    "username" : "testingaccount",
-    "hashedPassword" : "testing123!"
-  }, {
-    "playerId" : 6068,
-    "username" : "testingacc123",
-    "hashedPassword" : "a12345"
+    "playerId" : 7552,
+    "username" : "captain",
+    "hashedPassword" : "1pRo7LnOKkj2mWgUpZO2sxbKyItj+nJeP9FEAHbuMhE="
   } ]
 }

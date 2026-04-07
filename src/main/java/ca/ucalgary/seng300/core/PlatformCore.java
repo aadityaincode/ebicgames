@@ -155,6 +155,7 @@ public class PlatformCore {
 
     /**
      * Checks whether the given login credentials are valid.
+     * If authentication succeeds but player doesn't exist in PlayerDatabase, creates the player.
      *
      * @param username the username entered by the user
      * @param password the password entered by the user
@@ -165,7 +166,29 @@ public class PlatformCore {
             return false;
         }
 
-        return authenticationService.authenticateFromAuthDatabase(username, password, AUTH_DATABASE_PATH);
+        boolean authSuccess = authenticationService.authenticateFromAuthDatabase(username, password, AUTH_DATABASE_PATH);
+        
+        if (authSuccess) {
+            // Ensure player exists in PlayerDatabase
+            try {
+                Player existingPlayer = PlayerDataStore.findPlayerByUsername(username);
+                if (existingPlayer == null) {
+                    // Get playerId from AuthDatabase
+                    int playerId = authenticationService.getPlayerIdFromAuthDatabase(username, AUTH_DATABASE_PATH);
+                    if (playerId > 0) {
+                        Player newPlayer = new Player(playerId);
+                        newPlayer.updateUsername(username);
+                        PlayerDataStore.addPlayer(newPlayer);
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("[AUTH] Error ensuring player exists: " + e.getMessage());
+                // Even if we fail to create the player, authentication still succeeded
+                // The user can still login, they just won't have stats saved
+            }
+        }
+        
+        return authSuccess;
     }
 
     /**
@@ -176,28 +199,14 @@ public class PlatformCore {
      * @return registration status describing the result
      */
     public RegistrationStatus register(String username, String password) {
-        RegistrationStatus validationStatus = authenticationService.validateRegistrationInput(username, password);
-        if (validationStatus != RegistrationStatus.SUCCESS) {
-            return validationStatus;
-        }
-
-        String trimmedUsername = username.trim();
-
-        try {
-            Player existing = PlayerDataStore.findPlayerByUsername(trimmedUsername);
-            if (existing != null) {
-                return RegistrationStatus.USERNAME_EXISTS;
-            }
-        } catch (IOException e) {
+        Player createdPlayer = authenticationService.register(username, password);
+        if (createdPlayer == null) {
             return RegistrationStatus.PERSISTENCE_ERROR;
         }
 
-        if (authenticationService.credentialExistsInAuthDatabase(trimmedUsername, AUTH_DATABASE_PATH)) {
-            return RegistrationStatus.USERNAME_EXISTS;
-        }
-
-        Player createdPlayer = authenticationService.register(trimmedUsername, password);
-        if (createdPlayer == null) {
+        try {
+            PlayerDataStore.addPlayer(createdPlayer);
+        } catch (IOException e) {
             return RegistrationStatus.PERSISTENCE_ERROR;
         }
 

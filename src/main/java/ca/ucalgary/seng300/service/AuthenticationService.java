@@ -2,15 +2,14 @@ package ca.ucalgary.seng300.service;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.util.Base64;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
-import java.security.MessageDigest; //creates hash
-import java.util.Base64; //encodes hash into the readable text (64 possible symbols to use)
-import java.nio.charset.StandardCharsets; //use standard encodings
+import java.util.HashSet; //creates hash
+import java.util.Map; //encodes hash into the readable text (64 possible symbols to use)
+import java.util.Set; //use standard encodings
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -565,6 +564,39 @@ public class AuthenticationService {
 
         // Encode the hash in Base64 so it can be stored as text
         return Base64.getEncoder().encodeToString(hashedBytes);
+    }
+
+    /**
+     * Retrieves the playerId for a given username from the auth database.
+     * @param username the username to look up
+     * @param filePath the path to the auth database file
+     * @return the playerId if found, or 0 if not found
+     */
+    public int getPlayerIdFromAuthDatabase(String username, String filePath) {
+        if (username == null || username.isBlank() || filePath == null) {
+            return 0;
+        }
+
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(new File(filePath));
+            JsonNode credentials = root.get("credentials");
+
+            if (!(credentials instanceof ArrayNode credentialArray)) {
+                return 0;
+            }
+
+            for (JsonNode credential : credentialArray) {
+                String storedUsername = credential.path("username").asText("");
+                if (storedUsername.equalsIgnoreCase(username)) {
+                    return credential.path("playerId").asInt(0);
+                }
+            }
+        } catch (IOException ignored) {
+            return 0;
+        }
+
+        return 0;
     }
 
     // Configuration methods
