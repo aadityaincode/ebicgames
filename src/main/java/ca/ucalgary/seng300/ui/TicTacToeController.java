@@ -299,7 +299,13 @@ public class TicTacToeController {
      */
     private void updateBoardEnabled(boolean enabled) {
         for (Button entry : Buttons) {
-            entry.setDisable(!enabled);
+            if (!enabled) {
+                entry.setDisable(true);
+            } else {
+                // keep already played squares disabled when reenabling the board
+                boolean occupied = entry.getText() != null && !entry.getText().isEmpty() && !entry.getText().equals(" ");
+                entry.setDisable(occupied);
+            }
         }
     }
 
