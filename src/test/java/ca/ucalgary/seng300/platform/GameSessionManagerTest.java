@@ -67,7 +67,7 @@ public class GameSessionManagerTest {
 
     @Test
     void submitMoveNoSessionStarted_invalidMove() throws IOException {
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101:0");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,0");
         assertEquals("INVALID_MOVE",update.status);
     }
 
@@ -76,6 +76,8 @@ public class GameSessionManagerTest {
         GameStateUpdate update = gameSessionManager.submitMove("room1","101","0,0");
         assertNull(update.payload);
     }
+
+    // RockPaperScissors
 
     @Test
     void submitValidMoveRPS_moveApplied() throws IOException {
@@ -134,10 +136,162 @@ public class GameSessionManagerTest {
     }
 
     @Test
-    void submitInvalidMove_recipientExcludesOpponent() throws IOException {
+    void submitInvalidMoveRPS_recipientExcludesOpponent() throws IOException {
         gameSessionManager.startSession("room1", "RPS", player1, player2);
         GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "InvalidMove,Rock");
         assertEquals(List.of("101"), update.recipients); // announce bad move only to submitter of invalid move
+    }
+
+    // TicTacToe
+
+    @Test
+    void submitValidMoveTTT_moveApplied() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","0,0");
+        assertEquals("MOVE_APPLIED",update.status);
+    }
+
+    @Test
+    void submitValidMoveTTT_notNullpayload() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","0,1");
+        assertNotNull(update.payload);
+    }
+
+    @Test
+    void submitInvalidMoveTTT_notNullpayload() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","5,5");
+        assertNotNull(update.payload);
+    }
+
+    @Test
+    void submitValidMoveTTT_accurateSessionID() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","1,2");
+        assertEquals("room1",update.sessionId);
+    }
+
+    @Test
+    void submitInvalidMoveTTT_invalidMove() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","2,3");
+        assertEquals("INVALID_MOVE",update.status);
+    }
+
+    @Test
+    void submitNullMoveTTT_invalidMove() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101",null);
+        assertEquals("INVALID_MOVE",update.status);
+    }
+
+    @Test
+    void submitValidMoveTTT_accurateRecipients() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","2,2");
+        assertEquals(List.of("101","102"),update.recipients);
+    }
+
+    @Test
+    void p1submitValidMoveTTT_activePlayerIDP2() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","1,1");
+        assertEquals("102",update.activePlayerId); // next player to take a turn
+    }
+
+    @Test
+    void p2MakesSameMoveAsP1TTT_p2ToGoAgain() throws IOException {
+        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","0,0");
+        update = gameSessionManager.submitMove("room1","102","0,0");
+        assertEquals("INVALID_MOVE",update.status);
+        assertEquals("102",update.activePlayerId); // player2 to go again because of invalid move
+    }
+
+    // ConnectFour
+
+    @Test
+    void submitValidMoveC4_moveApplied() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,0");
+        assertEquals("MOVE_APPLIED",update.status);
+    }
+
+    @Test
+    void submitValidMoveC4_notNullpayload() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,1");
+        assertNotNull(update.payload);
+    }
+
+    @Test
+    void submitInvalidMoveC4_notNullpayload() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,7");
+        assertNotNull(update.payload);
+    }
+
+    @Test
+    void submitValidMoveC4_accurateSessionID() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,6");
+        assertEquals("room1",update.sessionId);
+    }
+
+    @Test
+    void submitInvalidMoveC4_invalidMove() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,8");
+        assertEquals("INVALID_MOVE",update.status);
+    }
+
+    @Test
+    void submitInvalidMoveC4_nullMove() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101",null);
+        assertEquals("INVALID_MOVE",update.status);
+    }
+
+    @Test
+    void submitValidMoveC4_accurateRecipients() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,5");
+        update = gameSessionManager.submitMove("room1","102","102,6");
+        assertEquals(List.of("101","102"),update.recipients);
+    }
+
+    @Test
+    void submitValidMoveC4_activePlayerIDPlayer2() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,1");
+        assertEquals("102",update.activePlayerId); // next player to take a turn
+    }
+
+    @Test
+    void chooseFullColC4_InvalidMovePlayerToGoAgain() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,0");
+        update = gameSessionManager.submitMove("room1","102","102,0");
+        update = gameSessionManager.submitMove("room1","101","101,0");
+        update = gameSessionManager.submitMove("room1","102","102,0");
+        update = gameSessionManager.submitMove("room1","101","101,0");
+        update = gameSessionManager.submitMove("room1","102","102,0");
+        update = gameSessionManager.submitMove("room1","101","101,0");
+        assertEquals("INVALID_MOVE",update.status);
+        assertEquals("101",update.activePlayerId); // player1 to go again because of invalid move
+    }
+
+    @Test
+    void chooseAlmostFullColC4_validMove() throws IOException {
+        gameSessionManager.startSession("room1","Connect4",player1,player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","101,0");
+        update = gameSessionManager.submitMove("room1","102","102,0");
+        update = gameSessionManager.submitMove("room1","101","101,0");
+        update = gameSessionManager.submitMove("room1","102","102,0");
+        update = gameSessionManager.submitMove("room1","101","101,0");
+        update = gameSessionManager.submitMove("room1","102","102,0");
+        assertEquals("MOVE_APPLIED",update.status);
     }
 
     // --- endSession ---
@@ -171,7 +325,7 @@ public class GameSessionManagerTest {
 
     @Test
     void endSessionClearsState() {
-        gameSessionManager.startSession("room1","TicTacToe",player1,player2);
+        gameSessionManager.startSession("room1","RPS",player1,player2);
         gameSessionManager.endSession("room1");
         assertNull(gameSessionManager.getSessionStates().get("room1"));
     }

@@ -229,18 +229,18 @@ public class LoginFlowTest {
         assertNull(player);
     }
 
-//    @Test
-//    void registerThenLoginGetPlayerReturnPlayer() throws Exception {
-//        platformCore = buildCore(createEmptyAuthFile());
-//
-//        authenticationService.register("NewUsername22", "feeling22");
-//        String sessionID = authenticationService.login("NewUsername22", "feeling22");
-//        assertNotNull(sessionID);
-//
-//        Player player = authenticationService.getPlayerBySession(sessionID);
-//        assertNotNull(player);
-//        assertEquals("NewUsername22", player.getUsername());
-//    }
+    @Test
+    void registerThenLoginGetPlayerReturnPlayer() throws Exception {
+        platformCore = buildCore(createEmptyAuthFile());
+
+        authenticationService.register("NewUsername22", "feeling22");
+        String sessionID = authenticationService.login("NewUsername22", "feeling22");
+        assertNotNull(sessionID);
+
+        Player player = authenticationService.getPlayerBySession(sessionID);
+        assertNotNull(player);
+        assertEquals("NewUsername22", player.getUsername());
+    }
 
     @Test
     void authenticatedAfterLoginTrue() throws Exception {
