@@ -20,8 +20,8 @@ import ca.ucalgary.seng300.service.RegistrationStatus;
  */
 public class PlatformCore {
 
-    private static final String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
-    private static final String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
+    private static String PLAYER_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
+    private static String AUTH_DATABASE_PATH = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
 
     private final AuthenticationService authenticationService;
     private final GameSessionManager gameSessionManager;
@@ -448,5 +448,19 @@ public class PlatformCore {
             return "";
         }
         return sessionChatMessages.getOrDefault(sessionId, "");
+    }
+
+
+
+    // Configuration methods
+    public void setAuthDatabaseFilePath(String authDatabaseFilePath) {
+        if (authDatabaseFilePath != null && !authDatabaseFilePath.isBlank()) {
+            AUTH_DATABASE_PATH = authDatabaseFilePath;
+        }
+    }
+    public void setPlayerDatabaseFilePath(String playerDatabaseFilePath) {
+        if (playerDatabaseFilePath != null && !playerDatabaseFilePath.isBlank()) {
+            PLAYER_DATABASE_PATH = playerDatabaseFilePath;
+        }
     }
 }
