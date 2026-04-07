@@ -63,14 +63,14 @@ public class ConnectFourController {
             // Determine players
             Player player1 = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[0]));
             Player player2 = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[1]));
-            
+
             if (String.valueOf(player.getPlayerId()).equals(sessionPlayerTable[0])) {
                 playerOpponent = player2;
             }
             else {
                 playerOpponent = player1;
             }
-            
+
             // Display both players vs each other
             playerNameLabel.setText(player1.getUsername() + " VS " + player2.getUsername());
 
@@ -93,10 +93,11 @@ public class ConnectFourController {
                     boardGrid.add(circle, col, row);
                 }
             }
-            
+            renderBoard();
+
             // Clear chat box from previous games
             chatBox.getItems().clear();
-            
+
             // Get initial message count to establish baseline
             // This prevents old messages from previous games being displayed
             String initialMessages = client.GetChatMessages(sessionId);
@@ -105,10 +106,10 @@ public class ConnectFourController {
             } else {
                 lastMessageCount = 0;
             }
-            
+
             // Start polling loop to sync server state
             startClientLoop();
-            
+
         } catch (Exception e) {
             System.err.println("Failed to initialize ConnectFour game: " + e.getMessage());
             e.printStackTrace();
@@ -182,7 +183,7 @@ public class ConnectFourController {
             scheduler.shutdown();
         }
         client.EndGameSession(sessionId);
-        
+
         Stage stage = (Stage) exitButton.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
@@ -238,7 +239,11 @@ public class ConnectFourController {
                 } else if (piece == 2) {
                     circle.setFill(Color.web("#a78bfa"));
                 } else {
-                    circle.setFill(Color.WHITE);
+                    if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
+                        circle.setFill(Color.web("#FFFFFF"));
+                    } else {
+                        circle.setFill(Color.web("#C0C0C0"));
+                    }
                 }
             }
         }
@@ -333,7 +338,7 @@ public class ConnectFourController {
      */
     private void switchToWinnerScreen(String outcome) {
         Stage gameWindow = (Stage) exitButton.getScene().getWindow();
-        
+
         Stage popup = new Stage();
         popup.initModality(javafx.stage.Modality.APPLICATION_MODAL);
         popup.initStyle(javafx.stage.StageStyle.UNDECORATED);
@@ -376,7 +381,7 @@ public class ConnectFourController {
             if (scheduler != null && !scheduler.isShutdown()) {
                 scheduler.shutdownNow();
             }
-            
+
             Stage stage = (Stage) exitButton.getScene().getWindow();
             try {
                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
@@ -398,11 +403,11 @@ public class ConnectFourController {
         root.getChildren().addAll(title, returnToLobbyBtn);
         Scene scene = new Scene(root);
         popup.setScene(scene);
-        
+
         // Center the popup on the game window
         popup.setX(gameWindow.getX() + (gameWindow.getWidth() - 500) / 2);
         popup.setY(gameWindow.getY() + (gameWindow.getHeight() - 350) / 2);
-        
+
         popup.show();
     }
 }

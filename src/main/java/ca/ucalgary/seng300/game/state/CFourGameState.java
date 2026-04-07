@@ -3,7 +3,7 @@ package ca.ucalgary.seng300.game.state;
 /**
  * Game state object for connect four
  * @author Quinn Schulz (quinn.schulz@ucalgary.ca)
- * @version 1.0
+ * @version 1.1
  */
 
 public class CFourGameState {
@@ -51,10 +51,11 @@ public class CFourGameState {
     }
 
     public String checkWinner() {
+        int filledCells = 0;
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
                 int piece = board[row][col];
-                if (piece == 0) { continue; }
+                if (piece == 0) { continue; } else { filledCells += 1; }
 
                 // Check horizontal win
                 if (col + 3 < COLS && piece == board[row][col + 1] && piece == board[row][col + 2] && piece == board[row][col + 3]) {
@@ -71,6 +72,10 @@ public class CFourGameState {
                 // Check diagonal down left win
                 if (row + 3 < ROWS && col - 3 >= 0 && piece == board[row + 1][col - 1] && piece == board[row + 2][col - 2] && piece == board[row + 3][col - 3]) {
                     return piece == 1 ? getPlayer1Id() : getPlayer2Id();
+                }
+                // Board has filled up: tie condition
+                if (filledCells >= ROWS * COLS) {
+                    return "TIE";
                 }
             }
         }
