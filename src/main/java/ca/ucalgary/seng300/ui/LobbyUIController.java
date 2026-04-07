@@ -411,7 +411,7 @@ public class LobbyUIController {
             String quitStatus = client.GetQuitStatus(sessionId, currentPlayer.getPlayerId());
             // Show the popup only when this player is the one who quit
             if ("QUIT_PENDING_SELF".equals(quitStatus)) {
-                //Platform.runLater(() -> showTurnPopup(sessionId));
+                Platform.runLater(() -> showTurnPopup(sessionId));
             }
         } catch (Exception e) {
         }
@@ -714,6 +714,90 @@ public class LobbyUIController {
         popup.setY(parentWindow.getY() + (parentWindow.getHeight() - 450) / 2);
         
         popup.show();
+    }
+
+    /**
+     * Opens the turn notification popup for a pending session
+     * @param sessionId session the player may resume or dismiss
+     */
+    public void showTurnPopup(String sessionId) {
+        if (turnPopupShowing) {
+            return;
+        }
+        try {
+            //
+            turnPopupShowing = true;
+
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(
+                    getClass().getResource("/ca.ucalgary.seng300/fxml/TurnNotificationPopup.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/fxml/TurnNotificationPopup.fxml"
+            ));
+            // build the popup scene and get its controller
+            Scene scene = new Scene(loader.load());
+            TurnNotificationController controller = loader.getController();
+            controller.setSessionId(sessionId);
+            //controller.setLobbyController(this);
+
+            // create the popup window
+            Stage popup = new Stage();
+            popup.initModality(Modality.APPLICATION_MODAL);
+            popup.initStyle(StageStyle.UNDECORATED);
+            popup.initOwner(menuBtn.getScene().getWindow());
+            popup.setScene(scene);
+            popup.setOnHidden(e -> turnPopupShowing = false);
+
+            // center the popup over the current lobby window
+            Stage parentWindow = (Stage) menuBtn.getScene().getWindow();
+            popup.setX(parentWindow.getX() + (parentWindow.getWidth() - 280) / 2);
+            popup.setY(parentWindow.getY() + (parentWindow.getHeight() - 250) / 2);
+            popup.show();
+        } catch (Exception e) {
+            turnPopupShowing = false;
+            System.err.println("Failed to load turn popup UI: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Resumes a pending game and reopens the correct game UI
+     * @param sessionId session to resume
+     */
+    public void resumePendingGame(String sessionId) {
+        // Do nothing if lobby doesn't know player
+        if (currentPlayer == null) {
+            return;
+        }
+        ClientNetworkingBus client = MainApp.getNetworkingClient();
+        boolean resumed = client.ResumeQuit(sessionId, currentPlayer.getPlayerId());
+        // clear the popup state now that the player has made a choice
+        turnPopupShowing = false;
+
+        // stop if the server rejected the resume request
+        if (!resumed) {
+            return;
+        }
+        String gameType = client.GetGameType(sessionId);
+        // reopen the matching game UI for the resumed session
+        if ("TicTacToe".equals(gameType)) {
+            loadFXML("TicTacToe", 900, 600, menuBtn);
+        } else if ("RPS".equals(gameType)) {
+            loadFXML("RockPaperScissors", 900, 600, menuBtn);
+        } else if ("Connect4".equals(gameType)) {
+            loadFXML("ConnectFour", 900, 600, menuBtn);
+        }
+    }
+
+    /**
+     * Dismisses a pending game and leaves the player in the lobby
+     * @param sessionId session to dismiss
+     */
+    public void dismissPendingGame(String sessionId) {
+        if (currentPlayer == null) {
+            return;
+        }
+        // tell the server to finalize the pending quit as a forfeit
+        ClientNetworkingBus client = MainApp.getNetworkingClient();
+        client.DismissQuit(sessionId, currentPlayer.getPlayerId());
+        turnPopupShowing = false;
     }
 
     /**
