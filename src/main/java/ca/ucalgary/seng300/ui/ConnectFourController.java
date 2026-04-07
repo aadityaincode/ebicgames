@@ -1,6 +1,8 @@
 package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -14,13 +16,11 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -48,6 +48,7 @@ public class ConnectFourController {
     private Player playerOpponent;
     private String sessionId;
     private int lastMessageCount = 0;  // Track last message count to detect new messages
+    private int[][] board = new int[6][7];  // Store board state from server (0=empty, 1=player1, 2=player2)
 
     @FXML
     public void initialize() throws IOException {
@@ -86,6 +87,7 @@ public class ConnectFourController {
                     Circle circle = new Circle(42.0);
                     circle.setFill(Color.WHITE);
                     circle.setStroke(Color.BLACK);
+                    circle.setOnMouseClicked(event -> handleBoardClick(event));  // Add click handler
                     GridPane.setHalignment(circle, javafx.geometry.HPos.CENTER);
                     GridPane.setValignment(circle, javafx.geometry.VPos.CENTER);
                     boardGrid.add(circle, col, row);
@@ -115,60 +117,71 @@ public class ConnectFourController {
     }
 
     /**
-     * Loop through every 100ms. Update turn, board, winner, and chat
+     * Poll server every 100ms for game state updates
      */
     private void startClientLoop() {
         scheduler.scheduleAtFixedRate(() -> {
-            String chatMessages = client.GetChatMessages(sessionId);
-            
-            Platform.runLater(() -> {
-                updateChatDisplay(chatMessages);
-            });
+            try {
+                String currentTurn = client.GetCurrentTurn(sessionId);
+                String currentBoard = client.GetState(sessionId);
+                String currentWinner = client.GetWinnerID(sessionId);
+                String chatMessages = client.GetChatMessages(sessionId);
+
+                Platform.runLater(() -> {
+                    updateTurnDisplay(currentTurn);
+                    updateBoard(currentBoard);
+                    updateWinnerLabel(currentWinner);
+                    updateChatDisplay(chatMessages);
+                });
+            } catch (Exception e) {
+                System.err.println("ERROR in polling loop: " + e.getMessage());
+            }
         }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
 
     /**
-     * Display game result with player 1 wins, player 2 wins, or game tied
+     * Display all chat messages
      */
     private void updateChatDisplay(String allMessages) {
-        if (allMessages == null || allMessages.isEmpty()) {
+        if (allMessages == null || allMessages.trim().isEmpty()) {
             return;
         }
 
-        // Count messages to detect new ones
-        String[] messages = allMessages.split("\\|");
-        if (messages.length > lastMessageCount) {
-            // Display new messages only
-            for (int i = lastMessageCount; i < messages.length; i++) {
-                chatBox.getItems().add(messages[i]);
+        String[] allMsgs = allMessages.split("\\|", -1);
+        List<String> validMessages = new ArrayList<>();
+        for (String msg : allMsgs) {
+            if (!msg.trim().isEmpty()) {
+                validMessages.add(msg.trim());
             }
-            chatBox.scrollTo(chatBox.getItems().size() - 1);
-            lastMessageCount = messages.length;
+        }
+
+        if (validMessages.size() > lastMessageCount) {
+            for (int i = lastMessageCount; i < validMessages.size(); i++) {
+                chatBox.getItems().add(validMessages.get(i));
+            }
+            if (!chatBox.getItems().isEmpty()) {
+                chatBox.scrollTo(chatBox.getItems().size() - 1);
+            }
+            lastMessageCount = validMessages.size();
         }
     }
 
-    /**
-     * Send a chat message to the server
-     */
+    /** Send chat message to server */
     public void sendMessage(ActionEvent event) {
         String message = chatBar.getText().trim();
-
         if (!message.isEmpty()) {
-            // Send message to server
             client.SendChatMessage(sessionId, player.getPlayerId(), message);
             chatBar.clear();
         }
     }
 
-    /**
-     * Take user back to the main lobby
-     */
+    /** Exit game and return to lobby */
     @FXML
     public void switchToMainScreen(ActionEvent event) {
-        // Shutdown the scheduler when leaving the game
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdown();
         }
+        client.EndGameSession(sessionId);
         
         Stage stage = (Stage) exitButton.getScene().getWindow();
         try {
@@ -176,6 +189,7 @@ public class ConnectFourController {
                     "Resource not found: /ca.ucalgary.seng300/fxml/Lobby.fxml")
             );
             Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+            scene.setFill(Color.web("#0a0a0a"));
             stage.setTitle("Lobby");
             stage.setScene(scene);
             stage.setMinWidth(1280);
@@ -186,4 +200,210 @@ public class ConnectFourController {
             System.err.println("Failed to quit game: " + e.getMessage());
         }
     }
+
+    /** Parse board state from server and update internal representation */
+    private void updateBoard(String boardState) {
+        if (boardState == null || boardState.isEmpty()) {
+            return;
+        }
+
+        String[] tiles = boardState.split("\\|");
+        for (String tile : tiles) {
+            String[] parts = tile.split(",");
+            if (parts.length == 3) {
+                try {
+                    int piece = Integer.parseInt(parts[0]);
+                    int row = Integer.parseInt(parts[1]);
+                    int col = Integer.parseInt(parts[2]);
+                    board[row][col] = piece;
+                } catch (NumberFormatException e) {
+                    System.err.println("ERROR parsing board tile: " + tile);
+                }
+            }
+        }
+        renderBoard();
+    }
+
+    /** Render board circles with current piece colors */
+    private void renderBoard() {
+        for (javafx.scene.Node node : boardGrid.getChildren()) {
+            if (node instanceof Circle) {
+                Circle circle = (Circle) node;
+                int row = GridPane.getRowIndex(circle);
+                int col = GridPane.getColumnIndex(circle);
+                int piece = board[row][col];
+
+                if (piece == 1) {
+                    circle.setFill(Color.web("#28c840"));
+                } else if (piece == 2) {
+                    circle.setFill(Color.web("#a78bfa"));
+                } else {
+                    circle.setFill(Color.WHITE);
+                }
+            }
+        }
+    }
+
+    /**
+     * Display whose turn it is
+     */
+    private void updateTurnDisplay(String currentTurn) {
+        if (currentTurn == null || currentTurn.isEmpty()) {
+            turnLabel.setText("Waiting...");
+            updateBoardEnabled(false);
+            return;
+        }
+
+        String currentPlayerId = String.valueOf(player.getPlayerId());
+        boolean isMyTurn = currentTurn.equals(currentPlayerId);
+
+        if (isMyTurn) {
+            turnLabel.setText("Your Turn");
+            updateBoardEnabled(true);
+        } else {
+            turnLabel.setText(playerOpponent.getUsername() + "'s Turn");
+            updateBoardEnabled(false);
+        }
+    }
+
+    /**
+     * Enable or disable board circles
+     */
+    private void updateBoardEnabled(boolean enabled) {
+        for (javafx.scene.Node node : boardGrid.getChildren()) {
+            if (node instanceof Circle) {
+                node.setDisable(!enabled);
+            }
+        }
+    }
+
+    /**
+     * Submit move to server when circle is clicked
+     */
+    private void handleBoardClick(javafx.scene.input.MouseEvent event) {
+        if (!(event.getSource() instanceof Circle)) {
+            return;
+        }
+
+        Circle clickedCircle = (Circle) event.getSource();
+        int column = GridPane.getColumnIndex(clickedCircle);
+        String move = player.getPlayerId() + "," + column;
+        client.SubmitMove(sessionId, player.getPlayerId(), move);
+    }
+
+    /**
+     * Show game result (win/lose/tie)
+     */
+    private void updateWinnerLabel(String winnerId) {
+        if (winnerId == null || winnerId.isEmpty()) {
+            return;
+        }
+
+        updateBoardEnabled(false);
+        boolean isTie = "TIE".equals(winnerId);
+        String outcome;
+        if (isTie) {
+            outcome = "TIE";
+            turnLabel.setText("Draw!");
+        } else if (winnerId.equals(String.valueOf(player.getPlayerId()))) {
+            outcome = "WIN";
+            turnLabel.setText("You Win!");
+        } else {
+            outcome = "LOSE";
+            turnLabel.setText(playerOpponent.getUsername() + " Wins!");
+        }
+        turnLabel.setStyle("-fx-font-size: 20px;");
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdown();
+        }
+        displayWinLoseTiePopup(outcome);
+    }
+
+    /**
+     * Display win/lose/tie popup after 2-second delay
+     */
+    private void displayWinLoseTiePopup(String outcome) {
+        javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(2));
+        delay.setOnFinished(event -> switchToWinnerScreen(outcome));
+        delay.play();
+    }
+
+    /**
+     * Switch to winner/loser/tie screen after game ends
+     */
+    private void switchToWinnerScreen(String outcome) {
+        Stage gameWindow = (Stage) exitButton.getScene().getWindow();
+        
+        Stage popup = new Stage();
+        popup.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        popup.initStyle(javafx.stage.StageStyle.UNDECORATED);
+        popup.initOwner(gameWindow);
+
+        String displayText;
+        String displayColour;
+
+        if ("TIE".equals(outcome)) {
+            displayText = "Game Tied!";
+            displayColour = "#fbbf24";
+        } else if ("WIN".equals(outcome)) {
+            displayText = "You Win!";
+            displayColour = "#28c840";
+        } else {
+            displayText = "You Lost!";
+            displayColour = "#a78bfa";
+        }
+
+        javafx.scene.layout.AnchorPane root = new javafx.scene.layout.AnchorPane();
+        root.setPrefSize(500, 350);
+        root.setStyle("-fx-background-color: #0a0a0a;");
+
+        javafx.scene.control.Label title = new javafx.scene.control.Label(displayText);
+        title.setLayoutX(0);
+        title.setLayoutY(80);
+        title.setPrefWidth(500);
+        title.setAlignment(javafx.geometry.Pos.CENTER);
+        title.setTextFill(Color.web(displayColour));
+        title.setFont(javafx.scene.text.Font.font("Silom", 45));
+
+        javafx.scene.control.Button returnToLobbyBtn = new javafx.scene.control.Button("Return to lobby");
+        returnToLobbyBtn.setLayoutX(150);
+        returnToLobbyBtn.setLayoutY(220);
+        returnToLobbyBtn.setPrefSize(200, 60);
+        returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;-fx-text-fill: white;-fx-font-size: 18px;");
+        returnToLobbyBtn.setOnAction(e -> {
+            popup.close();
+            client.EndGameSession(sessionId);
+            if (scheduler != null && !scheduler.isShutdown()) {
+                scheduler.shutdownNow();
+            }
+            
+            Stage stage = (Stage) exitButton.getScene().getWindow();
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
+                        "Resource not found: /ca.ucalgary.seng300/fxml/Lobby.fxml")
+                );
+                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+                scene.setFill(Color.web("#0a0a0a"));
+                stage.setTitle("Lobby");
+                stage.setScene(scene);
+                stage.setMinWidth(1280);
+                stage.setMinHeight(800);
+                stage.setResizable(true);
+                stage.show();
+            } catch (IOException ex) {
+                System.err.println("Failed to quit game: " + ex.getMessage());
+            }
+        });
+
+        root.getChildren().addAll(title, returnToLobbyBtn);
+        Scene scene = new Scene(root);
+        popup.setScene(scene);
+        
+        // Center the popup on the game window
+        popup.setX(gameWindow.getX() + (gameWindow.getWidth() - 500) / 2);
+        popup.setY(gameWindow.getY() + (gameWindow.getHeight() - 350) / 2);
+        
+        popup.show();
+    }
 }
+

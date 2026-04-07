@@ -2,7 +2,7 @@
   "players" : [ {
     "playerId" : 101,
     "username" : "u",
-    "globalMMR" : 236,
+    "globalMMR" : 213,
     "status" : false,
     "statsByGame" : {
       "TicTacToe" : {
@@ -11,12 +11,19 @@
         "wins" : 48,
         "losses" : 4,
         "ties" : 2
+      },
+      "Connect4" : {
+        "gameType" : "Connect4",
+        "gamesPlayed" : 1,
+        "wins" : 0,
+        "losses" : 1,
+        "ties" : 0
       }
     }
   }, {
     "playerId" : 102,
     "username" : "p",
-    "globalMMR" : 0,
+    "globalMMR" : 23,
     "status" : false,
     "statsByGame" : {
       "TicTacToe" : {
@@ -24,6 +31,13 @@
         "gamesPlayed" : 10,
         "wins" : 6,
         "losses" : 4,
+        "ties" : 0
+      },
+      "Connect4" : {
+        "gameType" : "Connect4",
+        "gamesPlayed" : 1,
+        "wins" : 1,
+        "losses" : 0,
         "ties" : 0
       }
     }
