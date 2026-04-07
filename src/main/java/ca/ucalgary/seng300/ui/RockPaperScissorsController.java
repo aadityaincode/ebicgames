@@ -3,6 +3,7 @@ package ca.ucalgary.seng300.ui;
 import java.io.IOException;
 import java.util.Objects;
 
+import ca.ucalgary.seng300.NetworkingBusses.ClientNetworkingBus;
 import ca.ucalgary.seng300.app.MainApp;
 import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
@@ -10,6 +11,7 @@ import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.state.RPSGameState;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -55,6 +57,12 @@ public class RockPaperScissorsController {
     private Label player2ScoreLabel;
 
     @FXML
+    private Label playerName;
+
+    @FXML
+    private Label opponentName;
+
+    @FXML
     private ImageView rockImage;
 
     @FXML
@@ -79,6 +87,12 @@ public class RockPaperScissorsController {
     private RPSGameEngine gameEngine;
     private Player[] players;
 
+    private ClientNetworkingBus client;
+    private Player player;
+    private Player playerOpponent;
+    private String sessionPlayers;
+    private int lastMessageCount = 0;
+
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
      * Sets up the background colour, initializes the game engine and state,
@@ -88,12 +102,30 @@ public class RockPaperScissorsController {
     @FXML
     public void initialize() {
         background.setStyle("-fx-background-color: #0a0a0a;");
+        client = MainApp.getNetworkingClient();
+        player = MainApp.getCurrentPlayer();
+        sessionId = client.GetSessionID(player.getPlayerId());
+        sessionPlayers = client.GetPlayers(sessionId);
+        String[] sessionPlayerTable = sessionPlayers.split(",");
 
-        // Initialize platform variables
-        sessionId = platformCore.getMatchmakingLastRoomId("RPS");
-        gameState = (RPSGameState) platformCore.getSessionState(sessionId);
-        gameEngine = (RPSGameEngine) platformCore.getSessionEngine(sessionId);
-        players = platformCore.getSessionPlayers(sessionId);
+        // Determine opponent player
+        try {
+            Player player1 = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[0]));
+            Player player2 = PlayerDataStore.findPlayerByPlayerId(Integer.parseInt(sessionPlayerTable[1]));
+
+            if (String.valueOf(player.getPlayerId()).equals(sessionPlayerTable[0])) {
+                playerOpponent = player2;
+                playerName.setText(player1.getUsername());
+                opponentName.setText(player2.getUsername());
+            } else {
+                playerOpponent = player1;
+                playerName.setText(player2.getUsername());
+                opponentName.setText(player1.getUsername());
+            }
+        } catch (IOException e) {
+            System.err.println("find player method encountered an error: " + e);
+        }
+        
 
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));

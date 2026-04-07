@@ -262,7 +262,7 @@ public class LobbyUIController {
             stage.setTitle(fxmlName);
             stage.setScene(scene);
             stage.show();
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.err.println("Failed to load " + fxmlName + " UI: " + e.getMessage());
         }
     }

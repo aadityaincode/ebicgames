@@ -1,6 +1,5 @@
 package ca.ucalgary.seng300.game.engine;
 import ca.ucalgary.seng300.game.state.RPSGameState;
-import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.domain.Player;
 
 /**
@@ -31,6 +30,7 @@ public class RPSGameEngine implements GameEngine {
         RPSGameState newState = (RPSGameState) state;
         if (moves[0] == newState.getPlayer1Id()) {
             newState.setPlayer1Move(moves[1]);
+            newState.setCurrentTurnId(newState.getPlayer2Id());
             // no change after this, since player 2 isn't applied yet
         } else {
             newState.setPlayer2Move(moves[1]);
@@ -43,6 +43,7 @@ public class RPSGameEngine implements GameEngine {
             }
             newState.setPlayer1Move(null);
             newState.setPlayer2Move(null);
+            newState.setCurrentTurnId(newState.getPlayer1Id());
         }
         
         return newState;
