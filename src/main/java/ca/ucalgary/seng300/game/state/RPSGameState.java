@@ -12,6 +12,7 @@ public class RPSGameState {
     private String player1Move;
     private String player2Move;
     private int[] playerWins;
+    private String currentTurnId;
     private String winnerId;
 
     public RPSGameState(String player1Id, String player2Id) {
@@ -34,6 +35,14 @@ public class RPSGameState {
 
     public void setWinnerId(String winnerId) {
         this.winnerId = winnerId;
+    }
+
+    public String getCurrentTurnId() {
+        return currentTurnId;
+    }
+
+    public void setCurrentTurnId(String currentTurnId) {
+        this.currentTurnId = currentTurnId;
     }
 
     public String getPlayer1Move() {

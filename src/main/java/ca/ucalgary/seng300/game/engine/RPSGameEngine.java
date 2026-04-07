@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300.game.engine;
 import ca.ucalgary.seng300.game.state.RPSGameState;
+import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.domain.Player;
 
 /**
@@ -20,24 +21,30 @@ public class RPSGameEngine implements GameEngine {
     }
 
     /**
-     * Apply moves submitted by both players at the same time
-     * @param move represents the move played by the player (player1Move,player2Move)
+     * Apply a move submitted by one of the players. If both players have not yet played, no change in winners.
+     * @param move represents the move played by the player (playerId,playerMove)
      * @return the modified state of the game after the move
      */
     @Override
     public Object applyMove(String move, Object state) {
         String[] moves = move.split(",");
         RPSGameState newState = (RPSGameState) state;
-        newState.setPlayer1Move(moves[0]);
-        newState.setPlayer2Move(moves[1]);
-        newState.checkWinner();
-
-        int[] wins = newState.getWins();
-        if (wins[0] == 2) {
-            newState.setWinnerId(newState.getPlayer1Id());
-        } else if (wins[1] == 2) {
-            newState.setWinnerId(newState.getPlayer2Id());
+        if (moves[0] == newState.getPlayer1Id()) {
+            newState.setPlayer1Move(moves[1]);
+            // no change after this, since player 2 isn't applied yet
+        } else {
+            newState.setPlayer2Move(moves[1]);
+            newState.checkWinner();
+            int[] wins = newState.getWins();
+            if (wins[0] == 2) {
+                newState.setWinnerId(newState.getPlayer1Id());
+            } else if (wins[1] == 2) {
+                newState.setWinnerId(newState.getPlayer2Id());
+            }
+            newState.setPlayer1Move(null);
+            newState.setPlayer2Move(null);
         }
+        
         return newState;
     }
 
@@ -74,7 +81,7 @@ public class RPSGameEngine implements GameEngine {
 
     @Override
     public String getNextPlayerId(Object state) {
-        return "";
+        return ((RPSGameState) state).getCurrentTurnId();
     }
 
     @Override
