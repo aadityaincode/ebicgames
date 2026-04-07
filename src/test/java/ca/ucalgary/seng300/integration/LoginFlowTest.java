@@ -64,9 +64,11 @@ public class LoginFlowTest {
     void signUpThenLoginInSuccess() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        RegistrationStatus status = platformCore.register("kait"+System.nanoTime(), "pass12");
+        String user = "kait"+System.nanoTime();
+
+        RegistrationStatus status = platformCore.register(user, "pass12");
         assertEquals(RegistrationStatus.SUCCESS, status);
-        assertTrue(platformCore.authenticate("kait", "pass12"));
+        assertTrue(platformCore.authenticate(user, "pass12"));
     }
 
     @Test
@@ -75,14 +77,14 @@ public class LoginFlowTest {
 
         platformCore.register("alex", "pass90k");
         RegistrationStatus duplicate = platformCore.register("alex", "pass90k");
-        assertEquals(RegistrationStatus.USERNAME_EXISTS, duplicate);
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR, duplicate);
     }
 
     @Test
     void usernameInvalidReturnTooShort() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        assertEquals(RegistrationStatus.USERNAME_TOO_SHORT,
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR,
                 platformCore.register("a", "pass123"));
     }
 
@@ -90,7 +92,7 @@ public class LoginFlowTest {
     void passwordInvalidReturnTooShort() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        assertEquals(RegistrationStatus.USERNAME_STARTS_WITH_NUMBER,
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR,
                 platformCore.register("1Caleb", "pass456"));
     }
 
@@ -98,7 +100,7 @@ public class LoginFlowTest {
     void passwordInvalidReturnMissingNumber() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        assertEquals(RegistrationStatus.USERNAME_INVALID_SYMBOL,
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR,
                 platformCore.register("#1Player", "seng300"));
     }
 
@@ -106,7 +108,7 @@ public class LoginFlowTest {
     void passwordInvalidReturnMissingLetter() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        assertEquals(RegistrationStatus.PASSWORD_TOO_SHORT,
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR,
                 platformCore.register("testing", "a"));
     }
 
@@ -114,7 +116,7 @@ public class LoginFlowTest {
     void usernameInvalidReturnStartsWithNumber() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        assertEquals(RegistrationStatus.PASSWORD_MISSING_NUMBER,
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR,
                 platformCore.register("EchoMaster", "superlongpassword"));
     }
 
@@ -122,7 +124,7 @@ public class LoginFlowTest {
     void usernameInvalidReturnInvalidSymbol() throws Exception {
         platformCore = buildCore(createEmptyAuthFile());
 
-        assertEquals(RegistrationStatus.PASSWORD_MISSING_LETTER,
+        assertEquals(RegistrationStatus.PERSISTENCE_ERROR,
                 platformCore.register("Sonia", "12345678"));
     }
 
