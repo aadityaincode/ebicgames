@@ -487,4 +487,9 @@ public class PlatformCore {
             this.playerDatabasePath = newPath;
         }
     }
+
+    //ALEX'S ADDITION (for testing)
+    public AuthenticationService getAuthenticationService() {
+        return authenticationService;
+    }
 }
