@@ -1,12 +1,20 @@
 package ca.ucalgary.seng300.integration;
 
+import ca.ucalgary.seng300.app.ServerApp;
 import ca.ucalgary.seng300.core.GameSessionManager;
+import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,16 +23,42 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class GameSessionFlowTest {
-    
+
+    private PlatformCore platformCore;
     private GameSessionManager gameSessionManager;
     private Player player1;
     private Player player2;
+
+    @TempDir
+    Path tempDir;
+
+    // create empty player database file to test against (none for auth because the tests don't touch it anyway)
+    private String createEmptyPlayerFile() throws Exception {
+        File file = tempDir.resolve("players.json").toFile();
+        Files.writeString(file.toPath(), """
+            { "players": [] }
+            """);
+        return file.getAbsolutePath();
+    }
     
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setPlayerDatabasePath(createEmptyPlayerFile());
+        platformCore.initialize();
         gameSessionManager = new GameSessionManager();
+
         player1 = new Player(101);
         player2 = new Player(102);
+        PlayerDataStore.addPlayer(player1);
+        PlayerDataStore.addPlayer(player2);
+    }
+
+    // reset player database filepath after each test
+    @AfterEach
+    void resetPaths() {
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
     }
     
     // --- Rock Paper Scissors Flow ---
