@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.core.PlatformCore;
 import javafx.collections.ObservableList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -89,10 +91,12 @@ public class LeaderboardTest {
 
     @BeforeEach
     void setUp() throws IOException {
+        PlatformCore core = ServerApp.getPlatformCore();
         // Write fresh JSON to a temp file before each test
-        File tempFile = tempDir.resolve("players.json").toFile();
-        Files.writeString(tempFile.toPath(), BASE_JSON);
-        PlayerDataStore.filePath = tempFile.getAbsolutePath();
+        Path tempFile = tempDir.resolve("players.json");
+        Files.writeString(tempFile, BASE_JSON);
+        this.filePath = tempFile.toString();
+        core.setPlayerDatabasePath(filePath);
     }
 
     @Test
