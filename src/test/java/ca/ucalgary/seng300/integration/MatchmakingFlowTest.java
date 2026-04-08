@@ -1,12 +1,9 @@
 package ca.ucalgary.seng300.integration;
 
 import ca.ucalgary.seng300.app.ServerApp;
-import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
-import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
-import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Disabled;
@@ -83,21 +80,21 @@ public class MatchmakingFlowTest {
     }
 
     private PlatformCore buildCore(String playerFilePath, String authFilePath) {
-        PlatformCore core = ServerApp.getPlatformCore();
-        core.setAuthenticationDatabasePath(authFilePath);
-        core.setPlayerDatabasePath(playerFilePath);
-        core.initialize();
-        authenticationService = core.getAuthenticationService();
-        return core;
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setAuthenticationDatabasePath(authFilePath);
+        platformCore.setPlayerDatabasePath(playerFilePath);
+        platformCore.initialize();
+        authenticationService = platformCore.getAuthenticationService();
+        return platformCore;
     }
 
-    // clear players, reset filepaths after each test
+    // reset player/auth database filepath after each test and removes all players
     @AfterEach
     void teardown() throws IOException {
         PlayerDataStore.getAllPlayers().clear();
-        PlatformCore core = ServerApp.getPlatformCore();
-        core.setAuthenticationDatabasePath("src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
-        core.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setAuthenticationDatabasePath("src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
+        platformCore.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
     }
 
     @Test
