@@ -630,7 +630,8 @@ public class LobbyUIController {
                 "-fx-border-width: 2;" +
                 "-fx-border-radius: 6;" +
                 "-fx-background-radius: 6;" +
-                "-fx-table-header-border-color: #342D47;");
+                "-fx-table-header-border-color: #342D47;" +
+                "-fx-faint-focus-colour: transparent;");
 
         Button backBtn = new Button("Back");
         backBtn.setLayoutX(400); backBtn.setLayoutY(600);
@@ -648,6 +649,21 @@ public class LobbyUIController {
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
+
+        popup.setOnShown(e -> {
+            leaderboardList.lookup(".column-header-background").setStyle(
+                    "-fx-background-color: #16141C;"
+            );
+            leaderboardList.lookupAll(".column-header").forEach(node ->
+                    node.setStyle("-fx-background-color: #16141C; -fx-size: 0;")
+            );
+            leaderboardList.lookupAll(".label").forEach(node ->
+                    ((javafx.scene.control.Label) node).setStyle(
+                            "-fx-text-fill: #a78bfa; -fx-font-family: Silom;"
+                    )
+            );
+        });
+
         popup.show();
     }
 
