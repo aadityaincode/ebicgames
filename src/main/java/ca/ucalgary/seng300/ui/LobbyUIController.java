@@ -652,6 +652,7 @@ public class LobbyUIController {
             timer.stop();
             matchPolling.stop();
             popup.close();
+            Client.LeaveQueue(currentPlayer.getPlayerId(), gameName);
         });
 
         popup.setOnHidden(e -> {

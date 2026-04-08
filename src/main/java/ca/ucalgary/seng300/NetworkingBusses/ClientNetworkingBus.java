@@ -103,6 +103,23 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Join Queue Method
+    public void LeaveQueue(Integer PlayerID, String GameType) {
+        String body = "playerid=" + PlayerID + "&gametype=" + GameType;
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/leavequeue"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            Client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
     // Returns Session ID
     public String GetSessionID(Integer PlayerID) {
         HttpRequest request = HttpRequest.newBuilder()
