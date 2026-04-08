@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300.platform;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -9,6 +10,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.core.PlatformCore;
+import ca.ucalgary.seng300.service.PlayerDataStore;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -22,13 +28,13 @@ public class AuthenticationTest {
     Path tempDir;
 
     private AuthenticationService authenticationService;
+    private PlatformCore platformCore;
 
     // New instance of AuthenticationService for each test
     @BeforeEach
     void setup() throws Exception {
-        authenticationService = new AuthenticationService();
-        String authDatabasePath = createEmptyAuthFile();
-        authenticationService.setAuthDatabaseFilePath(authDatabasePath);
+        platformCore = buildCore(createEmptyPlayerFile(), createEmptyAuthFile()); // can change auth file by using buildCore again in whichever tests that need to
+        authenticationService = platformCore.getAuthenticationService();
     }
 
     // Empty AuthDatabase JSON to test against
@@ -36,6 +42,16 @@ public class AuthenticationTest {
         File file = tempDir.resolve("auth.json").toFile();
         Files.writeString(file.toPath(), """
                         { "credentials": [] }
+                        """
+        );
+        return file.getAbsolutePath();
+    }
+
+    // Empty PlayerDatabase JSON to test against
+    private String createEmptyPlayerFile() throws Exception {
+        File file = tempDir.resolve("players.json").toFile();
+        Files.writeString(file.toPath(), """
+                        { "players": [] }
                         """
         );
         return file.getAbsolutePath();
@@ -69,6 +85,21 @@ public class AuthenticationTest {
         return file.getAbsolutePath();
     }
 
+    private PlatformCore buildCore(String playerFilePath, String authFilePath) {
+        PlatformCore core = ServerApp.getPlatformCore();
+        core.setAuthenticationDatabasePath(authFilePath);
+        core.setPlayerDatabasePath(playerFilePath);
+        core.initialize();
+        return core;
+    }
+
+    @AfterEach
+    void teardown() throws IOException {
+        PlayerDataStore.getAllPlayers().clear();
+        PlatformCore core = ServerApp.getPlatformCore();
+        core.setAuthenticationDatabasePath("src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
+        core.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+    }
 
     // --- register ---
 
@@ -107,9 +138,9 @@ public class AuthenticationTest {
 
     @Test
     void registerValidUsernameWithUnderscoreAndNumber() {
-        Player player = authenticationService.register("alice_1", "password123");
+        Player player = authenticationService.register("alice_12", "password123");
         assertNotNull(player);
-        assertEquals("alice_1", player.getUsername());
+        assertEquals("alice_12", player.getUsername());
     }
 
     @Test
@@ -145,9 +176,9 @@ public class AuthenticationTest {
 
     @Test
     void registerSuccessful() {
-        Player player = authenticationService.register("alice_1", "Pass1@#");
+        Player player = authenticationService.register("alice_2", "Pass1@#");
         assertNotNull(player);
-        assertEquals("alice_1", player.getUsername());
+        assertEquals("alice_2", player.getUsername());
     }
 
     @Test
@@ -180,23 +211,20 @@ public class AuthenticationTest {
 
     @Test
     void loginWrongPassword_invalid() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         assertNull(authenticationService.login("alice_1", "wrongpass"));
     }
 
     @Test
     void loginSuccessful() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         String sessionId = authenticationService.login("alice_1", "pass1A$");
         assertNotNull(sessionId);
     }
 
     @Test
     void loginCaseInsensitive() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         String sessionId = authenticationService.login("ALICE_1", "pass1A$");
         assertNotNull(sessionId);
     }
@@ -211,8 +239,7 @@ public class AuthenticationTest {
 
     @Test
     void logoutValidSession() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         String sessionId = authenticationService.login("alice_1", "pass1A$");
 
         Player player = authenticationService.getPlayerBySession(sessionId);
@@ -233,8 +260,7 @@ public class AuthenticationTest {
 
     @Test
     void isAuthenticatedAfterLogin_true() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         String sessionId = authenticationService.login("alice_1", "pass1A$");
         Player player = authenticationService.getPlayerBySession(sessionId);
         assertTrue(authenticationService.isAuthenticated(player));
@@ -242,8 +268,7 @@ public class AuthenticationTest {
 
     @Test
     void isAuthenticatedAfterLogout_false() throws Exception {
-        String authPath = createAuthFileWithUsers();
-        authenticationService.setAuthDatabaseFilePath(authPath);
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         String sessionId = authenticationService.login("alice_1", "pass1A$");
         Player player = authenticationService.getPlayerBySession(sessionId);
 
@@ -256,7 +281,7 @@ public class AuthenticationTest {
 
     @Test
     void authenticateFromDbNullOrEmptyParams_false() throws Exception {
-        String authPath = createAuthFileWithUsers();
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         assertFalse(authenticationService.authenticateFromAuthDatabase(null, "pass"));
         assertFalse(authenticationService.authenticateFromAuthDatabase("user", null));
         assertFalse(authenticationService.authenticateFromAuthDatabase("", "pass"));
@@ -265,25 +290,25 @@ public class AuthenticationTest {
 
     @Test
     void authenticateFromDbWrongUsername_false() throws Exception {
-        String authPath = createAuthFileWithUsers();
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         assertFalse(authenticationService.authenticateFromAuthDatabase("wrong_user", "pass1A$"));
     }
 
     @Test
     void authenticateFromDbWrongPassword_false() throws Exception {
-        String authPath = createAuthFileWithUsers();
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         assertFalse(authenticationService.authenticateFromAuthDatabase("alice_1", "wrongpass"));
     }
 
     @Test
     void authenticateFromDbCorrect_true() throws Exception {
-        String authPath = createAuthFileWithUsers();
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         assertTrue(authenticationService.authenticateFromAuthDatabase("alice_1", "pass1A$"));
     }
 
     @Test
     void authenticateFromDbCaseInsensitive_true() throws Exception {
-        String authPath = createAuthFileWithUsers();
+        buildCore(createEmptyPlayerFile(), createAuthFileWithUsers());
         assertTrue(authenticationService.authenticateFromAuthDatabase("ALICE_1", "pass1A$"));
     }
 
