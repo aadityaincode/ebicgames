@@ -263,6 +263,37 @@ public class PlatformCore {
         }
     }
 
+    /**
+     * Places a specific player into the queue for a game type.
+     *
+     * @param playerId the player entering the queue
+     * @param gameType the selected game type
+     */
+    public void LeaveQueue(String playerId, String gameType) {
+        String canonicalGameType = getCanonicalGameType(gameType);
+        if (isBlank(canonicalGameType)) {
+            return;
+        }
+
+        Matchmaking matchmaking = matchmakingByGame.get(canonicalGameType);
+        if (matchmaking == null) {
+            matchmaking = new Matchmaking(canonicalGameType, this);
+            matchmakingByGame.put(canonicalGameType, matchmaking);
+        }
+        matchmaking.resetLastMatchOutcome();
+
+        if (isBlank(playerId)) {
+            return;
+        }
+
+        try {
+            int parsedPlayerId = Integer.parseInt(playerId);
+            matchmaking.RemovePlayerFromQueue(parsedPlayerId);
+        } catch (NumberFormatException ignored) {
+            // Ignore malformed IDs until a typed identity/session model is finalized.
+        }
+    }
+
     public String getMatchmakingLastMatchType(String gameType) {
         Matchmaking matchmaking = matchmakingByGame.get(getCanonicalGameType(gameType));
         if (matchmaking == null) {

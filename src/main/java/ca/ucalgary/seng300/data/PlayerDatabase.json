@@ -153,5 +153,47 @@
         "ties" : 0
       }
     }
+  }, {
+    "playerId" : 4910,
+    "username" : "zzzz",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : {
+      "TicTacToe" : {
+        "gameType" : "TicTacToe",
+        "gamesPlayed" : 1,
+        "wins" : 0,
+        "losses" : 0,
+        "ties" : 1
+      },
+      "Connect4" : {
+        "gameType" : "Connect4",
+        "gamesPlayed" : 1,
+        "wins" : 0,
+        "losses" : 0,
+        "ties" : 1
+      }
+    }
+  }, {
+    "playerId" : 134,
+    "username" : "aaaa",
+    "globalMMR" : 0,
+    "status" : false,
+    "statsByGame" : {
+      "TicTacToe" : {
+        "gameType" : "TicTacToe",
+        "gamesPlayed" : 1,
+        "wins" : 0,
+        "losses" : 0,
+        "ties" : 1
+      },
+      "Connect4" : {
+        "gameType" : "Connect4",
+        "gamesPlayed" : 1,
+        "wins" : 0,
+        "losses" : 0,
+        "ties" : 1
+      }
+    }
   } ]
 }

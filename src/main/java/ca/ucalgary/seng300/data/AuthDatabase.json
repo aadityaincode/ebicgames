@@ -31,5 +31,13 @@
     "playerId" : 7552,
     "username" : "captain",
     "hashedPassword" : "1pRo7LnOKkj2mWgUpZO2sxbKyItj+nJeP9FEAHbuMhE="
+  }, {
+    "playerId" : 4910,
+    "username" : "zzzz",
+    "hashedPassword" : "YggPlqK/xIeUMmxbl1CULRWIbmqXRvwhXNDQQScZbbI="
+  }, {
+    "playerId" : 134,
+    "username" : "aaaa",
+    "hashedPassword" : "YggPlqK/xIeUMmxbl1CULRWIbmqXRvwhXNDQQScZbbI="
   } ]
 }

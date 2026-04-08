@@ -89,6 +89,12 @@ public class ServerApp {
             PLATFORM_CORE.submitMove(SessionId,playerid,Move);
         });
 
+        app.put("/leavequeue", ctx -> {
+            String gametype = ctx.formParam("gametype");
+            String playerid = ctx.formParam("playerid");
+            PLATFORM_CORE.LeaveQueue(playerid,gametype);
+        });
+
         app.get("/getstate", ctx -> {
             String SessionID = ctx.queryParam("sessionid");
             String state = PLATFORM_CORE.getGameStateInfo(SessionID);
