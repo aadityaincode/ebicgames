@@ -164,7 +164,7 @@ public class LobbyUIController {
                 String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
                 if (selectedPlayer != null) {
                     listOfPlayers.setVisible(false);
-
+                    ProfileDashboardController.setUsername(selectedPlayer);
                     loadFXML("ProfileDashboard", 900, 800, menuBtn);
                 }
             }
@@ -655,7 +655,7 @@ public class LobbyUIController {
                     "-fx-background-color: #16141C;"
             );
             leaderboardList.lookupAll(".column-header").forEach(node ->
-                    node.setStyle("-fx-background-color: #16141C; -fx-size: 0;")
+                    node.setStyle("-fx-background-color: #16141C; -fx-size: 1;")
             );
             leaderboardList.lookupAll(".label").forEach(node ->
                     node.setStyle(
