@@ -5,12 +5,19 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import ca.ucalgary.seng300.app.ServerApp;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.Matchmaking;
 
 public class MatchmakingServiceTest {
+
+	private PlatformCore platformCore;
+	private Matchmaking matchmaking;
 
 	// Creates a temporary player database file for matchmaking tests.
 	private static Path createTempPlayerDb() throws IOException {
@@ -40,41 +47,37 @@ public class MatchmakingServiceTest {
 		return tempFile;
 	}
 
+	@BeforeEach
+	void setUp() throws Exception {
+		platformCore = ServerApp.getPlatformCore();
+		platformCore.setPlayerDatabasePath(createTempPlayerDb().toString());
+		platformCore.initialize();
+		matchmaking = new Matchmaking("TicTacToe", platformCore);
+	}
+
+	// reset player database filepath after each test
+	@AfterEach
+	void resetPaths() {
+		matchmaking.stop();
+		platformCore = ServerApp.getPlatformCore();
+		platformCore.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+	}
+
 	@Test
 	void matchmakingServiceInitializes() {
-		Matchmaking matchmaking = new Matchmaking("TicTacToe", new PlatformCore());
 		assertEquals("NONE", matchmaking.getLastMatchType());
-		matchmaking.stop();
 	}
 
 	@Test
 	void matchmakingServiceCanHandleQueueing() throws Exception {
-		Matchmaking matchmaking = new Matchmaking("TicTacToe", new PlatformCore());
-		Path dbPath = createTempPlayerDb();
+		matchmaking.AddPlayerToQueue(101);
+		matchmaking.AddPlayerToQueue(102);
 
-		try {
-			try {
-				matchmaking.AddPlayerToQueue(101);
-				matchmaking.AddPlayerToQueue(102);
-			} catch (IllegalStateException e) {
-				// Player not found - database path mismatch is expected
-			}
-			// Just verify the service doesn't crash
-			assertEquals(2, matchmaking.getQueueSize());
-		} finally {
-			matchmaking.stop();
-			Files.deleteIfExists(dbPath);
-		}
+		assertEquals(2, matchmaking.getQueueSize());
 	}
 
 	@Test
 	void matchmakingServiceEmptyQueue() throws Exception {
-		Matchmaking matchmaking = new Matchmaking("TicTacToe", new PlatformCore());
-		Path dbPath = createTempPlayerDb();
-
 		assertEquals(0, matchmaking.getQueueSize());
-
-		matchmaking.stop();
-		Files.deleteIfExists(dbPath);
 	}
 }
