@@ -93,8 +93,9 @@ public class LeaderboardTest {
     void setUp() throws IOException {
         PlatformCore core = ServerApp.getPlatformCore();
         // Write fresh JSON to a temp file before each test
-        File tempFile = tempDir.resolve("players.json").toFile();
-        Files.writeString(tempFile.toPath(), BASE_JSON);
+        Path tempFile = tempDir.resolve("players.json");
+        Files.writeString(tempFile, BASE_JSON);
+        this.filePath = tempFile.toString();
         core.setPlayerDatabasePath(filePath);
     }
 
