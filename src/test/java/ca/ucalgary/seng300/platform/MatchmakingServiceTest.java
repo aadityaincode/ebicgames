@@ -54,8 +54,8 @@ public class MatchmakingServiceTest {
 
 		try {
 			try {
-				matchmaking.AddPlayerToQueue(101, dbPath.toString());
-				matchmaking.AddPlayerToQueue(102, dbPath.toString());
+				matchmaking.AddPlayerToQueue(101);
+				matchmaking.AddPlayerToQueue(102);
 			} catch (IllegalStateException e) {
 				// Player not found - database path mismatch is expected
 			}
