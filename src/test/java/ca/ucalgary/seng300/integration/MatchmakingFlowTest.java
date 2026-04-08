@@ -242,33 +242,6 @@ public class MatchmakingFlowTest {
         assertFalse(platformCore.getMatchmakingLastRoomId("TicTacToe").isEmpty());
     }
 
-    @Disabled
-    @Test
-    void singlePlayerAfterTimeoutLocal() throws Exception {
-        platformCore = buildCore(createPlayerFile(101,"lonely"),createEmptyAuthFile());
-
-        platformCore.joinQueue("101", "Connect4");
-
-        Thread.sleep(4000);
-
-        assertEquals(
-                Matchmaking.MATCH_TYPE_TIMEOUT_LOCAL,
-                platformCore.getMatchmakingLastMatchType("Connect4")
-        );
-    }
-
-    @Disabled
-    @Test
-    void singlePlayerRoomIDStartsWithSoloTimedOut() throws Exception {
-        platformCore = buildCore(createPlayerFile(101,"solo"),createEmptyAuthFile());
-
-        platformCore.joinQueue("101", "RPS");
-
-        Thread.sleep(4000);
-
-        assertTrue(platformCore.getMatchmakingLastRoomId("RPS").startsWith("solo-"));
-    }
-
     @Test
     void queuesDifferentGamesAreIndependent() throws Exception {
         platformCore = buildCore(createPlayerFile(101,"different"),createEmptyAuthFile());
