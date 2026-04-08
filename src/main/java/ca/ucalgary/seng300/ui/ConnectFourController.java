@@ -190,10 +190,16 @@ public class ConnectFourController {
     /** Exit game and return to lobby */
     @FXML
     public void switchToMainScreen(ActionEvent event) {
+        // do not allow this player to quit while the opponent already has
+        if (opponentQuitPending) {
+            return;
+        }
+
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdown();
         }
-        client.EndGameSession(sessionId);
+        // Mark this session as pending quit instead of ending it immediately.
+        client.RequestQuit(sessionId, player.getPlayerId());
 
         Stage stage = (Stage) exitButton.getScene().getWindow();
         try {
@@ -208,6 +214,9 @@ public class ConnectFourController {
             stage.setMinHeight(800);
             stage.setResizable(true);
             stage.show();
+            // restore the current player on the loaded lobby controller
+            LobbyUIController lobbyController = fxmlLoader.getController();
+            lobbyController.setCurrentPlayer(player);
         } catch (IOException e) {
             System.err.println("Failed to quit game: " + e.getMessage());
         }
@@ -324,13 +333,21 @@ public class ConnectFourController {
      * Submit move to server when circle is clicked
      */
     private void handleBoardClick(javafx.scene.input.MouseEvent event) {
+        // do not allow any move submission while the opponent is deciding
+        if (opponentQuitPending) {
+            return;
+        }
         if (!(event.getSource() instanceof Circle)) {
             return;
         }
-
         Circle clickedCircle = (Circle) event.getSource();
-        int column = GridPane.getColumnIndex(clickedCircle);
-        String move = player.getPlayerId() + "," + column;
+        Integer columnIndex = GridPane.getColumnIndex(clickedCircle);
+
+        // reports a missing column index.
+        if (columnIndex == null) {
+            return;
+        }
+        String move = player.getPlayerId() + "," + columnIndex;
         client.SubmitMove(sessionId, player.getPlayerId(), move);
     }
 
