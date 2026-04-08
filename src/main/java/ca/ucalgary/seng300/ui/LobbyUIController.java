@@ -302,9 +302,10 @@ public class LobbyUIController {
         listOfPlayers.setVisible(true);
         listOfPlayers.setLayoutX(850);
         listOfPlayers.setStyle(
-                "-fx-background-color: #d4ffde;" +
+                "-fx-background-color: #1E1B28;" +
                         "-fx-border-radius: 4;" +
-                        "-fx-background-radius: 4;"
+                        "-fx-background-radius: 4;" +
+                        "-fx-control-inner-background:  #1E1B28"
         );
     }
 
