@@ -37,6 +37,7 @@ public class ProfileDashboardController {
 
     private Player currentPlayer;
 
+    private static String selectedUsername = null;
 
     /**
      * Initialize the controller
@@ -54,8 +55,14 @@ public class ProfileDashboardController {
      */
     private void loadUserStats(){
         try {
+            // Use the correct username if set correctly, otherwise show the logged in player's username
+            String usernameToLoad = (selectedUsername != null) ? selectedUsername : currentPlayer.getUsername();
+
+            // Clear after use
+            selectedUsername = null;
+
             // Reload player from database to get latest stats
-            currentPlayer = PlayerDataStore.findPlayerByUsername(currentPlayer.getUsername());
+            currentPlayer = PlayerDataStore.findPlayerByUsername(usernameToLoad);
 
             Map<String, GameStats> playerGameStats = currentPlayer.getAllStats();
 
@@ -188,7 +195,7 @@ public class ProfileDashboardController {
                 
                 // Green text for number
                 Text countText = new Text(gameCount);
-                countText.setFill(Color.web("#28c840"));
+                countText.setFill(Color.web("#d3ffde"));
                 gamesBreakdownLabel.getChildren().add(countText);
                 
                 // Add spacing between entries
@@ -252,6 +259,10 @@ public class ProfileDashboardController {
             System.err.println("Failed to load lobby FXML: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    public static void setUsername(String username) {
+        selectedUsername = username;
     }
 
 }
