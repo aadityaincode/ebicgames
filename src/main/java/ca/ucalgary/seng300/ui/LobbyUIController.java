@@ -164,7 +164,7 @@ public class LobbyUIController {
                 String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
                 if (selectedPlayer != null) {
                     listOfPlayers.setVisible(false);
-
+                    ProfileDashboardController.setUsername(selectedPlayer);
                     loadFXML("ProfileDashboard", 900, 800, menuBtn);
                 }
             }
