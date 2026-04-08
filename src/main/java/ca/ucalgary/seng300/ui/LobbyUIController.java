@@ -205,6 +205,7 @@ public class LobbyUIController {
         // Display the username on the chat box and scroll once we get to the max size of the box
         if (!message.isEmpty()) {
             chatBox.getItems().add(username + ":" + " " + message);
+            chatBox.setStyle("-fx-background-colour: #1E1B28; -fx-control-inner-background: #1E1B28;");
             chatBar.clear();
             chatBox.scrollTo(chatBox.getItems().size() - 1);
         }
