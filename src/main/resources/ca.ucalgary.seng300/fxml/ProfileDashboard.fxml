@@ -158,13 +158,13 @@
 
     <!-- Action Buttons -->
     <HBox alignment="CENTER" spacing="15.0">
-        <Button onAction="#handleRefreshButton" style="-fx-background-color: #b9a2ff42; -fx-border-color: #a78bfa; -fx-border-width: 2;" text="Refresh Stats" textFill="#a78bfa">
+        <Button onAction="#handleRefreshButton" style="-fx-background-color: #b9a2ff42; -fx-border-color: #a78bfa; -fx-border-width: 2; -fx-border-radius: 10;" text="Refresh Stats" textFill="#a78bfa">
             <font>
                 <Font name="Silom" size="13.0" />
             </font>
         </Button>
 
-        <Button onAction="#handleReturnToLobby" style="-fx-background-color: #b9a2ff42; -fx-border-color: #28c840; -fx-border-width: 2;" text="Return to Lobby" textFill="#28c840">
+        <Button onAction="#handleReturnToLobby" style="-fx-background-color: #b9a2ff42; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-border-radius: 10;" text="Return to Lobby" textFill="#d3ffde">
             <font>
                 <Font name="Silom" size="13.0" />
             </font>
