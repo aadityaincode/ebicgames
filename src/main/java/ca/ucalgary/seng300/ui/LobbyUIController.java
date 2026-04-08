@@ -658,7 +658,7 @@ public class LobbyUIController {
                     node.setStyle("-fx-background-color: #16141C; -fx-size: 0;")
             );
             leaderboardList.lookupAll(".label").forEach(node ->
-                    ((javafx.scene.control.Label) node).setStyle(
+                    node.setStyle(
                             "-fx-text-fill: #a78bfa; -fx-font-family: Silom;"
                     )
             );
