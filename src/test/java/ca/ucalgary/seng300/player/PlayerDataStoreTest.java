@@ -11,6 +11,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.core.PlatformCore;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -60,10 +63,12 @@ public class PlayerDataStoreTest {
 
     @BeforeEach
     void setUp() throws IOException {
+        PlatformCore core = ServerApp.getPlatformCore();
         // Write fresh JSON to a temp file before each test
-        File tempFile = tempDir.resolve("players.json").toFile();
-        Files.writeString(tempFile.toPath(), BASE_JSON);
-        PlayerDataStore.filePath = tempFile.getAbsolutePath();
+        Path tempFile = tempDir.resolve("players.json");
+        Files.writeString(tempFile, BASE_JSON);
+        this.filePath = tempFile.toString();
+        core.setPlayerDatabasePath(filePath);
     }
 
     // -------------------------------------------------------------------------
@@ -96,7 +101,7 @@ public class PlayerDataStoreTest {
 
     @Test
     void getAllPlayers_emptyFile_returnsEmptyList() throws IOException {
-        Files.writeString(Path.of(PlayerDataStore.filePath), "{ \"players\": [] }");
+        Files.writeString(Path.of(this.filePath), "{ \"players\": [] }");
         ArrayList<Player> players = PlayerDataStore.getAllPlayers();
         assertTrue(players.isEmpty());
     }
