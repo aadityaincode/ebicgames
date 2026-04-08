@@ -1,19 +1,18 @@
 package ca.ucalgary.seng300.platform;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ca.ucalgary.seng300.app.ServerApp;
 import ca.ucalgary.seng300.core.PlatformCore;
 import javafx.collections.ObservableList;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -26,7 +25,10 @@ public class LeaderboardTest {
     //setup code belongs to Quinn Schulz
     @TempDir
     Path tempDir;
+
     private String filePath;
+    private PlatformCore platformCore;
+
     // Minimal valid JSON to seed each test
     private static final String BASE_JSON = """
             {
@@ -91,12 +93,19 @@ public class LeaderboardTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        PlatformCore core = ServerApp.getPlatformCore();
+        platformCore = ServerApp.getPlatformCore();
         // Write fresh JSON to a temp file before each test
         Path tempFile = tempDir.resolve("players.json");
         Files.writeString(tempFile, BASE_JSON);
         this.filePath = tempFile.toString();
-        core.setPlayerDatabasePath(filePath);
+        platformCore.setPlayerDatabasePath(filePath);
+    }
+
+    // reset player database filepath after each test
+    @AfterEach
+    void resetPaths() {
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
     }
 
     @Test
