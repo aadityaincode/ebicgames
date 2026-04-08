@@ -16,7 +16,7 @@
                         <Image url="@../images/Logo.png" />
                      </image>
                   </ImageView>
-                  <CheckBox fx:id="showPasswordCheckbox" layoutX="180.0" layoutY="290.0" mnemonicParsing="false" onAction="#togglePassword" text="Show" textFill="#e6e4eb">
+                  <CheckBox fx:id="showPasswordCheckbox" layoutX="180.0" layoutY="295.0" mnemonicParsing="false" onAction="#togglePassword" text="Show" textFill="#e6e4eb">
                      <font>
                         <Font name="Silom" size="11.0" />
                      </font>
