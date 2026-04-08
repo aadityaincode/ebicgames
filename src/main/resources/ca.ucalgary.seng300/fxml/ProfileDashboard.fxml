@@ -13,7 +13,7 @@
 <VBox prefHeight="720.0" prefWidth="900.0" spacing="20.0" style="-fx-background-color: #16141C; -fx-padding: 20;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ProfileDashboardController">
 
     <!-- Top Navigation Bar -->
-    <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #16141C; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-padding: 15;">
+    <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #16141C; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-padding: 15; -fx-border-radius: 10;">
         <Label text="[EBIC GAMES]" textFill="#d3ffde">
             <font>
                 <Font name="Silom" size="24.0" />
@@ -49,7 +49,7 @@
     </VBox>
 
     <!-- Stats Section -->
-    <VBox spacing="15.0" style="-fx-background-color: #16141C; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-padding: 20;">
+    <VBox spacing="15.0" style="-fx-background-color: #16141C; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-padding: 20; -fx-border-radius: 10;">
         <Label text="STATISTICS" textFill="#a78bfa">
             <font>
                 <Font name="Silom" size="18.0" />
@@ -146,14 +146,14 @@
     </VBox>
 
     <!-- Recent Matches Section -->
-    <VBox spacing="10.0" style="-fx-background-color: #16141C; -fx-border-color: #a78bfa; -fx-border-width: 2; -fx-padding: 15;" VBox.vgrow="ALWAYS">
+    <VBox spacing="10.0" style="-fx-background-color: #16141C; -fx-border-color: #a78bfa; -fx-border-width: 2; -fx-padding: 15; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
         <Label text="RECENT MATCHES" textFill="#a78bfa">
             <font>
                 <Font name="Silom" size="18.0" />
             </font>
         </Label>
 
-        <ListView fx:id="matchHistoryList" style="-fx-background-color: #16141C; -fx-border-color: #a78bfa;" VBox.vgrow="ALWAYS" />
+        <ListView fx:id="matchHistoryList" style="-fx-background-color: #16141C; -fx-border-color: #a78bfa; -fx-border-radius: 10;" VBox.vgrow="ALWAYS" />
     </VBox>
 
     <!-- Action Buttons -->
