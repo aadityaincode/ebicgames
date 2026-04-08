@@ -235,6 +235,9 @@ public class GameSessionManager {
         if ("TicTacToe".equals(engine.getGameType()) && state instanceof TTTGameState tttState) {
             tttState.setWinnerId(winnerId);
             sessionStates.put(sessionId, tttState);
+        } else if ("Connect4".equals(engine.getGameType()) && state instanceof CFourGameState cFourState) {
+            cFourState.setWinnerId(winnerId);
+            sessionStates.put(sessionId, cFourState);
         }
         recordMatchResults(players, engine, winnerId);
         pendingQuitStates.remove(sessionId);
