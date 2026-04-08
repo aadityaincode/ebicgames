@@ -19,48 +19,46 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="800.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourController">
     <top>
-        <StackPane>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0">
-                <StackPane.margin>
-                    <Insets bottom="17.0" />
-                </StackPane.margin>
-            </Rectangle>
-            <VBox alignment="CENTER" spacing="0">
-                <children>
+        <VBox alignment="TOP_CENTER" spacing="10.0">
+            <padding>
+                <Insets top="15.0" />
+            </padding>
+            <children>
+                <StackPane>
+                    <children>
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0" />
+                        <Text fill="#0a0a0a" strokeType="OUTSIDE" style="-fx-font-family: 'Silom';" text="ConnectFour" textAlignment="CENTER">
+                            <font>
+                                <Font size="27.0" />
+                            </font>
+                        </Text>
+                        <Button fx:id="exitButton" onAction="#switchToMainScreen" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15px;" text="QUIT" StackPane.alignment="CENTER_LEFT">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                            <StackPane.margin>
+                                <Insets left="15.0" />
+                            </StackPane.margin>
+                        </Button>
+                    </children>
+                </StackPane>
 
-                    <Text fill="#0a0a0a" strokeType="OUTSIDE" style="-fx-font-family: 'Silom';" text="ConnectFour">
-                        <font>
-                            <Font size="27.0" />
-                        </font>
-                        <VBox.margin>
-                            <Insets top="10.0" />
-                        </VBox.margin>
-                    </Text>
-
-                    <Label fx:id="playerNameLabel" style="-fx-font-family: 'Silom';" text="Player 1 VS Player 2" textFill="WHITE">
-                        <font>
-                            <Font size="14.0" />
-                        </font>
-                    </Label>
-
-                    <Label fx:id="turnLabel" style="-fx-font-family: 'Silom';" text="Turn" textFill="WHITE">
-                        <font>
-                            <Font size="18.0" />
-                        </font>
-                    </Label>
-
-                </children>
-            </VBox>
-            <Button fx:id="exitButton" onAction="#switchToMainScreen" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15px;" text="QUIT" StackPane.alignment="TOP_LEFT">
-                <font>
-                    <Font size="18.0" />
-                </font>
-                <StackPane.margin>
-                    <Insets left="15.0" top="15.0" />
-                </StackPane.margin>
-            </Button>
-
-        </StackPane>
+                <VBox alignment="CENTER" spacing="5.0">
+                    <children>
+                        <Label fx:id="playerNameLabel" alignment="CENTER" maxWidth="Infinity" style="-fx-font-family: 'Silom';" text="Player 1 VS Player 2" textFill="WHITE">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="turnLabel" alignment="CENTER" maxWidth="Infinity" style="-fx-font-family: 'Silom';" text="Turn" textFill="WHITE">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
     </top>
     <center>
         <HBox BorderPane.alignment="CENTER">
@@ -151,3 +149,4 @@
         </HBox>
     </center>
 </BorderPane>
+
