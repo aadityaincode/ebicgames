@@ -30,13 +30,6 @@ public class AuthenticationTest {
     private AuthenticationService authenticationService;
     private PlatformCore platformCore;
 
-    // New instance of AuthenticationService for each test
-    @BeforeEach
-    void setup() throws Exception {
-        platformCore = buildCore(createEmptyPlayerFile(), createEmptyAuthFile()); // can change auth file by using buildCore again in whichever tests that need to
-        authenticationService = platformCore.getAuthenticationService();
-    }
-
     // Empty AuthDatabase JSON to test against
     private String createEmptyAuthFile() throws Exception {
         File file = tempDir.resolve("auth.json").toFile();
@@ -86,19 +79,27 @@ public class AuthenticationTest {
     }
 
     private PlatformCore buildCore(String playerFilePath, String authFilePath) {
-        PlatformCore core = ServerApp.getPlatformCore();
-        core.setAuthenticationDatabasePath(authFilePath);
-        core.setPlayerDatabasePath(playerFilePath);
-        core.initialize();
-        return core;
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setAuthenticationDatabasePath(authFilePath);
+        platformCore.setPlayerDatabasePath(playerFilePath);
+        platformCore.initialize();
+        return platformCore;
     }
 
+    // New instance of AuthenticationService for each test
+    @BeforeEach
+    void setup() throws Exception {
+        platformCore = buildCore(createEmptyPlayerFile(), createEmptyAuthFile()); // can change auth file by using buildCore again in whichever tests that need to
+        authenticationService = platformCore.getAuthenticationService();
+    }
+
+    // reset player/auth database filepath after each test and removes all players
     @AfterEach
     void teardown() throws IOException {
         PlayerDataStore.getAllPlayers().clear();
-        PlatformCore core = ServerApp.getPlatformCore();
-        core.setAuthenticationDatabasePath("src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
-        core.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setAuthenticationDatabasePath("src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json");
+        platformCore.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
     }
 
     // --- register ---
