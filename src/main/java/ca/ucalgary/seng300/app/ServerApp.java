@@ -142,5 +142,27 @@ public class ServerApp {
             ctx.result(messages);
         });
 
+        // Send Global Lobby Chat Message
+        app.put("/sendlobbychat", ctx -> {
+            try {
+                int PlayerID = Integer.parseInt(ctx.formParam("playerid"));
+                String Message = ctx.formParam("message");
+                System.out.println("[Server] Received lobby chat: PlayerID=" + PlayerID + ", Message='" + Message + "'");
+                PLATFORM_CORE.sendGlobalLobbyChatMessage(PlayerID, Message);
+                System.out.println("[Server] Chat message stored successfully");
+                ctx.result("OK");
+            } catch (Exception e) {
+                System.err.println("[Server] Error handling lobby chat: " + e.getMessage());
+                e.printStackTrace();
+                ctx.result("ERROR");
+            }
+        });
+
+        // Get Global Lobby Chat Messages
+        app.get("/getlobbychat", ctx -> {
+            String messages = PLATFORM_CORE.getGlobalLobbyChatMessages();
+            ctx.result(messages);
+        });
+
     }
 }

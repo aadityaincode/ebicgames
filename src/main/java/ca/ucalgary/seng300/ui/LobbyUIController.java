@@ -114,6 +114,10 @@ public class LobbyUIController {
 
     private ScheduledExecutorService scheduler;
 
+    private int lastLobbyChatMessageCount = 0;  // Track last message count for polling
+    private final java.util.Set<String> displayedMessages = java.util.Collections.synchronizedSet(new java.util.HashSet<>());  // Track which messages we've displayed
+    private int lastChatResponseLength = 0;  // Track last response length to detect chat clears
+
     // Functions
     @FXML
     private void QueueForTicTacToe(MouseEvent event) throws IOException {
@@ -189,27 +193,51 @@ public class LobbyUIController {
 
         Platform.runLater(this::configureLobbyWindow);
 
-        // Start background polling for queue sizes
-        scheduler = Executors.newScheduledThreadPool(1);
-        scheduler.scheduleAtFixedRate(this::pollAndUpdateQueueSizes, 0, 1500, TimeUnit.MILLISECONDS);
+        // Load initial lobby chat messages synchronously, then start polling
+        new Thread(() -> {
+            loadInitialLobbyChatMessages();
+            
+            // Start background polling for queue sizes and lobby chat after initial load
+            Platform.runLater(() -> {
+                if (scheduler != null && !scheduler.isShutdown()) {
+                    scheduler.shutdown();
+                }
+                scheduler = Executors.newScheduledThreadPool(1);
+                scheduler.scheduleAtFixedRate(this::pollAndUpdateQueueSizes, 0, 1500, TimeUnit.MILLISECONDS);
+                scheduler.scheduleAtFixedRate(this::pollAndUpdateLobbyChat, 0, 100, TimeUnit.MILLISECONDS);
+            });
+        }).start();
     }
 
     /**
-     * Sends the message entered in the chat bar to the chat box
+     * Sends the message entered in the chat bar to the server as a global lobby chat message
      * The chat will be prefixed with the current player's username
      *
      * @param event action triggered by pressing enter
      */
     public void sendMessage(ActionEvent event) {
-        // Get the user's message and username
         String message = chatBar.getText().trim();
-        String username = currentPlayer.getUsername();
 
-        // Display the username on the chat box and scroll once we get to the max size of the box
-        if (!message.isEmpty()) {
-            chatBox.getItems().add(username + ":" + " " + message);
-            chatBar.clear();
+        if (!message.isEmpty() && currentPlayer != null) {
+            String formattedMessage = currentPlayer.getUsername() + ": " + message;
+            
+            // Display message locally immediately
+            chatBox.getItems().add(formattedMessage);
+            displayedMessages.add(formattedMessage);
             chatBox.scrollTo(chatBox.getItems().size() - 1);
+            
+            // Send to server
+            ClientNetworkingBus client = MainApp.getNetworkingClient();
+            new Thread(() -> {
+                try {
+                    client.SendGlobalLobbyChatMessage(currentPlayer.getPlayerId(), message);
+                } catch (Exception e) {
+                    System.err.println("Error sending lobby chat message: " + e.getMessage());
+                }
+            }).start();
+            
+            // Clear the input field
+            chatBar.clear();
         }
     }
 
@@ -276,11 +304,23 @@ public class LobbyUIController {
      * @param event action triggered when "back to login" is pressed
      */
     public void backToLogin(ActionEvent event) {
-        // Set the current players status to false (since they are logging out)
+        // Shutdown background scheduler for polling
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdown();
+        }
+        
+        // Update player status to offline
         if (currentPlayer != null) {
             currentPlayer.setStatus(false);
         }
-        // Clear the stored username and load the fxml back to login
+        
+        // Reset local client-side chat tracking
+        // Server-side chat persists so users see full conversation history on next login
+        displayedMessages.clear();
+        lastLobbyChatMessageCount = 0;
+        lastChatResponseLength = 0;
+        
+        // Clear session and navigate to login
         loggedInPlayer = null;
         loadFXML("Login", 900, 600, menuBtn);
     }
@@ -388,6 +428,121 @@ public class LobbyUIController {
             });
         } catch (Exception e) {
             // Silently fail - networking may be temporarily unavailable
+        }
+    }
+
+    /**
+     * Polls the server for new global lobby chat messages and updates the UI.
+     * Runs periodically on a background thread to maintain real-time chat sync.
+     * 
+     * Detects when chat is cleared by another player's logout and resyncs accordingly.
+     */
+    private void pollAndUpdateLobbyChat() {
+        try {
+            ClientNetworkingBus client = MainApp.getNetworkingClient();
+            String messages = client.GetGlobalLobbyChatMessages();
+            
+            // Handle empty server response
+            if (messages == null || messages.trim().isEmpty()) {
+                // Detect if another player caused a chat clear
+                if (lastChatResponseLength > 0) {
+                    lastLobbyChatMessageCount = 0;
+                    displayedMessages.clear();
+                }
+                lastChatResponseLength = 0;
+                return;
+            }
+            
+            // Parse pipe-delimited messages
+            String[] messageArray = messages.split("\\|");
+            List<String> validMessages = new ArrayList<>();
+            for (String msg : messageArray) {
+                String trimmed = msg.trim();
+                if (!trimmed.isEmpty()) {
+                    validMessages.add(trimmed);
+                }
+            }
+            
+            final int currentMessageCount = validMessages.size();
+            int currentResponseLength = messages.length();
+            
+            // Detect chat clear from other player logout and resync
+            if (lastChatResponseLength > currentResponseLength + 50 && currentMessageCount < lastLobbyChatMessageCount) {
+                lastLobbyChatMessageCount = 0;
+                displayedMessages.clear();
+            }
+            lastChatResponseLength = currentResponseLength;
+            
+            // Update UI if new messages arrived
+            if (currentMessageCount > lastLobbyChatMessageCount) {
+                final List<String> finalValidMessages = validMessages;
+                final int previousCount = lastLobbyChatMessageCount;
+                
+                Platform.runLater(() -> {
+                    // Add new messages not yet displayed, preventing duplicates
+                    for (int i = previousCount; i < finalValidMessages.size(); i++) {
+                        String newMsg = finalValidMessages.get(i);
+                        if (!displayedMessages.contains(newMsg)) {
+                            chatBox.getItems().add(newMsg);
+                            displayedMessages.add(newMsg);
+                        }
+                    }
+                    // Auto-scroll to latest message
+                    if (chatBox.getItems().size() > 0) {
+                        chatBox.scrollTo(chatBox.getItems().size() - 1);
+                    }
+                    
+                    // Update counter after UI updates complete
+                    lastLobbyChatMessageCount = currentMessageCount;
+                });
+            }
+        } catch (Exception e) {
+            System.err.println("Error polling lobby chat: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Loads the chat history when the lobby UI first opens.
+     * Retrieves all messages from the server and populates the chat box.
+     * Runs on background thread to avoid blocking UI initialization.
+     */
+    private void loadInitialLobbyChatMessages() {
+        try {
+            ClientNetworkingBus client = MainApp.getNetworkingClient();
+            String messages = client.GetGlobalLobbyChatMessages();
+            
+            if (messages == null || messages.trim().isEmpty()) {
+                lastLobbyChatMessageCount = 0;
+                return;
+            }
+            
+            // Parse pipe-delimited messages
+            String[] messageArray = messages.split("\\|");
+            List<String> validMessages = new ArrayList<>();
+            for (String msg : messageArray) {
+                String trimmed = msg.trim();
+                if (!trimmed.isEmpty()) {
+                    validMessages.add(trimmed);
+                }
+            }
+            
+            final List<String> finalMessages = validMessages;
+            Platform.runLater(() -> {
+                chatBox.getItems().clear();
+                displayedMessages.clear();
+                for (String message : finalMessages) {
+                    chatBox.getItems().add(message);
+                    displayedMessages.add(message);
+                }
+                if (!finalMessages.isEmpty()) {
+                    chatBox.scrollTo(chatBox.getItems().size() - 1);
+                }
+            });
+            
+            lastLobbyChatMessageCount = validMessages.size();
+        } catch (Exception e) {
+            System.err.println("Error loading initial lobby chat messages: " + e.getMessage());
+            lastLobbyChatMessageCount = 0;
         }
     }
 

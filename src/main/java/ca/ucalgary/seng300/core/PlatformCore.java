@@ -27,6 +27,7 @@ public class PlatformCore {
 
     public Map<String, Player[]> ActiveGames = new HashMap<>();
     private final Map<String, String> sessionChatMessages = new HashMap<>();  // Store chat messages per session
+    private final Map<String, String> globalLobbyChatMessages = new HashMap<>();  // Store global lobby chat messages
 
     private String authenticationDatabasePath = "src/main/java/ca/ucalgary/seng300/data/AuthDatabase.json";
     private String playerDatabasePath = "src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json";
@@ -476,6 +477,46 @@ public class PlatformCore {
             return "";
         }
         return sessionChatMessages.getOrDefault(sessionId, "");
+    }
+
+    /**
+     * Send a chat message to the global lobby
+     */
+    public void sendGlobalLobbyChatMessage(int playerId, String message) {
+
+        if (isBlank(message)) {
+            return;
+        }
+        
+        Player player = null;
+        try {
+            player = PlayerDataStore.findPlayerByPlayerId(playerId);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+        
+        if (player == null) {
+            return;
+        }
+        
+        String chatEntry = player.getUsername() + ": " + message;
+
+        // Append to existing chat or create new chat log
+        String existingChat = globalLobbyChatMessages.getOrDefault("global", "");
+        if (existingChat.isEmpty()) {
+            globalLobbyChatMessages.put("global", chatEntry);
+        } else {
+            globalLobbyChatMessages.put("global", existingChat + "|" + chatEntry);
+        }
+    }
+
+    /**
+     * Get all global lobby chat messages
+     */
+    public String getGlobalLobbyChatMessages() {
+        String result = globalLobbyChatMessages.getOrDefault("global", "");
+        return result;
     }
 
 

@@ -263,4 +263,39 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Send a global lobby chat message
+    public void SendGlobalLobbyChatMessage(int PlayerID, String Message) {
+        String body = "playerid=" + PlayerID + "&message=" + 
+                java.net.URLEncoder.encode(Message, java.nio.charset.StandardCharsets.UTF_8);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/sendlobbychat"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            Client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Get all global lobby chat messages
+    public String GetGlobalLobbyChatMessages() {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/getlobbychat"))
+                .GET()
+                .build();
+
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+
+
 }
