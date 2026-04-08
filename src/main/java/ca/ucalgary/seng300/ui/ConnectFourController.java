@@ -49,6 +49,7 @@ public class ConnectFourController {
     private String sessionId;
     private int lastMessageCount = 0;  // Track last message count to detect new messages
     private int[][] board = new int[6][7];  // Store board state from server (0=empty, 1=player1, 2=player2)
+    private boolean opponentQuitPending = false; // Tracks whether the opponent has left the game page
 
     @FXML
     public void initialize() throws IOException {
@@ -79,6 +80,8 @@ public class ConnectFourController {
                 scheduler.shutdownNow();
             }
             scheduler = Executors.newSingleThreadScheduledExecutor();
+            // reset pending-quit UI state whenever the c4 screen opens
+            opponentQuitPending = false;
 
             // Build the 6x7 game board
             boardGrid.getChildren().clear();
@@ -128,9 +131,17 @@ public class ConnectFourController {
                 String currentWinner = client.GetWinnerID(sessionId);
                 String chatMessages = client.GetChatMessages(sessionId);
 
+                // Poll the server to see if thi session is currently waiting
+                String quitStatus = client.GetQuitStatus(sessionId, player.getPlayerId());
+
                 Platform.runLater(() -> {
-                    updateTurnDisplay(currentTurn);
                     updateBoard(currentBoard);
+                    updateQuitState(quitStatus);
+
+                    // Poll the server to see if this session is currently waiting
+                    if (!opponentQuitPending) {
+                        updateTurnDisplay(currentTurn);
+                    }
                     updateWinnerLabel(currentWinner);
                     updateChatDisplay(chatMessages);
                 });
@@ -253,21 +264,48 @@ public class ConnectFourController {
      * Display whose turn it is
      */
     private void updateTurnDisplay(String currentTurn) {
-        if (currentTurn == null || currentTurn.isEmpty()) {
+        // preserve the waiting state while the opponent is deciding in the lobby
+        if (opponentQuitPending) {
+            return;
+        }
+
+        if (currentTurn == null || currentTurn.isEmpty() || currentTurn.equals("INVALID_SESSION")) {
             turnLabel.setText("Waiting...");
             updateBoardEnabled(false);
             return;
         }
 
-        String currentPlayerId = String.valueOf(player.getPlayerId());
-        boolean isMyTurn = currentTurn.equals(currentPlayerId);
-
-        if (isMyTurn) {
+        if (currentTurn.equals(String.valueOf(player.getPlayerId()))) {
             turnLabel.setText("Your Turn");
             updateBoardEnabled(true);
         } else {
             turnLabel.setText(playerOpponent.getUsername() + "'s Turn");
             updateBoardEnabled(false);
+        }
+    }
+
+    /**
+     * Updates the local C4 UI based on the current quit status returned
+     * When the opponent has left the game page and is deciding in the lobby
+     * the board must remain locked and the local player must wait
+     * @param quitStatus the latest quit status for this player in this session
+     */
+    private void updateQuitState(String quitStatus) {
+        // player only needs to lock the UI when the other player is the one who left the game page and has not decided yet
+        opponentQuitPending = "QUIT_PENDING_OPPONENT".equals(quitStatus);
+
+        if (opponentQuitPending) {
+            turnLabel.setText("Opponent quit - waiting.");
+            turnLabel.setStyle("-fx-font-size: 16px;");
+
+            // prevent any moves while the quit decision is pending.
+            updateBoardEnabled(false);
+
+            // prevent this player from also trying to quit while the session
+            exitButton.setDisable(true);
+        } else {
+            // enable the quit button once the pending state clears
+            exitButton.setDisable(false);
         }
     }
 
