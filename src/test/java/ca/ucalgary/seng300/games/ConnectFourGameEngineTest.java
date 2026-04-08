@@ -136,8 +136,8 @@ public class ConnectFourGameEngineTest {
     }
 
     @Test
-    void validateMoveMalformedStringTest(){
-        assertFalse(engine.validateMove("blahblah", gameState));
+    void validateMoveInvalidStringTest(){
+        assertFalse(engine.validateMove("blah,blah", gameState));
     }
 
     @Test

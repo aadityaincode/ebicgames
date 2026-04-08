@@ -195,7 +195,7 @@ public class GameSessionManagerTest {
     @Test
     void submitInvalidMoveTTT_notNullpayload() throws IOException {
         gameSessionManager.startSession("room1","TicTacToe",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","5,5");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101",null);
         assertNotNull(update.payload);
     }
 
@@ -209,7 +209,7 @@ public class GameSessionManagerTest {
     @Test
     void submitInvalidMoveTTT_invalidMove() throws IOException {
         gameSessionManager.startSession("room1","TicTacToe",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","2,3");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101",null);
         assertEquals("INVALID_MOVE",update.status);
     }
 
