@@ -3,7 +3,6 @@ package ca.ucalgary.seng300.platform;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import ca.ucalgary.seng300.app.ServerApp;
-import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

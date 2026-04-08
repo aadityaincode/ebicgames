@@ -1,12 +1,9 @@
 package ca.ucalgary.seng300.integration;
 
 import ca.ucalgary.seng300.app.ServerApp;
-import ca.ucalgary.seng300.core.GameSessionManager;
 import ca.ucalgary.seng300.core.PlatformCore;
-import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.AuthenticationService;
-import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.RegistrationStatus;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
