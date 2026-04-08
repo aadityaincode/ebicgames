@@ -188,7 +188,7 @@ public class ProfileDashboardController {
                 
                 // Green text for number
                 Text countText = new Text(gameCount);
-                countText.setFill(Color.web("#28c840"));
+                countText.setFill(Color.web("#d3ffde"));
                 gamesBreakdownLabel.getChildren().add(countText);
                 
                 // Add spacing between entries
