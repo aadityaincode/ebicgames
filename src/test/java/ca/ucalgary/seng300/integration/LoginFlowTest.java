@@ -20,12 +20,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class LoginFlowTest {
 
+    @TempDir
+    Path tempDir;
+
     private PlatformCore platformCore;
     private boolean navigatedToLobby;
     private AuthenticationService authenticationService;
-
-    @TempDir
-    Path tempDir;
 
     private String createEmptyPlayerFile() throws Exception {
         File file = tempDir.resolve("players.json").toFile();
@@ -68,7 +68,7 @@ public class LoginFlowTest {
         return core;
     }
 
-    // reset filepaths after each test
+    // reset player/auth database filepath after each test
     @AfterEach
     void resetPaths() {
         PlatformCore core = ServerApp.getPlatformCore();
