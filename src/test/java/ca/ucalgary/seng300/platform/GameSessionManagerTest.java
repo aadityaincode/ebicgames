@@ -1,26 +1,60 @@
 package ca.ucalgary.seng300.platform;
 
+import ca.ucalgary.seng300.app.ServerApp;
 import ca.ucalgary.seng300.core.GameSessionManager;
+import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameSessionManagerTest {
+
+    @TempDir
+    Path tempDir;
+
     GameSessionManager gameSessionManager;
+    private PlatformCore platformCore;
     Player player1;
     Player player2;
 
+    private String createEmptyPlayerFile() throws Exception {
+        File file = tempDir.resolve("players.json").toFile();
+        Files.writeString(file.toPath(), """
+            { "players": [] }
+            """);
+        return file.getAbsolutePath();
+    }
+
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setPlayerDatabasePath(createEmptyPlayerFile());
+        platformCore.initialize();
         gameSessionManager = new GameSessionManager();
+
         player1 = new Player(101);
         player2 = new Player(102);
+        PlayerDataStore.addPlayer(player1);
+        PlayerDataStore.addPlayer(player2);
+    }
+
+    // reset player database filepath after each test
+    @AfterEach
+    void resetPaths() {
+        platformCore = ServerApp.getPlatformCore();
+        platformCore.setPlayerDatabasePath("src/main/java/ca/ucalgary/seng300/data/PlayerDatabase.json");
     }
 
     // --- startSession ---
@@ -305,7 +339,7 @@ public class GameSessionManagerTest {
     void submitMoveAfterEndSession_nullPayload() throws IOException {
         gameSessionManager.startSession("room1", "Connect4",player1,player2);
         gameSessionManager.endSession("room1");
-        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "101:0");
+        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "101,0");
         assertNull(update.payload);
     }
 
