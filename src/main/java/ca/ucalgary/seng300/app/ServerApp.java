@@ -73,13 +73,14 @@ public class ServerApp {
             String gametype = ctx.formParam("gametype");
 
             PLATFORM_CORE.joinQueue(playerid,gametype);
+            ctx.result("OK");
         });
 
         // Get Session ID
         app.get("/getsessionid", ctx -> {
             int playerid = Integer.parseInt(Objects.requireNonNull(ctx.queryParam("playerid")));
             String SessionID = PLATFORM_CORE.GetSessionIDByPlayer(playerid);
-            ctx.result(SessionID);
+            ctx.result(SessionID == null ? "" : SessionID);
         });
 
         app.put("/submitmove", ctx -> {
@@ -87,6 +88,7 @@ public class ServerApp {
             String playerid = ctx.formParam("playerid");
             String Move = ctx.formParam("move");
             PLATFORM_CORE.submitMove(SessionId,playerid,Move);
+            ctx.result("OK");
         });
 
         app.put("/leavequeue", ctx -> {
@@ -141,6 +143,46 @@ public class ServerApp {
             String messages = PLATFORM_CORE.getChatMessages(SessionID);
             ctx.result(messages);
         });
+
+        // Returns game type for a session so lobby can reopen
+        app.get("/getgametype", ctx -> {
+            String sessionID = ctx.queryParam("sessionid");
+            String gameType = PLATFORM_CORE.getGameType(sessionID);
+            ctx.result(gameType == null ? "" : gameType);
+        });
+
+        // Returns current quit status for a player in a session
+        app.get("/getquitstatus", ctx -> {
+            String sessionID = ctx.queryParam("sessionid");
+            String playerID = ctx.queryParam("playerid");
+            String status = PLATFORM_CORE.getQuitStatus(sessionID, playerID);
+            ctx.result(status == null ? "NONE" : status);
+        });
+
+        // Marks session as pending quit for player who left the game page
+        app.put("/requestquit", ctx -> {
+            String sessionID = ctx.formParam("sessionid");
+            String playerID = ctx.formParam("playerid");
+            boolean success = PLATFORM_CORE.requestQuit(sessionID, playerID);
+            ctx.result(success ? "OK" : "FAIL");
+        });
+
+        // Resumes session that was previously marked as pending quit
+        app.put("/resumequit", ctx -> {
+            String sessionID = ctx.formParam("sessionid");
+            String playerID = ctx.formParam("playerid");
+            boolean success = PLATFORM_CORE.resumeQuit(sessionID, playerID);
+            ctx.result(success ? "OK" : "FAIL");
+        });
+
+        // The quitter forfeits and the other player is the winner
+        app.put("/dismissquit", ctx -> {
+            String sessionID = ctx.formParam("sessionid");
+            String playerID = ctx.formParam("playerid");
+            boolean success = PLATFORM_CORE.dismissQuit(sessionID, playerID);
+            ctx.result(success ? "OK" : "FAIL");
+        });
+
 
         // Send Global Lobby Chat Message
         app.put("/sendlobbychat", ctx -> {
