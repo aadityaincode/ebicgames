@@ -26,14 +26,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -567,17 +560,22 @@ public class LobbyUIController {
 
         AnchorPane root = new AnchorPane();
         root.setPrefSize(900, 700);
-        root.setStyle("-fx-background-color: #0a0a0a;");
+        root.setStyle("-fx-background-color:  #16141C;");
 
-        Label titleShadow = new Label("Leaderboard");
-        titleShadow.setLayoutX(163); titleShadow.setLayoutY(-10);
-        titleShadow.setTextFill(Color.web("#7d51b8"));
-        titleShadow.setFont(Font.font("Silom", 100));
+        Rectangle titleBg = new Rectangle(300, 45);
+        titleBg.setLayoutX(285); titleBg.setLayoutY(33);
+        titleBg.setFill(Color.web("#a78bfa"));
+        titleBg.setStroke(Color.web("#16141C"));
+        titleBg.setStrokeWidth(1);
+        titleBg.setArcWidth(6);
+        titleBg.setArcHeight(6);
 
         Label title = new Label("Leaderboard");
-        title.setLayoutX(170); title.setLayoutY(-10);
-        title.setTextFill(Color.web("#a78bfa"));
-        title.setFont(Font.font("Silom", 98));
+        title.setLayoutX(285); title.setLayoutY(33);
+        title.setPrefWidth(300); title.setPrefHeight(45);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#0a0a0a"));
+        title.setFont(Font.font("Silom", 26));
 
         //start of Vipula's changes
         TableView<Player> leaderboardList = new TableView<>();
@@ -595,19 +593,28 @@ public class LobbyUIController {
         //end Vipula's changes
 
 
-        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(120);
+        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(110);
         leaderboardList.setPrefSize(446, 468);
-        leaderboardList.setStyle("-fx-background-color: #d4ffde6e; -fx-border-color: #d4ffde; -fx-border-width: 5;");
+        leaderboardList.setStyle("-fx-background-color: #1E1B28;" +
+                "-fx-control-inner-background: #1E1B28;" +
+                "-fx-border-color:  #342D47; " +
+                "-fx-border-width: 2;" +
+                "-fx-border-radius: 6;" +
+                "-fx-background-radius: 6;" +
+                "-fx-table-header-border-color: #342D47;");
 
         Button backBtn = new Button("Back");
-        backBtn.setLayoutX(387); backBtn.setLayoutY(597);
-        backBtn.setPrefSize(101, 29);
-        backBtn.setTextFill(Color.web("#a78bfa"));
-        backBtn.setStyle("-fx-background-color: #d4ffde;");
-        backBtn.setFont(Font.font("Silom", 22));
+        backBtn.setLayoutX(400); backBtn.setLayoutY(600);
+        backBtn.setPrefSize(80, 35);
+        backBtn.setTextFill(Color.web("#0a0a0a"));
+        backBtn.setStyle("-fx-background-color: #a78bfa;" +
+                "-fx-border-color: #a78bfa; " +
+                "-fx-border-radius: 6;" +
+                "-fx-background-radius: 6;");
+        backBtn.setFont(Font.font("Silom", 16));
         backBtn.setOnAction(e -> popup.close());
 
-        root.getChildren().addAll(titleShadow, title, leaderboardList, backBtn);
+        root.getChildren().addAll(titleBg, title, leaderboardList, backBtn);
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
