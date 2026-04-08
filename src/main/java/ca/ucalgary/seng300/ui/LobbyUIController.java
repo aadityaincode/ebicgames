@@ -400,22 +400,6 @@ public class LobbyUIController {
         }
     }
 
-    public void setTttActivePlayers(int activePlayers) {
-        tttActivePlayers.setText("active players: " + String.valueOf(activePlayers));
-    }
-
-    public void setRpsActivePlayers(int activePlayers) {
-        rpsActivePlayers.setText("active players: " + String.valueOf(activePlayers));
-    }
-
-    public void setC4ActivePlayers(int activePlayers) {
-        c4ActivePlayers.setText("active players: " + String.valueOf(activePlayers));
-    }
-
-    public void setPlayersOnline(int activePlayers) {
-        playersOnline.setText("active players: " + String.valueOf(activePlayers));
-    }
-
     private void showLeaderboard() {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -478,11 +462,6 @@ public class LobbyUIController {
         // Make the queueing thing queue
         String fxmlName = GameName.replace(" ", "");
         showMatchmaking(GameName, fxmlName);
-    }
-
-    // implement later
-    public void StartGame(String GameName) {
-
     }
 
     private void showMatchmaking(String gameName, String fxmlName) {
