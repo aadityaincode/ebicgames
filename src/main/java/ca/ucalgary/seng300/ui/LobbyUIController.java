@@ -148,11 +148,11 @@ public class LobbyUIController {
         menuBtn.getItems().clear();
 
         MenuItem viewProfile = new MenuItem("view profile");
-        viewProfile.setStyle("-fx-pref-width: 107; -fx-text-fill: #ffffff");
+        viewProfile.setStyle("-fx-pref-width: 105; -fx-text-fill: #ffffff");
         MenuItem backToLogin = new MenuItem("logout");
-        backToLogin.setStyle("-fx-pref-width: 107; -fx-text-fill: #ffffff");
+        backToLogin.setStyle("-fx-pref-width: 105; -fx-text-fill: #ffffff");
         MenuItem exit = new MenuItem("exit");
-        exit.setStyle("-fx-pref-width: 107; -fx-text-fill: #ffffff");
+        exit.setStyle("-fx-pref-width: 105; -fx-text-fill: #ffffff");
 
         menuBtn.getItems().addAll(viewProfile, backToLogin, exit);
 

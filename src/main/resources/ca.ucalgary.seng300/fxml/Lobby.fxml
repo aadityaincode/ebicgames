@@ -19,7 +19,7 @@
 
 <AnchorPane fx:id="lobbyRoot" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: #16141C;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.LobbyUIController">
    <children>
-      <TextField fx:id="searchBar" layoutX="849.0" layoutY="76.0" onKeyTyped="#searchForPlayer" prefHeight="31.0" prefWidth="235.0" promptText="search players" style="-fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-alignment: center-left; -fx-text-fill: #C7BFDD; -fx-control-inner-background: #1E1B28;">
+      <TextField fx:id="searchBar" layoutX="849.0" layoutY="76.0" onKeyTyped="#searchForPlayer" prefHeight="31.0" prefWidth="235.0" promptText="search players" style="-fx-prompt-text-fill: #342D47; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-background-color: #1E1B28; -fx-alignment: center-left; -fx-control-inner-background: #1E1B28;">
          <font>
             <Font name="Silom" size="13.0" />
          </font>
