@@ -220,7 +220,6 @@ public class RockPaperScissorsController {
         rockImage.setDisable(false);
         paperImage.setDisable(false);
         scissorImage.setDisable(false);
-        submitChoiceButton.setDisable(true);
     }
 
     /**
