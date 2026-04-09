@@ -23,19 +23,14 @@ import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -51,6 +46,8 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
+
+import static ca.ucalgary.seng300.service.PlayerDataStore.findPlayerByUsername;
 
 public class LobbyUIController {
 
@@ -340,14 +337,16 @@ public class LobbyUIController {
      *
      * @param event action triggered when "view profile" is pressed
      */
-    public void viewProfile(ActionEvent event) { loadFXML( "ProfileDashboard", 900, 800, menuBtn);}
+    public void viewProfile(ActionEvent event) {
+        MainApp.CurrentPlayer = this.currentPlayer;
+        loadFXML( "ProfileDashboard", 900, 800, menuBtn);}
 
     /**
      * Filters active usernames based on the text in the search bar
      * Displays matching results in the plauer list view
      */
     @FXML
-    void searchForPlayer() {
+    void searchForPlayer() throws IOException {
         listOfPlayers.getItems().clear();
 
         listOfPlayers.getItems().addAll(searchList(searchBar.getText(), activeUsernames));
@@ -361,6 +360,19 @@ public class LobbyUIController {
                         "-fx-text-fill: #ffffff;" +
                         "-fx-control-inner-background:  #1E1B28;"
         );
+
+        listOfPlayers.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                String selectedUsername = listOfPlayers.getSelectionModel().getSelectedItem();
+                try {
+                    MainApp.CurrentPlayer= findPlayerByUsername(selectedUsername);
+                    loadFXML( "ProfileDashboard", 900, 800, menuBtn);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
     }
 
     /**
@@ -1015,7 +1027,7 @@ public class LobbyUIController {
     public static Player getCurrentPlayer() {
         if (loggedInPlayer != null) {
             try {
-                return PlayerDataStore.findPlayerByUsername(loggedInPlayer);
+                return findPlayerByUsername(loggedInPlayer);
             } catch (Exception e) {
                 System.err.println("Failed to restore player");
             }
