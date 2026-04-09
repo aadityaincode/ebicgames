@@ -26,6 +26,8 @@ public class TurnNotificationController {
 
     private String sessionId;
 
+    private LobbyUIController lobbyController;
+
     /**
      * Sets the session info displayed in the popup
      * @param sessionId the session the player should return to
@@ -36,12 +38,22 @@ public class TurnNotificationController {
     }
 
     /**
+     * Sets the lobby controller that owns this popup
+     * @param lobbyController parent lobby controller
+     */
+    public void setLobbyController(LobbyUIController lobbyController) {
+        this.lobbyController = lobbyController;
+    }
+
+
+    /**
      * Called when the player clicks resume game
-     * TODO: notify LobbyUIController to navigate to the game session
      */
     @FXML
     private void onResumeGame() {
-        System.out.println("Resume Game clicked for session: " + sessionId);
+        if (lobbyController != null) {
+            lobbyController.resumePendingGame(sessionId);
+        }
         closePopup();
     }
 
@@ -50,7 +62,9 @@ public class TurnNotificationController {
      */
     @FXML
     private void onDismiss() {
-        System.out.println("Dismiss clicked for session: " + sessionId);
+        if (lobbyController != null) {
+            lobbyController.dismissPendingGame(sessionId);
+        }
         closePopup();
     }
 

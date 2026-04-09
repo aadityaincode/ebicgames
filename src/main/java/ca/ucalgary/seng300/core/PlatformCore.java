@@ -142,6 +142,72 @@ public class PlatformCore {
     }
 
     /**
+     * Gets the game type for a session
+     * @param sessionId active session id
+     * @return game type string
+     */
+    public String getGameType(String sessionId) {
+        if (isBlank(sessionId)) return "";
+        return gameSessionManager.getGameType(sessionId);
+    }
+
+    /**
+     * Returns the current pending quit status for a player in a session
+     * @param sessionId active session id
+     * @param playerId player requesting status
+     * @return quit status string
+     */
+    public String getQuitStatus(String sessionId, String playerId) {
+        if (isBlank(sessionId) || isBlank(playerId)) {
+            return "NONE";
+        }
+        return gameSessionManager.getQuitStatus(sessionId, playerId);
+    }
+
+    /**
+     * Marks a session as pending quit for the given player
+     * @param sessionId active session id
+     * @param playerId quitting player id
+     * @return true if request accepted
+     */
+    public boolean requestQuit(String sessionId, String playerId) {
+        if (isBlank(sessionId) || isBlank(playerId)) {
+            return false;
+        }
+        return gameSessionManager.requestQuit(sessionId, playerId);
+    }
+
+    /**
+     * Resumes a session previously marked as pending quit
+     * @param sessionId active session id
+     * @param playerId resuming player id
+     * @return true if resume succeeded
+     */
+    public boolean resumeQuit(String sessionId, String playerId) {
+        if (isBlank(sessionId) || isBlank(playerId)) {
+            return false;
+        }
+        return gameSessionManager.resumeQuit(sessionId, playerId);
+    }
+
+    /**
+     * Finalizes a pending quit
+     * @param sessionId active session id
+     * @param playerId quitting player id
+     * @return true if dismiss succeeded
+     */
+    public boolean dismissQuit(String sessionId, String playerId) {
+        if (isBlank(sessionId) || isBlank(playerId)) {
+            return false;
+        }
+        try {
+            return gameSessionManager.dismissQuit(sessionId, playerId);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /**
      * Sends a message to one player.
      *
      * @param playerId the player to notify

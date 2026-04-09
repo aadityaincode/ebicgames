@@ -26,14 +26,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -114,6 +107,8 @@ public class LobbyUIController {
 
     private ScheduledExecutorService scheduler;
 
+    private volatile boolean turnPopupShowing = false;
+
     private int lastLobbyChatMessageCount = 0;  // Track last message count for polling
     private final java.util.Set<String> displayedMessages = java.util.Collections.synchronizedSet(new java.util.HashSet<>());  // Track which messages we've displayed
     private int lastChatResponseLength = 0;  // Track last response length to detect chat clears
@@ -169,7 +164,7 @@ public class LobbyUIController {
                 String selectedPlayer = listOfPlayers.getSelectionModel().getSelectedItem();
                 if (selectedPlayer != null) {
                     listOfPlayers.setVisible(false);
-
+                    ProfileDashboardController.setUsername(selectedPlayer);
                     loadFXML("ProfileDashboard", 900, 800, menuBtn);
                 }
             }
@@ -204,6 +199,7 @@ public class LobbyUIController {
                 }
                 scheduler = Executors.newScheduledThreadPool(1);
                 scheduler.scheduleAtFixedRate(this::pollAndUpdateQueueSizes, 0, 1500, TimeUnit.MILLISECONDS);
+                scheduler.scheduleAtFixedRate(this::pollForPendingQuitPopup, 0 ,1500, TimeUnit.MILLISECONDS);
                 scheduler.scheduleAtFixedRate(this::pollAndUpdateLobbyChat, 0, 100, TimeUnit.MILLISECONDS);
             });
         }).start();
@@ -502,6 +498,32 @@ public class LobbyUIController {
     }
 
     /**
+     * Polls for a pending quit state belonging to the current player
+     * if found it opens the resume/dismiss popup in the lobby
+     */
+    private void pollForPendingQuitPopup() {
+        try {
+            // Do nothing if no player is loaded or popup is already on screen
+            if (currentPlayer == null || turnPopupShowing) {
+                return;
+            }
+            ClientNetworkingBus client = MainApp.getNetworkingClient();
+            String sessionId = client.GetSessionID(currentPlayer.getPlayerId());
+
+            // Ignore empty or invaild session ids
+            if (sessionId == null || sessionId.isBlank() || sessionId.equals("0")) {
+                return;
+            }
+            String quitStatus = client.GetQuitStatus(sessionId, currentPlayer.getPlayerId());
+            // Show the popup only when this player is the one who quit
+            if ("QUIT_PENDING_SELF".equals(quitStatus)) {
+                Platform.runLater(() -> showTurnPopup(sessionId));
+            }
+        } catch (Exception e) {
+        }
+    }
+
+    /**
      * Loads the chat history when the lobby UI first opens.
      * Retrieves all messages from the server and populates the chat box.
      * Runs on background thread to avoid blocking UI initialization.
@@ -567,17 +589,22 @@ public class LobbyUIController {
 
         AnchorPane root = new AnchorPane();
         root.setPrefSize(900, 700);
-        root.setStyle("-fx-background-color: #0a0a0a;");
+        root.setStyle("-fx-background-color:  #16141C;");
 
-        Label titleShadow = new Label("Leaderboard");
-        titleShadow.setLayoutX(163); titleShadow.setLayoutY(-10);
-        titleShadow.setTextFill(Color.web("#7d51b8"));
-        titleShadow.setFont(Font.font("Silom", 100));
+        Rectangle titleBg = new Rectangle(300, 45);
+        titleBg.setLayoutX(285); titleBg.setLayoutY(33);
+        titleBg.setFill(Color.web("#a78bfa"));
+        titleBg.setStroke(Color.web("#16141C"));
+        titleBg.setStrokeWidth(1);
+        titleBg.setArcWidth(6);
+        titleBg.setArcHeight(6);
 
         Label title = new Label("Leaderboard");
-        title.setLayoutX(170); title.setLayoutY(-10);
-        title.setTextFill(Color.web("#a78bfa"));
-        title.setFont(Font.font("Silom", 98));
+        title.setLayoutX(285); title.setLayoutY(33);
+        title.setPrefWidth(300); title.setPrefHeight(45);
+        title.setAlignment(Pos.CENTER);
+        title.setTextFill(Color.web("#0a0a0a"));
+        title.setFont(Font.font("Silom", 26));
 
         //start of Vipula's changes
         TableView<Player> leaderboardList = new TableView<>();
@@ -595,23 +622,48 @@ public class LobbyUIController {
         //end Vipula's changes
 
 
-        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(120);
+        leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(110);
         leaderboardList.setPrefSize(446, 468);
-        leaderboardList.setStyle("-fx-background-color: #d4ffde6e; -fx-border-color: #d4ffde; -fx-border-width: 5;");
+        leaderboardList.setStyle("-fx-background-color: #1E1B28;" +
+                "-fx-control-inner-background: #1E1B28;" +
+                "-fx-border-color:  #342D47; " +
+                "-fx-border-width: 2;" +
+                "-fx-border-radius: 6;" +
+                "-fx-background-radius: 6;" +
+                "-fx-table-header-border-color: #342D47;" +
+                "-fx-faint-focus-colour: transparent;");
 
         Button backBtn = new Button("Back");
-        backBtn.setLayoutX(387); backBtn.setLayoutY(597);
-        backBtn.setPrefSize(101, 29);
-        backBtn.setTextFill(Color.web("#a78bfa"));
-        backBtn.setStyle("-fx-background-color: #d4ffde;");
-        backBtn.setFont(Font.font("Silom", 22));
+        backBtn.setLayoutX(400); backBtn.setLayoutY(600);
+        backBtn.setPrefSize(80, 35);
+        backBtn.setTextFill(Color.web("#0a0a0a"));
+        backBtn.setStyle("-fx-background-color: #a78bfa;" +
+                "-fx-border-color: #a78bfa; " +
+                "-fx-border-radius: 6;" +
+                "-fx-background-radius: 6;");
+        backBtn.setFont(Font.font("Silom", 16));
         backBtn.setOnAction(e -> popup.close());
 
-        root.getChildren().addAll(titleShadow, title, leaderboardList, backBtn);
+        root.getChildren().addAll(titleBg, title, leaderboardList, backBtn);
 
         Scene scene = new Scene(root);
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
+
+        popup.setOnShown(e -> {
+            leaderboardList.lookup(".column-header-background").setStyle(
+                    "-fx-background-color: #16141C;"
+            );
+            leaderboardList.lookupAll(".column-header").forEach(node ->
+                    node.setStyle("-fx-background-color: #16141C; -fx-size: 1;")
+            );
+            leaderboardList.lookupAll(".label").forEach(node ->
+                    node.setStyle(
+                            "-fx-text-fill: #a78bfa; -fx-font-family: Silom;"
+                    )
+            );
+        });
+
         popup.show();
     }
 
@@ -646,7 +698,7 @@ public class LobbyUIController {
         title.setLayoutX(0); title.setLayoutY(3);
         title.setPrefWidth(510);
         title.setAlignment(Pos.CENTER);
-        title.setTextFill(Color.web("#28c840"));
+        title.setTextFill(Color.web("#d3ffde"));
         title.setFont(Font.font("Silom", FontWeight.BOLD, 45));
         title.setUnderline(true);
 
@@ -663,7 +715,7 @@ public class LobbyUIController {
         queueCount.setLayoutX(0); queueCount.setLayoutY(110);
         queueCount.setPrefWidth(510);
         queueCount.setAlignment(Pos.CENTER);
-        queueCount.setTextFill(Color.web("#28c840"));
+        queueCount.setTextFill(Color.web("#d3ffde"));
         queueCount.setFont(Font.font("Silom", 65));
 
         // "players in queue" sub-label
@@ -679,7 +731,7 @@ public class LobbyUIController {
         timerLabel.setLayoutX(0); timerLabel.setLayoutY(255);
         timerLabel.setPrefWidth(510);
         timerLabel.setAlignment(Pos.CENTER);
-        timerLabel.setTextFill(Color.web("#28c840"));
+        timerLabel.setTextFill(Color.web("#d3ffde"));
         timerLabel.setFont(Font.font("Silom", 56));
 
         // "time in queue" sub-label
@@ -774,7 +826,7 @@ public class LobbyUIController {
                         gameFound.setLayoutX(0); gameFound.setLayoutY(205);
                         gameFound.setPrefWidth(510);
                         gameFound.setAlignment(Pos.CENTER);
-                        gameFound.setTextFill(Color.web("#a78bfa"));
+                        gameFound.setTextFill(Color.web("#d3ffde"));
                         gameFound.setFont(Font.font("Silom", 50));
                         root.getChildren().add(gameFound);
 
@@ -836,6 +888,91 @@ public class LobbyUIController {
         
         popup.show();
     }
+
+    /**
+     * Opens the turn notification popup for a pending session
+     * @param sessionId session the player may resume or dismiss
+     */
+    public void showTurnPopup(String sessionId) {
+        if (turnPopupShowing) {
+            return;
+        }
+        try {
+            //
+            turnPopupShowing = true;
+
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(
+                    getClass().getResource("/ca.ucalgary.seng300/fxml/TurnNotificationPopup.fxml"),
+                    "Resource not found: /ca.ucalgary.seng300/fxml/TurnNotificationPopup.fxml"
+            ));
+            // build the popup scene and get its controller
+            Scene scene = new Scene(loader.load());
+            TurnNotificationController controller = loader.getController();
+            controller.setSessionId(sessionId);
+            controller.setLobbyController(this);
+
+            // create the popup window
+            Stage popup = new Stage();
+            popup.initModality(Modality.APPLICATION_MODAL);
+            popup.initStyle(StageStyle.UNDECORATED);
+            popup.initOwner(menuBtn.getScene().getWindow());
+            popup.setScene(scene);
+            popup.setOnHidden(e -> turnPopupShowing = false);
+
+            // center the popup over the current lobby window
+            Stage parentWindow = (Stage) menuBtn.getScene().getWindow();
+            popup.setX(parentWindow.getX() + (parentWindow.getWidth() - 280) / 2);
+            popup.setY(parentWindow.getY() + (parentWindow.getHeight() - 250) / 2);
+            popup.show();
+        } catch (Exception e) {
+            turnPopupShowing = false;
+            System.err.println("Failed to load turn popup UI: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Resumes a pending game and reopens the correct game UI
+     * @param sessionId session to resume
+     */
+    public void resumePendingGame(String sessionId) {
+        // Do nothing if lobby doesn't know player
+        if (currentPlayer == null) {
+            return;
+        }
+        ClientNetworkingBus client = MainApp.getNetworkingClient();
+        boolean resumed = client.ResumeQuit(sessionId, currentPlayer.getPlayerId());
+        // clear the popup state now that the player has made a choice
+        turnPopupShowing = false;
+
+        // stop if the server rejected the resume request
+        if (!resumed) {
+            return;
+        }
+        String gameType = client.GetGameType(sessionId);
+        // reopen the matching game UI for the resumed session
+        if ("TicTacToe".equals(gameType)) {
+            loadFXML("TicTacToe", 900, 600, menuBtn);
+        } else if ("RPS".equals(gameType)) {
+            loadFXML("RockPaperScissors", 900, 600, menuBtn);
+        } else if ("Connect4".equals(gameType)) {
+            loadFXML("ConnectFour", 900, 800, menuBtn);
+        }
+    }
+
+    /**
+     * Dismisses a pending game and leaves the player in the lobby
+     * @param sessionId session to dismiss
+     */
+    public void dismissPendingGame(String sessionId) {
+        if (currentPlayer == null) {
+            return;
+        }
+        // tell the server to finalize the pending quit as a forfeit
+        ClientNetworkingBus client = MainApp.getNetworkingClient();
+        client.DismissQuit(sessionId, currentPlayer.getPlayerId());
+        turnPopupShowing = false;
+    }
+
 
     /**
      * Initialize our current player's username

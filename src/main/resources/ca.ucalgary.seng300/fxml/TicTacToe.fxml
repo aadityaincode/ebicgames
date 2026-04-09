@@ -32,25 +32,19 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.TicTacToeController">
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="900" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.TicTacToeController">
     <children>
-        <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #0a0a0a;" VBox.vgrow="ALWAYS">
+        <AnchorPane fx:id="background" maxHeight="-1.0" maxWidth="-1.0" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #16141C;" VBox.vgrow="ALWAYS">
             <children>
                 <VBox alignment="CENTER" layoutX="575.0" layoutY="345.0">
                     <children>
-                        <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="290.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28; -fx-control-inner-background:  #1E1B28"  />
+                        <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="290.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28; -fx-control-inner-background:  #1E1B28" />
                         <TextField fx:id="chatBar" onAction="#sendMessage" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
                             <VBox.margin>
                                 <Insets top="10.0" />
@@ -61,12 +55,16 @@
                         <Insets bottom="20.0" left="20.0" right="27.0" />
                     </padding>
                 </VBox>
-                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d3ffde" height="49.0" layoutX="208.0" layoutY="66.0" stroke="#a78bfa" strokeType="OUTSIDE" width="364.0" />
-                <Text layoutX="328.0" layoutY="102.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Tic Tac Toe">
-                    <font>
-                        <Font name="Silom" size="25.0" />
-                    </font>
-                </Text>
+                <StackPane layoutX="208.0" layoutY="66.0" prefHeight="49.0" prefWidth="364.0">
+                    <children>
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#d3ffde" height="49.0" stroke="#a78bfa" strokeType="OUTSIDE" width="364.0" />
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Tic Tac Toe">
+                            <font>
+                                <Font name="Silom" size="25.0" />
+                            </font>
+                        </Text>
+                    </children>
+                </StackPane>
                 <Button fx:id="topLeftSquare" layoutX="209.0" layoutY="158.0" mnemonicParsing="false" onMouseClicked="#handleSubmitChoice" prefHeight="110.0" prefWidth="120.0">
                     <font>
                         <Font name="Silom" size="30.0" />
@@ -104,8 +102,8 @@
                     <font>
                         <Font name="Silom" size="30.0" />
                     </font></Button>
-                <Label fx:id="playerNameLabel" alignment="CENTER" layoutX="339.0" layoutY="27.0" prefHeight="32.0" prefWidth="102.0" style="-fx-font-family: 'Silom'; -fx-font-size: 20;" textFill="#C7BFDD" />
-                <Label fx:id="whichPlayerTurn" contentDisplay="CENTER" layoutX="348.0" layoutY="123.0" style="-fx-font-size: 16px;" text="whichPlayerTurn" textFill="WHITE" />
+                <Label fx:id="playerNameLabel" alignment="CENTER" layoutX="208.0" layoutY="27.0" prefHeight="32.0" prefWidth="364.0" style="-fx-font-family: 'Silom'; -fx-font-size: 20;" textFill="#C7BFDD" />
+                <Label fx:id="whichPlayerTurn" alignment="CENTER" layoutX="208.0" layoutY="123.0" prefWidth="364.0" style="-fx-font-size: 16px;" text="whichPlayerTurn" textFill="WHITE" />
                 <Line endX="-24.999969482421875" endY="-117.00001525878906" layoutX="354.0" layoutY="275.0" startX="-24.999969482421875" startY="217.0" strokeWidth="5.0" />
                 <Button fx:id="quitGameButton" layoutX="353.0" layoutY="509.0" mnemonicParsing="false" onAction="#switchToMainScreen" prefWidth="73.0" style="-fx-background-color: #a78bfa; -fx-text-fill: #0a0a0a; -fx-font-family: 'Silom'; -fx-font-size: 15px;" text="Quit" />
                 <Line endX="-24.999969482421875" endY="-117.00001525878906" layoutX="474.0" layoutY="278.0" startX="-24.999969482421875" startY="217.0" strokeWidth="5.0" />
