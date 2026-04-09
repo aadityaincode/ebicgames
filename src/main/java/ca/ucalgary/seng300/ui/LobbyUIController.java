@@ -335,7 +335,9 @@ public class LobbyUIController {
         listOfPlayers.getItems().addAll(searchList(searchBar.getText(), activeUsernames));
 
         listOfPlayers.setVisible(true);
-        listOfPlayers.setLayoutX(850);
+        listOfPlayers.setLayoutX(searchBar.getLayoutX());
+        listOfPlayers.setLayoutY(searchBar.getLayoutY() + searchBar.getPrefHeight() + 2);
+        listOfPlayers.setPrefWidth(searchBar.getPrefWidth());
         listOfPlayers.setStyle(
                 "-fx-background-color: #1E1B28;" +
                         "-fx-border-radius: 4;" +
