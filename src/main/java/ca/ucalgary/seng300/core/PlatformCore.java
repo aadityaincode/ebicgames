@@ -294,7 +294,77 @@ public class PlatformCore {
             return "InvalidInput";
         }
 
-        return "NotImplemented";
+        try {
+            int playerId = Integer.parseInt(userId);
+            Player player = PlayerDataStore.findPlayerByPlayerId(playerId);
+            
+            if (player == null) {
+                return "PlayerNotFound";
+            }
+
+            if (field.equals("username")) {
+                // Validate new username format using AuthenticationService
+                String validationError = authenticationService.validateUsernameForUpdate(value);
+                if (validationError != null) {
+                    return validationError;
+                }
+                
+                // Check if new username is same as old
+                if (value.equals(player.getUsername())) {
+                    return "SameAsOld";
+                }
+                
+                // Check if new username is already taken
+                if (PlayerDataStore.findPlayerByUsername(value) != null) {
+                    return "UsernameTaken";
+                }
+                player.updateUsername(value);
+                PlayerDataStore.updatePlayer(player);
+                // Also update auth database by player ID
+                try {
+                    boolean authUpdated = authenticationService.updateCredentialInAuthDatabase(player.getPlayerId(), value, null, authenticationDatabasePath);
+                    if (!authUpdated) {
+                        return "AuthUpdateFailed";
+                    }
+                } catch (IOException e) {
+                    return "AuthUpdateError";
+                }
+                return "Success";
+            } else if (field.equals("password")) {
+                // Validate new password format using AuthenticationService
+                String validationError = authenticationService.validatePasswordForUpdate(value);
+                if (validationError != null) {
+                    return validationError;
+                }
+                
+                // Check if new password is same as old (compare hashes)
+                String currentHashedPassword = player.getPassword();
+                if (authenticationService.authenticatePasswordHash(value, currentHashedPassword)) {
+                    return "SameAsOld";
+                }
+                
+                // Update password (hash it)
+                String hashPass = AuthenticationService.hashedPassword(value);
+                player.setPassword(hashPass);
+                PlayerDataStore.updatePlayer(player);
+                // Also update auth database by player ID
+                try {
+                    boolean authUpdated = authenticationService.updateCredentialInAuthDatabase(player.getPlayerId(), null, hashPass, authenticationDatabasePath);
+                    if (!authUpdated) {
+                        return "AuthUpdateFailed";
+                    }
+                } catch (IOException e) {
+                    return "AuthUpdateError";
+                }
+                return "Success";
+            }
+        } catch (NumberFormatException e) {
+            return "InvalidInput";
+        } catch (Exception e) {
+            return "Error";
+        }
+
+        return "Error";
     }
 
     /**

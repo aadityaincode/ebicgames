@@ -206,5 +206,20 @@ public class ServerApp {
             ctx.result(messages);
         });
 
+        // Update Account Settings
+        app.put("/updateaccount", ctx -> {
+            String playerid = ctx.formParam("playerid");
+            String field = ctx.formParam("field");
+            String value = ctx.formParam("value");
+
+            if (playerid == null || field == null || value == null) {
+                ctx.result("InvalidInput");
+                return;
+            }
+
+            String result = PLATFORM_CORE.updateAccount(playerid, field, value);
+            ctx.result(result);
+        });
+
     }
 }

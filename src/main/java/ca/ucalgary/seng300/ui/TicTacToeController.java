@@ -100,7 +100,7 @@ public class TicTacToeController {
     public void initialize() throws IOException {
         background.setStyle("-fx-background-color: #0a0a0a;");
         whichPlayerTurn.setVisible(true);
-        whichPlayerTurn.setStyle("-fx-font-size: 16px;");
+        whichPlayerTurn.setStyle("-fx-font-family: 'Silom'; -fx-font-size: 16px;");
 
         // Initialize platform variables
         client = MainApp.getNetworkingClient();
@@ -242,7 +242,7 @@ public class TicTacToeController {
         // while the opponent is deciding, lock the board and show a waiting message
         if (opponentQuitPending) {
             whichPlayerTurn.setText("Opponent quit - waiting...");
-            whichPlayerTurn.setStyle("-fx-font-size: 16px;");
+            whichPlayerTurn.setStyle("-fx-font-family: 'Silom'; -fx-font-size: 16px;");
             updateBoardEnabled(false);
             quitGameButton.setDisable(true);
         } else {
@@ -259,19 +259,19 @@ public class TicTacToeController {
             // Check if it's a tie first
             if (currentWinner.equals("TIE")) {
                 whichPlayerTurn.setText("Draw!");
-                whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+                whichPlayerTurn.setStyle("-fx-font-family: 'Silom'; -fx-font-size: 20px;");
                 scheduler.shutdown();
                 updateBoardEnabled(false);
                 displayWinLoseTiePopup(currentWinner, true);
             } else if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 whichPlayerTurn.setText(player.getUsername() + " wins!");
-                whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+                whichPlayerTurn.setStyle("-fx-font-family: 'Silom'; -fx-font-size: 20px;");
                 scheduler.shutdown();
                 updateBoardEnabled(false);
                 displayWinLoseTiePopup(currentWinner, false);
             } else {
                 whichPlayerTurn.setText(playerOpponent.getUsername() + " wins!");
-                whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+                whichPlayerTurn.setStyle("-fx-font-family: 'Silom'; -fx-font-size: 20px;");
                 scheduler.shutdown();
                 updateBoardEnabled(false);
                 displayWinLoseTiePopup(currentWinner, false);
@@ -280,7 +280,7 @@ public class TicTacToeController {
         // All tiles have been played on (full board) - only check if no winner detected
         else if (DisabledTiles >= 9) {
             whichPlayerTurn.setText("Draw!");
-            whichPlayerTurn.setStyle("-fx-font-size: 20px;");
+            whichPlayerTurn.setStyle("-fx-font-family: 'Silom'; -fx-font-size: 20px;");
             scheduler.shutdown();
             updateBoardEnabled(false);
             displayWinLoseTiePopup(currentWinner, true);
@@ -381,7 +381,7 @@ public class TicTacToeController {
         returnToLobbyBtn.setLayoutX(150);
         returnToLobbyBtn.setLayoutY(220);
         returnToLobbyBtn.setPrefSize(200, 60);
-        returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;");
+        returnToLobbyBtn.setStyle("-fx-background-color: #a78bfa;" +"-fx-text-fill: white;" +"-fx-font-size: 18px;" + "-fx-font-family: 'Silom';");
         returnToLobbyBtn.setOnAction(e-> {
             popup.close();
 

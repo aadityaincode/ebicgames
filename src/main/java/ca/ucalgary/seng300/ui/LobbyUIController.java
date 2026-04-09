@@ -37,6 +37,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
@@ -71,6 +72,9 @@ public class LobbyUIController {
 
     @FXML
     private Button leaderboardBtn;
+
+    @FXML
+    private ImageView settingsButton;
 
     @FXML
     private Label playersOnline;
@@ -181,6 +185,12 @@ public class LobbyUIController {
         backToLogin.setOnAction(this::backToLogin);
         viewProfile.setOnAction(this::viewProfile);
         leaderboardBtn.setOnAction(e -> showLeaderboard());
+        settingsButton.setOnMouseClicked(e -> openSettings());
+        
+        // Add tooltip to settings button
+        Tooltip settingsTooltip = new Tooltip("Settings");
+        settingsTooltip.setStyle("-fx-font: 12 Silom; -fx-text-fill: #ffffff;");
+        Tooltip.install(settingsButton, settingsTooltip);
 
         Platform.runLater(this::configureLobbyWindow);
 
@@ -665,6 +675,51 @@ public class LobbyUIController {
         });
 
         popup.show();
+    }
+
+    private void openSettings() {
+        try {
+            Stage settingsStage = new Stage();
+            settingsStage.initModality(Modality.APPLICATION_MODAL);
+            settingsStage.initStyle(StageStyle.UNDECORATED);
+            settingsStage.initOwner(settingsButton.getScene().getWindow());
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/ca.ucalgary.seng300/fxml/Settings.fxml"));
+            
+            if (loader.getLocation() == null) {
+                System.err.println("Resource not found: /ca.ucalgary.seng300/fxml/Settings.fxml");
+                return;
+            }
+
+            VBox root = loader.load();
+            SettingsController controller = loader.getController();
+            controller.setLobbyController(this);
+
+            Scene scene = new Scene(root);
+            scene.setFill(Color.TRANSPARENT);
+            settingsStage.setScene(scene);
+            settingsStage.setWidth(450);
+            settingsStage.setHeight(620);
+            settingsStage.setResizable(false);
+
+            // Center the window
+            double centerXPosition = settingsButton.getScene().getWindow().getX() 
+                    + settingsButton.getScene().getWindow().getWidth() / 2 - 225;
+            double centerYPosition = settingsButton.getScene().getWindow().getY() 
+                    + settingsButton.getScene().getWindow().getHeight() / 2 - 310;
+
+            settingsStage.setX(centerXPosition);
+            settingsStage.setY(centerYPosition);
+
+            settingsStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateUsernameDisplay(String newUsername) {
+        menuBtn.setText(newUsername);
     }
 
     // Queue for Matchmaking Function
