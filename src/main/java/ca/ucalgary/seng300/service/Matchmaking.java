@@ -1,15 +1,13 @@
 package ca.ucalgary.seng300.service;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.domain.Rank;
 
 /**
      * Matchmaking Service that queues players based on the specific game type.
@@ -82,26 +80,44 @@ public class Matchmaking {
         String opponentLabel = null;
 
         synchronized (queueLock) {
+            //every time a new player joins the queue, compare them to the existing players in the queue
+            //limit the number of people that can join the queue: queue full!
+            //that way you avoid crazy O(n) search times
+            //while queueingPlayers between 2-10
+            //get first player in the queue and compare them to everybody in the queue
+            //hopefully if two incompatible people are in the queue it will just time out
+
             if (QueueingPlayers.size() >= 2) {
                 Iterator<Integer> playerIds = QueueingPlayers.keySet().iterator();
                 Integer playerOne = playerIds.next();
-                Integer playerTwo = playerIds.next();
+                //compare the players
+//everything in if block, break
+//takes us out to the while loop
+//try matching the remaining players
+                for (Iterator<Integer> it = playerIds; it.hasNext(); ) {
+                    Integer playerTwo = it.next();
+                    if (canPlay(playerOne, playerTwo)){
+                        QueueingPlayers.remove(playerOne);
+                        QueueingPlayers.remove(playerTwo);
+                        enqueueTimes.remove(playerOne);
+                        enqueueTimes.remove(playerTwo);
 
-                QueueingPlayers.remove(playerOne);
-                QueueingPlayers.remove(playerTwo);
-                enqueueTimes.remove(playerOne);
-                enqueueTimes.remove(playerTwo);
+                        roomId = GenerateString();
+                        matchType = MATCH_TYPE_REAL_PLAYER;
+                        opponentLabel = "REAL_PLAYER_JOINED";
 
-                roomId = GenerateString();
-                matchType = MATCH_TYPE_REAL_PLAYER;
-                opponentLabel = "REAL_PLAYER_JOINED";
+                        // Set up match with player
+                        Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
+                        Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
+                        Core.startSession(roomId, Game, player1, player2);
+                        System.out.println("Game session " + roomId + " started on server");
+                        System.out.flush();
+                        break;
+                    }
+                }
 
-                // Set up match with player
-                Player player1 = PlayerDataStore.findPlayerByPlayerId(playerOne);
-                Player player2 = PlayerDataStore.findPlayerByPlayerId(playerTwo);
-                Core.startSession(roomId, Game, player1, player2);
-                System.out.println("Game session " + roomId + " started on server");
-                System.out.flush();
+
+
             }
         }
         if (roomId != null) {
@@ -184,6 +200,36 @@ public class Matchmaking {
         synchronized (queueLock) {
             return QueueingPlayers.size();
         }
+    }
+
+    private boolean canPlay(Integer player1, Integer player2) throws IOException {
+        if (Objects.equals(player1, player2)){
+            return false;
+        }
+        Rank rank1 = PlayerDataStore.findPlayerByPlayerId(player1).getGlobalRank();
+        Rank rank2 = PlayerDataStore.findPlayerByPlayerId(player2).getGlobalRank();
+        if (rank1 == Rank.BRONZE) {
+            return (rank2 == Rank.SILVER || rank2 == Rank.BRONZE);
+        }
+        if (rank1 == Rank.SILVER){
+            return (rank2 == Rank.BRONZE || rank2 == Rank.GOLD || rank2 == Rank.SILVER);
+        }
+        if (rank1 == Rank.GOLD){
+            return (rank2 == Rank.SILVER || rank2 == Rank.PLATINUM || rank2 == Rank.GOLD);
+        }
+        if (rank1 == Rank.PLATINUM){
+            return (rank2 == Rank.GOLD || rank2 == Rank.DIAMOND|| rank2 == Rank.PLATINUM);
+        }
+        if (rank1 == Rank.DIAMOND){
+            return (rank2 == Rank.PLATINUM || rank2 == Rank.MASTER|| rank2 == Rank.DIAMOND);
+        }
+        if (rank1 == Rank.MASTER){
+            return (rank2 == Rank.DIAMOND || rank2 == Rank.GRANDMASTER || rank2 == Rank.MASTER);
+        }
+        if (rank1 == Rank.GRANDMASTER) {
+            return (rank2 == Rank.MASTER || rank2 == Rank.GRANDMASTER);
+        }
+        return false;
     }
 
 }
