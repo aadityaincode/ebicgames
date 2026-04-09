@@ -15,16 +15,6 @@ import java.util.ArrayList;
 public class Leaderboard{
 
     /***
-     * method for updating player standings
-     * @param playerID
-     * i actually can't tell why this method is needed in leaderboard class
-     */
-    public void updatePlayer(int playerID){
-//update player standings in leaderboard
-        //without writing to database?
-    }
-
-    /***
      * method for finding top ranking players
      * @return top ten highest ranked players by MMR
      * @throws IOException for reading from PlayerDatabase.json file
@@ -34,7 +24,6 @@ public class Leaderboard{
         try {
             ArrayList<Player> playerList = PlayerDataStore.getAllPlayers();
             playerList.sort((player1, player2) -> {
-                //Player a = (Player) player1;
                 int MMR1 = player1.getGlobalMMR();
                 int MMR2 = player2.getGlobalMMR();
                 return Integer.compare(MMR2, MMR1);
@@ -47,21 +36,5 @@ public class Leaderboard{
 
     }
 
-//    public static ArrayList<Player> getTopPlayersByRank(){
-//        try {
-//            ArrayList<Player> playerList = PlayerDataStore.getAllPlayers();
-//            playerList.sort((player1, player2) -> {
-//                //Player a = (Player) player1;
-//                int MMR1 = player1.getGlobalMMR();
-//                int MMR2 = player2.getGlobalMMR();
-//                return Integer.compare(MMR2, MMR1);
-//            });
-//            return(playerList);
-//
-//        } catch (IOException e){
-//            return null;
-//        }
-//
-//    }
 
 }
