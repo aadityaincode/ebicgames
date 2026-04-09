@@ -2,7 +2,7 @@
   "players" : [ {
     "playerId" : 101,
     "username" : "u",
-    "globalMMR" : 32,
+    "globalMMR" : 49,
     "status" : false,
     "statsByGame" : {
       "RPS" : {
@@ -14,9 +14,9 @@
       },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 57,
-        "wins" : 50,
-        "losses" : 5,
+        "gamesPlayed" : 60,
+        "wins" : 52,
+        "losses" : 6,
         "ties" : 2
       },
       "Connect4" : {
@@ -58,23 +58,30 @@
   }, {
     "playerId" : 7547,
     "username" : "random",
-    "globalMMR" : 37,
+    "globalMMR" : 22,
     "status" : false,
     "statsByGame" : {
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 2,
-        "wins" : 1,
-        "losses" : 0,
+        "gamesPlayed" : 5,
+        "wins" : 2,
+        "losses" : 2,
         "ties" : 1
       }
     }
   }, {
     "playerId" : 7548,
     "username" : "wizard",
-    "globalMMR" : 1850,
+    "globalMMR" : 1844,
     "status" : false,
     "statsByGame" : {
+      "RPS" : {
+        "gameType" : "RPS",
+        "gamesPlayed" : 25,
+        "wins" : 16,
+        "losses" : 7,
+        "ties" : 2
+      },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
         "gamesPlayed" : 38,
@@ -82,12 +89,12 @@
         "losses" : 4,
         "ties" : 2
       },
-      "RPS" : {
-        "gameType" : "RPS",
-        "gamesPlayed" : 25,
-        "wins" : 16,
-        "losses" : 7,
-        "ties" : 2
+      "Connect4" : {
+        "gameType" : "Connect4",
+        "gamesPlayed" : 1,
+        "wins" : 0,
+        "losses" : 1,
+        "ties" : 0
       }
     }
   }, {
@@ -128,7 +135,7 @@
   }, {
     "playerId" : 7551,
     "username" : "phoenix",
-    "globalMMR" : 2071,
+    "globalMMR" : 2077,
     "status" : false,
     "statsByGame" : {
       "RPS" : {
@@ -147,8 +154,8 @@
       },
       "Connect4" : {
         "gameType" : "Connect4",
-        "gamesPlayed" : 35,
-        "wins" : 29,
+        "gamesPlayed" : 36,
+        "wins" : 30,
         "losses" : 5,
         "ties" : 1
       }
