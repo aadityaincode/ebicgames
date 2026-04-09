@@ -112,6 +112,7 @@ public class RockPaperScissorsController {
     private String sessionPlayers;
     private int lastMessageCount = 0;  // Track last message count to detect new messages
     private boolean pendingQuitLocked = false; // true while a quit decision is pending
+    private String lastQuitStatus = "NONE"; // track last seen quit state
 
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
@@ -197,8 +198,18 @@ public class RockPaperScissorsController {
      * Locks or unlocks the local RPS controls based on the current quit status
      */
     private void handlePendingQuitState(String quitStatus) {
-        boolean shouldLock = "QUIT_PENDING_SELF".equals(quitStatus) || "QUIT_PENDING_OPPONENT".equals(quitStatus);
+        if (quitStatus == null || quitStatus.isBlank()) {
+            quitStatus = "NONE";
+        }
+        // avoid resetting game controls every 100ms if status has not changed
+        if (quitStatus.equals(lastQuitStatus)) {
+            return;
+        }
+        lastQuitStatus = quitStatus;
+        boolean shouldLock =
+                "QUIT_PENDING_SELF".equals(quitStatus) || "QUIT_PENDING_OPPONENT".equals(quitStatus);
         pendingQuitLocked = shouldLock;
+
         if (shouldLock) {
             currentMoveSelection = null;
             // disable when other player in lobby popup
@@ -207,7 +218,6 @@ public class RockPaperScissorsController {
             rockImage.setDisable(true);
             paperImage.setDisable(true);
             scissorImage.setDisable(true);
-
             if ("QUIT_PENDING_OPPONENT".equals(quitStatus)) {
                 currentTurnLabel.setText("Opponent quit. Waiting for quit decision...");
             } else {
@@ -220,7 +230,10 @@ public class RockPaperScissorsController {
         rockImage.setDisable(false);
         paperImage.setDisable(false);
         scissorImage.setDisable(false);
-        submitChoiceButton.setDisable(true);
+        // do not force submit button off here because player may already be selecting a move
+        if (currentMoveSelection != null) {
+            submitChoiceButton.setDisable(false);
+        }
     }
 
     /**
@@ -228,6 +241,10 @@ public class RockPaperScissorsController {
      * Called when a player clicks one of the Rock, Paper, or Scissors images.
      */
     private void selectMove(String move) {
+        // do not allow move selection while quit is pending
+        if (pendingQuitLocked) {
+            return;
+        }
         if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
             currentMoveSelection = move;
             submitChoiceButton.setDisable(false);
@@ -241,6 +258,10 @@ public class RockPaperScissorsController {
      */
     @FXML
     public void handleSubmitChoice() {
+        // ignore submits while the session is paused by a quit
+        if (pendingQuitLocked) {
+            return;
+        }
         if (currentMoveSelection != null) {
             client.SubmitMove(sessionId, player.getPlayerId(), currentMoveSelection);
             submitChoiceButton.setDisable(true);
@@ -467,13 +488,26 @@ public class RockPaperScissorsController {
      * main Lobby scene, replacing the current game screen.
      */
     public void switchToMainScreen(ActionEvent event) {
+        // another quit is already pending, so stay on the game page
+        if (pendingQuitLocked) {
+            return;
+        }
         // Properly shut down the scheduler before leaving
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdownNow();
         }
         // mark this session as pending quit instead of ending it right away
+        boolean quitAccepted = false;
         if (client != null && sessionId != null && !sessionId.isBlank() && player != null){
-            client.RequestQuit(sessionId, player.getPlayerId());
+            quitAccepted = client.RequestQuit(sessionId, player.getPlayerId());
+        }
+        if (!quitAccepted) {
+            // restart polling if the quit was rejected because the player must remain in the game
+            if (scheduler == null || scheduler.isShutdown()) {
+                scheduler = Executors.newSingleThreadScheduledExecutor();
+                startClientLoop();
+            }
+            return;
         }
 
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
@@ -482,7 +516,6 @@ public class RockPaperScissorsController {
                     "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
             );
             Scene scene = new Scene(fxmlLoader.load(), 1150, 900);
-            scene.setFill(Color.web("#0a0a0a"));
             stage.setTitle("Lobby");
             stage.setScene(scene);
             stage.setMinWidth(1150);
