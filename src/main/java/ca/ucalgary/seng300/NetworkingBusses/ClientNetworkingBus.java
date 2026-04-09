@@ -381,5 +381,24 @@ public class ClientNetworkingBus {
         }
     }
 
+    // Update account settings (username/password)
+    public String updateAccount(int PlayerID, String field, String value) {
+        String body = "playerid=" + PlayerID + "&field=" + field + "&value=" + 
+                java.net.URLEncoder.encode(value, java.nio.charset.StandardCharsets.UTF_8);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:3000/updateaccount"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .PUT(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        try {
+            HttpResponse<String> response = Client.send(request, HttpResponse.BodyHandlers.ofString());
+            return response.body();
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+            return "Error";
+        }
+    }
 
 }

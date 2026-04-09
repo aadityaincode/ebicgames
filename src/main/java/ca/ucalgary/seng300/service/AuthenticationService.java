@@ -11,14 +11,13 @@ import java.util.HashSet; //creates hash
 import java.util.Map; //encodes hash into the readable text (64 possible symbols to use)
 import java.util.Set; //use standard encodings
 
-import ca.ucalgary.seng300.app.MainApp;
-import ca.ucalgary.seng300.app.ServerApp;
-import ca.ucalgary.seng300.core.PlatformCore;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
+import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.core.PlatformSessionManager;
 import ca.ucalgary.seng300.domain.Player;
 
@@ -342,6 +341,48 @@ public class AuthenticationService {
         return true;
     }
 
+    /**
+     * Updates a credential in the auth database (username and/or password).
+     *
+     * @param playerId the ID of the player to update
+     * @param newUsername the new username (null to keep existing)
+     * @param newHashedPassword the new hashed password (null to keep existing)
+     * @param filePath the path to the auth database file
+     * @return true if update was successful, false otherwise
+     */
+    public boolean updateCredentialInAuthDatabase(int playerId, String newUsername, String newHashedPassword, String filePath) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        File file = new File(filePath);
+        JsonNode root = mapper.readTree(file);
+        JsonNode credentialsNode = root.get("credentials");
+
+        if (!(credentialsNode instanceof ArrayNode credentialsArray)) {
+            return false;
+        }
+
+        for (int i = 0; i < credentialsArray.size(); i++) {
+            JsonNode credential = credentialsArray.get(i);
+            if (credential.get("playerId").asInt() == playerId) {
+                ObjectNode updatedCredential = (ObjectNode) credential;
+                
+                if (newUsername != null && !newUsername.isBlank()) {
+                    updatedCredential.put("username", newUsername);
+                }
+                
+                if (newHashedPassword != null && !newHashedPassword.isBlank()) {
+                    updatedCredential.put("hashedPassword", newHashedPassword);
+                }
+                
+                // Explicitly set the updated credential back into the array
+                credentialsArray.set(i, updatedCredential);
+                
+                mapper.writerWithDefaultPrettyPrinter().writeValue(file, root);
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     // Helper methods
 
@@ -568,6 +609,63 @@ public class AuthenticationService {
         // Encode the hash in Base64 so it can be stored as text
         return Base64.getEncoder().encodeToString(hashedBytes);
     }
+
+    /**
+     * Validates username format and returns error message for account updates.
+     * Uses same rules as registration validation.
+     * Returns null if valid, or error string if invalid.
+     */
+    public String validateUsernameForUpdate(String username) {
+        RegistrationStatus status = validateUsername(username);
+        return convertStatusToErrorMessage(status);
+    }
+
+    /**
+     * Validates password format and returns error message for account updates.
+     * Uses same rules as registration validation.
+     * Returns null if valid, or error string if invalid.
+     */
+    public String validatePasswordForUpdate(String password) {
+        RegistrationStatus status = validatePassword(password);
+        return convertStatusToErrorMessage(status);
+    }
+
+    /**
+     * Compares a plaintext password with a hashed password.
+     * Returns true if they match (i.e., password hasn't changed).
+     */
+    public boolean authenticatePasswordHash(String plainPassword, String storedHash) {
+        try {
+            String hashedInput = hashedPassword(plainPassword);
+            return hashedInput.equals(storedHash);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * Converts a RegistrationStatus enum to a user-friendly error message.
+     * Returns null for SUCCESS status.
+     */
+    private String convertStatusToErrorMessage(RegistrationStatus status) {
+        return switch (status) {
+            case SUCCESS -> null;
+            case USERNAME_TOO_SHORT -> "UsernameTooShort";
+            case USERNAME_STARTS_WITH_NUMBER -> "UsernameStartsWithNumber";
+            case USERNAME_INVALID_SYMBOL -> "UsernameInvalidSymbol";
+            case USERNAME_MISSING_LETTER -> "UsernameMissingLetter";
+            case PASSWORD_EMPTY -> "PasswordEmpty";
+            case PASSWORD_TOO_SHORT -> "PasswordTooShort";
+            case PASSWORD_TOO_LONG -> "PasswordTooLong";
+            case PASSWORD_HAS_SPACE -> "PasswordHasSpace";
+            case PASSWORD_MISSING_LETTER -> "PasswordMissingLetterOrDigit";
+            case PASSWORD_MISSING_NUMBER -> "PasswordMissingLetterOrDigit";
+            case USERNAME_EXISTS -> "UsernameTaken";
+            case PERSISTENCE_ERROR -> "PersistenceError";
+        };
+    }
+
+
 
     /**
      * Retrieves the playerId for a given username from the auth database.
