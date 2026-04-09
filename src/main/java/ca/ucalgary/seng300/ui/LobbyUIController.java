@@ -256,8 +256,6 @@ public class LobbyUIController {
         stage.setHeight(LOBBY_BASE_HEIGHT);
         stage.setResizable(false);
     }
-
-
     /**
      * Loads a new scene from a specific FXML file and
      * replaces the current stage
@@ -592,6 +590,10 @@ public class LobbyUIController {
         }
     }
 
+    /**
+     * Creates and displays a window containing player leaderboard
+     * ranked player data is sorted into the table to create leaderboard
+     */
     private void showLeaderboard() {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -616,20 +618,24 @@ public class LobbyUIController {
         title.setTextFill(Color.web("#0a0a0a"));
         title.setFont(Font.font("Silom", 26));
 
-        //start of Vipula's changes
+        //creates table and error message (Vipula)
         TableView<Player> leaderboardList = new TableView<>();
         Text errorMessage = new Text ("Player Rankings Currently Unavailable");
         leaderboardList.setPlaceholder(errorMessage);
+        //auto sizes columns(Vipula)
         leaderboardList.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        //loads leaderboard(Vipula)
         leaderboardList.setItems(Leaderboard.getTopPlayersByRank());
+        //defines Username, MMR and Rank column(Vipula)
         TableColumn<Player, String> usernameCol = new TableColumn<>("Username");
         usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
         TableColumn<Player, Integer> mmrCol = new TableColumn<>("MMR");
         mmrCol.setCellValueFactory(new PropertyValueFactory<>("globalMMR"));
         TableColumn<Player, String> rankCol = new TableColumn<>("Player Rank");
         rankCol.setCellValueFactory(new PropertyValueFactory<>("globalRank"));
+        //adds all defined columns to the table(Vipula)
         leaderboardList.getColumns().setAll(usernameCol, mmrCol, rankCol);
-        //end Vipula's changes
+
 
 
         leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(110);
@@ -731,6 +737,13 @@ public class LobbyUIController {
         showMatchmaking(GameName, fxmlName);
     }
 
+    /**
+     * Manages queue process
+     * tracks time passed and polls server for match availability
+     * transitions to game once matchmaking is complete
+     * @param gameName
+     * @param fxmlName
+     */
     private void showMatchmaking(String gameName, String fxmlName) {
 
         Stage popup = new Stage();
