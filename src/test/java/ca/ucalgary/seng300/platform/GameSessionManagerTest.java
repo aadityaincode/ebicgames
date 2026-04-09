@@ -116,35 +116,35 @@ public class GameSessionManagerTest {
     @Test
     void submitValidMoveRPS_moveApplied() throws IOException {
         gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Paper,Paper");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Paper");
         assertEquals("MOVE_APPLIED",update.status);
     }
 
     @Test
     void submitValidMoveRPS_notNullpayload() throws IOException {
         gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Rock,Scissors");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Rock");
         assertNotNull(update.payload);
     }
 
     @Test
     void submitInvalidMoveRPS_notNullpayload() throws IOException {
         gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","InvalidMove,Scissors");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","InvalidMove");
         assertNotNull(update.payload);
     }
 
     @Test
     void submitValidMoveRPS_accurateSessionID() throws IOException {
         gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Paper,Scissors");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Scissors");
         assertEquals("room1",update.sessionId);
     }
 
     @Test
     void submitInvalidMoveRPS_invalidMove() throws IOException {
         gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Rock,InvalidMove");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Bad");
         assertEquals("INVALID_MOVE",update.status);
     }
 
@@ -158,21 +158,22 @@ public class GameSessionManagerTest {
     @Test
     void submitValidMoveRPS_accurateRecipients() throws IOException {
         gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Scissors,Scissors");
+        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Scissors");
         assertEquals(List.of("101","102"),update.recipients);
     }
 
     @Test
-    void submitValidMoveRPS_activePlayerIDEmptyAsRPSHasNoTurns() throws IOException {
-        gameSessionManager.startSession("room1","RPS",player1,player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1","101","Paper,Rock");
-        assertEquals("",update.activePlayerId); // no other player taking a turn
+    void submitValidMoveRPS_activePlayerSwitchesAfterMove() throws IOException {
+        gameSessionManager.startSession("room1", "RPS", player1, player2);
+        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "Paper");
+        assertEquals("MOVE_APPLIED", update.status);
+        assertEquals("102", update.activePlayerId); // now player2's turn
     }
 
     @Test
     void submitInvalidMoveRPS_recipientExcludesOpponent() throws IOException {
         gameSessionManager.startSession("room1", "RPS", player1, player2);
-        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "InvalidMove,Rock");
+        GameStateUpdate update = gameSessionManager.submitMove("room1", "101", "BadMove");
         assertEquals(List.of("101"), update.recipients); // announce bad move only to submitter of invalid move
     }
 
