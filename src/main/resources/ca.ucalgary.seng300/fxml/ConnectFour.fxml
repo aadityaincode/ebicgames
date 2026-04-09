@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="800.0" style="-fx-background-color: #16141C;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="900.0" style="-fx-background-color: #16141C;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourController">
     <top>
         <VBox alignment="TOP_CENTER" spacing="10.0">
             <padding>
@@ -50,14 +50,14 @@
         </VBox>
     </top>
     <center>
-        <HBox style="-fx-background-color: #16141C;" BorderPane.alignment="CENTER">
+        <HBox spacing="10.0" style="-fx-background-color: #16141C;" BorderPane.alignment="CENTER">
             <children>
-                <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #16141C;" styleClass="#16141C">
+                <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="580.0" style="-fx-background-color: #16141C;" styleClass="#16141C">
                     <HBox.margin>
                         <Insets top="20.0" />
                     </HBox.margin>
                     <children>
-                        <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="516.0" prefWidth="537.0" style="-fx-background-color: #16141C;" StackPane.alignment="CENTER">
+                        <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="516.0" prefWidth="580.0" style="-fx-background-color: #16141C;" StackPane.alignment="CENTER">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="85.0" />
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="85.0" />
@@ -122,16 +122,16 @@
                         </GridPane>
                     </children>
                 </StackPane>
-                <VBox HBox.hgrow="NEVER">
+                <VBox translateX="-6.0" HBox.hgrow="NEVER">
                     <HBox.margin>
-                        <Insets left="20.0" right="20.0" top="270.0" />
+                        <Insets left="10.0" right="5.0" top="315.0" />
                     </HBox.margin>
                     <children>
-                        <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28; -fx-control-inner-background: #1E1B28;">
+                        <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="280.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28; -fx-control-inner-background: #1E1B28;">
                             <VBox.margin>
                                 <Insets />
                             </VBox.margin></ListView>
-                        <TextField fx:id="chatBar" onAction="#sendMessage" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
+                        <TextField fx:id="chatBar" onAction="#sendMessage" prefWidth="280.0" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD;">
                             <VBox.margin>
                                 <Insets top="10.0" />
                             </VBox.margin></TextField>
