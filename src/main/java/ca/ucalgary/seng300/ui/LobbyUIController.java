@@ -955,7 +955,7 @@ public class LobbyUIController {
         } else if ("RPS".equals(gameType)) {
             loadFXML("RockPaperScissors", 900, 600, menuBtn);
         } else if ("Connect4".equals(gameType)) {
-            loadFXML("ConnectFour", 900, 600, menuBtn);
+            loadFXML("ConnectFour", 900, 800, menuBtn);
         }
     }
 
