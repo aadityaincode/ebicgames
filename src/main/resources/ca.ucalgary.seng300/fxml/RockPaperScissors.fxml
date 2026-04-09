@@ -80,7 +80,7 @@
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#111827" height="196.0" layoutX="287.0" layoutY="309.0" stroke="#a78bfa" strokeType="INSIDE" width="327.0" />
                 <Label fx:id="currentTurnLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="290.0" layoutY="323.0" prefWidth="327.0" style="-fx-font-family: 'Silom'; -fx-font-size: 13px; -fx-text-fill: #EE4B2B;" text="Player 1 - Choose your move" />
-                <Label fx:id="resultLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="306.0" layoutY="320.0" prefHeight="17.0" prefWidth="288.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
+                <Label fx:id="resultLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="306.0" layoutY="285.0" prefHeight="17.0" prefWidth="288.0" style="-fx-font-family: 'Silom'; -fx-font-size: 12px; -fx-text-fill: #d3ffde;" text="Round result: pending" visible="false" />
 
                 <Rectangle fx:id="rockRect" arcHeight="5.0" arcWidth="5.0" fill="#1f2937" height="120.0" layoutX="305.0" layoutY="360.0" stroke="#d3ffde" strokeType="INSIDE" width="90.0" />
                 <VBox alignment="CENTER" layoutX="314.0" layoutY="353.0" />
