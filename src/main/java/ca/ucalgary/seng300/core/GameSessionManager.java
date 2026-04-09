@@ -13,6 +13,7 @@ import ca.ucalgary.seng300.game.engine.GameEngine;
 import ca.ucalgary.seng300.game.engine.RPSGameEngine;
 import ca.ucalgary.seng300.game.engine.TTTGameEngine;
 import ca.ucalgary.seng300.game.state.CFourGameState;
+import ca.ucalgary.seng300.game.state.RPSGameState;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 
@@ -370,6 +371,12 @@ public class GameSessionManager {
                     }
                 }
                 yield sb.toString();
+            }
+            case "RPS" -> {
+                // Parses into "Rock|Rock" format
+                RPSGameState RPSState = (RPSGameState) state;
+                String roundResult = RPSState.getPlayer1Move() + "|" + RPSState.getPlayer2Move();
+                yield roundResult;
             }
             default -> "UNSUPPORTED_GAME";
         };
