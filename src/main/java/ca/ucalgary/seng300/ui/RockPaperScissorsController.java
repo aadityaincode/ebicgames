@@ -346,7 +346,7 @@ public class RockPaperScissorsController {
         else if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
             if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 displayText = "You Win!";
-                displayColour = "#28c840";
+                displayColour = "#d3ffde";
             }
             else {
                 displayText = "You Lost!";

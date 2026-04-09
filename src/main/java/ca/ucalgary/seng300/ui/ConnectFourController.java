@@ -407,7 +407,7 @@ public class ConnectFourController {
             displayColour = "#fbbf24";
         } else if ("WIN".equals(outcome)) {
             displayText = "You Win!";
-            displayColour = "#28c840";
+            displayColour = "#d3ffde";
         } else {
             displayText = "You Lost!";
             displayColour = "#a78bfa";
