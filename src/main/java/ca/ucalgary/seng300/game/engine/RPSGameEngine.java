@@ -27,6 +27,7 @@ public class RPSGameEngine implements GameEngine {
     @Override
     public Object applyMove(String move, Object state) {
         RPSGameState newState = (RPSGameState) state;
+        newState.setWinnerId(null);
 
         // Update player moves
         if (newState.getPlayer1Move() == null) {
@@ -38,7 +39,8 @@ public class RPSGameEngine implements GameEngine {
             newState.checkWinner();
             int[] wins = newState.getWins();
             if (wins[0] == 2) { newState.setWinnerId(newState.getPlayer1Id()); }
-            if (wins[1] == 2) { newState.setWinnerId(newState.getPlayer2Id()); }
+            else if (wins[1] == 2) { newState.setWinnerId(newState.getPlayer2Id()); }
+            else { newState.setWinnerId(newState.getPlayer1Move() + "," + newState.getPlayer2Move()); }
 
             // Reset moves because round completed/evaluated
             newState.setPlayer1Move(null);
