@@ -90,10 +90,8 @@ public class Matchmaking {
             if (QueueingPlayers.size() >= 2) {
                 Iterator<Integer> playerIds = QueueingPlayers.keySet().iterator();
                 Integer playerOne = playerIds.next();
-                System.out.println("PlayerOne: " + playerOne);
                 for (Iterator<Integer> it = playerIds; it.hasNext(); ) {
                     Integer playerTwo = it.next();
-                    System.out.println("PlayerTwo: " + playerTwo);
                     if (canPlay(playerOne, playerTwo)){
                         QueueingPlayers.remove(playerOne);
                         QueueingPlayers.remove(playerTwo);
