@@ -17,7 +17,7 @@
     <children>
         <AnchorPane fx:id="background" prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #16141C;" VBox.vgrow="ALWAYS">
             <children>
-                <VBox alignment="CENTER" layoutX="575.0" layoutY="268.0" prefWidth="340.0">
+                <VBox alignment="CENTER" layoutX="570.0" layoutY="268.0" prefWidth="340.0">
                     <children>
                         <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28; -fx-control-inner-background:  #1E1B28" />
                         <TextField fx:id="chatBar" onAction="#sendMessage" promptText="Type a message" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-radius: 6; -fx-prompt-text-fill: #3E3753; -fx-text-fill: #C7BFDD; -fx-font-family: 'System';">

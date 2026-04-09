@@ -158,7 +158,7 @@
             <Font name="Silom" size="12.0" />
          </font>
       </MenuButton>
-      <ImageView fx:id="settingsButton" fitHeight="34.0" fitWidth="39.0" layoutX="1096.0" layoutY="78.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="settingsButton" fitHeight="34.0" fitWidth="39.0" layoutX="1096.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/settings.png" />
          </image>

@@ -87,7 +87,7 @@ public class ConnectFourController {
             boardGrid.getChildren().clear();
             for (int row = 0; row < 6; row++) {
                 for (int col = 0; col < 7; col++) {
-                    Circle circle = new Circle(42.0);
+                    Circle circle = new Circle(38.0);
                     circle.setFill(Color.WHITE);
                     circle.setStroke(Color.BLACK);
                     circle.setOnMouseClicked(event -> handleBoardClick(event));  // Add click handler

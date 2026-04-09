@@ -689,7 +689,7 @@ public class LobbyUIController {
         try {
             Stage settingsStage = new Stage();
             settingsStage.initModality(Modality.APPLICATION_MODAL);
-            settingsStage.initStyle(StageStyle.UNDECORATED);
+            settingsStage.initStyle(StageStyle.TRANSPARENT);
             settingsStage.initOwner(settingsButton.getScene().getWindow());
 
             FXMLLoader loader = new FXMLLoader(
@@ -708,14 +708,14 @@ public class LobbyUIController {
             scene.setFill(Color.TRANSPARENT);
             settingsStage.setScene(scene);
             settingsStage.setWidth(450);
-            settingsStage.setHeight(620);
+            settingsStage.setHeight(624);
             settingsStage.setResizable(false);
 
             // Center the window
             double centerXPosition = settingsButton.getScene().getWindow().getX() 
                     + settingsButton.getScene().getWindow().getWidth() / 2 - 225;
             double centerYPosition = settingsButton.getScene().getWindow().getY() 
-                    + settingsButton.getScene().getWindow().getHeight() / 2 - 310;
+                    + settingsButton.getScene().getWindow().getHeight() / 2 - 312;
 
             settingsStage.setX(centerXPosition);
             settingsStage.setY(centerYPosition);
