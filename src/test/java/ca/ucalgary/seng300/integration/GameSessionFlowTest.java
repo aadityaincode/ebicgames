@@ -69,14 +69,18 @@ public class GameSessionFlowTest {
         gameSessionManager.startSession(roomId, "RPS", player1, player2);
         
         // Round 1: Player 1 Paper beats Player 2 Rock
-        GameStateUpdate round1 = gameSessionManager.submitMove(roomId, "101", "Paper,Rock");
-        assertEquals("MOVE_APPLIED", round1.status);
+        GameStateUpdate round1p1 = gameSessionManager.submitMove(roomId, "101", "Paper");
+        assertEquals("MOVE_APPLIED", round1p1.status);
+        GameStateUpdate round1p2 = gameSessionManager.submitMove(roomId, "102", "Rock");
+        assertEquals("MOVE_APPLIED", round1p2.status);
         
         // Round 2: Player 1 Rock beats Player 2 Scissors (game ends)
-        GameStateUpdate round2 = gameSessionManager.submitMove(roomId, "101", "Rock,Scissors");
-        assertEquals("GAME_OVER", round2.status);
-        assertEquals("101", round2.activePlayerId);
-        assertNotNull(round2.payload);
+        GameStateUpdate round2p1 = gameSessionManager.submitMove(roomId, "101", "Rock");
+        assertEquals("MOVE_APPLIED", round2p1.status);
+        GameStateUpdate round2p2 = gameSessionManager.submitMove(roomId, "102", "Scissors");
+        assertEquals("GAME_OVER", round2p2.status);
+        assertEquals("101", round2p2.activePlayerId);
+        assertNotNull(round2p2.payload);
     }
     
     @Test
@@ -85,21 +89,29 @@ public class GameSessionFlowTest {
         gameSessionManager.startSession(roomId, "RPS", player1, player2);
         
         // Round 1: Both play Rock (tie)
-        GameStateUpdate round1 = gameSessionManager.submitMove(roomId, "101", "Rock,Rock");
-        assertEquals("MOVE_APPLIED", round1.status);
+        GameStateUpdate round1p1 = gameSessionManager.submitMove(roomId, "101", "Rock");
+        assertEquals("MOVE_APPLIED", round1p1.status);
+        GameStateUpdate round1p2 = gameSessionManager.submitMove(roomId, "102", "Rock");
+        assertEquals("MOVE_APPLIED", round1p2.status);
         
         // Round 2: Both play Paper (tie)
-        GameStateUpdate round2 = gameSessionManager.submitMove(roomId, "101", "Paper,Paper");
-        assertEquals("MOVE_APPLIED", round2.status);
+        GameStateUpdate round2p1 = gameSessionManager.submitMove(roomId, "101", "Paper");
+        assertEquals("MOVE_APPLIED", round2p1.status);
+        GameStateUpdate round2p2 = gameSessionManager.submitMove(roomId, "102", "Paper");
+        assertEquals("MOVE_APPLIED", round2p2.status);
         
         // Round 3: Player 1 Scissors beats Paper (P1 wins the round)
-        GameStateUpdate round3 = gameSessionManager.submitMove(roomId, "101", "Scissors,Paper");
-        assertEquals("MOVE_APPLIED", round3.status);
+        GameStateUpdate round3p1 = gameSessionManager.submitMove(roomId, "101", "Scissors");
+        assertEquals("MOVE_APPLIED", round3p1.status);
+        GameStateUpdate round3p2 = gameSessionManager.submitMove(roomId, "102", "Paper");
+        assertEquals("MOVE_APPLIED", round3p2.status);
         
         // Round 4: Player 1 Paper beats Rock (P1 wins the game)
-        GameStateUpdate round4 = gameSessionManager.submitMove(roomId, "101", "Paper,Rock");
-        assertEquals("GAME_OVER", round4.status);
-        assertEquals("101", round4.activePlayerId);
+        GameStateUpdate round4p1 = gameSessionManager.submitMove(roomId, "101", "Paper");
+        assertEquals("MOVE_APPLIED", round4p1.status);
+        GameStateUpdate round4p2 = gameSessionManager.submitMove(roomId, "102", "Rock");
+        assertEquals("GAME_OVER", round4p2.status);
+        assertEquals("101", round4p2.activePlayerId);
     }
     
     // --- Tic Tac Toe Flow ---
