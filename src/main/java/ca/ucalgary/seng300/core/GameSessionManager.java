@@ -373,10 +373,10 @@ public class GameSessionManager {
                 yield sb.toString();
             }
             case "RPS" -> {
-                // Parses into "Rock|Rock" format
+                // Parses into "x|y" score format
                 RPSGameState RPSState = (RPSGameState) state;
-                String roundResult = RPSState.getPlayer1Move() + "|" + RPSState.getPlayer2Move();
-                yield roundResult;
+                int[] wins = RPSState.getWins();
+                yield wins[0] + "|" + wins[1];
             }
             default -> "UNSUPPORTED_GAME";
         };

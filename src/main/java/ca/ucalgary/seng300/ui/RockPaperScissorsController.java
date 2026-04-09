@@ -2,6 +2,7 @@ package ca.ucalgary.seng300.ui;
 
 import java.io.IOException;
 import java.util.Objects;
+import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
@@ -27,6 +28,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -64,10 +66,16 @@ public class RockPaperScissorsController {
     private Label player2ScoreLabel;
 
     @FXML
-    private Label playerName;
+    private Text player1Name;
 
     @FXML
-    private Label opponentName;
+    private Text player2Name;
+
+    @FXML
+    private ImageView player1ChoiceDisplay;
+
+    @FXML
+    private ImageView player2ChoiceDisplay;
 
     @FXML
     private ImageView rockImage;
@@ -78,13 +86,8 @@ public class RockPaperScissorsController {
     @FXML
     private ImageView scissorImage;
 
-    @FXML
-    private ImageView playerChoiceDisplay;
-
-    @FXML
-    private ImageView opponentChoiceDisplay;
-
     private ScheduledExecutorService scheduler;
+    private String currentMoveSelection;
 
     private ClientNetworkingBus client;
     private Player player;
@@ -104,8 +107,8 @@ public class RockPaperScissorsController {
         background.setStyle("-fx-background-color: #0a0a0a;");
         submitChoiceButton.setDisable(true);
         resultLabel.setVisible(false);
-        playerChoiceDisplay.setImage(null);
-        opponentChoiceDisplay.setImage(null);
+        player1ChoiceDisplay.setImage(null);
+        player2ChoiceDisplay.setImage(null);
 
         // Initialize platform variables
         client = MainApp.getNetworkingClient();
@@ -125,6 +128,16 @@ public class RockPaperScissorsController {
             playerOpponent = player1;
         }
 
+        // Display both players vs each other
+        player1Name.setText(player1.getUsername());
+        player2Name.setText(player2.getUsername());
+
+        // Create a new scheduler for this game session
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdownNow();
+        }
+        scheduler = Executors.newSingleThreadScheduledExecutor();
+
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));
         paperImage.setOnMouseClicked(e -> selectMove("Paper"));
@@ -132,8 +145,7 @@ public class RockPaperScissorsController {
 
         // Initialize client screen
         resetForNextRound();
-        updateScoreDisplay();
-        updateTurnDisplay();
+        startClientLoop();
     }
 
     /**
@@ -142,10 +154,12 @@ public class RockPaperScissorsController {
     private void startClientLoop() {
         scheduler.scheduleAtFixedRate(() -> {
             String currentTurn = client.GetCurrentTurn(sessionId);
-            String currentBoard = client.GetState(sessionId);
+            String currentMoves = client.GetState(sessionId);
             String currentWinner = client.GetWinnerID(sessionId);
             Platform.runLater(() -> {
-
+                updateTurnDisplay(currentTurn);
+                updateScoreDisplay(currentMoves);
+                scheduleNextRoundOrEnd(currentWinner);
             });
         }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
@@ -155,8 +169,9 @@ public class RockPaperScissorsController {
      * Called when a player clicks one of the Rock, Paper, or Scissors images.
      */
     private void selectMove(String move) {
-//        this.playerSelection = move;
-//        submitChoiceButton.setDisable(false);
+        if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
+            currentMoveSelection = move;
+        }
     }
 
     /**
@@ -165,13 +180,17 @@ public class RockPaperScissorsController {
      * On Player 2's turn: collects their move and evaluates the round.
      */
     @FXML
-    public void handleSubmitChoice() throws IOException {
-//        if (playerSelection.isEmpty()) {
-//            System.out.println("Please select Rock, Paper, or Scissors first!");
-//            return;
-//        }
-//
-//        // Check if second player has moved
+    public void handleSubmitChoice() {
+        if (currentMoveSelection != null) {
+            client.SubmitMove(sessionId, player.getPlayerId(), currentMoveSelection);
+            currentMoveSelection = null;
+
+            // Check current winner
+            if (client.GetWinnerID(sessionId) != null) {
+                System.out.println("Game ended or something");
+            }
+        }
+
 //        if (isPlayer1Turn) {
 //            player1Choice = playerSelection;
 //            playerSelection = "";
@@ -204,8 +223,8 @@ public class RockPaperScissorsController {
      * after a round is evaluated.
      */
     private void showMoveDisplays(String p1Move, String p2Move) {
-        playerChoiceDisplay.setImage(getImageForMove(p1Move));
-        opponentChoiceDisplay.setImage(getImageForMove(p2Move));
+        player1ChoiceDisplay.setImage(getImageForMove(p1Move));
+        player2ChoiceDisplay.setImage(getImageForMove(p2Move));
     }
 
     /**
@@ -225,8 +244,8 @@ public class RockPaperScissorsController {
     /**
      * Updates the turn label to indicate which player should make their move.
      */
-    private void updateTurnDisplay() {
-        if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
+    private void updateTurnDisplay(String currentTurn) {
+        if (currentTurn.equals(String.valueOf(player.getPlayerId()))) {
             currentTurnLabel.setText("Choose your move");
         } else {
             currentTurnLabel.setText("Opponent's turn");
@@ -237,10 +256,10 @@ public class RockPaperScissorsController {
      * Reads the current win counts from the game state and refreshes
      * both score labels accordingly.
      */
-    private void updateScoreDisplay() {
-//        int[] wins = gameState.getWins();
-//        player1ScoreLabel.setText(String.valueOf(wins[0]));
-//        player2ScoreLabel.setText(String.valueOf(wins[1]));
+    private void updateScoreDisplay(String currentScore) {
+        String[] wins = currentScore.split("\\|");
+        player1ScoreLabel.setText(String.valueOf(wins[0]));
+        player2ScoreLabel.setText(String.valueOf(wins[1]));
     }
 
     /**
@@ -286,23 +305,19 @@ public class RockPaperScissorsController {
      * If a winner exists, locks the UI and displays the final result.
      * Otherwise, waits 2 seconds before resetting for the next round.
      */
-    private void scheduleNextRoundOrEnd() {
-//        if (gameState.getWinnerId() != null) {
-//            currentTurnLabel.setText(
-//                    gameState.getWinnerId().equals(gameState.getPlayer1Id())
-//                            ? "Player 1 wins the match"
-//                            : "Player 2 wins the match"
-//            );
-//            submitChoiceButton.setDisable(true);
-//            rockImage.setDisable(true);
-//            paperImage.setDisable(true);
-//            scissorImage.setDisable(true);
-//            return;
-//        }
-//
-//        PauseTransition delay = new PauseTransition(Duration.seconds(2));
-//        delay.setOnFinished(event -> resetForNextRound());
-//        delay.play();
+    private void scheduleNextRoundOrEnd(String currentWinner) {
+        if (currentWinner != null && !currentWinner.isEmpty()) {
+            currentTurnLabel.setText(currentWinner.equals(String.valueOf(player.getPlayerId())) ? "You win!" : "You lost!");
+            submitChoiceButton.setDisable(true);
+            rockImage.setDisable(true);
+            paperImage.setDisable(true);
+            scissorImage.setDisable(true);
+            scheduler.shutdown();
+
+            PauseTransition delay = new PauseTransition(Duration.seconds(2));
+            delay.setOnFinished(event -> switchToWinnerScreen(currentWinner));
+            delay.play();
+        }
     }
 
     /**
@@ -312,18 +327,17 @@ public class RockPaperScissorsController {
     private void resetForNextRound() {
         submitChoiceButton.setDisable(true);
         resultLabel.setVisible(false);
-        playerChoiceDisplay.setImage(null);
-        opponentChoiceDisplay.setImage(null);
+        player1ChoiceDisplay.setImage(null);
+        player2ChoiceDisplay.setImage(null);
         rockImage.setDisable(false);
         paperImage.setDisable(false);
         scissorImage.setDisable(false);
-        updateTurnDisplay();
     }
 
     /**
      * Display game result: player 1 wins, player 2 wins, or game tied
      */
-    public void switchToWinnerScreen(String currentWinner, boolean isTie) {
+    public void switchToWinnerScreen(String currentWinner) {
         Stage gameWindow = (Stage) quitGameButton.getScene().getWindow();
 
         Stage popup = new Stage();
@@ -337,13 +351,8 @@ public class RockPaperScissorsController {
         root.setPrefSize(500, 350);
         root.setStyle("-fx-background-color: #0a0a0a;");
 
-        // Check if it's a tie first
-        if (isTie) {
-            displayText = "Game Tied!";
-            displayColour = "#fbbf24";
-        }
         // Display which player won
-        else if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
+        if (!currentWinner.isEmpty() && !currentWinner.equals("Server Error")) {
             if (currentWinner.equals(String.valueOf(player.getPlayerId()))) {
                 displayText = "You Win!";
                 displayColour = "#d3ffde";

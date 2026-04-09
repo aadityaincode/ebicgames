@@ -26,26 +26,31 @@ public class RPSGameEngine implements GameEngine {
      */
     @Override
     public Object applyMove(String move, Object state) {
-        String[] moves = move.split(",");
         RPSGameState newState = (RPSGameState) state;
-        if (moves[0] == newState.getPlayer1Id()) {
-            newState.setPlayer1Move(moves[1]);
-            newState.setCurrentTurnId(newState.getPlayer2Id());
-            // no change after this, since player 2 isn't applied yet
+
+        // Update player moves
+        if (newState.getPlayer1Move() == null) {
+            newState.setPlayer1Move(move);
         } else {
-            newState.setPlayer2Move(moves[1]);
+            if (newState.getPlayer2Move() == null) {
+                newState.setPlayer2Move(move);
+            }
             newState.checkWinner();
             int[] wins = newState.getWins();
-            if (wins[0] == 2) {
-                newState.setWinnerId(newState.getPlayer1Id());
-            } else if (wins[1] == 2) {
-                newState.setWinnerId(newState.getPlayer2Id());
-            }
+            if (wins[0] == 2) { newState.setWinnerId(newState.getPlayer1Id()); }
+            if (wins[1] == 2) { newState.setWinnerId(newState.getPlayer2Id()); }
+
+            // Reset moves because round completed/evaluated
             newState.setPlayer1Move(null);
             newState.setPlayer2Move(null);
+        }
+
+        // Update current turn ID
+        if (newState.getCurrentTurnId().equals(newState.getPlayer1Id())) {
+            newState.setCurrentTurnId(newState.getPlayer2Id());
+        } else {
             newState.setCurrentTurnId(newState.getPlayer1Id());
         }
-        
         return newState;
     }
 
@@ -60,13 +65,7 @@ public class RPSGameEngine implements GameEngine {
         if (move == null || move.isEmpty()) {
             return false;
         }
-        String[] split = move.split(",");
-        if (split.length < 2) {
-            return false;
-        }
-        boolean p1Valid = split[0].equals("Rock") || split[0].equals("Paper") || split[0].equals("Scissors");
-        boolean p2Valid = split[1].equals("Rock") || split[1].equals("Paper") || split[1].equals("Scissors");
-        return p1Valid && p2Valid;
+        return move.equals("Rock") || move.equals("Paper") || move.equals("Scissors");
     }
 
     @Override
