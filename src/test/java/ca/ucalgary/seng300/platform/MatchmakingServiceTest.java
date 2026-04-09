@@ -3,16 +3,19 @@ package ca.ucalgary.seng300.platform;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.Iterator;
 
 import ca.ucalgary.seng300.app.ServerApp;
+import ca.ucalgary.seng300.domain.Player;
+import ca.ucalgary.seng300.service.PlayerDataStore;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.Matchmaking;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MatchmakingServiceTest {
 
@@ -27,7 +30,7 @@ public class MatchmakingServiceTest {
 					{
 					  "playerId": 101,
 					  "username": "alice",
-					  "globalMMR": 100,
+					  "globalMMR": 1000,
 					  "status": true,
 					  "statsByGame": {}
 					},
@@ -35,6 +38,13 @@ public class MatchmakingServiceTest {
 					  "playerId": 102,
 					  "username": "bob",
 					  "globalMMR": 120,
+					  "status": true,
+					  "statsByGame": {}
+					},
+					{
+					  "playerId": 103,
+					  "username": "kevin",
+					  "globalMMR": 350,
 					  "status": true,
 					  "statsByGame": {}
 					}
@@ -80,4 +90,20 @@ public class MatchmakingServiceTest {
 	void matchmakingServiceEmptyQueue() throws Exception {
 		assertEquals(0, matchmaking.getQueueSize());
 	}
+
+
+    @Test
+    void compatiblePlayers(){
+
+    }
+    @Test
+    void matchRankTest() throws IOException {
+assertFalse(matchmaking.canPlay(101, 102));
+assertTrue(matchmaking.canPlay(102, 103));
+assertFalse(matchmaking.canPlay(101, 103));
+    }
+
+
+
+
 }

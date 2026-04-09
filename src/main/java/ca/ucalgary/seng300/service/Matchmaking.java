@@ -196,7 +196,7 @@ public class Matchmaking {
         }
     }
 
-    private boolean canPlay(Integer player1, Integer player2) throws IOException {
+    public boolean canPlay(Integer player1, Integer player2) throws IOException {
         if (Objects.equals(player1, player2)){
             return false;
         }
