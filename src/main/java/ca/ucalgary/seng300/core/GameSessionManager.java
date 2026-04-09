@@ -239,6 +239,9 @@ public class GameSessionManager {
         } else if ("Connect4".equals(engine.getGameType()) && state instanceof CFourGameState cFourState) {
             cFourState.setWinnerId(winnerId);
             sessionStates.put(sessionId, cFourState);
+        } else if ("RPS".equals(engine.getGameType()) && state instanceof RPSGameState rpsState) {
+            rpsState.setWinnerId(winnerId);
+            sessionStates.put(sessionId, rpsState);
         }
         recordMatchResults(players, engine, winnerId);
         pendingQuitStates.remove(sessionId);
