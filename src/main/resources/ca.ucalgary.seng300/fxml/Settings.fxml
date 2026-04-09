@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="620.0" prefWidth="450.0" spacing="20.0" style="-fx-background-color: #1E1B28; -fx-padding: 20; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-border-radius: 15; -fx-background-radius: 15;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.SettingsController">
+
+    <!-- Top Navigation Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #1E1B28; -fx-border-color: #d3ffde; -fx-border-width: 2; -fx-padding: 15; -fx-border-radius: 10;">
+        <Label text="[SETTINGS]" textFill="#d3ffde">
+            <font>
+                <Font name="Silom" size="20.0" />
+            </font>
+        </Label>
+
+        <Region HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <Separator style="-fx-background-color: #28c840;" />
+
+    <!-- Settings Content -->
+    <VBox spacing="15.0" style="-fx-background-color: #1E1B28;">
+        
+        <!-- Username Section -->
+        <VBox spacing="8.0" style="-fx-border-color: #a78bfa; -fx-border-width: 2; -fx-padding: 15; -fx-border-radius: 10;">
+            <Label text="Change Username" textFill="#a78bfa">
+                <font>
+                    <Font name="Silom" size="14.0" />
+                </font>
+            </Label>
+            
+            <CheckBox fx:id="keepSameUsernameCheckBox" text="Keep same username" textFill="#ffffff" style="-fx-font-family: 'Silom'; -fx-font-size: 12;" />
+            
+            <Label text="New Username:" textFill="#ffffff">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </Label>
+            <TextField fx:id="newUsernameField" promptText="Enter new username" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #f2f0f5; -fx-prompt-text-fill: #3E3753;">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </TextField>
+        </VBox>
+
+        <!-- Password Section -->
+        <VBox spacing="8.0" style="-fx-border-color: #a78bfa; -fx-border-width: 2; -fx-padding: 15; -fx-border-radius: 10;">
+            <Label text="Change Password" textFill="#a78bfa">
+                <font>
+                    <Font name="Silom" size="14.0" />
+                </font>
+            </Label>
+            
+            <Label text="Current Password:" textFill="#ffffff">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </Label>
+            <PasswordField fx:id="currentPasswordField" promptText="Enter current password" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #f2f0f5; -fx-prompt-text-fill: #3E3753;">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </PasswordField>
+            
+            <Label text="New Password:" textFill="#ffffff">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </Label>
+            <PasswordField fx:id="newPasswordField" promptText="Enter new password" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #f2f0f5; -fx-prompt-text-fill: #3E3753;">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </PasswordField>
+            
+            <Label text="Confirm Password:" textFill="#ffffff">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </Label>
+            <PasswordField fx:id="confirmPasswordField" promptText="Confirm new password" style="-fx-background-color: #16141C; -fx-border-color: #342D47; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #f2f0f5; -fx-prompt-text-fill: #3E3753;">
+                <font>
+                    <Font name="Silom" size="12.0" />
+                </font>
+            </PasswordField>
+        </VBox>
+
+        <!-- Status Message -->
+        <Label fx:id="statusLabel" text="" textFill="#28c840">
+            <font>
+                <Font name="Silom" size="11.0" />
+            </font>
+        </Label>
+
+        <Region VBox.vgrow="ALWAYS" />
+
+        <!-- Action Buttons -->
+        <HBox spacing="15.0" alignment="CENTER">
+            <Button fx:id="saveButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="160.0" style="-fx-background-color: #28c840; -fx-border-radius: 12; -fx-background-radius: 12; -fx-text-fill: #000000;" text="Submit" textFill="#000000">
+                <font>
+                    <Font name="Silom" size="13.0" />
+                </font>
+            </Button>
+            <Button fx:id="cancelButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="160.0" style="-fx-background-color: #554f68; -fx-border-radius: 12; -fx-background-radius: 12; -fx-text-fill: #ffffff;" text="Cancel" textFill="#ffffff">
+                <font>
+                    <Font name="Silom" size="13.0" />
+                </font>
+            </Button>
+        </HBox>
+    </VBox>
+
+</VBox>
