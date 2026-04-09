@@ -1,30 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="800.0" style="-fx-background-color: #0a0a0a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="800.0" style="-fx-background-color: #16141C;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ui.ConnectFourController">
     <top>
         <VBox alignment="TOP_CENTER" spacing="10.0">
             <padding>
                 <Insets top="15.0" />
             </padding>
             <children>
-                <StackPane>
+                <StackPane style="-fx-background-color: #16141C;">
                     <children>
                         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0" />
                         <Text fill="#0a0a0a" strokeType="OUTSIDE" style="-fx-font-family: 'Silom';" text="ConnectFour" textAlignment="CENTER">
@@ -61,11 +50,11 @@
         </VBox>
     </top>
     <center>
-        <HBox BorderPane.alignment="CENTER">
+        <HBox style="-fx-background-color: #16141C;" BorderPane.alignment="CENTER">
             <children>
-                <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #0a0a0a;" styleClass="#0a0a0a">
+                <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #16141C;" styleClass="#16141C">
                     <children>
-                        <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="516.0" prefWidth="537.0" style="-fx-background-color: #0a0a0a;" StackPane.alignment="CENTER">
+                        <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="516.0" prefWidth="537.0" style="-fx-background-color: #16141C;" StackPane.alignment="CENTER">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="85.0" />
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" percentWidth="0.0" prefWidth="85.0" />
@@ -132,7 +121,7 @@
                 </StackPane>
                 <VBox HBox.hgrow="NEVER">
                     <HBox.margin>
-                        <Insets right="20.0" top="270.0" />
+                        <Insets left="20.0" right="20.0" top="270.0" />
                     </HBox.margin>
                     <children>
                         <ListView fx:id="chatBox" maxHeight="200.0" prefHeight="200.0" prefWidth="304.0" style="-fx-background-radius: 6; -fx-background-color: #1E1B28; -fx-control-inner-background: #1E1B28;">
@@ -144,9 +133,11 @@
                                 <Insets top="10.0" />
                             </VBox.margin></TextField>
                     </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
                 </VBox>
             </children>
         </HBox>
     </center>
 </BorderPane>
-
