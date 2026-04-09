@@ -950,7 +950,7 @@ public class LobbyUIController {
      */
     public void resumePendingGame(String sessionId) {
         // Do nothing if lobby doesn't know player
-        if (currentPlayer == null) {
+        if (currentPlayer == null || sessionId == null || sessionId.isBlank()) {
             return;
         }
         ClientNetworkingBus client = MainApp.getNetworkingClient();
@@ -963,6 +963,10 @@ public class LobbyUIController {
             return;
         }
         String gameType = client.GetGameType(sessionId);
+        // cannot reopen without a valid game type
+        if (gameType == null || gameType.isBlank()) {
+            return;
+        }
         // reopen the matching game UI for the resumed session
         if ("TicTacToe".equals(gameType)) {
             loadFXML("TicTacToe", 900, 600, menuBtn);
@@ -978,6 +982,7 @@ public class LobbyUIController {
      * @param sessionId session to dismiss
      */
     public void dismissPendingGame(String sessionId) {
+        // no current player loaded
         if (currentPlayer == null) {
             return;
         }

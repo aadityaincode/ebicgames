@@ -438,20 +438,22 @@ public class RockPaperScissorsController {
             scheduler.shutdownNow();
         }
         // mark this session as pending quit instead of ending it right away
-        client.RequestQuit(sessionId, player.getPlayerId());
+        if (client != null && sessionId != null && !sessionId.isBlank() && player != null){
+            client.RequestQuit(sessionId, player.getPlayerId());
+        }
 
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
                     "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
             );
-            Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+            Scene scene = new Scene(fxmlLoader.load(), 1150, 900);
             scene.setFill(Color.web("#0a0a0a"));
             stage.setTitle("Lobby");
             stage.setScene(scene);
-            stage.setMinWidth(1280);
-            stage.setMinHeight(800);
-            stage.setResizable(true);
+            stage.setMinWidth(1150);
+            stage.setMinHeight(900);
+            stage.setResizable(false);
             stage.show();
             // restore the current player on the newly loaded lobby controller
             LobbyUIController lobbyController = fxmlLoader.getController();
@@ -463,7 +465,6 @@ public class RockPaperScissorsController {
 
     /**
      * Sends the message entered in the chat bar to the server
-     *
      * @param event action triggered by pressing enter
      */
     public void sendMessage(ActionEvent event) {
