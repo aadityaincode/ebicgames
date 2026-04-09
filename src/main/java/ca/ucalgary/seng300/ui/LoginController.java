@@ -100,15 +100,15 @@ public class LoginController {
                                 FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
                                         "Resource not found: /ca.ucalgary.seng300/Lobby.fxml")
                                 );
-                                Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+                                Scene scene = new Scene(fxmlLoader.load(), 1150, 900);
                                 scene.setFill(Color.web("#0a0a0a"));
                                 stage.setTitle("Lobby");
                                 stage.setScene(scene);
-                                stage.setWidth(1280);
-                                stage.setHeight(800);
-                                stage.setMinWidth(1280);
-                                stage.setMinHeight(800);
-                                stage.setResizable(true);
+                                stage.setWidth(1150);
+                                stage.setHeight(900);
+                                stage.setMinWidth(1150);
+                                stage.setMinHeight(900);
+                                stage.setResizable(false);
                                 stage.show();
 
                                 // KAITLYN'S ADDITIONS

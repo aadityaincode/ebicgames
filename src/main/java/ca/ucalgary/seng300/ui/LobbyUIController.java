@@ -18,18 +18,30 @@ import ca.ucalgary.seng300.service.Matchmaking;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
+import javafx.animation.ParallelTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
@@ -42,8 +54,8 @@ import javafx.util.Duration;
 
 public class LobbyUIController {
 
-    private static final double LOBBY_BASE_WIDTH = 1280.0;
-    private static final double LOBBY_BASE_HEIGHT = 800.0;
+    private static final double LOBBY_BASE_WIDTH = 1150;
+    private static final double LOBBY_BASE_HEIGHT = 900;
 
     @FXML
     private AnchorPane lobbyRoot;
@@ -98,6 +110,11 @@ public class LobbyUIController {
 
     @FXML
     private ListView<String> c4Players;
+
+    @FXML
+    private StackPane imageCarousel;
+
+    private Timeline carouselTimeline;
 
     private List<String> activeUsernames = new ArrayList<>();
 
@@ -191,7 +208,7 @@ public class LobbyUIController {
         // Load initial lobby chat messages synchronously, then start polling
         new Thread(() -> {
             loadInitialLobbyChatMessages();
-            
+
             // Start background polling for queue sizes and lobby chat after initial load
             Platform.runLater(() -> {
                 if (scheduler != null && !scheduler.isShutdown()) {
@@ -203,6 +220,9 @@ public class LobbyUIController {
                 scheduler.scheduleAtFixedRate(this::pollAndUpdateLobbyChat, 0, 100, TimeUnit.MILLISECONDS);
             });
         }).start();
+
+        // Build the image carousel below the games
+        buildImageCarousel();
     }
 
     /**
@@ -216,12 +236,12 @@ public class LobbyUIController {
 
         if (!message.isEmpty() && currentPlayer != null) {
             String formattedMessage = currentPlayer.getUsername() + ": " + message;
-            
+
             // Display message locally immediately
             chatBox.getItems().add(formattedMessage);
             displayedMessages.add(formattedMessage);
             chatBox.scrollTo(chatBox.getItems().size() - 1);
-            
+
             // Send to server
             ClientNetworkingBus client = MainApp.getNetworkingClient();
             new Thread(() -> {
@@ -231,7 +251,7 @@ public class LobbyUIController {
                     System.err.println("Error sending lobby chat message: " + e.getMessage());
                 }
             }).start();
-            
+
             // Clear the input field
             chatBar.clear();
         }
@@ -239,18 +259,9 @@ public class LobbyUIController {
 
     private void configureLobbyWindow() {
         Stage stage = (Stage) menuBtn.getScene().getWindow();
-        stage.setMinWidth(LOBBY_BASE_WIDTH);
-        stage.setMinHeight(LOBBY_BASE_HEIGHT);
-        stage.setResizable(true);
-
-        updateLobbyScale(stage.getWidth(), stage.getHeight());
-
-        stage.widthProperty().addListener((obs, oldValue, newValue) ->
-                updateLobbyScale(newValue.doubleValue(), stage.getHeight())
-        );
-        stage.heightProperty().addListener((obs, oldValue, newValue) ->
-                updateLobbyScale(stage.getWidth(), newValue.doubleValue())
-        );
+        stage.setWidth(LOBBY_BASE_WIDTH);
+        stage.setHeight(LOBBY_BASE_HEIGHT);
+        stage.setResizable(false);
     }
 
     private void updateLobbyScale(double stageWidth, double stageHeight) {
@@ -276,7 +287,7 @@ public class LobbyUIController {
         Stage stage = (Stage) button.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml"),
-                "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml")
+                    "Resource not found: /ca.ucalgary.seng300/fxml/" + fxmlName + ".fxml")
             );
 
             stage.setMinWidth(width);
@@ -300,22 +311,25 @@ public class LobbyUIController {
      * @param event action triggered when "back to login" is pressed
      */
     public void backToLogin(ActionEvent event) {
+        // Stop carousel animation to prevent memory leaks
+        stopCarousel();
+
         // Shutdown background scheduler for polling
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdown();
         }
-        
+
         // Update player status to offline
         if (currentPlayer != null) {
             currentPlayer.setStatus(false);
         }
-        
+
         // Reset local client-side chat tracking
         // Server-side chat persists so users see full conversation history on next login
         displayedMessages.clear();
         lastLobbyChatMessageCount = 0;
         lastChatResponseLength = 0;
-        
+
         // Clear session and navigate to login
         loggedInPlayer = null;
         loadFXML("Login", 900, 600, menuBtn);
@@ -406,16 +420,16 @@ public class LobbyUIController {
     private void pollAndUpdateQueueSizes() {
         try {
             ClientNetworkingBus client = MainApp.getNetworkingClient();
-            
+
             // Get queue sizes for each game
             String tttQueueStr = client.GetMatchmakingQueueSize("TicTacToe");
             String rpsQueueStr = client.GetMatchmakingQueueSize("RockPaperScissors");
             String c4QueueStr = client.GetMatchmakingQueueSize("ConnectFour");
-            
+
             int tttQueue = parseInt(tttQueueStr);
             int rpsQueue = parseInt(rpsQueueStr);
             int c4Queue = parseInt(c4QueueStr);
-            
+
             // Update UI on JavaFX thread
             Platform.runLater(() -> {
                 tttQueueLabel.setText(tttQueue + " players queueing");
@@ -430,14 +444,14 @@ public class LobbyUIController {
     /**
      * Polls the server for new global lobby chat messages and updates the UI.
      * Runs periodically on a background thread to maintain real-time chat sync.
-     * 
+     *
      * Detects when chat is cleared by another player's logout and resyncs accordingly.
      */
     private void pollAndUpdateLobbyChat() {
         try {
             ClientNetworkingBus client = MainApp.getNetworkingClient();
             String messages = client.GetGlobalLobbyChatMessages();
-            
+
             // Handle empty server response
             if (messages == null || messages.trim().isEmpty()) {
                 // Detect if another player caused a chat clear
@@ -448,7 +462,7 @@ public class LobbyUIController {
                 lastChatResponseLength = 0;
                 return;
             }
-            
+
             // Parse pipe-delimited messages
             String[] messageArray = messages.split("\\|");
             List<String> validMessages = new ArrayList<>();
@@ -458,22 +472,22 @@ public class LobbyUIController {
                     validMessages.add(trimmed);
                 }
             }
-            
+
             final int currentMessageCount = validMessages.size();
             int currentResponseLength = messages.length();
-            
+
             // Detect chat clear from other player logout and resync
             if (lastChatResponseLength > currentResponseLength + 50 && currentMessageCount < lastLobbyChatMessageCount) {
                 lastLobbyChatMessageCount = 0;
                 displayedMessages.clear();
             }
             lastChatResponseLength = currentResponseLength;
-            
+
             // Update UI if new messages arrived
             if (currentMessageCount > lastLobbyChatMessageCount) {
                 final List<String> finalValidMessages = validMessages;
                 final int previousCount = lastLobbyChatMessageCount;
-                
+
                 Platform.runLater(() -> {
                     // Add new messages not yet displayed, preventing duplicates
                     for (int i = previousCount; i < finalValidMessages.size(); i++) {
@@ -487,7 +501,7 @@ public class LobbyUIController {
                     if (chatBox.getItems().size() > 0) {
                         chatBox.scrollTo(chatBox.getItems().size() - 1);
                     }
-                    
+
                     // Update counter after UI updates complete
                     lastLobbyChatMessageCount = currentMessageCount;
                 });
@@ -532,12 +546,12 @@ public class LobbyUIController {
         try {
             ClientNetworkingBus client = MainApp.getNetworkingClient();
             String messages = client.GetGlobalLobbyChatMessages();
-            
+
             if (messages == null || messages.trim().isEmpty()) {
                 lastLobbyChatMessageCount = 0;
                 return;
             }
-            
+
             // Parse pipe-delimited messages
             String[] messageArray = messages.split("\\|");
             List<String> validMessages = new ArrayList<>();
@@ -547,7 +561,7 @@ public class LobbyUIController {
                     validMessages.add(trimmed);
                 }
             }
-            
+
             final List<String> finalMessages = validMessages;
             Platform.runLater(() -> {
                 chatBox.getItems().clear();
@@ -560,7 +574,7 @@ public class LobbyUIController {
                     chatBox.scrollTo(chatBox.getItems().size() - 1);
                 }
             });
-            
+
             lastLobbyChatMessageCount = validMessages.size();
         } catch (Exception e) {
             System.err.println("Error loading initial lobby chat messages: " + e.getMessage());
@@ -855,7 +869,7 @@ public class LobbyUIController {
                     }
                 })
         );
-            matchPollingRef[0] = matchPolling;
+        matchPollingRef[0] = matchPolling;
         matchPolling.setCycleCount(Animation.INDEFINITE);
         matchPolling.play();
 
@@ -881,11 +895,11 @@ public class LobbyUIController {
 
         scene.setFill(Color.TRANSPARENT);
         popup.setScene(scene);
-        
+
         Stage parentWindow = (Stage) menuBtn.getScene().getWindow();
         popup.setX(parentWindow.getX() + (parentWindow.getWidth() - 510) / 2);
         popup.setY(parentWindow.getY() + (parentWindow.getHeight() - 450) / 2);
-        
+
         popup.show();
     }
 
@@ -1003,4 +1017,80 @@ public class LobbyUIController {
         }
         return null;
     }
+
+    /**
+     * Builds and initializes the image carousel with auto-play animation.
+     * Images are loaded from the /images/ directory.
+     */
+    private void buildImageCarousel() {
+        if (imageCarousel == null) return;
+        
+        String[] imagePaths = {
+                "/ca.ucalgary.seng300/images/Banner1.jpg"
+        };
+
+        List<ImageView> views = new ArrayList<>();
+        for (String path : imagePaths) {
+            var url = getClass().getResource(path);
+            if (url == null) continue;
+            ImageView iv = new ImageView(new Image(url.toExternalForm()));
+            iv.setPreserveRatio(true);
+            iv.setSmooth(true);
+            iv.fitWidthProperty().bind(imageCarousel.widthProperty());
+            iv.setFitHeight(250);
+            iv.setOpacity(0.0);
+            views.add(iv);
+        }
+        if (views.isEmpty()) return;
+
+        imageCarousel.layoutBoundsProperty().addListener((obs, o, n) -> {
+            javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(n.getWidth(), n.getHeight());
+            imageCarousel.setClip(clip);
+        });
+
+        imageCarousel.getChildren().addAll(views);
+        views.get(0).setOpacity(1.0);
+
+        final int[] currentIndex = {0};
+        carouselTimeline = new Timeline(new KeyFrame(Duration.seconds(5), e -> {
+            int nextIndex = (currentIndex[0] + 1) % views.size();
+            ImageView current = views.get(currentIndex[0]);
+            ImageView next    = views.get(nextIndex);
+
+            double width = imageCarousel.getWidth();
+            next.setTranslateX(width);
+            next.setOpacity(1.0);
+
+            TranslateTransition slideOut = new TranslateTransition(Duration.millis(500), current);
+            slideOut.setFromX(0);
+            slideOut.setToX(-width);
+
+            TranslateTransition slideIn = new TranslateTransition(Duration.millis(500), next);
+            slideIn.setFromX(width);
+            slideIn.setToX(0);
+
+            ParallelTransition slide = new ParallelTransition(slideOut, slideIn);
+            slide.setOnFinished(ev -> {
+                current.setOpacity(0.0);
+                current.setTranslateX(0);
+            });
+            slide.play();
+
+            currentIndex[0] = nextIndex;
+        }));
+        carouselTimeline.setCycleCount(Timeline.INDEFINITE);
+        carouselTimeline.play();
+    }
+
+    /**
+     * Stops the carousel timeline to prevent resource leaks.
+     * Call this when the lobby is being closed/hidden.
+     */
+    private void stopCarousel() {
+        if (carouselTimeline != null) {
+            carouselTimeline.stop();
+            carouselTimeline = null;
+        }
+    }
 }
+
