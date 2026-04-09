@@ -25,7 +25,7 @@ public class ClientNetworkingBusIntegrationTest {
         bus.JoinQueue(102, "Connect4");
         Thread.sleep(1000);
         sessionID = bus.GetSessionID(101);
-        System.out.println("Session ID: '" + sessionID + "'");
+        //System.out.println("Session ID: '" + sessionID + "'");
     }
 
     @Test
@@ -70,7 +70,7 @@ public class ClientNetworkingBusIntegrationTest {
     public void sendReceiveChatTest() throws Exception{
         bus.SendChatMessage(sessionID, 101, "hello"); // use 101 instead of 1
         String sentMessage = bus.GetChatMessages(sessionID);
-        System.out.println("Messages returned: " + sentMessage);
+        //System.out.println("Messages returned: " + sentMessage);
         assertTrue(sentMessage.contains("hello"));
     }
 }
