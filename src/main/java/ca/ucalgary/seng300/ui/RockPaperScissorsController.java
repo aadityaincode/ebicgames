@@ -24,6 +24,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
@@ -43,6 +45,12 @@ import javafx.scene.image.ImageView;
  */
 
 public class RockPaperScissorsController {
+
+    @FXML
+    private TextField chatBar;
+
+    @FXML
+    private ListView<String> chatBox;
 
     @FXML
     private Button quitGameButton;
@@ -102,7 +110,7 @@ public class RockPaperScissorsController {
     private Player playerOpponent;
     private String sessionId;
     private String sessionPlayers;
-    private int lastMessageCount = 0;
+    private int lastMessageCount = 0;  // Track last message count to detect new messages
 
     /**
      * Called automatically by JavaFX after the FXML file is loaded.
@@ -169,10 +177,13 @@ public class RockPaperScissorsController {
                 String currentTurn = client.GetCurrentTurn(sessionId);
                 String currentMoves = client.GetState(sessionId);
                 String currentWinner = client.GetWinnerID(sessionId);
+                String chatMessages = client.GetChatMessages(sessionId);
                 Platform.runLater(() -> {
                     updateTurnDisplay(currentTurn);
-                    updateScoreDisplay(currentMoves, currentWinner);
+                    updateScoreDisplay(currentMoves);
                     scheduleNextRoundOrEnd(currentWinner);
+                    // refresh chat with any newly received messages
+                    updateChatDisplay(chatMessages);
                 });
             }
         }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
@@ -261,14 +272,15 @@ public class RockPaperScissorsController {
      * Reads the current win counts from the game state and refreshes
      * both score labels accordingly.
      */
-    private void updateScoreDisplay(String currentScore, String currentWinner) {
-        String[] wins = currentScore.split("\\|");
+    private void updateScoreDisplay(String currentScore) {
+        String[] split = currentScore.split(",");
+        String[] moves = split[0].split("\\|");
+        String[] wins = split[1].split("\\|");
         player1ScoreLabel.setText(String.valueOf(wins[0]));
         player2ScoreLabel.setText(String.valueOf(wins[1]));
 
         // Check if both players have made a move
-        if (finishedDisplayingRoundResults && currentWinner != null && currentWinner.length() > 8) {
-            String[] moves = currentWinner.split(",");
+        if (finishedDisplayingRoundResults && moves[0].length() > 1 && moves[1].length() > 1) {
             String resultText = "";
             showMoveDisplays(moves[0], moves[1]);
             resultLabel.setVisible(true);
@@ -291,6 +303,7 @@ public class RockPaperScissorsController {
             delay.setOnFinished(event -> {
                 displayingRoundResults = false;
                 resultLabel.setVisible(false);
+                resetForNextRound();
             });
             delay.play();
         }
@@ -302,7 +315,7 @@ public class RockPaperScissorsController {
      * Otherwise, waits 2 seconds before resetting for the next round.
      */
     private void scheduleNextRoundOrEnd(String currentWinner) {
-        if (currentWinner != null && !currentWinner.isEmpty() && currentWinner.length() < 8) {
+        if (currentWinner != null && !currentWinner.isEmpty()) {
             currentTurnLabel.setText(currentWinner.equals(String.valueOf(player.getPlayerId())) ? "You win!" : "You lost!");
             submitChoiceButton.setDisable(true);
             rockImage.setDisable(true);
@@ -420,6 +433,13 @@ public class RockPaperScissorsController {
      * main Lobby scene, replacing the current game screen.
      */
     public void switchToMainScreen(ActionEvent event) {
+        // Properly shut down the scheduler before leaving
+        if (scheduler != null && !scheduler.isShutdown()) {
+            scheduler.shutdownNow();
+        }
+        // mark this session as pending quit instead of ending it right away
+        client.RequestQuit(sessionId, player.getPlayerId());
+
         Stage stage = (Stage) quitGameButton.getScene().getWindow();
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/ca.ucalgary.seng300/fxml/Lobby.fxml"),
@@ -433,8 +453,47 @@ public class RockPaperScissorsController {
             stage.setMinHeight(800);
             stage.setResizable(true);
             stage.show();
+            // restore the current player on the newly loaded lobby controller
+            LobbyUIController lobbyController = fxmlLoader.getController();
+            lobbyController.setCurrentPlayer(player);
         } catch (IOException e) {
             System.err.println("Failed to quit game: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Sends the message entered in the chat bar to the server
+     *
+     * @param event action triggered by pressing enter
+     */
+    public void sendMessage(ActionEvent event) {
+        String message = chatBar.getText().trim();
+
+        if (!message.isEmpty()) {
+            // Send message to server
+            client.SendChatMessage(sessionId, player.getPlayerId(), message);
+            chatBar.clear();
+        }
+    }
+
+    /**
+     * Updates the chat display with all messages from the session
+     * @param allMessages concatenated messages separated by "|"
+     */
+    private void updateChatDisplay(String allMessages) {
+        if (allMessages == null || allMessages.isEmpty()) {
+            return;
+        }
+
+        // Count messages to detect new ones
+        String[] messages = allMessages.split("\\|");
+        if (messages.length > lastMessageCount) {
+            // Display new messages
+            for (int i = lastMessageCount; i < messages.length; i++) {
+                chatBox.getItems().add(messages[i]);
+            }
+            chatBox.scrollTo(chatBox.getItems().size() - 1);
+            lastMessageCount = messages.length;
         }
     }
 }

@@ -375,8 +375,10 @@ public class GameSessionManager {
             case "RPS" -> {
                 // Parses into "x|y" score format
                 RPSGameState RPSState = (RPSGameState) state;
+                String player1Move = RPSState.getPlayer1Move(); if (player1Move == null) { player1Move = " "; }
+                String player2Move = RPSState.getPlayer2Move(); if (player2Move == null) { player2Move = " "; }
                 int[] wins = RPSState.getWins();
-                yield wins[0] + "|" + wins[1];
+                yield player1Move + "|" + player2Move + "," + wins[0] + "|" + wins[1];
             }
             default -> "UNSUPPORTED_GAME";
         };
