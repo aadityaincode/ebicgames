@@ -90,12 +90,10 @@ public class Matchmaking {
             if (QueueingPlayers.size() >= 2) {
                 Iterator<Integer> playerIds = QueueingPlayers.keySet().iterator();
                 Integer playerOne = playerIds.next();
-                //compare the players
-//everything in if block, break
-//takes us out to the while loop
-//try matching the remaining players
+                System.out.println("PlayerOne: " + playerOne);
                 for (Iterator<Integer> it = playerIds; it.hasNext(); ) {
                     Integer playerTwo = it.next();
+                    System.out.println("PlayerTwo: " + playerTwo);
                     if (canPlay(playerOne, playerTwo)){
                         QueueingPlayers.remove(playerOne);
                         QueueingPlayers.remove(playerTwo);
@@ -115,8 +113,6 @@ public class Matchmaking {
                         break;
                     }
                 }
-
-
 
             }
         }
