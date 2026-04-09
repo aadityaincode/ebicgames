@@ -64,15 +64,6 @@ public class LobbyUIController {
     private MenuButton matchmakingBtn;
 
     @FXML
-    private Label tttActivePlayers;
-
-    @FXML
-    private Label rpsActivePlayers;
-
-    @FXML
-    private Label c4ActivePlayers;
-
-    @FXML
     private TextField chatBar;
 
     @FXML
@@ -98,15 +89,6 @@ public class LobbyUIController {
 
     @FXML
     private ListView<String> listOfPlayers;
-
-    @FXML
-    private ListView<String> tttPlayers;
-
-    @FXML
-    private ListView<String> rpsPlayers;
-
-    @FXML
-    private ListView<String> c4Players;
 
     @FXML
     private StackPane imageCarousel;
@@ -254,6 +236,10 @@ public class LobbyUIController {
         }
     }
 
+
+    /**
+     * Sets Stage to a fixed size
+     */
     private void configureLobbyWindow() {
         Stage stage = (Stage) menuBtn.getScene().getWindow();
         stage.setWidth(LOBBY_BASE_WIDTH);
@@ -261,17 +247,6 @@ public class LobbyUIController {
         stage.setResizable(false);
     }
 
-    private void updateLobbyScale(double stageWidth, double stageHeight) {
-        double scale = Math.min(stageWidth / LOBBY_BASE_WIDTH, stageHeight / LOBBY_BASE_HEIGHT);
-
-        lobbyRoot.setScaleX(scale);
-        lobbyRoot.setScaleY(scale);
-
-        double scaledWidth = LOBBY_BASE_WIDTH * scale;
-        double scaledHeight = LOBBY_BASE_HEIGHT * scale;
-        lobbyRoot.setTranslateX((stageWidth - scaledWidth) / 2);
-        lobbyRoot.setTranslateY((stageHeight - scaledHeight) / 2);
-    }
 
     /**
      * Loads a new scene from a specific FXML file and
@@ -398,7 +373,6 @@ public class LobbyUIController {
     /**
      * Loads all players from the data we have stores and
      * fills the ListView with their usernames
-     * NOTE: right now it just handles all players and not active ones (will set up in iteration 3)
      *
      * @param playerList the listview of strings that will store all of our active players
      * @return our active players

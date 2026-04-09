@@ -50,17 +50,17 @@
             <Font name="Silom" size="24.0" />
          </font>
       </Text>
-      <Label fx:id="rpsActivePlayers" layoutX="666.0" layoutY="318.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
+      <Label  layoutX="666.0" layoutY="318.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="tttActivePlayers" layoutX="417.0" layoutY="317.0" prefHeight="31.0" prefWidth="137.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
+      <Label  layoutX="417.0" layoutY="317.0" prefHeight="31.0" prefWidth="137.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="c4ActivePlayers" layoutX="900.0" layoutY="474.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
+      <Label  layoutX="900.0" layoutY="474.0" prefHeight="31.0" prefWidth="134.0" text="(active players)" textAlignment="CENTER" textFill="#a78bfa" visible="false">
          <font>
             <Font name="Silom" size="15.0" />
          </font>
@@ -76,9 +76,9 @@
          </font>
       </Label>
       <ListView fx:id="listOfPlayers" layoutX="813.0" layoutY="108.0" prefHeight="77.0" prefWidth="235.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
-      <ListView fx:id="tttPlayers" layoutX="670.0" layoutY="296.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
-      <ListView fx:id="rpsPlayers" layoutX="891.0" layoutY="249.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
-      <ListView fx:id="c4Players" layoutX="420.0" layoutY="295.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
+      <ListView layoutX="670.0" layoutY="296.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
+      <ListView layoutX="891.0" layoutY="249.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
+      <ListView layoutX="420.0" layoutY="295.0" prefHeight="220.0" prefWidth="147.0" style="-fx-background-color: #d4ffde6e;" visible="false" />
       <Text fill="WHITE" layoutX="97.0" layoutY="246.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Games" wrappingWidth="169.71638199875747">
          <font>
             <Font name="Silom" size="24.0" />
