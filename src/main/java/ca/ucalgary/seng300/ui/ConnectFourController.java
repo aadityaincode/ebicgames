@@ -255,7 +255,7 @@ public class ConnectFourController {
                 int piece = board[row][col];
 
                 if (piece == 1) {
-                    circle.setFill(Color.web("#28c840"));
+                    circle.setFill(Color.web("#d3ffde"));
                 } else if (piece == 2) {
                     circle.setFill(Color.web("#a78bfa"));
                 } else {

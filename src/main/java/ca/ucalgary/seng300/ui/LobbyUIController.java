@@ -698,7 +698,7 @@ public class LobbyUIController {
         title.setLayoutX(0); title.setLayoutY(3);
         title.setPrefWidth(510);
         title.setAlignment(Pos.CENTER);
-        title.setTextFill(Color.web("#28c840"));
+        title.setTextFill(Color.web("#d3ffde"));
         title.setFont(Font.font("Silom", FontWeight.BOLD, 45));
         title.setUnderline(true);
 
@@ -715,7 +715,7 @@ public class LobbyUIController {
         queueCount.setLayoutX(0); queueCount.setLayoutY(110);
         queueCount.setPrefWidth(510);
         queueCount.setAlignment(Pos.CENTER);
-        queueCount.setTextFill(Color.web("#28c840"));
+        queueCount.setTextFill(Color.web("#d3ffde"));
         queueCount.setFont(Font.font("Silom", 65));
 
         // "players in queue" sub-label
@@ -731,7 +731,7 @@ public class LobbyUIController {
         timerLabel.setLayoutX(0); timerLabel.setLayoutY(255);
         timerLabel.setPrefWidth(510);
         timerLabel.setAlignment(Pos.CENTER);
-        timerLabel.setTextFill(Color.web("#28c840"));
+        timerLabel.setTextFill(Color.web("#d3ffde"));
         timerLabel.setFont(Font.font("Silom", 56));
 
         // "time in queue" sub-label
@@ -826,7 +826,7 @@ public class LobbyUIController {
                         gameFound.setLayoutX(0); gameFound.setLayoutY(205);
                         gameFound.setPrefWidth(510);
                         gameFound.setAlignment(Pos.CENTER);
-                        gameFound.setTextFill(Color.web("#a78bfa"));
+                        gameFound.setTextFill(Color.web("#d3ffde"));
                         gameFound.setFont(Font.font("Silom", 50));
                         root.getChildren().add(gameFound);
 
