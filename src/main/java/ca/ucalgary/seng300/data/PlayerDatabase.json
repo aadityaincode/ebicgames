@@ -2,7 +2,7 @@
   "players" : [ {
     "playerId" : 101,
     "username" : "u",
-    "globalMMR" : 49,
+    "globalMMR" : 62,
     "status" : false,
     "statsByGame" : {
       "RPS" : {
@@ -14,8 +14,8 @@
       },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 60,
-        "wins" : 52,
+        "gamesPlayed" : 61,
+        "wins" : 53,
         "losses" : 6,
         "ties" : 2
       },
@@ -58,30 +58,23 @@
   }, {
     "playerId" : 7547,
     "username" : "random",
-    "globalMMR" : 22,
+    "globalMMR" : 9,
     "status" : false,
     "statsByGame" : {
       "TicTacToe" : {
         "gameType" : "TicTacToe",
-        "gamesPlayed" : 5,
+        "gamesPlayed" : 6,
         "wins" : 2,
-        "losses" : 2,
+        "losses" : 3,
         "ties" : 1
       }
     }
   }, {
     "playerId" : 7548,
     "username" : "wizard",
-    "globalMMR" : 1844,
+    "globalMMR" : 1850,
     "status" : false,
     "statsByGame" : {
-      "RPS" : {
-        "gameType" : "RPS",
-        "gamesPlayed" : 25,
-        "wins" : 16,
-        "losses" : 7,
-        "ties" : 2
-      },
       "TicTacToe" : {
         "gameType" : "TicTacToe",
         "gamesPlayed" : 38,
@@ -89,12 +82,12 @@
         "losses" : 4,
         "ties" : 2
       },
-      "Connect4" : {
-        "gameType" : "Connect4",
-        "gamesPlayed" : 1,
-        "wins" : 0,
-        "losses" : 1,
-        "ties" : 0
+      "RPS" : {
+        "gameType" : "RPS",
+        "gamesPlayed" : 25,
+        "wins" : 16,
+        "losses" : 7,
+        "ties" : 2
       }
     }
   }, {
@@ -114,7 +107,7 @@
   }, {
     "playerId" : 7550,
     "username" : "dragon",
-    "globalMMR" : 900,
+    "globalMMR" : 302,
     "status" : false,
     "statsByGame" : {
       "TicTacToe" : {
@@ -135,7 +128,7 @@
   }, {
     "playerId" : 7551,
     "username" : "phoenix",
-    "globalMMR" : 2077,
+    "globalMMR" : 2071,
     "status" : false,
     "statsByGame" : {
       "RPS" : {
@@ -154,8 +147,8 @@
       },
       "Connect4" : {
         "gameType" : "Connect4",
-        "gamesPlayed" : 36,
-        "wins" : 30,
+        "gamesPlayed" : 35,
+        "wins" : 29,
         "losses" : 5,
         "ties" : 1
       }
