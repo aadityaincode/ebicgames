@@ -15,7 +15,7 @@
             <children>
                 <StackPane style="-fx-background-color: #16141C;">
                     <children>
-                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="37.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0" />
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="50.0" stroke="#d3ffde" strokeType="INSIDE" width="330.0" />
                         <Text fill="#0a0a0a" strokeType="OUTSIDE" style="-fx-font-family: 'Silom';" text="ConnectFour" textAlignment="CENTER">
                             <font>
                                 <Font size="27.0" />
@@ -53,6 +53,9 @@
         <HBox style="-fx-background-color: #16141C;" BorderPane.alignment="CENTER">
             <children>
                 <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="650.0" style="-fx-background-color: #16141C;" styleClass="#16141C">
+                    <HBox.margin>
+                        <Insets top="20.0" />
+                    </HBox.margin>
                     <children>
                         <GridPane fx:id="boardGrid" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="516.0" prefWidth="537.0" style="-fx-background-color: #16141C;" StackPane.alignment="CENTER">
                             <columnConstraints>
