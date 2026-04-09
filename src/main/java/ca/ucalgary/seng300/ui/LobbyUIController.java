@@ -65,15 +65,6 @@ public class LobbyUIController {
     private MenuButton matchmakingBtn;
 
     @FXML
-    private Label tttActivePlayers;
-
-    @FXML
-    private Label rpsActivePlayers;
-
-    @FXML
-    private Label c4ActivePlayers;
-
-    @FXML
     private TextField chatBar;
 
     @FXML
@@ -102,15 +93,6 @@ public class LobbyUIController {
 
     @FXML
     private ListView<String> listOfPlayers;
-
-    @FXML
-    private ListView<String> tttPlayers;
-
-    @FXML
-    private ListView<String> rpsPlayers;
-
-    @FXML
-    private ListView<String> c4Players;
 
     @FXML
     private StackPane imageCarousel;
@@ -264,25 +246,16 @@ public class LobbyUIController {
         }
     }
 
+
+    /**
+     * Sets Stage to a fixed size
+     */
     private void configureLobbyWindow() {
         Stage stage = (Stage) menuBtn.getScene().getWindow();
         stage.setWidth(LOBBY_BASE_WIDTH);
         stage.setHeight(LOBBY_BASE_HEIGHT);
         stage.setResizable(false);
     }
-
-    private void updateLobbyScale(double stageWidth, double stageHeight) {
-        double scale = Math.min(stageWidth / LOBBY_BASE_WIDTH, stageHeight / LOBBY_BASE_HEIGHT);
-
-        lobbyRoot.setScaleX(scale);
-        lobbyRoot.setScaleY(scale);
-
-        double scaledWidth = LOBBY_BASE_WIDTH * scale;
-        double scaledHeight = LOBBY_BASE_HEIGHT * scale;
-        lobbyRoot.setTranslateX((stageWidth - scaledWidth) / 2);
-        lobbyRoot.setTranslateY((stageHeight - scaledHeight) / 2);
-    }
-
     /**
      * Loads a new scene from a specific FXML file and
      * replaces the current stage
@@ -408,7 +381,6 @@ public class LobbyUIController {
     /**
      * Loads all players from the data we have stores and
      * fills the ListView with their usernames
-     * NOTE: right now it just handles all players and not active ones (will set up in iteration 3)
      *
      * @param playerList the listview of strings that will store all of our active players
      * @return our active players
@@ -618,6 +590,10 @@ public class LobbyUIController {
         }
     }
 
+    /**
+     * Creates and displays a window containing player leaderboard
+     * ranked player data is sorted into the table to create leaderboard
+     */
     private void showLeaderboard() {
         Stage popup = new Stage();
         popup.initModality(Modality.APPLICATION_MODAL);
@@ -642,20 +618,24 @@ public class LobbyUIController {
         title.setTextFill(Color.web("#0a0a0a"));
         title.setFont(Font.font("Silom", 26));
 
-        //start of Vipula's changes
+        //creates table and error message (Vipula)
         TableView<Player> leaderboardList = new TableView<>();
         Text errorMessage = new Text ("Player Rankings Currently Unavailable");
         leaderboardList.setPlaceholder(errorMessage);
+        //auto sizes columns(Vipula)
         leaderboardList.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        //loads leaderboard(Vipula)
         leaderboardList.setItems(Leaderboard.getTopPlayersByRank());
+        //defines Username, MMR and Rank column(Vipula)
         TableColumn<Player, String> usernameCol = new TableColumn<>("Username");
         usernameCol.setCellValueFactory(new PropertyValueFactory<>("username"));
         TableColumn<Player, Integer> mmrCol = new TableColumn<>("MMR");
         mmrCol.setCellValueFactory(new PropertyValueFactory<>("globalMMR"));
         TableColumn<Player, String> rankCol = new TableColumn<>("Player Rank");
         rankCol.setCellValueFactory(new PropertyValueFactory<>("globalRank"));
+        //adds all defined columns to the table(Vipula)
         leaderboardList.getColumns().setAll(usernameCol, mmrCol, rankCol);
-        //end Vipula's changes
+
 
 
         leaderboardList.setLayoutX(217); leaderboardList.setLayoutY(110);
@@ -757,6 +737,13 @@ public class LobbyUIController {
         showMatchmaking(GameName, fxmlName);
     }
 
+    /**
+     * Manages queue process
+     * tracks time passed and polls server for match availability
+     * transitions to game once matchmaking is complete
+     * @param gameName
+     * @param fxmlName
+     */
     private void showMatchmaking(String gameName, String fxmlName) {
 
         Stage popup = new Stage();
