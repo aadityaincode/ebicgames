@@ -1026,7 +1026,9 @@ public class LobbyUIController {
         if (imageCarousel == null) return;
         
         String[] imagePaths = {
-                "/ca.ucalgary.seng300/images/Banner1.jpg"
+                "/ca.ucalgary.seng300/images/Banner1.png",
+                "/ca.ucalgary.seng300/images/Banner2.png",
+                "/ca.ucalgary.seng300/images/Banner3.png"
         };
 
         List<ImageView> views = new ArrayList<>();
