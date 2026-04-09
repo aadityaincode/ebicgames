@@ -171,7 +171,7 @@ public class RockPaperScissorsController {
                 String currentWinner = client.GetWinnerID(sessionId);
                 Platform.runLater(() -> {
                     updateTurnDisplay(currentTurn);
-                    updateScoreDisplay(currentMoves, currentWinner);
+                    updateScoreDisplay(currentMoves);
                     scheduleNextRoundOrEnd(currentWinner);
                 });
             }
@@ -261,14 +261,15 @@ public class RockPaperScissorsController {
      * Reads the current win counts from the game state and refreshes
      * both score labels accordingly.
      */
-    private void updateScoreDisplay(String currentScore, String currentWinner) {
-        String[] wins = currentScore.split("\\|");
+    private void updateScoreDisplay(String currentScore) {
+        String[] split = currentScore.split(",");
+        String[] moves = split[0].split("\\|");
+        String[] wins = split[1].split("\\|");
         player1ScoreLabel.setText(String.valueOf(wins[0]));
         player2ScoreLabel.setText(String.valueOf(wins[1]));
 
         // Check if both players have made a move
-        if (finishedDisplayingRoundResults && currentWinner != null && currentWinner.length() > 8) {
-            String[] moves = currentWinner.split(",");
+        if (finishedDisplayingRoundResults && moves[0].length() > 1 && moves[1].length() > 1) {
             String resultText = "";
             showMoveDisplays(moves[0], moves[1]);
             resultLabel.setVisible(true);
@@ -291,6 +292,7 @@ public class RockPaperScissorsController {
             delay.setOnFinished(event -> {
                 displayingRoundResults = false;
                 resultLabel.setVisible(false);
+                resetForNextRound();
             });
             delay.play();
         }
@@ -302,7 +304,7 @@ public class RockPaperScissorsController {
      * Otherwise, waits 2 seconds before resetting for the next round.
      */
     private void scheduleNextRoundOrEnd(String currentWinner) {
-        if (currentWinner != null && !currentWinner.isEmpty() && currentWinner.length() < 8) {
+        if (currentWinner != null && !currentWinner.isEmpty()) {
             currentTurnLabel.setText(currentWinner.equals(String.valueOf(player.getPlayerId())) ? "You win!" : "You lost!");
             submitChoiceButton.setDisable(true);
             rockImage.setDisable(true);
