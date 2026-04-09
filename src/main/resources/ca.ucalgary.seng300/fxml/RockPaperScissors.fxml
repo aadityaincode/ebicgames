@@ -32,7 +32,7 @@
                 </Text>
 
                 <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a78bfa" height="61.0" layoutX="58.0" layoutY="194.0" stroke="BLACK" strokeType="INSIDE" width="170.0" />
-                <Text layoutX="83.0" layoutY="231.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
+                <Text fx:id="player1ScoreName" layoutX="83.0" layoutY="231.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 1">
                     <font>
                         <Font name="Silom" size="20.0" />
                     </font>
@@ -138,7 +138,7 @@
                         </Text>
                     </children>
                 </VBox>
-                <Text layoutX="83.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
+                <Text fx:id="player2ScoreName" layoutX="83.0" layoutY="309.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Player 2">
                     <font>
                         <Font name="Silom" size="20.0" />
                     </font>

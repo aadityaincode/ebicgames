@@ -18,7 +18,8 @@ public class RPSGameState {
     public RPSGameState(String player1Id, String player2Id) {
         this.player1Id = player1Id;
         this.player2Id = player2Id;
-        playerWins = new int[2];
+        this.playerWins = new int[2];
+        this.currentTurnId = player1Id;
     }
 
     public String getPlayer1Id() {

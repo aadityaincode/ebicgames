@@ -66,6 +66,12 @@ public class RockPaperScissorsController {
     private Label player2ScoreLabel;
 
     @FXML
+    private Text player1ScoreName;
+
+    @FXML
+    private Text player2ScoreName;
+
+    @FXML
     private Text player1Name;
 
     @FXML
@@ -88,6 +94,7 @@ public class RockPaperScissorsController {
 
     private ScheduledExecutorService scheduler;
     private String currentMoveSelection;
+    private boolean displayingRoundResults;
 
     private ClientNetworkingBus client;
     private Player player;
@@ -131,12 +138,15 @@ public class RockPaperScissorsController {
         // Display both players vs each other
         player1Name.setText(player1.getUsername());
         player2Name.setText(player2.getUsername());
+        player1ScoreName.setText(player1.getUsername());
+        player2ScoreName.setText(player2.getUsername());
 
         // Create a new scheduler for this game session
         if (scheduler != null && !scheduler.isShutdown()) {
             scheduler.shutdownNow();
         }
         scheduler = Executors.newSingleThreadScheduledExecutor();
+        displayingRoundResults = false;
 
         // Setup click listeners for the images
         rockImage.setOnMouseClicked(e -> selectMove("Rock"));
@@ -153,14 +163,16 @@ public class RockPaperScissorsController {
      */
     private void startClientLoop() {
         scheduler.scheduleAtFixedRate(() -> {
-            String currentTurn = client.GetCurrentTurn(sessionId);
-            String currentMoves = client.GetState(sessionId);
-            String currentWinner = client.GetWinnerID(sessionId);
-            Platform.runLater(() -> {
-                updateTurnDisplay(currentTurn);
-                updateScoreDisplay(currentMoves);
-                scheduleNextRoundOrEnd(currentWinner);
-            });
+            if (!displayingRoundResults) {
+                String currentTurn = client.GetCurrentTurn(sessionId);
+                String currentMoves = client.GetState(sessionId);
+                String currentWinner = client.GetWinnerID(sessionId);
+                Platform.runLater(() -> {
+                    updateTurnDisplay(currentTurn);
+                    updateScoreDisplay(currentMoves);
+                    scheduleNextRoundOrEnd(currentWinner);
+                });
+            }
         }, 0, 100, TimeUnit.MILLISECONDS); // Loop every 0.1 seconds
     }
 
@@ -171,6 +183,7 @@ public class RockPaperScissorsController {
     private void selectMove(String move) {
         if (client.GetCurrentTurn(sessionId).equals(String.valueOf(player.getPlayerId()))) {
             currentMoveSelection = move;
+            submitChoiceButton.setDisable(false);
         }
     }
 
@@ -183,39 +196,9 @@ public class RockPaperScissorsController {
     public void handleSubmitChoice() {
         if (currentMoveSelection != null) {
             client.SubmitMove(sessionId, player.getPlayerId(), currentMoveSelection);
+            submitChoiceButton.setDisable(true);
             currentMoveSelection = null;
-
-            // Check current winner
-            if (client.GetWinnerID(sessionId) != null) {
-                System.out.println("Game ended or something");
-            }
         }
-
-//        if (isPlayer1Turn) {
-//            player1Choice = playerSelection;
-//            playerSelection = "";
-//            isPlayer1Turn = false;
-//            submitChoiceButton.setDisable(true);
-//            resultLabel.setVisible(false);
-//            updateTurnDisplay();
-//        }
-//        else {
-//            String player2Choice = playerSelection;
-//            playerSelection = "";
-//
-//            // The player ID that is selected does not matter; moves are applied at the same time
-//            String playerId = gameEngine.getNextPlayerId(gameState);
-//            GameStateUpdate currentState = platformCore.submitMove(sessionId, playerId, player1Choice + "," + player2Choice);
-//            if (currentState.status.equals("MOVE_APPLIED")) {
-//                gameState = (RPSGameState) currentState.payload;
-//            }
-//
-//            // Update client screen
-//            showMoveDisplays(player1Choice, player2Choice);
-//            updateScoreDisplay();
-//            showRoundResult(player1Choice, player2Choice);
-//            scheduleNextRoundOrEnd();
-//        }
     }
 
     /**
@@ -250,7 +233,27 @@ public class RockPaperScissorsController {
         } else {
             currentTurnLabel.setText("Opponent's turn");
         }
+
+        // Update label to show your move
+        if (currentTurn.equals(String.valueOf(player.getPlayerId())) && currentMoveSelection != null) {
+            currentTurnLabel.setText(currentMoveSelection + " selected");
+        }
     }
+
+    /**
+     * Determines the winner of a single round based on standard RPS rules.
+     * @return The player ID of the round winner, or null if it's a draw.
+     */
+    private int determineRoundWinner(String p1Move, String p2Move) {
+        if (p1Move.equals(p2Move)) {
+            return 0;
+        }
+        boolean p1Wins = (p1Move.equals("Rock") && p2Move.equals("Scissors"))
+                || (p1Move.equals("Paper") && p2Move.equals("Rock"))
+                || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
+        return p1Wins ? player.getPlayerId() : playerOpponent.getPlayerId();
+    }
+
 
     /**
      * Reads the current win counts from the game state and refreshes
@@ -260,44 +263,32 @@ public class RockPaperScissorsController {
         String[] wins = currentScore.split("\\|");
         player1ScoreLabel.setText(String.valueOf(wins[0]));
         player2ScoreLabel.setText(String.valueOf(wins[1]));
-    }
 
-    /**
-     * Determines the winner of a single round based on standard RPS rules.
-     * @return The player ID of the round winner, or null if it's a draw.
-     */
-    private String determineRoundWinner(String p1Move, String p2Move) {
-//        if (p1Move.equals(p2Move)) {
-//            return null;
-//        }
-//        boolean p1Wins = (p1Move.equals("Rock") && p2Move.equals("Scissors"))
-//                || (p1Move.equals("Paper") && p2Move.equals("Rock"))
-//                || (p1Move.equals("Scissors") && p2Move.equals("Paper"));
+        // Check if both players have made a move
+//        if (moves[0].length() > 1 && moves[1].length() > 1) {
+//            showMoveDisplays(moves[0], moves[1]);
+//            String resultText = "";
+//            resultLabel.setVisible(true);
+//            displayingRoundResults = true;
 //
-//        return p1Wins ? gameState.getPlayer1Id() : gameState.getPlayer2Id();
-        return "";
-    }
-
-    /**
-     * Displays the result of the completed round in the result label,
-     * including the current cumulative score.
-     */
-    private void showRoundResult(String p1Move, String p2Move) {
-//        int[] wins = gameState.getWins();
-//        String resultText = "";
-//        resultLabel.setVisible(true);
+//            // Check which player won the current round
+//            if (determineRoundWinner(moves[0], moves[1]) == 0) {
+//                resultText = "Round result: draw";
+//            }
+//            else if (determineRoundWinner(moves[0], moves[1]) == player.getPlayerId()) {
+//                resultText = "Round result: you win";
+//            }
+//            else if (determineRoundWinner(moves[0], moves[1]) == playerOpponent.getPlayerId()) {
+//                resultText = "Round result: you lose";
+//            }
+//            resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
 //
-//        // Check which player won the current round
-//        if (determineRoundWinner(p1Move, p2Move) == null) {
-//            resultText = "Round result: Draw";
+//            PauseTransition delay = new PauseTransition(Duration.seconds(2));
+//            delay.setOnFinished(event -> {
+//                displayingRoundResults = false;
+//            });
+//            delay.play();
 //        }
-//        else if (determineRoundWinner(p1Move, p2Move).equals(gameState.getPlayer1Id())) {
-//            resultText = "Round result: Player 1 wins";
-//        }
-//        else if (determineRoundWinner(p1Move, p2Move).equals(gameState.getPlayer2Id())) {
-//            resultText = "Round result: Player 2 wins";
-//        }
-//        resultLabel.setText(resultText + " | Score " + wins[0] + "-" + wins[1]);
     }
 
     /**
