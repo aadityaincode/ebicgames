@@ -1,88 +1,79 @@
 package ca.ucalgary.seng300.app;
 
-import java.util.Objects;
-
 import ca.ucalgary.seng300.core.PlatformCore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
+import java.util.Objects;
 import io.javalin.Javalin;
 
+/**
+ * Primary class responsible for hosting the platform network
+ * Note: ServerApp should be executed first in order to create the network
+ * @version 1.1
+ */
+
 public class ServerApp {
+    private static final PlatformCore PLATFORM_CORE = new PlatformCore();;
 
-    // Create Platform Core
-    private static final PlatformCore PLATFORM_CORE = new PlatformCore();
-
-    public static PlatformCore getPlatformCore() {
-        return PLATFORM_CORE;
-    }
-
-    // Main Server Entrypoint
+    /**
+     * Primary method for starting a new server (i.e. networking)
+     * @param args arguments entered via the terminal or a configuration
+     */
     public static void main(String[] args) {
         PLATFORM_CORE.initialize();
 
-        // Create Server Instance
+        // Create server instance
         Javalin app = Javalin.create().start(3000);
-
-        // Server Running
         app.get("/", ctx -> ctx.result("Server is running"));
 
-        // API Calls
-
-        // Registration Endpoint
+        // Account registration
         app.post("/register", ctx -> {
-            // Get Data Request
             String username = ctx.formParam("username");
             String password = ctx.formParam("password");
-
-            // Attempt to register
             RegistrationStatus status = PLATFORM_CORE.register(username,password);
-
-            // Send Success/Fail back to client
             if (status == RegistrationStatus.SUCCESS) {
-                ctx.status(201).result("SUCCESS"); // ← was "Account created successfully."
+                ctx.status(201).result("SUCCESS");
             } else {
                 ctx.status(400).result(status.name());
             }
         });
 
-        // Get Queue Size Endpoint
-        app.post("/getmatchmakingqueuesize", ctx -> {
-            String gameType = ctx.formParam("gameType");
-            int QueueSize = PLATFORM_CORE.getMatchmakingQueueSize(gameType);
-            ctx.result(String.valueOf(QueueSize));
-        });
-
-        // Get Matchmaking Last Type
-        app.post("/getmatchmakinglastmatchtype", ctx -> {
-            String gameType = ctx.formParam("gameType");
-            String LastMatchType = PLATFORM_CORE.getMatchmakingLastMatchType(gameType);
-            ctx.result(String.valueOf(LastMatchType));
-        });
-
-        // Login
+        // Account login
         app.post("/authenticate", ctx -> {
             String username = ctx.formParam("username");
             String password = ctx.formParam("password");
-
             boolean success = PLATFORM_CORE.authenticate(username, password);
             ctx.result(String.valueOf(success));
         });
 
-        // Join Queue
+        // Update account settings
+        app.put("/updateaccount", ctx -> {
+            String playerid = ctx.formParam("playerid");
+            String field = ctx.formParam("field");
+            String value = ctx.formParam("value");
+            if (playerid == null || field == null || value == null) {
+                ctx.result("InvalidInput");
+                return;
+            }
+            String result = PLATFORM_CORE.updateAccount(playerid, field, value);
+            ctx.result(result);
+        });
+
+        // Join queue
         app.put("/joinqueue", ctx -> {
             String playerid = ctx.formParam("playerid");
             String gametype = ctx.formParam("gametype");
-
             PLATFORM_CORE.joinQueue(playerid,gametype);
             ctx.result("OK");
         });
 
-        // Get Session ID
-        app.get("/getsessionid", ctx -> {
-            int playerid = Integer.parseInt(Objects.requireNonNull(ctx.queryParam("playerid")));
-            String SessionID = PLATFORM_CORE.GetSessionIDByPlayer(playerid);
-            ctx.result(SessionID == null ? "" : SessionID);
+        // Leave queue
+        app.put("/leavequeue", ctx -> {
+            String gametype = ctx.formParam("gametype");
+            String playerid = ctx.formParam("playerid");
+            PLATFORM_CORE.LeaveQueue(playerid,gametype);
         });
 
+        // Submit player move
         app.put("/submitmove", ctx -> {
             String SessionId = ctx.formParam("sessionid");
             String playerid = ctx.formParam("playerid");
@@ -91,44 +82,83 @@ public class ServerApp {
             ctx.result("OK");
         });
 
-        app.put("/leavequeue", ctx -> {
-            String gametype = ctx.formParam("gametype");
-            String playerid = ctx.formParam("playerid");
-            PLATFORM_CORE.LeaveQueue(playerid,gametype);
-        });
-
-        app.get("/getstate", ctx -> {
-            String SessionID = ctx.queryParam("sessionid");
-            String state = PLATFORM_CORE.getGameStateInfo(SessionID);
-            ctx.result(state);
-        });
-
-        app.get("/getcurrentturn", ctx -> {
-            String SessionID = ctx.queryParam("sessionid");
-            String state = PLATFORM_CORE.getCurrentTurn(SessionID);
-            ctx.result(state);
-        });
-
-        app.get("/getwinnerid", ctx -> {
-            String SessionID = ctx.queryParam("sessionid");
-            String state = PLATFORM_CORE.getWinnerID(SessionID);
-            ctx.result(state);
-        });
-
-        app.get("/getplayers", ctx -> {
-            String SessionID = ctx.queryParam("sessionid");
-            String state = PLATFORM_CORE.getPlayers(SessionID);
-            ctx.result(state);
-        });
-
-        // End Game Session
+        // End game session
         app.delete("/endsession", ctx -> {
             String SessionID = ctx.queryParam("sessionid");
             PLATFORM_CORE.endSession(SessionID);
             ctx.result("OK");
         });
 
-        // Send Chat Message
+        // Queue size indicator
+        app.post("/getmatchmakingqueuesize", ctx -> {
+            String gameType = ctx.formParam("gameType");
+            int QueueSize = PLATFORM_CORE.getMatchmakingQueueSize(gameType);
+            ctx.result(String.valueOf(QueueSize));
+        });
+
+        // Get matchmaking last type
+        app.post("/getmatchmakinglastmatchtype", ctx -> {
+            String gameType = ctx.formParam("gameType");
+            String LastMatchType = PLATFORM_CORE.getMatchmakingLastMatchType(gameType);
+            ctx.result(String.valueOf(LastMatchType));
+        });
+
+        // Get session ID
+        app.get("/getsessionid", ctx -> {
+            int playerid = Integer.parseInt(Objects.requireNonNull(ctx.queryParam("playerid")));
+            String SessionID = PLATFORM_CORE.GetSessionIDByPlayer(playerid);
+            ctx.result(SessionID == null ? "" : SessionID);
+        });
+
+        // Get current game state
+        app.get("/getstate", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getGameStateInfo(SessionID);
+            ctx.result(state);
+        });
+
+        // Get current player turn
+        app.get("/getcurrentturn", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getCurrentTurn(SessionID);
+            ctx.result(state);
+        });
+
+        // Get current winner ID
+        app.get("/getwinnerid", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getWinnerID(SessionID);
+            ctx.result(state);
+        });
+
+        // Get players in session
+        app.get("/getplayers", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String state = PLATFORM_CORE.getPlayers(SessionID);
+            ctx.result(state);
+        });
+
+        // Returns game type for a session so lobby can reopen
+        app.get("/getgametype", ctx -> {
+            String sessionID = ctx.queryParam("sessionid");
+            String gameType = PLATFORM_CORE.getGameType(sessionID);
+            ctx.result(gameType == null ? "" : gameType);
+        });
+
+        // Get chat messages
+        app.get("/getchat", ctx -> {
+            String SessionID = ctx.queryParam("sessionid");
+            String messages = PLATFORM_CORE.getChatMessages(SessionID);
+            ctx.result(messages);
+        });
+
+        // Get global lobby chat messages
+        app.get("/getlobbychat", ctx -> {
+            String messages = PLATFORM_CORE.getGlobalLobbyChatMessages();
+            ctx.result(messages);
+        });
+
+        // Send chat message
         app.put("/sendchat", ctx -> {
             String SessionID = ctx.formParam("sessionid");
             int PlayerID = Integer.parseInt(ctx.formParam("playerid"));
@@ -137,18 +167,20 @@ public class ServerApp {
             ctx.result("OK");
         });
 
-        // Get Chat Messages
-        app.get("/getchat", ctx -> {
-            String SessionID = ctx.queryParam("sessionid");
-            String messages = PLATFORM_CORE.getChatMessages(SessionID);
-            ctx.result(messages);
-        });
-
-        // Returns game type for a session so lobby can reopen
-        app.get("/getgametype", ctx -> {
-            String sessionID = ctx.queryParam("sessionid");
-            String gameType = PLATFORM_CORE.getGameType(sessionID);
-            ctx.result(gameType == null ? "" : gameType);
+        // Send global lobby chat message
+        app.put("/sendlobbychat", ctx -> {
+            try {
+                int PlayerID = Integer.parseInt(ctx.formParam("playerid"));
+                String Message = ctx.formParam("message");
+                System.out.println("[Server] Received lobby chat: PlayerID=" + PlayerID + ", Message='" + Message + "'");
+                PLATFORM_CORE.sendGlobalLobbyChatMessage(PlayerID, Message);
+                System.out.println("[Server] Chat message stored successfully");
+                ctx.result("OK");
+            } catch (Exception e) {
+                System.err.println("[Server] Error handling lobby chat: " + e.getMessage());
+                e.printStackTrace();
+                ctx.result("ERROR");
+            }
         });
 
         // Returns current quit status for a player in a session
@@ -182,44 +214,13 @@ public class ServerApp {
             boolean success = PLATFORM_CORE.dismissQuit(sessionID, playerID);
             ctx.result(success ? "OK" : "FAIL");
         });
+    }
 
-
-        // Send Global Lobby Chat Message
-        app.put("/sendlobbychat", ctx -> {
-            try {
-                int PlayerID = Integer.parseInt(ctx.formParam("playerid"));
-                String Message = ctx.formParam("message");
-                System.out.println("[Server] Received lobby chat: PlayerID=" + PlayerID + ", Message='" + Message + "'");
-                PLATFORM_CORE.sendGlobalLobbyChatMessage(PlayerID, Message);
-                System.out.println("[Server] Chat message stored successfully");
-                ctx.result("OK");
-            } catch (Exception e) {
-                System.err.println("[Server] Error handling lobby chat: " + e.getMessage());
-                e.printStackTrace();
-                ctx.result("ERROR");
-            }
-        });
-
-        // Get Global Lobby Chat Messages
-        app.get("/getlobbychat", ctx -> {
-            String messages = PLATFORM_CORE.getGlobalLobbyChatMessages();
-            ctx.result(messages);
-        });
-
-        // Update Account Settings
-        app.put("/updateaccount", ctx -> {
-            String playerid = ctx.formParam("playerid");
-            String field = ctx.formParam("field");
-            String value = ctx.formParam("value");
-
-            if (playerid == null || field == null || value == null) {
-                ctx.result("InvalidInput");
-                return;
-            }
-
-            String result = PLATFORM_CORE.updateAccount(playerid, field, value);
-            ctx.result(result);
-        });
-
+    /**
+     * Getter method for platform core
+     * @return the current platform core
+     */
+    public static PlatformCore getPlatformCore() {
+        return PLATFORM_CORE;
     }
 }
