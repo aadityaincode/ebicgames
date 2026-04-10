@@ -80,12 +80,6 @@ public class Matchmaking {
         String opponentLabel = null;
 
         synchronized (queueLock) {
-            //every time a new player joins the queue, compare them to the existing players in the queue
-            //limit the number of people that can join the queue: queue full!
-            //that way you avoid crazy O(n) search times
-            //while queueingPlayers between 2-10
-            //get first player in the queue and compare them to everybody in the queue
-            //hopefully if two incompatible people are in the queue it will just time out
 
             if (QueueingPlayers.size() >= 2) {
                 Iterator<Integer> playerIds = QueueingPlayers.keySet().iterator();
