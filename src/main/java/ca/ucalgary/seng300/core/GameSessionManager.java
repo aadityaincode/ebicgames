@@ -350,7 +350,10 @@ public class GameSessionManager {
      */
     public String getQuitStatus(String sessionId, String playerId) {
         PendingQuitState pendingState = pendingQuitStates.get(sessionId);
-
+        // No pending quit state for this session
+        if (pendingState == null) {
+            return "NONE";
+        }
         // Tell the quitter that their own session is waiting
         if (pendingState.quitterId.equals(playerId)) {
             return "QUIT_PENDING_SELF";
