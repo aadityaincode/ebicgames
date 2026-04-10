@@ -99,12 +99,13 @@ public class PlayerTest {
     @Test
     void testUpdatePassword() {
         player.updatePassword("securePass123");
-        assertEquals("securePass123", player.getPassword());
+        player.updatePassword("evenmoresecurePass123");
+        assertEquals("evenmoresecurePass123", player.getPassword());
     }
 
     @Test
     void testSetPassword() {
-        player.setPassword("newPassword");
+        player.updatePassword("newPassword");
         assertEquals("newPassword", player.getPassword());
     }
 

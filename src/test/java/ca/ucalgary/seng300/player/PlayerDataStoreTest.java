@@ -122,7 +122,7 @@ public class PlayerDataStoreTest {
     void addPlayer_increasesPlayerCount() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.setPassword("pass123");
+        newPlayer.updatePassword("pass123");
         newPlayer.setGlobalMMR(500);
 
         PlayerDataStore.addPlayer(newPlayer);
@@ -135,7 +135,7 @@ public class PlayerDataStoreTest {
     void addPlayer_newPlayerIsRetrievable() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.setPassword("pass123");
+        newPlayer.updatePassword("pass123");
         newPlayer.setGlobalMMR(500);
 
         PlayerDataStore.addPlayer(newPlayer);
@@ -149,7 +149,7 @@ public class PlayerDataStoreTest {
     void addPlayer_persistsToSameFile() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.setPassword("pass123");
+        newPlayer.updatePassword("pass123");
         newPlayer.setGlobalMMR(500);
 
         PlayerDataStore.addPlayer(newPlayer);
@@ -232,7 +232,7 @@ public class PlayerDataStoreTest {
     void playerExists_afterAdd_returnsTrue() throws IOException {
         Player newPlayer = new Player(100099);
         newPlayer.updateUsername("testUser");
-        newPlayer.setPassword("pass123");
+        newPlayer.updatePassword("pass123");
         newPlayer.setGlobalMMR(500);
 
         PlayerDataStore.addPlayer(newPlayer);
