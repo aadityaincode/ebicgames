@@ -4,7 +4,6 @@ import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.service.AuthenticationService;
 import ca.ucalgary.seng300.service.Matchmaking;
-import ca.ucalgary.seng300.service.NotificationService;
 import ca.ucalgary.seng300.service.PlayerDataStore;
 import ca.ucalgary.seng300.service.RegistrationStatus;
 import java.io.IOException;
@@ -22,7 +21,6 @@ import java.util.Map;
 public class PlatformCore {
     private final AuthenticationService authenticationService;
     private final GameSessionManager gameSessionManager;
-    private final NotificationService notificationService;
     private final PlatformSessionManager platformSessionManager;
     private final Map<String, Matchmaking> matchmakingByGame;
     private final List<String> availableGames;
@@ -39,11 +37,9 @@ public class PlatformCore {
     public PlatformCore() {
         this.authenticationService = new AuthenticationService();
         this.gameSessionManager = new GameSessionManager();
-        this.notificationService = new NotificationService();
         this.platformSessionManager = new PlatformSessionManager();
         this.matchmakingByGame = new HashMap<>();
         this.availableGames = new ArrayList<>();
-        this.notificationService.setSessionManager(this.platformSessionManager);
     }
 
     /**

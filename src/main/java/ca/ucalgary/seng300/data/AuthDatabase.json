@@ -39,5 +39,9 @@
     "playerId" : 134,
     "username" : "aaaa",
     "hashedPassword" : "YggPlqK/xIeUMmxbl1CULRWIbmqXRvwhXNDQQScZbbI="
+  }, {
+    "playerId" : 8750,
+    "username" : "Testing",
+    "hashedPassword" : "75K3eLr+dx6JJFuJ7LwIpEpOFmwGZZkRiB84PURz6U8="
   } ]
 }
