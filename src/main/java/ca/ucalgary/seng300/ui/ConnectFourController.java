@@ -26,6 +26,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
+/**
+ * Controller UI for ConnectFour
+ * @author parjyotpannu
+ * @version 1.1
+ */
+
 public class ConnectFourController {
 
     @FXML
@@ -51,6 +57,10 @@ public class ConnectFourController {
     private int[][] board = new int[6][7];  // Store board state from server (0=empty, 1=player1, 2=player2)
     private boolean opponentQuitPending = false; // Tracks whether the opponent has left the game page
 
+    /**
+     * sets up game board and identifies players
+     * @throws IOException
+     */
     @FXML
     public void initialize() throws IOException {
         try {
