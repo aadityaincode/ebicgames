@@ -1,10 +1,10 @@
 package ca.ucalgary.seng300.game.engine;
+
 import ca.ucalgary.seng300.game.state.RPSGameState;
 import ca.ucalgary.seng300.domain.Player;
 
 /**
- * Game engine for rock paper scissors
- * @author Quinn Schulz (quinn.schulz@ucalgary.ca) & Danny Nguyen (danny.nguyen2@ucalgary.ca)
+ * Game engine implementation for rock paper scissors
  * @version 1.2
  */
 
@@ -70,22 +70,43 @@ public class RPSGameEngine implements GameEngine {
         return move.equals("Rock") || move.equals("Paper") || move.equals("Scissors");
     }
 
+    /**
+     * Evaluate if the game is in a finished state
+     * @param state the current state of the game
+     * @return true if game has ended, otherwise false
+     */
     @Override
     public boolean evaluateEnd(Object state) {
         RPSGameState gameState = (RPSGameState) state;
         return gameState.getWinnerId() != null;
     }
 
+
+
+    /**
+     * Retrieve the winner ID
+     * @param state the game state
+     * @return the winner ID
+     */
     @Override
     public String getWinnerId(Object state) {
         return ((RPSGameState) state).getWinnerId();
     }
 
+    /**
+     * Retrieve the next player ID (NOTE: RPS implementation may differ)
+     * @param state the game state
+     * @return the player ID who is going next
+     */
     @Override
     public String getNextPlayerId(Object state) {
         return ((RPSGameState) state).getCurrentTurnId();
     }
 
+    /**
+     * Retrieve the current game type
+     * @return the game type of the implementing game
+     */
     @Override
     public String getGameType() {
         return "RPS";

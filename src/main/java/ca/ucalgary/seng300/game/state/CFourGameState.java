@@ -2,7 +2,6 @@ package ca.ucalgary.seng300.game.state;
 
 /**
  * Game state object for connect four
- * @author Quinn Schulz (quinn.schulz@ucalgary.ca)
  * @version 1.1
  */
 
@@ -15,6 +14,11 @@ public class CFourGameState {
     private static final int ROWS = 6;
     private static final int COLS = 7;
 
+    /**
+     * Constructor method for current game state
+     * @param player1Id the first player ID
+     * @param player2Id the second player ID
+     */
     public CFourGameState(String player1Id, String player2Id) {
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -22,34 +26,10 @@ public class CFourGameState {
         this.currentTurnId = player1Id;
     }
 
-    public int[][] getBoard() {
-        return board;
-    }
-
-    public String getCurrentTurnId() {
-        return currentTurnId;
-    }
-
-    public void setCurrentTurnId(String currentTurnId) {
-        this.currentTurnId = currentTurnId;
-    }
-
-    public String getPlayer1Id() {
-        return player1Id;
-    }
-
-    public String getPlayer2Id() {
-        return player2Id;
-    }
-
-    public String getWinnerId() {
-        return winnerId;
-    }
-
-    public void setWinnerId(String winnerId) {
-        this.winnerId = winnerId;
-    }
-
+    /**
+     * Method for determining who won the game
+     * @return the player ID of who won the game, otherwise null
+     */
     public String checkWinner() {
         int filledCells = 0;
         for (int row = 0; row < ROWS; row++) {
@@ -80,5 +60,63 @@ public class CFourGameState {
             }
         }
         return null;
+    }
+
+
+
+    /**
+     * Setter method for current turn
+     * @param currentTurnId the ID to be set
+     */
+    public void setCurrentTurnId(String currentTurnId) {
+        this.currentTurnId = currentTurnId;
+    }
+
+    /**
+     * Setter method for winner ID
+     * @param winnerId the ID to be set
+     */
+    public void setWinnerId(String winnerId) {
+        this.winnerId = winnerId;
+    }
+
+    /**
+     * Retrieve the current board
+     * @return the current board state
+     */
+    public int[][] getBoard() {
+        return board;
+    }
+
+    /**
+     * Retrieve the current turn ID
+     * @return the current turn ID
+     */
+    public String getCurrentTurnId() {
+        return currentTurnId;
+    }
+
+    /**
+     * Retrieve the winner ID
+     * @return the winner ID
+     */
+    public String getWinnerId() {
+        return winnerId;
+    }
+
+    /**
+     * Retrieve player 1's ID
+     * @return player 1's ID
+     */
+    public String getPlayer1Id() {
+        return player1Id;
+    }
+
+    /**
+     * Retrieve player 2's ID
+     * @return player 2's ID
+     */
+    public String getPlayer2Id() {
+        return player2Id;
     }
 }

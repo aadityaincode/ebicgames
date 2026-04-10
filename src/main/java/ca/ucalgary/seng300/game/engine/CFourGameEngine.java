@@ -1,14 +1,10 @@
 package ca.ucalgary.seng300.game.engine;
 
-import ca.ucalgary.seng300.domain.GameStateUpdate;
 import ca.ucalgary.seng300.game.state.CFourGameState;
 import ca.ucalgary.seng300.domain.Player;
-import ca.ucalgary.seng300.game.state.RPSGameState;
-import ca.ucalgary.seng300.game.state.TTTGameState;
 
 /**
- * Game engine for connect four
- * @author Quinn Schulz (quinn.schulz@ucalgary.ca)
+ * Game engine implementation for connect four
  * @version 1.2
  */
 
@@ -52,6 +48,7 @@ public class CFourGameEngine implements GameEngine {
         }
         gameState.setWinnerId(gameState.checkWinner());
 
+        // Determine next player's turn
         if (gameState.getWinnerId() == null) {
             if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
                 gameState.setCurrentTurnId(gameState.getPlayer2Id());
@@ -75,8 +72,9 @@ public class CFourGameEngine implements GameEngine {
         }
         CFourGameState gameState = (CFourGameState) state;
         String[] moves = move.split(",");
-        int col;
 
+        // Determine target column
+        int col;
         try {
             col = Integer.parseInt(moves[1]);
         }
@@ -94,21 +92,41 @@ public class CFourGameEngine implements GameEngine {
         return gameState.getBoard()[0][col] == 0;
     }
 
+    /**
+     * Evaluate if the game is in a finished state
+     * @param state the current state of the game
+     * @return true if game has ended, otherwise false
+     */
     @Override
     public boolean evaluateEnd(Object state) {
         return ((CFourGameState) state).getWinnerId() != null;
     }
 
+
+    /**
+     * Retrieve the winner ID
+     * @param state the game state
+     * @return the winner ID
+     */
     @Override
     public String getWinnerId(Object state) {
         return ((CFourGameState) state).getWinnerId();
     }
 
+    /**
+     * Retrieve the next player ID (NOTE: RPS implementation may differ)
+     * @param state the game state
+     * @return the player ID who is going next
+     */
     @Override
     public String getNextPlayerId(Object state) {
         return ((CFourGameState) state).getCurrentTurnId();
     }
 
+    /**
+     * Retrieve the current game type
+     * @return the game type of the implementing game
+     */
     @Override
     public String getGameType() {
         return "Connect4";

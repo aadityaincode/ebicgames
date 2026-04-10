@@ -4,8 +4,7 @@ import ca.ucalgary.seng300.domain.Player;
 import ca.ucalgary.seng300.game.state.TTTGameState;
 
 /**
- * Game engine for tic tac toe
- * @author Quinn Schulz (quinn.schulz@ucalgary.ca) & Danny Nguyen (danny.nguyen2@ucalgary.ca)
+ * Game engine implementation for tic tac toe
  * @version 1.2
  */
 
@@ -30,22 +29,21 @@ public class TTTGameEngine implements GameEngine {
         TTTGameState gameState = (TTTGameState) state;
         char[][] board = gameState.getBoard();
 
+        // Determine row and column placement based on moveset
         String[] split = move.split(",");
         int row = Integer.parseInt(split[0]);
         int col = Integer.parseInt(split[1]);
 
+        // Determine if "x" or "o" needs to be placed and update turn
         if (gameState.getCurrentTurnId().equals(gameState.getPlayer1Id())) {
             board[row][col] = 'x';
             gameState.checkWinner();
-
             if (gameState.getWinnerId() == null) {
                 gameState.setCurrentTurnId(gameState.getPlayer2Id());
             }
-
         } else {
             board[row][col] = 'o';
             gameState.checkWinner();
-
             if (gameState.getWinnerId() == null) {
                 gameState.setCurrentTurnId(gameState.getPlayer1Id());
             }
@@ -65,27 +63,50 @@ public class TTTGameEngine implements GameEngine {
         if (move == null) {
             return false;
         }
+
+        // Determine row and column placement based on moveset
         String[] split = move.split(",");
         int row = Integer.parseInt(split[0]);
         int col = Integer.parseInt(split[1]);
         return board[row][col] == '\u0000';
     }
 
+    /**
+     * Evaluate if the game is in a finished state
+     * @param state the current state of the game
+     * @return true if game has ended, otherwise false
+     */
     @Override
     public boolean evaluateEnd(Object state) {
         return ((TTTGameState) state).getWinnerId() != null;
     }
 
+
+
+    /**
+     * Retrieve the winner ID
+     * @param state the game state
+     * @return the winner ID
+     */
     @Override
     public String getWinnerId(Object state) {
         return ((TTTGameState) state).getWinnerId();
     }
 
+    /**
+     * Retrieve the next player ID (NOTE: RPS implementation may differ)
+     * @param state the game state
+     * @return the player ID who is going next
+     */
     @Override
     public String getNextPlayerId(Object state) {
         return ((TTTGameState) state).getCurrentTurnId();
     }
 
+    /**
+     * Retrieve the current game type
+     * @return the game type of the implementing game
+     */
     @Override
     public String getGameType() {
         return "TicTacToe";

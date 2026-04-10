@@ -4,7 +4,7 @@ import ca.ucalgary.seng300.domain.Player;
 
 /**
  * Backend service mainly for handling the validation of moves
- * @author Danny Nguyen (danny.nguyen2@ucalgary.ca)
+ * Provides basic framework for all game implementations
  * @version 1.1
  */
 
@@ -40,12 +40,25 @@ public interface GameEngine {
      */
     boolean evaluateEnd(Object state);
 
-    // getter functions
 
+
+    /**
+     * Retrieve the winner ID
+     * @param state the game state
+     * @return the winner ID
+     */
     String getWinnerId(Object state);
 
-    // rps doesn't need a "next" player
+    /**
+     * Retrieve the next player ID (NOTE: RPS implementation may differ)
+     * @param state the game state
+     * @return the player ID who is going next
+     */
     String getNextPlayerId(Object state);
 
+    /**
+     * Retrieve the current game type
+     * @return the game type of the implementing game
+     */
     String getGameType();
 }
