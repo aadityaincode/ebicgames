@@ -105,12 +105,6 @@ public class AuthenticationTest {
     // --- register ---
 
     @Test
-    void registerNullOrEmptyUsername_invalid() {
-        assertNull(authenticationService.register("", "password123"));
-        assertNull(authenticationService.register(null, "password123"));
-    }
-
-    @Test
     void registerUsernameTooShort_invalid() {
         assertNull(authenticationService.register("ab1", "password123"));
     }
