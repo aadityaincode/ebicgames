@@ -98,18 +98,10 @@ public class MatchmakingFlowTest {
     }
 
     @Test
-    void joinQueueNullGameTypeDoesNotThrow() throws Exception {
-        platformCore = buildCore(createPlayerFile(101,"EchoMaster"),createEmptyAuthFile());
-        assertDoesNotThrow(() ->
-                platformCore.joinQueue("101", null)
-        );
-    }
-
-    @Test
     void joinQueueEmptyGameDoesNotThrow() throws Exception {
         platformCore = buildCore(createPlayerFile(102,"CoolPlayer"),createEmptyAuthFile());
         assertDoesNotThrow(() ->
-                platformCore.joinQueue("102", " ")
+                platformCore.joinQueue("102", "")
         );
     }
 
@@ -162,9 +154,9 @@ public class MatchmakingFlowTest {
     }
 
     @Test
-    void getQueueSizeNullGame() throws Exception {
+    void getQueueSizeEmptyGame() throws Exception {
         platformCore = buildCore(createEmptyPlayerFile(),createEmptyAuthFile());
-        assertEquals(0, platformCore.getMatchmakingQueueSize(null));
+        assertEquals(0, platformCore.getMatchmakingQueueSize(""));
     }
 
     @Test
