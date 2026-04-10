@@ -159,7 +159,7 @@ public class PlatformCore {
 
                 // Finalize account setting changes (hash password)
                 String hashPass = AuthenticationService.hashedPassword(value);
-                player.setPassword(hashPass);
+                player.updatePassword(hashPass);
                 PlayerDataStore.updatePlayer(player);
                 try {
                     boolean authUpdated = authenticationService.updateCredentialInAuthDatabase(player.getPlayerId(), null, hashPass, authenticationDatabasePath);

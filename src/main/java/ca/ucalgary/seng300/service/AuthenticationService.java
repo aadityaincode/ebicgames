@@ -82,7 +82,7 @@ public class AuthenticationService {
             return null;
         }
 
-        player.setPassword(hashedPassword);
+        player.updatePassword(hashedPassword);
 
         //make username case-insensitive
         String normalizedUsername = trimmedUsername.toLowerCase();
@@ -157,7 +157,7 @@ public class AuthenticationService {
             player.updateUsername(trimmedUsername);
 
             try {
-                player.setPassword(hashedPassword(password));
+                player.updatePassword(hashedPassword(password));
             } catch (Exception e) {
                 return null;
             }

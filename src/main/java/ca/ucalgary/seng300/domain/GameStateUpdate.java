@@ -1,14 +1,11 @@
 package ca.ucalgary.seng300.domain;
-import ca.ucalgary.seng300.core.GameSessionManager;
 
 import java.util.List;
 
 /**
- * Represents a state update in a game session that is emitted by game code and consumed by the PlatformCore for player notifications.
- * GameStateUpdate objects are created during gameplay and are used to communicate changes in the game state to relevant players.
- * @see GameSessionManager#submitMove(String, String, String)
- * @author Quinn Schulz
- * @version 1.1
+ * Represents a state update in a game session that is emitted by game code and consumed by the PlatformCore for player notifications
+ * GameStateUpdate objects are created during gameplay and are used to communicate changes in the game state to relevant players
+ * @version 1.0
  */
 
 public class GameStateUpdate {
